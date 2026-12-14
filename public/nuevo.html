@@ -616,6 +616,28 @@ html.sheet-open{overflow:hidden}
 .pl-food{display:flex;gap:8px;align-items:flex-start;margin:7px 0 0;padding:7px 10px;border-radius:10px;background:#fff6e6;color:#8a5a12;font-size:11.5px;line-height:1.4}
 .pl-food svg{flex:none;width:16px;height:16px;margin-top:1px}
 .pl-food b{display:block;font-size:12px;color:#6b430a}
+#planner .pl-track{height:9px;background-color:#efece5;background-image:linear-gradient(to left,rgba(14,20,18,.18) 1px,transparent 1px);background-size:calc(100% / 6) 100%;background-position:right top}
+#planner .pl-scale{position:relative;display:block;height:13px;font-size:9.5px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+#planner .pl-scale span{position:absolute;top:0;transform:translateX(50%);white-space:nowrap}
+#planner .pl-scale span:nth-child(1){right:0;transform:none}
+#planner .pl-scale span:nth-child(2){right:16.667%}
+#planner .pl-scale span:nth-child(3){right:33.333%}
+#planner .pl-scale span:nth-child(4){right:50%}
+#planner .pl-scale span:nth-child(5){right:66.667%}
+#planner .pl-scale span:nth-child(6){right:83.333%}
+#planner .pl-scale span:nth-child(7){left:0;transform:none}
+#planner .pl-food{padding:5px 8px;gap:6px;margin-top:6px;font-size:10.5px;line-height:1.35;border-radius:8px}
+#planner .pl-food svg{width:13px;height:13px}
+#planner .pl-food{align-items:center}#planner .pl-food b{display:inline;font-size:11px}
+#planner .pl-sug{padding:5px 8px;font-size:11px;margin-bottom:6px;border-radius:9px}
+#planner .pl-sug button,#planner .pl-sug.bad button{padding:2px 7px;font-size:10.5px}
+#planner .pl-sug.bad span{font-size:11px}
+#planner .pl-n small{font-size:10.5px}
+#planner .pl-n small.pl-end{font-size:10.5px}
+#planner .pl-note{padding:6px 9px;padding-inline-end:28px}
+#planner .pl-note b{font-size:11.5px}
+#planner .pn-alts button{padding:2px 7px;font-size:10.5px}
+#planner .pl-warn{font-size:11px}
 #planner .pl-n small.pl-end{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.2px}
 #planner .pl-ts button{font-size:12px;padding:4px 7px}
 .pl-palette{gap:6px;padding-bottom:12px}
@@ -1576,8 +1598,8 @@ function render(){
   else if(vw&&vw.lv===0){const alt=['raft','body','hot','zip'].filter(id=>!D.some(x=>x.id===id)).slice(0,3);sug='<div class="pl-sug bad"><span>סערה: לא עולים להר הגעש'+(alt.length?'. אפשר במקום:':'')+'</span>'+(alt.length?''+alt.map(id=>'<button type="button" data-sug="'+id+'" data-d="'+key+'">+ '+by[id].n+'</button>').join(''):'')+'</div>'}
   return '<div class="pl-day" data-day="'+key+'"><div class="pl-dh"><b>'+ic+label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del="'+key+'">מחיקת יום</button>':mode==='wx'&&wxx&&key===days[days.length-1].key?'<button type="button" class="pl-del" data-delx="'+key+'">מחיקת יום</button>':'')+'</div>'+pills+sug
   +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="right:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
-  +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>00:00</span></div>'
-  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,cn=mode==='wx'&&(x.id==='big'||x.id==='long')?(W().cany||{})[key]:null,ct=cn&&cn.tip,ps=mode==='wx'&&past(key,x.t,x.id),rs=mode==='wx'&&a.t.length>1&&!ct&&sl(key,x.t)===2?a.t.find(t=>sl(key,t)===0):null,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr||rs||ps||(ct&&x.t==='09:00')?'warn':oth.length?'dup':'')+(a.t.length>2||wr||rs||ps||ct||oth.length?' w':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(x.t?'<small class="pl-end"><bdi dir="ltr">'+x.t+' – '+ET(x.t,a.d)+'</bdi></small>':'')+(wr?'<small>'+(x.id==='vol'?'לבדוק עם איתן אם היום הזה טוב לטיפוס':'לבדוק עם איתן אם אפשר לקפוץ ביום הזה')+'</small>':'')+(ct?'<small>'+(x.t==='09:00'?'בבוקר קר יותר ('+cn.ta+'°) ואחר הצהריים חם יותר ('+cn.tp+'°). כדאי לעבור ל-15:00, ובבוקר אטרקציה אחרת':'אחר הצהריים חם יותר בפוקון ('+cn.tp+'° במקום '+cn.ta+'° בבוקר)')+'</small>':'')+(ps?'<small>השעה הזו כבר עברה היום (לפי השעה בצ׳ילה)</small>':'')+(rs?'<small>בשעה הזו צפוי גשם. ב-<bdi>'+rs+'</bdi> צפויה שמש בפוקון</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'"'+(mode==='wx'&&t!==x.t&&past(key,t,x.id)?' disabled':'')+' class="'+(t===x.t?'on':'')+'">'+t+(mode==='wx'&&a.t.length>1?sic(key,t):'')+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')+(D.filter(x=>x.t).length>=2?'<p class="pl-food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M4 11a8 5 0 0 1 16 0M5 15h14l-1.5 3.5h-11z"/></svg><span><b>תביאו סנדוויץ׳ ואוכל</b>בעונה לפעמים עוברים ישר מאטרקציה לאטרקציה, בלי זמן לאכול באמצע.</span></p>':'')
+  +'<div class="pl-scale"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>00:00</span></div>'
+  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,cn=mode==='wx'&&(x.id==='big'||x.id==='long')?(W().cany||{})[key]:null,ct=cn&&cn.tip,ps=mode==='wx'&&past(key,x.t,x.id),rs=mode==='wx'&&a.t.length>1&&!ct&&sl(key,x.t)===2?a.t.find(t=>sl(key,t)===0):null,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr||rs||ps||(ct&&x.t==='09:00')?'warn':oth.length?'dup':'')+(a.t.length>2||wr||rs||ps||ct||oth.length?' w':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(x.t?'<small class="pl-end"><bdi dir="ltr">'+x.t+' – '+ET(x.t,a.d)+'</bdi></small>':'')+(wr?'<small>'+(x.id==='vol'?'לבדוק עם איתן אם היום הזה טוב לטיפוס':'לבדוק עם איתן אם אפשר לקפוץ ביום הזה')+'</small>':'')+(ct?'<small>'+(x.t==='09:00'?'בבוקר קר יותר ('+cn.ta+'°) ואחר הצהריים חם יותר ('+cn.tp+'°). כדאי לעבור ל-15:00, ובבוקר אטרקציה אחרת':'אחר הצהריים חם יותר בפוקון ('+cn.tp+'° במקום '+cn.ta+'° בבוקר)')+'</small>':'')+(ps?'<small>השעה הזו כבר עברה היום (לפי השעה בצ׳ילה)</small>':'')+(rs?'<small>בשעה הזו צפוי גשם. ב-<bdi>'+rs+'</bdi> צפויה שמש בפוקון</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'"'+(mode==='wx'&&t!==x.t&&past(key,t,x.id)?' disabled':'')+' class="'+(t===x.t?'on':'')+'">'+t+(mode==='wx'&&a.t.length>1?sic(key,t):'')+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')+(D.filter(x=>x.t).length>=2?'<p class="pl-food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M4 11a8 5 0 0 1 16 0M5 15h14l-1.5 3.5h-11z"/></svg><span><b>תביאו סנדוויץ׳</b> · בעונה לפעמים אין הפסקה בין אטרקציות</span></p>':'')
   +n+(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>'}).join('');
  const lines=days.map(({label,D})=>D.length?label+': '+D.map(x=>by[x.id].n+(x.t?' ('+x.t+')':'')).join(', '):'').filter(Boolean);
  send.classList.toggle('off',!lines.length);
