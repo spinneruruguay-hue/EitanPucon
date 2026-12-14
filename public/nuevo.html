@@ -75,6 +75,14 @@ a{color:inherit}
 .hero p.lead{font-size:clamp(18px,2.1vw,22px);max-width:46ch;opacity:.95;margin:0 0 32px;font-weight:400;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .hero h1{text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-plan{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:16.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.hero-plan:hover{background:rgba(255,255,255,.24)}
+.hero-plan:active{transform:scale(.97)}
+.hero-plan:focus-visible{outline:2px solid var(--lava);outline-offset:3px}
+.hp-new{padding:4px 11px;border-radius:999px;background:var(--lava);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:hpPulse 2.4s ease-out infinite}
+.hp-arr{color:#ffb38a}
+@keyframes hpPulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}70%{box-shadow:0 0 0 10px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+@media (prefers-reduced-motion:reduce){.hp-new{animation:none}}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:rgba(255,255,255,.18);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
 .hero-stats div{background:rgba(14,20,18,.45);backdrop-filter:blur(10px);padding:18px 20px}
 .hero-stats b{display:block;font-family:"Secular One";font-weight:400;font-size:30px;line-height:1.1}
@@ -936,6 +944,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a class="btn btn-lava" href="#volcan">לכל האטרקציות ←</a>
       <a class="btn btn-ghost" href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>איך מתנהלים עם כסף</a>
     </div>
+    <button class="hero-plan" type="button" data-open-plan><span class="hp-new">חדש!</span>תבנו לו״ז חכם <span class="hp-arr">←</span></button>
   </div>
 </section>
 
@@ -1619,7 +1628,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
 })();
 (()=>{const list=document.getElementById('sky-list'),chip=document.getElementById('sky-chip');if(!list)return;
 const U='https://api.open-meteo.com/v1/forecast?latitude=-39.29&longitude=-71.91&hourly=cloud_cover_low,cloud_cover_mid,wind_speed_10m,wind_gusts_10m,precipitation,weather_code,temperature_2m&timezone=America%2FSantiago&forecast_days=7';
-const L=[['לא קופצים','השמיים או הרוח לא מאפשרים קפיצה.'],['חלון קצר','אולי שעה-שעתיים טובות. כדאי לבדוק איתנו בבוקר.'],['יום טוב','כמה שעות טובות לקפיצה.'],['יום מצוין','שמיים פתוחים ורוח חלשה. יום מושלם לקפוץ.']];
+const L=[['לא מתאים','השמיים או הרוח לא מאפשרים קפיצה.'],['חלון קצר','אולי שעה-שעתיים טובות. כדאי לבדוק איתנו בבוקר.'],['יום טוב','כמה שעות טובות לקפיצה.'],['יום מצוין','שמיים פתוחים ורוח חלשה. יום מושלם לקפוץ.']];
 const dfmt=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'numeric'});
 fetch(U).then(r=>r.json()).then(r=>{const H=r.hourly;if(!H)throw 0;
  const K=[...new Set(H.time.map(t=>t.slice(0,10)))].slice(0,7);
@@ -1631,7 +1640,8 @@ fetch(U).then(r=>r.json()).then(r=>{const H=r.hourly;if(!H)throw 0;
  const dws=new Intl.DateTimeFormat('he-IL',{weekday:'short'}),ddm=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'numeric'});
  const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>',IW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg>';
  list.innerHTML='<div class="sky-grid">'+V.slice(0,6).map((v,i)=>{const dd=new Date(v.day+'T12:00');return '<div class="sky-t t'+v.lv+(i===0?' today':'')+'"><span class="st-d">'+(i===0?'היום':dws.format(dd))+'<small>'+ddm.format(dd)+'</small></span><b class="st-b">'+L[v.lv][0]+'</b><span class="st-s"><span>'+IC+v.low+'%</span><span>'+IW+v.w+'</span>'+(v.pr>=0.1?'<span class="rn">גשם</span>':'')+'</span></div>'}).join('')+'</div><p class="sky-leg">ענן = עננים נמוכים · רוח = משבים בקמ״ש · שעות <bdi dir="ltr">10:00–19:00</bdi></p>';
- const t=V[0];chip.innerHTML='<i class="lvd'+t.lv+'"></i>היום: '+L[t.lv][0];chip.hidden=false;
+ const t=V[0],g=V.findIndex((v,i)=>i>0&&v.lv>=2),cl=t.lv>=1?t.lv:g>0?V[g].lv:0;
+ chip.innerHTML='<i class="lvd'+cl+'"></i>'+(t.lv===3?'היום יום מצוין לקפוץ':t.lv===2?'היום יום טוב לקפוץ':t.lv===1?'היום יש חלון קצר לקפיצה':g===1?'מחר נראה טוב לקפיצה':g>1?dws.format(new Date(V[g].day+'T12:00'))+' נראה טוב לקפיצה':'מזג האוויר לימים הבאים')+' ←';chip.hidden=false;
  window.EP_WX=window.EP_WX||{};EP_WX.sky=Object.fromEntries(V.map(v=>[v.day,{lv:v.lv,t:L[v.lv][0],d:L[v.lv][1],why:v.why}]));
  EP_WX.cany=Object.fromEntries(K.map(day=>{const at=(a,b)=>H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b).map(x=>x[1]);const am=at(9,11),pm=at(15,17);if(!am.length||!pm.length||!H.temperature_2m)return [day,null];const av=ix=>ix.reduce((s,i)=>s+H.temperature_2m[i],0)/ix.length,sm=ix=>ix.reduce((s,i)=>s+H.precipitation[i],0);const ta=Math.round(av(am)),tp=Math.round(av(pm)),ra=sm(am),rp=sm(pm);return [day,{ta,tp,ra,rp,tip:(ta<14||ra>=0.3)&&(tp>=ta+2||rp<ra)}]}));
  EP_WX.slot=Object.fromEntries(K.map(day=>{const o={};for(let h=6;h<=18;h++){const ix=H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=h&&+t.slice(11,13)<=h+2).map(x=>x[1]);if(!ix.length)continue;const pr=ix.reduce((s,i)=>s+H.precipitation[i],0),rn=pr>=0.3||ix.some(i=>H.weather_code[i]>=61),sn=!rn&&pr<0.1&&ix.every(i=>H.cloud_cover_low[i]<40&&H.cloud_cover_mid[i]<70&&H.weather_code[i]<=2);o[h]=rn?2:sn?0:1}return [day,o]}));
