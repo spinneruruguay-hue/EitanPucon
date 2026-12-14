@@ -1768,9 +1768,17 @@ pa.querySelectorAll('[data-pa-a]').forEach(b=>{const on=paS.has(b.dataset.paA);b
 const g=pa.querySelector('.pa-go');if(g)g.disabled=!(paF!=null&&paS.size)};
 const paOpen=()=>{if(mode!=='wx'){mode='wx';sel=null;note=null;render()}if(!wk().length){say('התחזית עוד נטענת, נסו שוב עוד רגע');return}paDraw();pa.hidden=false;};
 const paBuild=()=>{const ks=wk(),iF=ks.indexOf(paF),iT=ks.indexOf(paT==null?paF:paT),days=ks.slice(iF,iT+1);days.forEach(d=>{wx[d]=[]});note=null;const has=(d,id)=>(wx[d]||[]).some(x=>x.id===id),load=d=>(wx[d]||[]).reduce((s,x)=>s+by[x.id].d,0),lv=(id,d)=>{const w=wof(id,d);return w?w.lv:-1},td=CL().d,miss=[];
-const rank={vol:d=>d===td||lv('vol',d)<1?null:lv('vol',d)*10-load(d),sky:d=>lv('sky',d)<1?null:lv('sky',d)*10-(has(d,'vol')?50:0)-load(d)/3,hot:d=>(rn(d)||0)*3-(((W().cany||{})[d]||{}).tp||0)/2-load(d)/2,big:d=>-(rn(d)||0)*2-(((W().cany||{})[d]||{}).tip?3:0)-load(d),long:d=>-(rn(d)||0)*2-(((W().cany||{})[d]||{}).tip?3:0)-load(d),zip:d=>-(rn(d)||0)*2-load(d)};
+const cy=d=>(W().cany||{})[d]||{};
+const sc=(id,d,t)=>{const r=rn(d)||0,w=sl(d,t);if(id==='vol')return d===td||lv('vol',d)<1?null:lv('vol',d)*10;if(id==='sky')return lv('sky',d)<1?null:lv('sky',d)*10-(w===2?8:w===1?2:0);if(id==='hot')return r*3-(cy(d).tp||0)/2;if(id==='big'||id==='long')return -r*2-(cy(d).tip&&t==='09:00'?6:0)-(w===2?3:0);if(id==='zip')return -r*2-(w===2?4:0);return r/2};
 const order=['vol','sky','hot','big','long','raft3','raft','body','zip'].filter(id=>paS.has(id));
-order.forEach(id=>{const f=rank[id]||(d=>(rn(d)||0)/2-load(d));const c=days.map((d,i)=>[d,f(d),i]).filter(x=>x[1]!=null).sort((p,q)=>q[1]-p[1]||p[2]-q[2]);let okd=null;for(const [d] of c){place(id,d);if(has(d,id)){okd=d;break}}note=null;if(!okd)miss.push(id)});
+const C=order.map(id=>{const a=by[id],o=[];days.forEach((d,di)=>(a.t.length?a.t:[null]).forEach(t=>{if(t&&past(d,t,id))return;const v=sc(id,d,t);if(v!=null)o.push({id,d,t,v,di})}));return o.sort((p,q)=>q.v-p.v||p.di-q.di)});
+const asg={};days.forEach(d=>asg[d]=[]);let bst={n:-1,v:-1e9,pick:[]},stk=[],nodes=0;
+const fits=(d,id,t)=>!t||!asg[d].some(x=>ov({id,t},x));
+const dfs=(k,n,v)=>{if(++nodes>200000)return;if(n+(order.length-k)<bst.n)return;if(k===order.length){if(n>bst.n||(n===bst.n&&v>bst.v))bst={n,v,pick:stk.slice()};return}
+for(const c of C[k]){if(!fits(c.d,c.id,c.t))continue;const pen=asg[c.d].length*2.5;asg[c.d].push({id:c.id,t:c.t});stk.push(c);dfs(k+1,n+1,v+c.v-pen);stk.pop();asg[c.d].pop();if(nodes>200000)return}
+dfs(k+1,n,v)};
+dfs(0,0,0);
+const got=new Set(bst.pick.map(c=>c.id));bst.pick.forEach(c=>{wx[c.d].push({id:c.id,t:c.t})});days.forEach(d=>sortD(wx[d]));order.forEach(id=>{if(!got.has(id))miss.push(id)});
 sel=null;note=null;toast.classList.remove('on');render();pa.hidden=true;list.scrollTop=0;
 const n=order.length-miss.length,old=P.querySelector('.pa-done');if(old)old.remove();const bx=document.createElement('div');bx.className='pa-done';bx.setAttribute('role','status');
 bx.innerHTML='<div><b>הלו״ז מוכן ✓</b>סידרנו '+n+' אטרקציות לפי התחזית. אפשר לגרור, להזיז ולשנות הכל.'+(miss.length?'<br>לא נכנס: '+miss.map(id=>by[id].n+(id==='vol'||id==='sky'?' (אין יום מתאים בתחזית, כדאי לבדוק עם איתן)':'')).join(', '):'')+'</div><button type="button" aria-label="סגירה">×</button>';bx.querySelector('button').addEventListener('click',()=>bx.remove());list.parentNode.insertBefore(bx,list)};
