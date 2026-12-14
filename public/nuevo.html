@@ -38,8 +38,8 @@ a{color:inherit}
 .nav.scrolled{background:rgba(14,20,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 8px 30px -12px rgba(0,0,0,.5)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--lava),var(--lava-2));display:grid;place-items:center;box-shadow:0 6px 18px -6px var(--lava)}
-.brand-mark svg{width:24px;height:24px}
+.brand-mark{width:46px;height:34px;display:block}
+.brand-mark svg{width:46px;height:34px;overflow:visible}
 .brand b{font-family:"Secular One";font-weight:400;font-size:22px;line-height:1}
 .brand small{display:block;font-size:12px;opacity:.75;letter-spacing:.12em}
 .nav-links{display:flex;gap:26px;align-items:center}
@@ -63,7 +63,7 @@ a{color:inherit}
 .hero-inner{padding:140px 0 70px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;backdrop-filter:blur(8px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
-.hero h1{font-size:clamp(46px,8vw,104px);line-height:.98;margin:22px 0 18px;max-width:14ch}
+.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:1;margin:0 0 20px;max-width:15ch}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lava-2),var(--lava));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(18px,2.1vw,22px);max-width:46ch;opacity:.95;margin:0 0 32px;font-weight:400;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .hero h1{text-shadow:0 4px 30px rgba(0,0,0,.45)}
@@ -173,6 +173,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .foot a{color:#fff;text-decoration:none}
 .credits{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45);direction:ltr;text-align:left}
 .credits a{color:rgba(255,255,255,.6)}
+.hostels{margin-top:14px}
+.hostels summary{cursor:pointer;color:rgba(255,255,255,.55);font-size:14px}
+.hostels ul{margin:8px 0 0;padding-inline-start:18px;color:#fff;direction:ltr;text-align:right;list-style-position:inside;padding:0}
 
 /* FLOATING WA */
 .fab{position:fixed;bottom:22px;left:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(37,211,102,.9);transition:transform .2s}
@@ -236,8 +239,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="איתן פוקון">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20L14.5 7.5 12 11 9.5 8z"/><path d="M11 4.5c.6-1 1.6-1.5 2.6-1.3"/></svg></span>
-      <span><b>איתן פוקון</b><small>PUCÓN · CHILE</small></span>
+      <span class="brand-mark"><svg viewBox="0 0 46 34" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 32h42" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M5 32 L18 12 L21 14.5 L25 11 L28 13 L41 32" stroke="#fff" stroke-width="2.4"/><path d="M18 12 L21 18 L25 15.5 L28 13" stroke="#fff" stroke-width="1.6" opacity=".7"/><path d="M22.5 8.5c-1.5-2.2.2-4.3 2.4-4 .6-2.4 4.2-2.6 5 0 2.2-.3 3.4 2.6 1.4 3.8" stroke="#ff8a3d" stroke-width="2.2"/><circle cx="23" cy="11.4" r="1.6" fill="#ff8a3d" stroke="none"/></svg></span>
+      <span><b>איתן פוקון</b><small>EITAN PUCÓN</small></span>
     </a>
     <nav class="nav-links">
       <a href="#volcan">הר הגעש</a>
@@ -245,10 +248,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a href="#schedule">לו״ז</a>
       <a href="#how">איך מזמינים</a>
       <a href="#money">כסף ותשלום</a>
-      <a class="btn btn-wa" href="https://wa.me/972533839795" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5 16 5s10.7 4.8 10.7 10.6S21.9 26 16 26zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.5-.3z"/></svg>
-        וואטסאפ
-      </a>
     </nav>
   </div>
 </header>
@@ -257,21 +256,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <section class="hero" id="top">
   <div class="hero-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/VolcanVillarica.jpg/1920px-VolcanVillarica.jpg')"></div>
   <div class="wrap hero-inner">
-    <span class="eyebrow"><span class="dot"></span> פוקון, צ'ילה · אטרקציות לישראלים</span>
-    <h1 class="display">הרפתקה של פעם בחיים <em>בפוקון</em></h1>
-    <p class="lead">טיפוס על הר געש פעיל, צניחה חופשית מעל וויאריקה, רפטינג, סנפלינג במפלים ומעיינות חמים. הכל במקום אחד, בעברית, עם מחירים ברורים.</p>
+    <h1 class="display">כבר יותר מ-10 שנים מעלים ישראלים <em>לפסגה</em></h1>
+    <p class="lead">הר הגעש וויאריקה, צניחה חופשית, רפטינג, סנפלינג במפלים ומעיינות חמים. אנחנו מכירים את פוקון מבפנים, ודואגים לכם מהאיסוף בהוסטל ועד החזרה.</p>
     <div class="hero-ctas">
-      <a class="btn btn-wa" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%90%D7%98%D7%A8%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%91%D7%A4%D7%95%D7%A7%D7%95%D7%9F" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm5.9 15.1c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.5-.3z"/></svg>
-        להזמנה בוואטסאפ
-      </a>
-      <a class="btn btn-ghost" href="#tours">לכל האטרקציות ←</a>
-    </div>
-    <div class="hero-stats">
-      <div><b>8</b><span>אטרקציות</span></div>
-      <div><b>2,847 מ'</b><span>פסגת וויאריקה</span></div>
-      <div><b>11,000 רגל</b><span>גובה הצניחה</span></div>
-      <div><b>Arauco 272</b><span>ההוסטל שלנו</span></div>
+      <a class="btn btn-lava" href="#tours">לכל האטרקציות ←</a>
     </div>
   </div>
 </section>
@@ -566,7 +554,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><b style="color:#fff;font-family:'Secular One';font-size:22px;font-weight:400">איתן פוקון</b><br>Arauco 272, Pucón, Chile</div>
+      <div><b style="color:#fff;font-family:'Secular One';font-size:22px;font-weight:400">איתן פוקון</b><br>Pucón, Chile<details class="hostels"><summary>ההוסטלים שלנו</summary><ul><li>Palguin 261</li><li>Arauco 265</li><li>Arauco 272</li></ul></details></div>
       <div>וואטסאפ: <a href="https://wa.me/972533839795" target="_blank" rel="noopener"><bdi dir="ltr">+972 53-383-9795</bdi></a></div>
     </div>
     <div class="credits">
