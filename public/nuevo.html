@@ -348,6 +348,13 @@ html.plan-open{overflow:hidden}
 #tours .meta span{background:rgba(255,255,255,.07);color:#e6eee9}
 #tours .tour-foot{border-top-color:rgba(255,255,255,.1)}
 #tours .more{color:#fff}
+#tours .plan-mini{padding:48px 0 0;background:none}
+.tr-link{display:flex;justify-content:center;margin-top:18px}
+.tr-link a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}
+.tr-link a:hover{background:rgba(255,255,255,.12)}
+.tr-link svg{width:18px;height:18px;color:#ff8a3d}
+.tr-head{margin-top:90px;scroll-margin-top:90px}
+@media (max-width:640px){#tours .plan-mini{padding-top:32px}.tr-head{margin-top:64px}}
 #tours .vlink{background:rgba(255,138,61,.14);color:#ff9a5c}
 #tours .h-paren{color:rgba(255,255,255,.55)}
 #tours .alert{background:rgba(255,90,31,.12);border-color:rgba(255,138,61,.45)}
@@ -752,9 +759,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .sched .lbl{position:sticky;right:0;z-index:2;background:#fff;padding:16px 18px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
 .sched .lbl b{font-size:17px;line-height:1.25}
 .sched .lbl small{color:var(--muted);font-size:13.5px}
-.sched .trk{position:relative;direction:ltr;border-bottom:1px solid var(--line);min-height:74px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 17) 100%}
+.sched .trk{position:relative;direction:rtl;background-position:right top;border-bottom:1px solid var(--line);min-height:74px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 17) 100%}
 .sched .head{min-height:52px;background:none}
-.sched .head span{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--muted);font-weight:600}
+.sched .head span{position:absolute;top:50%;transform:translate(50%,-50%);font-size:13px;color:var(--muted);font-weight:600}
 .sched .bar{position:absolute;top:50%;transform:translateY(-50%);height:34px;border-radius:10px;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 .sched .bar.ext{opacity:.28;box-shadow:none}
 .sched .trk.two .bar{top:30%}
@@ -762,6 +769,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .sched .trk.two{min-height:100px}
 .sched .note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:rtl;color:var(--muted);font-size:14.5px;font-weight:600}
 .c-lava{background:#c8502e}.c-land{background:#3a7745}.c-water{background:#336f80}.c-hot{background:#a83e62}
+.plan-cta#plan-open{display:none}
 .sched-foot{color:var(--muted);font-size:14.5px;margin-top:14px}
 .sched .lbl:last-of-type,.sched .trk:last-child{border-bottom:0}
 
@@ -892,16 +900,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 </section>
 
 <!-- PLANNER SPOTLIGHT -->
-<section class="plan-mini" id="plan">
-  <div class="wrap">
-    <button class="pm-card reveal" type="button" data-open-plan>
-      <span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg></span>
-      <span class="pm-tx"><b>בנו לו״ז לפי מזג האוויר</b><small>בוחרים אטרקציות ורואים איזה יום טוב להר הגעש ולצניחה, באיזו שעה וכמה הכל עולה. בסוף שולחים לנו בלחיצה.</small></span>
-      <span class="pm-go">לבנות לו״ז ←</span>
-    </button>
-  </div>
-</section>
-
 <!-- VOLCANO FEATURE -->
 <section class="volcano" id="volcan">
   <div class="wrap vol-grid">
@@ -1158,6 +1156,22 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         </div>
       </article>
 
+    </div>
+
+    <div class="plan-mini reveal" id="plan">
+    <button class="pm-card" type="button" data-open-plan>
+      <span class="pm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg></span>
+      <span class="pm-tx"><b>בנו לו״ז לפי מזג האוויר</b><small>בוחרים אטרקציות ורואים איזה יום טוב להר הגעש ולצניחה, באיזו שעה וכמה הכל עולה. בסוף שולחים לנו בלחיצה.</small></span>
+      <span class="pm-go">לבנות לו״ז ←</span>
+    </button>
+    </div>
+    <div class="tr-link reveal"><a href="#transfers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8"/><path d="M3 16h18v2H3zM7 18v2M17 18v2M4 11h16"/></svg>מעוניינים בהסעות? ברילוצ׳ה ומנדוזה ←</a></div>
+
+    <div class="sec-head reveal tr-head" id="transfers">
+      <div><span class="kicker">הסעות</span><h2 class="display">ממשיכים לארגנטינה?</h2></div>
+      <p>ואן לברילוצ׳ה ואוטובוס למנדוזה, יוצאים מפוקון.</p>
+    </div>
+    <div class="tours-grid">
       <!-- BARILOCHE -->
       <article class="tour reveal wide rev" id="bariloche" style="grid-column:1/-1">
         <div class="tour-img">
@@ -1208,19 +1222,19 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     </div>
     <div class="sched-box reveal">
       <div class="sched">
-        <div class="lbl"></div><div class="trk head"><span style="left:0.0%;transform:translate(6px,-50%)">6:00</span><span style="left:11.765%">8:00</span><span style="left:23.529%">10:00</span><span style="left:35.294%">12:00</span><span style="left:47.059%">14:00</span><span style="left:58.824%">16:00</span><span style="left:70.588%">18:00</span><span style="left:82.353%">20:00</span><span style="left:94.118%">22:00</span></div>
-        <div class="lbl"><b>הר הגעש</b><small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></small></div><div class="trk"><div class="bar c-lava" style="left:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="left:52.941%;width:17.647%"></div></div>
-        <div class="lbl"><b>צניחה חופשית</b><small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></small></div><div class="trk"><div class="note">לפי זמינות · 3-4 שעות הלוך וחזור</div></div>
-        <div class="lbl"><b>סנפלינג מפלים גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div></div>
-        <div class="lbl"><b>סנפלינג 3 מפלים קטנים</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
-        <div class="lbl"><b>אומגות</b><small><b data-clp="40000-45000"><bdi dir="ltr"><span class="cur">CLP</span> 40,000–45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div><div class="bar c-land" style="left:57.843%;width:20.588%">15:50</div></div>
-        <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
-        <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
-        <div class="lbl"><b>מעיינות מרטיני</b><small class="lbl-sub">(גאומטריות)</small><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div></div>
+        <div class="lbl"></div><div class="trk head"><span style="right:0.0%;transform:translate(-6px,-50%)">6:00</span><span style="right:11.765%">8:00</span><span style="right:23.529%">10:00</span><span style="right:35.294%">12:00</span><span style="right:47.059%">14:00</span><span style="right:58.824%">16:00</span><span style="right:70.588%">18:00</span><span style="right:82.353%">20:00</span><span style="right:94.118%">22:00</span></div>
+        <div class="lbl"><b>הר הגעש</b><small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></small></div><div class="trk"><div class="bar c-lava" style="right:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="right:52.941%;width:17.647%"></div></div>
+        <div class="lbl"><b>צניחה חופשית</b><small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></small></div><div class="trk"><div class="bar c-air" style="right:17.647%;width:16.6%">9:00</div><div class="bar c-air" style="right:35.294%;width:16.6%">12:00</div><div class="bar c-air" style="right:52.941%;width:16.6%">15:00</div></div>
+        <div class="lbl"><b>סנפלינג מפלים גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="right:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="right:52.941%;width:17.647%">15:00</div></div>
+        <div class="lbl"><b>סנפלינג 3 מפלים קטנים</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="right:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="right:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="right:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>אומגות</b><small><b data-clp="40000-45000"><bdi dir="ltr"><span class="cur">CLP</span> 40,000–45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="right:17.647%;width:20.588%">9:00</div><div class="bar c-land" style="right:57.843%;width:20.588%">15:50</div></div>
+        <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="right:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="right:41.176%;width:5.882%"></div><div class="bar c-water" style="right:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="right:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="right:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="right:47.059%;width:5.882%"></div><div class="bar c-water" style="right:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="right:76.471%;width:5.882%"></div></div>
+        <div class="lbl"><b>מעיינות מרטיני</b><small class="lbl-sub">(גאומטריות)</small><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="right:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="right:72.059%;width:5.882%"></div></div>
       </div>
     </div>
     <button class="plan-cta reveal" id="plan-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg><span><b>בנו לעצמכם לו״ז</b><small>גוררים אטרקציות לימים שלכם, והן נכנסות לבד לשעה הנכונה</small></span><span class="go">←</span></button>
-    <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה לפי זמינות, והסיור כולו לוקח 3-4 שעות הלוך וחזור. כל המחירים בפסו צ׳ילאני.</p>
+    <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית יש יציאות ב-9:00, 12:00 ו-15:00 לפי זמינות, והסיור כולו לוקח 3-4 שעות הלוך וחזור. כל המחירים בפסו צ׳ילאני.</p>
   </div>
 </section>
 
