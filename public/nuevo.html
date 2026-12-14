@@ -335,6 +335,7 @@ html.plan-open{overflow:hidden}
 .pl-ts button svg{width:12px;height:12px;margin-inline-start:3px;vertical-align:-1px}
 .pl-ts button .i-sun{color:#f59e0b}.pl-ts button .i-rain{color:#3b82f6}
 .pl-ts button.on .i-rain{color:#93c5fd}
+.pl-ts button .i-cld{color:#94a3b8}.pl-ts button.on .i-cld{color:#cbd5e1}
 .pl-ts em{font-size:12.5px;color:var(--muted);font-style:normal}
 .pl-rm{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--muted)}
 .pl-empty{margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px;border-radius:12px;background:#f6f4ef}
@@ -604,6 +605,14 @@ html.sheet-open{overflow:hidden}
 #planner .pl-items{gap:5px}
 #planner .pl-items li{padding:5px 5px 5px 9px;border-radius:10px}
 #planner .pl-n{font-size:13.5px}
+#planner .pl-note{grid-template-columns:1fr;gap:0;margin-top:7px;padding:8px 10px;padding-inline-end:32px;border-radius:12px}
+#planner .pl-note b{font-size:12.5px;line-height:1.35}
+#planner .pl-note p{font-size:11.5px;margin-top:3px;line-height:1.4}
+#planner .pn-alts{margin-top:6px;gap:5px;align-items:center}
+#planner .pn-alts small{flex-basis:auto;font-size:11.5px}
+#planner .pn-alts button{padding:3px 8px;font-size:11.5px;border-radius:8px;gap:5px}
+#planner .pn-alts button i{width:7px;height:7px}
+#planner .pn-x{top:4px;inset-inline-end:4px;width:24px;height:24px;font-size:16px}
 .pl-food{display:flex;gap:8px;align-items:flex-start;margin:7px 0 0;padding:7px 10px;border-radius:10px;background:#fff6e6;color:#8a5a12;font-size:11.5px;line-height:1.4}
 .pl-food svg{flex:none;width:16px;height:16px;margin-top:1px}
 .pl-food b{display:block;font-size:12px;color:#6b430a}
@@ -886,6 +895,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .vol-badge{top:84px;inset-inline:5vw}
   .vol-title{margin-top:-150px;padding:0 1vw}
   .vol-title h2{font-size:clamp(40px,11vw,56px)}
+}
+@media (max-width:1000px){
+  .vol-grid .vol-photo{height:min(108vw,70vh)}
+  .vol-badge{top:72px}
+  .vol-title{margin-top:-262px}
+  .vol-title h2{font-size:clamp(36px,10vw,52px)}
+  .vol-grid>.vol-text{position:relative;z-index:3;margin-top:-122px}
+  .vol-text>p:first-child{text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);color:#fff}
 }
 </style>
 </head>
@@ -1517,13 +1534,14 @@ const past=(k,t,id)=>{if(!t)return false;const c=CL();return k===c.d&&H(t)<c.h+(
 const ET=(t,d)=>{const m=Math.round((H(t)+d)*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const sl=(k,t)=>{const o=(W().slot||{})[k];return o&&t&&o[+t.slice(0,2)]!=null?o[+t.slice(0,2)]:null};
 const SUN='<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',RAIN='<svg class="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg>';
-const sic=(k,t)=>{const v=sl(k,t);return v===0?SUN:v===2?RAIN:''};
+const CLD='<svg class="i-cld" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>';
+const sic=(k,t)=>{const v=sl(k,t);return v===0?SUN:v===2?RAIN:v===1?CLD:''};
 const K=v=>mode==='free'?+v:v;
 const cur=()=>mode==='free'?free.map((D,i)=>({key:i,label:'יום '+(i+1),D})):wk().map(k=>({key:k,label:(k===CL().d?'היום, ':'')+dl(k),D:(wx[k]=wx[k]||[])}));
 const ov=(x,y)=>{if(!x.t||!y.t)return false;const s1=H(x.t),s2=H(y.t);return s1<s2+by[y.id].d&&s2<s1+by[x.id].d};
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2600)};
 const fx=(k,c)=>{const e=list.querySelector('.pl-day[data-day="'+k+'"]');if(e){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}};
-const best=(id,k)=>{const w=W()[id]||{};return wk().filter(d=>d!==k&&w[d]&&w[d].lv>=2&&!(wx[d]||[]).some(x=>x.id===id)).sort((p,q)=>w[q].lv-w[p].lv||p.localeCompare(q)).slice(0,3)};
+const best=(id,k)=>{const w=W()[id]||{};return wk().filter(d=>d!==k&&w[d]&&w[d].lv>=2&&!(wx[d]||[]).some(x=>x.id===id)).sort((p,q)=>w[q].lv-w[p].lv||p.localeCompare(q)).slice(0,2)};
 function place(id,k){const days=cur(),day=days.find(d=>d.key===k);if(!day)return;const a=by[id],D=day.D;
  if(D.some(x=>x.id===id)){say(a.n+' כבר נמצא ביום הזה');fx(k,'no');return}
  if(mode==='wx'&&id==='vol'&&k===CL().d){say('את הר הגעש סוגרים לפחות יום לפני. אפשר להוסיף ממחר');fx(k,'no');return}
@@ -1545,7 +1563,7 @@ function render(){
  if(mode==='wx'&&!days.length){list.innerHTML='<p class="pl-empty">טוען את התחזית…</p>'}else
  list.innerHTML=days.map(({key,label,D})=>{const bad=new Set();D.forEach((x,j)=>D.forEach((y,k2)=>{if(j<k2&&ov(x,y)){bad.add(j);bad.add(k2)}}));
   const pills=mode==='wx'?'<div class="pl-wx">'+Object.keys(WXN).map(id=>{const w=wof(id,key);return w?'<span class="wxp">'+WXN[id][1]+WXN[id][0]+': <i class="lvd'+w.lv+'"></i>'+w.t+'</span>':''}).join('')+(key===CL().d?'<span class="wxp">'+WXN.vol[1]+'הר הגעש: רק ממחר</span>':'')+(wof('vol',key)||wof('sky',key)?'':'<span class="wxp">אין עדיין תחזית ליום הזה</span>')+'</div>':'';
-  const n=note&&note.k===key?(()=>{const a=by[note.id],w=wof(note.id,key);return '<div class="pl-note" role="alert"><span class="pn-ic">'+STM+'</span><div><b>אי אפשר להוסיף את '+a.n+' ב'+label+'</b><p>'+w.d+'<span>'+w.why+'</span></p>'+(note.alts.length?'<div class="pn-alts"><small>ימים טובים יותר:</small>'+note.alts.map(d=>'<button type="button" data-alt="'+d+'" data-id="'+note.id+'"><i class="lvd'+W()[note.id][d].lv+'"></i>'+dl(d)+'</button>').join('')+'</div>':'<p>השבוע אין יום מתאים לפי התחזית. שווה לבדוק שוב בעוד יום-יומיים.</p>')+'</div><button type="button" class="pn-x" data-nx aria-label="סגירה">×</button></div>'})():'';
+  const n=note&&note.k===key?(()=>{const a=by[note.id],w=wof(note.id,key);return '<div class="pl-note" role="alert"><div><b>'+a.n+': מזג האוויר לא מתאים ביום הזה</b>'+(note.alts.length?'<div class="pn-alts"><small>אפשר ב:</small>'+note.alts.map(d=>'<button type="button" data-alt="'+d+'" data-id="'+note.id+'"><i class="lvd'+W()[note.id][d].lv+'"></i>'+dl(d)+'</button>').join('')+'</div>':'<p>השבוע אין יום מתאים לפי התחזית. שווה לבדוק שוב בעוד יום-יומיים.</p>')+'</div><button type="button" class="pn-x" data-nx aria-label="סגירה">×</button></div>'})():'';
   const vw=mode==='wx'?wof('vol',key):null,ic=vw&&vw.ic?'<span class="d-ic">'+vw.ic+'</span>':'';let sug='';
   if(vw&&vw.lv>=2&&!days.some(d=>d.D.some(x=>x.id==='vol')))sug='<div class="pl-sug good"><span>'+(vw.lv===3?'יום מצוין':'יום טוב')+' לטיפוס להר הגעש</span><button type="button" data-sug="vol" data-d="'+key+'">+ להוסיף</button></div>';
   else if(vw&&vw.lv===0){const alt=['raft','body','hot','zip'].filter(id=>!D.some(x=>x.id===id)).slice(0,3);sug='<div class="pl-sug bad"><span>סערה: לא עולים להר הגעש'+(alt.length?'. אפשר במקום:':'')+'</span>'+(alt.length?''+alt.map(id=>'<button type="button" data-sug="'+id+'" data-d="'+key+'">+ '+by[id].n+'</button>').join(''):'')+'</div>'}
