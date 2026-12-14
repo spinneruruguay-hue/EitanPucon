@@ -1781,7 +1781,7 @@ dfs(0,0,0);
 const got=new Set(bst.pick.map(c=>c.id));bst.pick.forEach(c=>{wx[c.d].push({id:c.id,t:c.t})});days.forEach(d=>sortD(wx[d]));order.forEach(id=>{if(!got.has(id))miss.push(id)});
 sel=null;note=null;toast.classList.remove('on');render();pa.hidden=true;list.scrollTop=0;
 const n=order.length-miss.length,old=P.querySelector('.pa-done');if(old)old.remove();const bx=document.createElement('div');bx.className='pa-done';bx.setAttribute('role','status');
-bx.innerHTML='<div><b>הלו״ז מוכן ✓</b>סידרנו '+n+' אטרקציות לפי התחזית. אפשר לגרור, להזיז ולשנות הכל.'+(miss.length?'<br>לא נכנס: '+miss.map(id=>by[id].n+(id==='vol'||id==='sky'?' (אין יום מתאים בתחזית, כדאי לבדוק עם איתן)':'')).join(', '):'')+'</div><button type="button" aria-label="סגירה">×</button>';bx.querySelector('button').addEventListener('click',()=>bx.remove());list.parentNode.insertBefore(bx,list)};
+bx.innerHTML='<div><b>הלו״ז מוכן ✓</b>סידרנו '+n+' אטרקציות לפי התחזית. אפשר לגרור, להזיז ולשנות הכל.'+(miss.length?'<br>לא נכנס: '+miss.map(id=>by[id].n+(id==='vol'||id==='sky'?' (אין יום מתאים בתחזית, כדאי לבדוק עם איתן)':' (אין לה מקום בימים שבחרתם. אפשר לבחור עוד יום)')).join(', '):'')+'</div><button type="button" aria-label="סגירה">×</button>';bx.querySelector('button').addEventListener('click',()=>bx.remove());list.parentNode.insertBefore(bx,list)};
 pai.addEventListener('click',paOpen);P.addEventListener('ep-auto',paOpen);
 pa.addEventListener('click',e=>{e.stopPropagation();if(e.target===pa){pa.hidden=true;return}const b=e.target.closest('button');if(!b)return;
  if(b.dataset.paX!=null){pa.hidden=true;return}
