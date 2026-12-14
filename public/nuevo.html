@@ -518,6 +518,22 @@ html.sheet-open{overflow:hidden}
 .pl-total b{font-size:19px}
 .pl-total .ils-t{font-size:15px}
 .pl-total p{margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#planner .pl-total{padding:6px 14px 5px}
+#planner .pt-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#planner .pt-sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;min-width:0}
+#planner .pt-sum small{flex-basis:100%;font-size:11.5px;line-height:1.2}
+#planner .pl-total .pt-sum b{font-size:18px;line-height:1.25}
+#planner .pl-total .ils-t{font-size:12px;margin-inline-start:4px}
+#planner .pt-sum{flex:1}
+#planner .pl-total .mc{width:auto;flex:none;margin:0;padding:5px 10px 5px 8px;gap:7px;border-radius:999px;background:#f6f4ef;box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+#planner .pl-total .mc[aria-pressed="true"]{background:#fff1e8;box-shadow:inset 0 0 0 1.5px var(--lava);color:#b8350f}
+#planner .mc .sw{width:30px;height:18px;margin:0}
+#planner .mc .sw::after{width:12px;height:12px;top:3px;right:3px}
+#planner .mc[aria-pressed="true"] .sw::after{transform:translateX(-12px)}
+#planner .pl-total p{margin-top:1px;font-size:10.5px}
+#planner .pl-foot{gap:8px;padding:8px 14px max(10px,env(safe-area-inset-bottom))}
+#planner .pl-foot .btn{padding:10px 14px;font-size:15px}
+#planner .pl-add{padding:10px 14px;font-size:14px}
 .pl-palette{gap:6px;padding-bottom:12px}
 .pl-palette .pl-chip{padding:7px 11px;font-size:13.5px}
 #planner .pl-palette{gap:5px;padding:0 14px 10px}
@@ -1471,7 +1487,7 @@ function render(){
  let lo=0,hi=0,vol=false;days.forEach(({D})=>D.forEach(x=>{lo+=pr(x.id)[0];hi+=pr(x.id)[1];if(x.id==='vol')vol=true}));
  const k=window.EP_ILS,clp=rg(lo,hi,fm),ils=k?rg(Math.round(lo*k),Math.round(hi*k),n=>'₪'+fm(n)):'';
  tot.hidden=!lines.length;
- tot.innerHTML=lines.length?(vol?'<button type="button" class="mc" data-mc aria-pressed="'+mc+'"><span><b>יש לי מוצ׳יקארד</b><small>הר הגעש ב-<bdi dir="ltr">110,000</bdi> במקום <bdi dir="ltr">120,000</bdi></small></span><span class="sw" aria-hidden="true"></span></button>':'')+'<div><small>סה״כ לתשלום לאדם</small><b><bdi dir="ltr"><span class="cur">CLP</span> '+clp+'</bdi></b>'+(ils?'<span class="ils-t"><bdi dir="ltr">≈ '+ils+'</bdi></span>':'')+'</div><p>'+(vol?(mc?'הר הגעש במחיר מוצ׳יקארד, בלי הרכבל. ':'הר הגעש לפי מחיר במזומן, בלי הרכבל. '):'')+'המחיר בשקלים להמחשה, לפי שער היום.</p>':'';
+ tot.innerHTML=lines.length?'<div class="pt-row"><div class="pt-sum"><small>סה״כ לאדם'+(ils?' <span class="ils-t"><bdi dir="ltr">≈ '+ils+'</bdi></span>':'')+'</small><b><bdi dir="ltr"><span class="cur">CLP</span> '+clp+'</bdi></b></div>'+(vol?'<button type="button" class="mc" data-mc aria-pressed="'+mc+'"><span class="sw" aria-hidden="true"></span>מוצ׳יקארד</button>':'')+'</div><p>'+(vol?(mc?'הר הגעש במחיר מוצ׳יקארד, בלי רכבל · ':'הר הגעש בלי רכבל · עם מוצ׳יקארד <bdi dir="ltr">110,000</bdi> · '):'')+'השקלים להמחשה</p>':'';
  send.href='https://wa.me/972533839795?text='+encodeURIComponent((mode==='wx'?'היי! תכננתי לו״ז לפי מזג האוויר באתר:\n':'היי! תכננתי לו״ז באתר:\n')+lines.join('\n')+(lines.length?'\nסה״כ לאדם: CLP '+clp+(ils?' (≈ '+ils+')':'')+(vol&&mc?' · עם מוצ׳יקארד':''):''));
  pal.querySelectorAll('.pl-chip').forEach(c=>c.classList.toggle('sel',c.dataset.id===sel));
  list.classList.toggle('picking',!!sel);add.hidden=false;add.disabled=mode==='wx'?(!wk().length||wxx>=8):free.length>=14;}
