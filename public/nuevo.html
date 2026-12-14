@@ -251,6 +251,7 @@ html.menu-open .drawer-links a:nth-child(6){transition-delay:0s,0.29s,0.29s}
 .meta svg{flex:none}
 #bariloche{scroll-margin-top:90px}
 #volcan,#tours,#schedule,#how,#money,#plan,#santiago{scroll-margin-top:78px}
+/*p76*/#wx.fold{display:none}.vol-week{margin:12px 0 0}@media(max-width:1000px){.vol-grid .vol-week{order:4;margin-top:22px}}
 /*p75*/@media(max-width:640px){#planner .pl-head{padding-bottom:4px;align-items:center}#planner .pl-head>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}#planner .pl-head>div>b{font-size:17px}#planner #pl-hs{display:none}#planner .pl-head>div>b{order:0}#planner #pl-ai{order:1;margin:0;font-size:11px;padding:3px 9px}#planner #pl-sw{order:2;margin:0;font-size:10.5px;padding:2px 8px}#planner #pl-pal{gap:4px;padding:0 12px 7px}#planner #pl-pal .pl-chip{padding:3px 7px;font-size:11px;border-radius:7px}}
 #pl-auto .pa-hint{margin:-2px 0 8px;padding:8px 10px;border-radius:10px;background:#f4f1eb;font-size:12.5px;line-height:1.45;color:var(--ink)}#pl-auto .pa-hint .ok{color:#15803d;font-weight:900}#pl-auto .pa-hint u{text-decoration:none;color:var(--muted)}
 #pl-auto .pa-days button,#pl-auto .pa-acts button{transition:background .18s,color .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}#pl-auto .pa-days button{position:relative;padding-bottom:16px}#pl-auto .pa-days button.on{background:#ffe6d8;color:#9a3412}#pl-auto .pa-days button.on b{color:#7c2d12}#pl-auto .pa-days button.end{background:var(--ink);color:rgba(255,255,255,.75)}#pl-auto .pa-days button.end b{color:#fff}#pl-auto .pa-tag{position:absolute;inset-inline:0;bottom:3px;font-size:9.5px;font-weight:800;letter-spacing:.02em;color:#ff8a3d}
@@ -1101,6 +1102,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Volcan_Villarrica.JPG/1920px-Volcan_Villarrica.JPG" alt="מטפסים בדרך לפסגת הר הגעש וויאריקה">
       <div class="vol-badge"><span class="tl3" aria-hidden="true"><i></i><i></i><i></i></span><span><small>רמזור הר הגעש</small><b>ירוק: אין סכנת התפרצות כרגע</b></span></div>
     </div>
+      <button class="sky-week vol-week" id="vol-week" type="button" hidden></button>
       <div class="wx" id="wx">
         <div class="wx-head">
           <div><b>מזג האוויר בפסגה</b><small>וויאריקה · 2,840 מ' · מתעדכן אוטומטית</small></div>
@@ -1259,12 +1261,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <article class="tour reveal">
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Rafting_en_R%C3%ADo_Trancura_01.JPG/1920px-Rafting_en_R%C3%ADo_Trancura_01.JPG" alt="רפטינג">
-          <span class="tag">בלי ניסיון</span>
+          <span class="tag">לכל הגילאים</span>
           <div class="price"><small>לאדם</small><b data-clp="30000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>רפטינג רמה 3</h3>
-          <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. מסלול רגוע יותר, מתאים לכולם ולפעם ראשונה.</p>
+          <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. כיף ממש, ומתאים לכל הגילאים.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:00 · 14:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
           <button class="wx-ask" type="button" data-wx="water" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
@@ -1280,13 +1282,13 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 
       <article class="tour reveal">
         <div class="tour-img">
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Rafting_en_R%C3%ADo_Trancura_01.JPG/1920px-Rafting_en_R%C3%ADo_Trancura_01.JPG" alt="רפטינג">
-          <span class="tag">יותר אקשן</span>
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Rafting_en_R%C3%ADo_Trancura_02.JPG/1920px-Rafting_en_R%C3%ADo_Trancura_02.JPG" alt="רפטינג רמה 4 בנהר טרנקורה">
+          <span class="tag">מלא אקשן</span>
           <div class="price"><small>לאדם</small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>רפטינג רמה 4</h3>
-          <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. המסלול החזק יותר, עם מפלים ואקשן. לא צריך ניסיון.</p>
+          <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. מלא אקשן.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11:00 · 16:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
           <button class="wx-ask" type="button" data-wx="water" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
@@ -1590,6 +1592,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a href="https://commons.wikimedia.org/wiki/File:Rappel_estanzuela.jpg">Scarleth White</a> (CC BY 2.0),
       <a href="https://commons.wikimedia.org/wiki/File:Canyoning_en_Bullileo.jpg">Braulio Lastra Acuña</a> (CC BY-SA 4.0),
       <a href="https://commons.wikimedia.org/wiki/File:Rafting_en_R%C3%ADo_Trancura_01.JPG">Marco Antonio Correa Flores</a> (CC BY-SA 3.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Rafting_en_R%C3%ADo_Trancura_02.JPG">Marco Antonio Correa Flores</a> (CC BY-SA 3.0),
       <a href="https://commons.wikimedia.org/wiki/File:Rafting_Trancura.JPG">Warko</a> (CC BY-SA 3.0),
       <a href="https://commons.wikimedia.org/wiki/File:Zip_Line_Canopy_Tour_Costa_Rica.jpg">Costaricapro</a> (CC BY-SA 3.0),
       <a href="https://commons.wikimedia.org/wiki/File:J27_934_Termas_geom%C3%A9tricas.jpg">Falk2</a> (CC BY-SA 4.0),
@@ -1879,6 +1882,11 @@ const hot=()=>{const c=(window.EP_WX||{}).cany;let x='';if(c){const ks=Object.ke
 const water='<p style="margin:0"><span class="ok">✓</span><b>מתאים בכל מזג אוויר.</b> נרטבים בכל מקרה, וחליפת הניאופרן מחממת.</p>';
 document.querySelectorAll('.wx-ask').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const a=b.nextElementSibling,open=a.hidden;if(open){const k=b.dataset.wx;a.innerHTML=k==='cany'?cany():k==='hot'?hot():water}a.hidden=!open;b.setAttribute('aria-expanded',open)}));
 document.querySelectorAll('.wx-ans').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
+/*p76*/(()=>{const vw=document.getElementById('vol-week'),wx=document.getElementById('wx');if(!vw||!wx)return;const f=new Intl.DateTimeFormat('he-IL',{weekday:'short'});let n=0;
+const go=()=>{const v=(window.EP_WX||{}).vol;if(!v){if(++n<80)setTimeout(go,500);return}const ks=Object.keys(v).slice(0,6);if(!ks.length)return;
+vw.innerHTML='<span class="sw-h">מתי אפשר לעלות השבוע?<em>לתחזית המלאה ←</em></span><span class="sw-d">'+ks.map((k,i)=>{const l=v[k]?v[k].lv:-1;return '<span class="sw-c t'+Math.max(l,0)+'" style="--i:'+i+'"><small>'+(i===0?'מחר':f.format(new Date(k+'T12:00')))+'</small><b>'+(l>=2?'✓':l===1?'?':l===0?'✕':'–')+'</b></span>'}).join('')+'</span>';vw.hidden=false;wx.classList.add('fold');vw.setAttribute('aria-expanded','false');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vw.classList.add('in');io.disconnect()}}),{threshold:.4});io.observe(vw)}else vw.classList.add('in')};
+vw.addEventListener('click',e=>{e.stopPropagation();const o=wx.classList.toggle('fold');vw.setAttribute('aria-expanded',!o);vw.querySelector('em').textContent=o?'לתחזית המלאה ←':'להסתיר ↑'});go()})();
 /*p71*/document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href');if(id.length<2)return;let t;try{t=document.querySelector(id)}catch(_){return}if(!t)return;e.preventDefault();let ex=0;if(id==='#money'){t=t.querySelector('.sec-head')||t;ex=14}requestAnimationFrame(()=>{const nav=document.querySelector('.nav'),nb=(nav?nav.offsetHeight-(nav.classList.contains('scrolled')?0:16):64)+ex,sm=ex?0:parseFloat(getComputedStyle(t).scrollMarginTop)||0;scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-Math.max(nb,sm)),behavior:'smooth'});try{history.replaceState(null,'',id)}catch(_){}})});
 })();
 </script>
