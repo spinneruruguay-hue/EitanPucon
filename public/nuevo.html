@@ -270,15 +270,19 @@ html.menu-open .drawer-links a:nth-child(6){transition-delay:0s,0.29s,0.29s}
 .c-air{background:#5b6fd6}.c-trip{background:#7a5c3e}
 @media (max-width:760px){
   .sched-box{display:none}
-  .sched-m{display:grid;gap:8px;background:#fff;border-radius:24px;padding:10px;box-shadow:var(--shadow)}
-  .sm-row{display:grid;grid-template-columns:6px 1fr auto;align-items:center;gap:12px;padding:12px 10px;border-radius:16px;background:#f6f4ef}
-  .sm-row>i{align-self:stretch;border-radius:4px}
-  .sm-main b{display:block;font-size:16px;line-height:1.3}
-  .sm-main small{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}
-  .sm-main bdi{white-space:nowrap}
-  .sm-times{display:flex;flex-direction:column;gap:5px;align-items:stretch}
-  .sm-times span{direction:ltr;text-align:center;font-weight:800;font-size:14.5px;background:var(--ink);color:#fff;border-radius:10px;padding:5px 10px;font-variant-numeric:tabular-nums}
-  .sm-times span.tbd{background:#e3e0d8;color:var(--ink);font-size:13px;font-weight:700}
+  .sched-m{display:block;background:#fff;border-radius:24px;padding:18px 16px 14px;box-shadow:var(--shadow)}
+  .tl-part{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--lava);margin:4px 0 8px}
+  .tl-part:not(:first-child){margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+  .tl-row{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}
+  .tl-time{direction:ltr;text-align:right;font-weight:800;font-size:17px;line-height:34px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .tl-body{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px 0;border-inline-start:2px solid #ebe7df;margin-inline-start:0}
+  .tl-body::before{content:"";position:absolute;top:12px;inset-inline-start:-7px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}
+  .tl-row .tl-body{padding-inline-start:16px;padding-inline-end:0}
+  .tl-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 7px;background:#f6f4ef;border-radius:12px;padding:7px 11px;font-weight:700;font-size:14.5px;line-height:1.3}
+  .tl-chip i{flex:none;width:9px;height:9px;border-radius:50%}
+  .tl-chip small{flex-basis:100%;padding-inline-start:16px;font-weight:500;font-size:12.5px;color:var(--muted)}
+  .tl-chip small bdi{white-space:nowrap}
+  .tl-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
   .sched-foot{display:none}
 }
 /* STEPS */
@@ -437,6 +441,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .money-stats{grid-template-columns:1fr 1fr 1fr}
   .money-card,.tip{padding:28px}
   .wide{grid-template-columns:1fr}.wide .tour-img{min-height:240px}
+  .price-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+  .price-chip{padding:12px 14px;border-radius:16px}
+  .price-chip b{font-size:21px}
+  .price-chip:last-child{grid-column:1/-1}
+  .why-us{padding:18px}
+  .why-us h3{font-size:19px;line-height:1.35}
   .cambio{grid-template-columns:1fr}.cambio-main,.cambio-tip{padding:28px}
   .brand small{display:none}
   .fab{width:56px;height:56px;bottom:16px;left:16px}
@@ -474,7 +484,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <nav class="drawer-links">
     <a href="#volcan"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-10 3 4 2.5-3L21 20z"/><path d="M12.5 7.5c-.8-1.3.2-2.6 1.4-2.3.4-1.4 2.5-1.5 2.9 0"/></svg></span><span><b>הר הגעש וויאריקה</b><small>טיפוס לפסגה, מחירים ומזג אוויר</small></span></a>
     <a href="#tours"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>כל האטרקציות</b><small>צניחה, רפטינג, סנפלינג, אומגות ומעיינות</small></span></a>
-    <a href="#bariloche"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a2 2 0 0 1 2-2h10l4 4h0a2 2 0 0 1 2 2v4"/><path d="M3 16h18M3 11h16"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><b>נסיעה לבריילוצ'ה</b><small>יציאה ב-15:00 לארגנטינה</small></span></a>
+    <a href="#bariloche"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a2 2 0 0 1 2-2h10l4 4h0a2 2 0 0 1 2 2v4"/><path d="M3 16h18M3 11h16"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><b>ואן לברילוצ׳ה</b><small>יציאה ב-15:00 · בבדיקה מראש</small></span></a>
     <a href="#schedule"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><b>לו״ז יומי</b><small>מתי יוצאת כל אטרקציה</small></span></a>
     <a href="#how"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg></span><span><b>איך מזמינים</b><small>טופס, וואטסאפ ותשלום</small></span></a>
     <a href="#money"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>כסף ותשלום</b><small>איך מושכים בלי להפסיד · חשוב!</small></span></a>
@@ -492,7 +502,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     <h1 class="display">מעל 10 שנים של טיפוסים עם אלפי ישראלים <em>להר געש וויאריקה</em></h1>
     <p class="lead">צניחה חופשית, רפטינג, סנפלינג במפלים ומעיינות חמים. אנחנו דואגים לכם מהאיסוף בהוסטל ועד החזרה.</p>
     <div class="hero-ctas">
-      <a class="btn btn-lava" href="#tours">לכל האטרקציות ←</a>
+      <a class="btn btn-lava" href="#volcan">לכל האטרקציות ←</a>
     </div>
   </div>
 </section>
@@ -736,11 +746,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="price"><small>לאדם</small><b data-clp="39000"><bdi dir="ltr"><span class="cur">CLP</span> 39,000</bdi></b></div>
         </div>
         <div class="tour-body" style="padding:30px">
-          <h3>נסיעה לבריילוצ'ה</h3>
-          <p class="sub">ממשיכים לארגנטינה? יש לנו ואן מפוקון לבריילוצ'ה, עם יציאה בשעה 15:00. לא בכל יום יש יציאה, אז כתבו לנו לפני ונבדוק את התאריך שלכם.</p>
+          <h3>ואן לברילוצ׳ה</h3>
+          <p class="sub">ממשיכים לארגנטינה? יש לנו ואן מפוקון לברילוצ׳ה, עם יציאה בשעה 15:00. לא בכל יום יש יציאה, אז כתבו לנו לפני ונבדוק את התאריך שלכם.</p>
           <div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><p><b>חובה להביא את הפתק של ה-PDI</b> שקיבלתם בכניסה לצ'ילה. בלי הפתק לא נותנים לעלות לוואן, אז שמרו עליו.</p></div>
-          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>יציאה 15:00, בבדיקה מראש</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>פוקון ← בריילוצ'ה</span></div>
-          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%9D%20%D7%99%D7%A9%20%D7%99%D7%A6%D7%99%D7%90%D7%94%20%D7%9C%D7%91%D7%A8%D7%99%D7%99%D7%9C%D7%95%D7%A6'%D7%94%20%D7%91%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20">לבדוק תאריך</a>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>יציאה 15:00, בבדיקה מראש</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>פוקון ← ברילוצ׳ה</span></div>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%9D%20%D7%99%D7%A9%20%D7%99%D7%A6%D7%99%D7%90%D7%94%20%D7%9C%D7%91%D7%A8%D7%99%D7%9C%D7%95%D7%A6%D7%B3%D7%94%20%D7%91%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20">לבדוק תאריך</a>
         </div>
       </article>
 
@@ -756,15 +766,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <p>כל השעות במבט אחד, כדי לתכנן כמה אטרקציות באותו יום.</p>
     </div>
     <div class="sched-m reveal">
-      <div class="sm-row"><i class="c-lava"></i><div class="sm-main"><b>הר הגעש</b><small>איסוף <bdi dir="ltr">06:00–06:30</bdi> · חוזרים <bdi dir="ltr">15:00–18:00</bdi> · <bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></small></div><div class="sm-times"><span>06:00</span></div></div>
-      <div class="sm-row"><i class="c-air"></i><div class="sm-main"><b>צניחה חופשית</b><small>השעה נקבעת מדי יום · 3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></small></div><div class="sm-times"><span class="tbd">משתנה</span></div></div>
-      <div class="sm-row"><i class="c-land"></i><div class="sm-main"><b>סנפלינג מפלים גדול</b><small>כ-3 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></small></div><div class="sm-times"><span>09:00</span><span>15:00</span></div></div>
-      <div class="sm-row"><i class="c-land"></i><div class="sm-main"><b>סנפלינג מפלים ארוך</b><small>3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></small></div><div class="sm-times"><span>09:00</span><span>15:00</span></div></div>
-      <div class="sm-row"><i class="c-land"></i><div class="sm-main"><b>אומגות</b><small><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></small></div><div class="sm-times"><span>09:00</span><span>15:50</span></div></div>
-      <div class="sm-row"><i class="c-water"></i><div class="sm-main"><b>באדי רפטינג</b><small>3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></small></div><div class="sm-times"><span>10:00</span><span>15:00</span></div></div>
-      <div class="sm-row"><i class="c-water"></i><div class="sm-main"><b>רפטינג</b><small>3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></small></div><div class="sm-times"><span>11:00</span><span>16:00</span></div></div>
-      <div class="sm-row"><i class="c-hot"></i><div class="sm-main"><b>מעיינות מרטיני (גאומטריות)</b><small>6-7 שעות, 3 מהן במעיינות · <bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></small></div><div class="sm-times"><span>12:15</span></div></div>
-      <div class="sm-row"><i class="c-trip"></i><div class="sm-main"><b>נסיעה לבריילוצ'ה</b><small>בבדיקה מראש, לא כל יום · <bdi dir="ltr"><span class="cur">CLP</span> 39,000</bdi></small></div><div class="sm-times"><span>15:00</span></div></div>
+      <div class="tl-part">בוקר</div>
+      <div class="tl-row"><div class="tl-time">06:00</div><div class="tl-body"><span class="tl-chip"><i class="c-lava"></i>הר הגעש<small>חוזרים <bdi dir="ltr">15:00–18:00</bdi></small></span></div></div>
+      <div class="tl-row"><div class="tl-time">09:00</div><div class="tl-body"><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים גדול</span><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים ארוך</span><span class="tl-chip"><i class="c-land"></i>אומגות</span></div></div>
+      <div class="tl-row"><div class="tl-time">10:00</div><div class="tl-body"><span class="tl-chip"><i class="c-water"></i>באדי רפטינג</span></div></div>
+      <div class="tl-row"><div class="tl-time">11:00</div><div class="tl-body"><span class="tl-chip"><i class="c-water"></i>רפטינג</span></div></div>
+      <div class="tl-part">צהריים</div>
+      <div class="tl-row"><div class="tl-time">12:15</div><div class="tl-body"><span class="tl-chip"><i class="c-hot"></i>מעיינות מרטיני (גאומטריות)<small>חוזרים בערב</small></span></div></div>
+      <div class="tl-part">אחר הצהריים</div>
+      <div class="tl-row"><div class="tl-time">15:00</div><div class="tl-body"><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים גדול</span><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים ארוך</span><span class="tl-chip"><i class="c-water"></i>באדי רפטינג</span><span class="tl-chip"><i class="c-trip"></i>ואן לברילוצ׳ה<small>בבדיקה מראש</small></span></div></div>
+      <div class="tl-row"><div class="tl-time">15:50</div><div class="tl-body"><span class="tl-chip"><i class="c-land"></i>אומגות</span></div></div>
+      <div class="tl-row"><div class="tl-time">16:00</div><div class="tl-body"><span class="tl-chip"><i class="c-water"></i>רפטינג</span></div></div>
+      <div class="tl-note"><span class="tl-chip"><i class="c-air"></i>צניחה חופשית</span>השעה נקבעת מדי יום, 3-4 שעות</div>
     </div>
     <div class="sched-box reveal">
       <div class="sched">
