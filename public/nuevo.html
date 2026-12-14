@@ -266,25 +266,64 @@ html.menu-open .drawer-links a:nth-child(6){transition-delay:0s,0.29s,0.29s}
 .atm-video svg{width:14px;height:14px}
 .money-grid.one{grid-template-columns:1fr;max-width:760px;margin:0 auto}
 .cash-pill{display:inline-block;margin-top:10px;background:#fff1e8;color:#b8350f;font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:inset 0 0 0 1px #ffcfb3}
-.sched-m{display:none}
 .c-air{background:#5b6fd6}.c-trip{background:#7a5c3e}
-@media (max-width:760px){
-  .sched-box{display:none}
-  .sched-m{display:block;background:#fff;border-radius:24px;padding:18px 16px 14px;box-shadow:var(--shadow)}
-  .tl-part{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--lava);margin:4px 0 8px}
-  .tl-part:not(:first-child){margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
-  .tl-row{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}
-  .tl-time{direction:ltr;text-align:right;font-weight:800;font-size:17px;line-height:34px;font-variant-numeric:tabular-nums;color:var(--ink)}
-  .tl-body{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px 0;border-inline-start:2px solid #ebe7df;margin-inline-start:0}
-  .tl-body::before{content:"";position:absolute;top:12px;inset-inline-start:-7px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}
-  .tl-row .tl-body{padding-inline-start:16px;padding-inline-end:0}
-  .tl-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 7px;background:#f6f4ef;border-radius:12px;padding:7px 11px;font-weight:700;font-size:14.5px;line-height:1.3}
-  .tl-chip i{flex:none;width:9px;height:9px;border-radius:50%}
-  .tl-chip small{flex-basis:100%;padding-inline-start:16px;font-weight:500;font-size:12.5px;color:var(--muted)}
-  .tl-chip small bdi{white-space:nowrap}
-  .tl-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-  .sched-foot{display:none}
-}
+.read-red{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;max-width:760px;margin:16px auto 22px;padding:16px 20px;border-radius:20px;background:#d92d20;color:#fff;text-decoration:none;box-shadow:0 20px 40px -20px rgba(217,45,32,.9)}
+.read-red b{font-size:18px;line-height:1.3}
+.read-red span{grid-row:2;font-size:14px;opacity:.9}
+.read-red svg{grid-row:1/3;grid-column:2;width:30px;height:30px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+#atm-how{scroll-margin-top:84px}
+.plan-cta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;background:var(--ink);color:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 20px 40px -24px rgba(14,20,18,.8)}
+.plan-cta>svg{flex:none;width:34px;height:34px;color:#ff8a3d}
+.plan-cta b{display:block;font-size:17px}
+.plan-cta small{display:block;font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.4}
+.plan-cta .go{margin-inline-start:auto;font-size:22px;color:#ff8a3d}
+.plan-cta:focus-visible{outline:3px solid var(--lava-2);outline-offset:3px}
+.planner{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;background:rgba(246,244,239,.94);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
+html.plan-open .planner{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+html.plan-open{overflow:hidden}
+@media (min-width:761px){.planner{inset:32px max(20px,calc(50% - 380px));border-radius:28px;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);overflow:hidden}}
+.pl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(16px,env(safe-area-inset-top)) 16px 12px}
+.pl-head b{display:block;font-size:22px;line-height:1.2}
+.pl-head small{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.pl-x{all:unset;cursor:pointer;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(14,20,18,.08)}
+.pl-x svg{width:18px;height:18px}
+.pl-palette{display:flex;flex-wrap:wrap;gap:7px;padding:2px 16px 14px;border-bottom:1px solid var(--line)}
+.pl-chip{all:unset;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;box-shadow:0 2px 8px -4px rgba(0,0,0,.25),inset 0 0 0 1px var(--line)}
+.pl-chip i,.pl-items i{flex:none;width:9px;height:9px;border-radius:50%}
+.pl-chip.sel{box-shadow:0 0 0 2px var(--lava)}
+.pl-ghost{position:fixed;left:0;top:0;z-index:300;pointer-events:none;box-shadow:0 18px 34px -10px rgba(0,0,0,.5)}
+.pl-days{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:12px;align-content:start;overscroll-behavior:contain}
+.pl-day{background:#fff;border-radius:20px;padding:14px;box-shadow:0 10px 30px -20px rgba(14,20,18,.5);border:2px dashed transparent;transition:border-color .2s}
+.pl-day.over,.picking .pl-day{border-color:var(--lava-2)}
+.pl-day.ok{animation:okp .45s}
+.pl-day.no{animation:nop .4s}
+@keyframes okp{50%{transform:scale(1.02)}}
+@keyframes nop{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.pl-dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pl-dh b{font-size:17px}
+.pl-del{all:unset;cursor:pointer;font-size:13px;color:var(--muted);padding:4px}
+.pl-track{position:relative;direction:ltr;height:10px;border-radius:6px;background:#efece5;margin-bottom:4px;overflow:hidden}
+.pl-track span{position:absolute;top:0;bottom:0;border-radius:6px}
+.pl-scale{display:flex;justify-content:space-between;direction:ltr;font-size:10.5px;color:var(--muted);margin-bottom:10px}
+.pl-items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pl-items li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;background:#f6f4ef;border-radius:12px;padding:6px 6px 6px 10px}
+.pl-items li.bad{box-shadow:inset 0 0 0 2px #e5484d;background:#fff0f0}
+.pl-n{font-weight:700;font-size:14.5px;line-height:1.3}
+.pl-ts{display:flex;gap:4px}
+.pl-ts button{all:unset;cursor:pointer;direction:ltr;font-weight:700;font-size:13px;padding:5px 8px;border-radius:8px;color:var(--muted);background:#fff}
+.pl-ts button.on{background:var(--ink);color:#fff}
+.pl-ts em{font-size:12.5px;color:var(--muted);font-style:normal}
+.pl-rm{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--muted)}
+.pl-empty{margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px;border-radius:12px;background:#f6f4ef}
+.pl-warn{margin:8px 0 0;color:#c4262e;font-weight:700;font-size:13.5px}
+.pl-foot{display:flex;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,255,255,.7)}
+.pl-add{all:unset;cursor:pointer;padding:12px 16px;border-radius:999px;background:#fff;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.pl-add:disabled{opacity:.4;cursor:default}
+.pl-foot .btn{flex:1;justify-content:center;padding:12px 16px}
+.pl-foot .btn.off{opacity:.45;pointer-events:none}
+.pl-toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;width:max-content;max-width:88%;text-align:center}
+.pl-toast.on{opacity:1;transform:translate(-50%,0)}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -452,10 +491,22 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .fab{width:56px;height:56px;bottom:16px;left:16px}
   .hero-stats b{font-size:22px}
   .hero-stats div{padding:14px}
-  .sched{grid-template-columns:118px 1fr}
-  .sched .lbl{padding:12px}
-  .sched .lbl b{font-size:14px}
-  .sched .lbl small{font-size:12px}
+  .sched{grid-template-columns:92px 1fr}
+  .sched .lbl{padding:10px}
+  .sched .lbl b{font-size:13px}
+  .sched .lbl small{font-size:11.5px}
+}
+@media (max-width:760px){
+  .sched-box{overflow:hidden}
+  .sched{min-width:0}
+  .sched .lbl small{display:none}
+  .sched .lbl .lbl-sub{display:block;font-size:11px}
+  .sched .trk{min-height:52px}
+  .sched .head{min-height:40px}
+  .sched .head span{font-size:11px}
+  .sched .head span:nth-child(even){display:none}
+  .sched .bar{height:28px;font-size:11.5px;padding:0 5px;border-radius:8px}
+  .sched .note{font-size:11.5px;padding:0 6px;text-align:center}
 }
 </style>
 </head>
@@ -479,6 +530,13 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   </div>
 </header>
 <div class="drawer-bg" id="drawer-bg"></div>
+<div class="planner" id="planner" role="dialog" aria-modal="true" aria-label="בנו לעצמכם לו״ז" inert>
+  <div class="pl-head"><div><b>בנו לעצמכם לו״ז</b><small>גררו אטרקציה ליום, או לחצו עליה ואז על היום. היא נכנסת לבד לשעה שבה היא יוצאת.</small></div><button class="pl-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="pl-palette" id="pl-pal"></div>
+  <div class="pl-days" id="pl-days"></div>
+  <div class="pl-foot"><button class="pl-add" id="pl-add" type="button">+ עוד יום</button><a class="btn btn-wa" id="pl-send" target="_blank" rel="noopener" href="https://wa.me/972533839795">שלחו לנו את הלו״ז</a></div>
+  <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
+</div>
 <aside class="drawer" id="drawer" aria-label="תפריט" inert>
   <div class="drawer-head"><b>לאן ממשיכים?</b><button class="drawer-x" id="drawer-x" type="button" aria-label="סגירת תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <nav class="drawer-links">
@@ -575,7 +633,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">כל האטרקציות</span><h2 class="display">מה עושים בפוקון?</h2></div>
-      <p>כל המחירים בפסו צ'יליאני (CLP) לאדם, כולל הסעה מההוסטל. לחצו על "פרטים" כדי לראות מה כלול ומה להביא.<span class="rate-note" id="rate-note"></span><a class="cash-pill" href="#money">משלמים במזומן. ככה מושכים כסף בלי להפסיד ←</a></p>
+      <p>כל המחירים בפסו צ׳ילאני (CLP) לאדם, כולל הסעה מההוסטל. לחצו על "פרטים" כדי לראות מה כלול ומה להביא.<span class="rate-note" id="rate-note"></span><a class="cash-pill" href="#money">משלמים במזומן. ככה מושכים כסף בלי להפסיד ←</a></p>
     </div>
 
     <div class="tours-grid">
@@ -765,20 +823,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <div><span class="kicker">לו״ז יומי</span><h2 class="display">מתי יוצאת כל אטרקציה?</h2></div>
       <p>כל השעות במבט אחד, כדי לתכנן כמה אטרקציות באותו יום.</p>
     </div>
-    <div class="sched-m reveal">
-      <div class="tl-part">בוקר</div>
-      <div class="tl-row"><div class="tl-time">06:00</div><div class="tl-body"><span class="tl-chip"><i class="c-lava"></i>הר הגעש<small>חוזרים <bdi dir="ltr">15:00–18:00</bdi></small></span></div></div>
-      <div class="tl-row"><div class="tl-time">09:00</div><div class="tl-body"><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים גדול</span><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים ארוך</span><span class="tl-chip"><i class="c-land"></i>אומגות</span></div></div>
-      <div class="tl-row"><div class="tl-time">10:00</div><div class="tl-body"><span class="tl-chip"><i class="c-water"></i>באדי רפטינג</span></div></div>
-      <div class="tl-row"><div class="tl-time">11:00</div><div class="tl-body"><span class="tl-chip"><i class="c-water"></i>רפטינג</span></div></div>
-      <div class="tl-part">צהריים</div>
-      <div class="tl-row"><div class="tl-time">12:15</div><div class="tl-body"><span class="tl-chip"><i class="c-hot"></i>מעיינות מרטיני (גאומטריות)<small>חוזרים בערב</small></span></div></div>
-      <div class="tl-part">אחר הצהריים</div>
-      <div class="tl-row"><div class="tl-time">15:00</div><div class="tl-body"><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים גדול</span><span class="tl-chip"><i class="c-land"></i>סנפלינג מפלים ארוך</span><span class="tl-chip"><i class="c-water"></i>באדי רפטינג</span><span class="tl-chip"><i class="c-trip"></i>ואן לברילוצ׳ה<small>בבדיקה מראש</small></span></div></div>
-      <div class="tl-row"><div class="tl-time">15:50</div><div class="tl-body"><span class="tl-chip"><i class="c-land"></i>אומגות</span></div></div>
-      <div class="tl-row"><div class="tl-time">16:00</div><div class="tl-body"><span class="tl-chip"><i class="c-water"></i>רפטינג</span></div></div>
-      <div class="tl-note"><span class="tl-chip"><i class="c-air"></i>צניחה חופשית</span>השעה נקבעת מדי יום, 3-4 שעות</div>
-    </div>
     <div class="sched-box reveal">
       <div class="sched">
         <div class="lbl"></div><div class="trk head"><span style="left:0.0%;transform:translate(6px,-50%)">6:00</span><span style="left:11.765%">8:00</span><span style="left:23.529%">10:00</span><span style="left:35.294%">12:00</span><span style="left:47.059%">14:00</span><span style="left:58.824%">16:00</span><span style="left:70.588%">18:00</span><span style="left:82.353%">20:00</span><span style="left:94.118%">22:00</span></div>
@@ -792,7 +836,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="lbl"><b>מעיינות מרטיני</b><small class="lbl-sub">(גאומטריות)</small><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div></div>
       </div>
     </div>
-    <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה נקבעת מדי יום. כל המחירים בפסו צ'יליאני.</p>
+    <button class="plan-cta reveal" id="plan-open" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3M13 14h3M8 17h3"/></svg><span><b>בנו לעצמכם לו״ז</b><small>גוררים אטרקציות לימים שלכם, והן נכנסות לבד לשעה הנכונה</small></span><span class="go">←</span></button>
+    <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה נקבעת מדי יום. כל המחירים בפסו צ׳ילאני.</p>
   </div>
 </section>
 
@@ -816,9 +861,27 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">חובה לקרוא לפני שמושכים כסף</span><h2 class="display">ככה מושכים כסף בצ'ילה בלי להפסיד</h2></div>
-      <p>רוב האטרקציות משולמות במזומן בפסו. דקה של קריאה כאן תחסוך לכם כסף.</p>
+      <p>רוב האטרקציות משולמות במזומן, בפסו צ׳ילאני. דקה של קריאה כאן תחסוך לכם כסף.</p>
     </div>
-    <div class="atm-wrap">
+    <div class="money-grid one">
+      <div class="money-card reveal">
+        <span class="kicker" style="color:#ff8a3d">איפה מושכים?</span>
+        <h3>כספומט Banco Estado</h3>
+        <p>יש כספומטים של Banco Estado בתוך הסופרמרקטים Eltit. כספומטים של בנק בדרך כלל פתוחים גם כשהבנק עצמו סגור.</p>
+        <div class="money-stats">
+          <div><small>עמלה</small><b data-clp="5500"><bdi dir="ltr"><span class="cur">CLP</span> 5,500</bdi></b></div>
+          <div><small>מקסימום למשיכה</small><b data-clp="800000"><bdi dir="ltr"><span class="cur">CLP</span> 800,000</bdi></b></div>
+          <div><small>דולרים</small><b>לא</b></div>
+        </div>
+        <ul class="atms">
+          <li><a href="https://maps.app.goo.gl/xpaKKUmWJ6UZPx9U7" target="_blank" rel="noopener"><b>סופר Eltit</b><bdi dir="ltr">Av. Bernardo O'Higgins 336</bdi></a><span>כל יום <bdi dir="ltr">08:30–21:30</bdi></span></li>
+          <li><a href="https://maps.app.goo.gl/WENJ2PFUb2k9WUEx9" target="_blank" rel="noopener"><b>Eltit Express (The Passo)</b><bdi dir="ltr">Av. Bernardo O'Higgins 676</bdi></a><span>ב'–ה' <bdi dir="ltr">11:00–24:00</bdi> · ו'–ש' <bdi dir="ltr">11:00–01:00</bdi> · א' סגור</span></li>
+        </ul>
+        <p class="atm-note">יש גם כספומטים ליד סניף Banco Estado, <a href="https://maps.app.goo.gl/7RZahtS1ASsBtLPo6" target="_blank" rel="noopener"><bdi dir="ltr">Av. Bernardo O'Higgins 240</bdi></a>. הם בדרך כלל פתוחים גם כשהסניף סגור. (השעות לפי Google Maps)</p>
+      </div>
+    </div>
+    <a class="read-red reveal" href="#atm-how"><b>חשוב! קראו למטה איך מושכים כסף בלי להפסיד</b><span>יש כפתור אחד בכספומט שעולה לכם הרבה כסף</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <div class="atm-wrap" id="atm-how">
       <div class="atm-alert reveal">
         <span class="aa-badge">הכי חשוב</span>
         <h3>כשהכספומט מציע המרה, לוחצים <bdi dir="ltr">DECLINE CONVERSION</bdi></h3>
@@ -841,23 +904,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <li><span class="st-n">6</span><span class="st-t">לוקחים את הכסף ואת הכרטיס</span><span class="st-s">לא לשכוח את הכרטיס בכספומט</span></li>
         </ol>
         <a class="atm-video" href="https://youtube.com/shorts/I__mhsqLzCo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>לסרטון ההסבר</a>
-      </div>
-    </div>
-    <div class="money-grid one">
-      <div class="money-card reveal">
-        <span class="kicker" style="color:#ff8a3d">איפה מושכים?</span>
-        <h3>כספומט Banco Estado</h3>
-        <p>יש כספומטים של Banco Estado בתוך הסופרמרקטים Eltit. כספומטים של בנק בדרך כלל פתוחים גם כשהבנק עצמו סגור.</p>
-        <div class="money-stats">
-          <div><small>עמלה</small><b data-clp="5500"><bdi dir="ltr"><span class="cur">CLP</span> 5,500</bdi></b></div>
-          <div><small>מקסימום למשיכה</small><b data-clp="800000"><bdi dir="ltr"><span class="cur">CLP</span> 800,000</bdi></b></div>
-          <div><small>דולרים</small><b>לא</b></div>
-        </div>
-        <ul class="atms">
-          <li><a href="https://maps.app.goo.gl/xpaKKUmWJ6UZPx9U7" target="_blank" rel="noopener"><b>סופר Eltit</b><bdi dir="ltr">Av. Bernardo O'Higgins 336</bdi></a><span>כל יום <bdi dir="ltr">08:30–21:30</bdi></span></li>
-          <li><a href="https://maps.app.goo.gl/WENJ2PFUb2k9WUEx9" target="_blank" rel="noopener"><b>Eltit Express (The Passo)</b><bdi dir="ltr">Av. Bernardo O'Higgins 676</bdi></a><span>ב'–ה' <bdi dir="ltr">11:00–24:00</bdi> · ו'–ש' <bdi dir="ltr">11:00–01:00</bdi> · א' סגור</span></li>
-        </ul>
-        <p class="atm-note">יש גם כספומטים ליד סניף Banco Estado, <a href="https://maps.app.goo.gl/7RZahtS1ASsBtLPo6" target="_blank" rel="noopener"><bdi dir="ltr">Av. Bernardo O'Higgins 240</bdi></a>. הם בדרך כלל פתוחים גם כשהסניף סגור. (השעות לפי Google Maps)</p>
       </div>
     </div>
     <div class="cambio reveal">
@@ -984,6 +1030,58 @@ const lg=document.createElement('div');lg.className='wx-legend';lg.innerHTML='<s
 const mq=matchMedia('(max-width:760px)');
 const fixTermas=()=>{const t=document.querySelector('.termas');if(t)t.style.gridTemplateColumns=mq.matches?'1fr':'1.2fr 1fr'};
 fixTermas();mq.addEventListener('change',fixTermas);
+(()=>{const P=document.getElementById('planner'),open=document.getElementById('plan-open');if(!P||!open)return;
+const A=[{"id":"vol","n":"הר הגעש","c":"c-lava","t":["06:00"],"d":12},{"id":"big","n":"סנפלינג מפלים גדול","c":"c-land","t":["09:00","15:00"],"d":3},{"id":"long","n":"סנפלינג מפלים ארוך","c":"c-land","t":["09:00","15:00"],"d":3.5},{"id":"zip","n":"אומגות","c":"c-land","t":["09:00","15:50"],"d":3.5},{"id":"body","n":"באדי רפטינג","c":"c-water","t":["10:00","15:00"],"d":3.5},{"id":"raft","n":"רפטינג","c":"c-water","t":["11:00","16:00"],"d":3.5},{"id":"hot","n":"מעיינות מרטיני","c":"c-hot","t":["12:15"],"d":6.5},{"id":"sky","n":"צניחה חופשית","c":"c-air","t":[],"d":3.5},{"id":"bar","n":"ואן לברילוצ׳ה","c":"c-trip","t":["15:00"],"d":9}];
+const by=Object.fromEntries(A.map(a=>[a.id,a])),H=t=>+t.slice(0,2)+(+t.slice(3))/60;
+const sortD=D=>D.sort((p,q)=>(p.t?H(p.t):99)-(q.t?H(q.t):99));
+let days=null;try{days=JSON.parse(localStorage.getItem('ep-plan'))}catch(e){}
+if(!Array.isArray(days)||!days.length||!days.every(D=>Array.isArray(D)&&D.every(x=>by[x.id])))days=[[],[],[]];
+let sel=null,drag=null;
+const pal=document.getElementById('pl-pal'),list=document.getElementById('pl-days'),send=document.getElementById('pl-send'),toast=document.getElementById('pl-toast'),add=document.getElementById('pl-add');
+pal.innerHTML=A.map(a=>'<button type="button" class="pl-chip" data-id="'+a.id+'"><i class="'+a.c+'"></i>'+a.n+'</button>').join('');
+const ov=(x,y)=>{if(!x.t||!y.t)return false;const s1=H(x.t),s2=H(y.t);return s1<s2+by[y.id].d&&s2<s1+by[x.id].d};
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2400)};
+const fx=(i,c)=>{const e=list.querySelector('.pl-day[data-day="'+i+'"]');if(e){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}};
+function place(id,i){const a=by[id],D=days[i];
+ if(D.some(x=>x.id===id)){say(a.n+' כבר נמצא ביום הזה');fx(i,'no');return}
+ const t=a.t.length?a.t.find(t=>!D.some(x=>ov({id,t},x))):null;
+ if(a.t.length&&!t){say('אין שעה פנויה ל'+a.n+' ביום הזה');fx(i,'no');return}
+ D.push({id,t});sortD(D);sel=null;render();fx(i,'ok');}
+function render(){try{localStorage.setItem('ep-plan',JSON.stringify(days))}catch(e){}
+ list.innerHTML=days.map((D,i)=>{const bad=new Set();D.forEach((x,j)=>D.forEach((y,k)=>{if(j<k&&ov(x,y)){bad.add(j);bad.add(k)}}));
+  return '<div class="pl-day" data-day="'+i+'"><div class="pl-dh"><b>יום '+(i+1)+'</b>'+(days.length>1?'<button type="button" class="pl-del" data-del="'+i+'">מחיקת יום</button>':'')+'</div>'
+  +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="left:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
+  +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
+  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id];return '<li class="'+(bad.has(j)?'bad':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+i+'" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>שעה לפי בירור</em>')+'</span><button type="button" class="pl-rm" data-d="'+i+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')
+  +(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>'}).join('');
+ const lines=days.map((D,i)=>D.length?'יום '+(i+1)+': '+D.map(x=>by[x.id].n+(x.t?' ('+x.t+')':'')).join(', '):'').filter(Boolean);
+ send.classList.toggle('off',!lines.length);
+ send.href='https://wa.me/972533839795?text='+encodeURIComponent('היי! תכננתי לו״ז באתר:\n'+lines.join('\n'));
+ pal.querySelectorAll('.pl-chip').forEach(c=>c.classList.toggle('sel',c.dataset.id===sel));
+ list.classList.toggle('picking',!!sel);add.disabled=days.length>=7;}
+list.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(b&&b.dataset.rm!=null){days[+b.dataset.d].splice(+b.dataset.rm,1);render();return}
+ if(b&&b.dataset.del!=null){days.splice(+b.dataset.del,1);render();return}
+ if(b&&b.dataset.t){const D=days[+b.dataset.d];D[+b.dataset.j].t=b.dataset.t;sortD(D);render();return}
+ const d=e.target.closest('.pl-day');if(d&&sel)place(sel,+d.dataset.day)});
+add.addEventListener('click',()=>{if(days.length<7){days.push([]);render();list.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+pal.addEventListener('pointerdown',e=>{const c=e.target.closest('.pl-chip');if(!c)return;drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,g:null};try{c.setPointerCapture(e.pointerId)}catch(_){}});
+pal.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.g=drag.c.cloneNode(true);drag.g.classList.add('pl-ghost');document.body.appendChild(drag.g);sel=null;render()}
+ drag.g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-70%)';
+ const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest('.pl-day');
+ list.querySelectorAll('.pl-day').forEach(x=>x.classList.toggle('over',x===d));
+ const r=list.getBoundingClientRect();if(e.clientY>r.bottom-60)list.scrollTop+=14;else if(e.clientY<r.top+40)list.scrollTop-=14;});
+const end=e=>{if(!drag)return;const {g,id}=drag;drag=null;
+ if(g){g.remove();list.querySelectorAll('.pl-day.over').forEach(x=>x.classList.remove('over'));const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest('.pl-day');if(d)place(id,+d.dataset.day)}
+ else{sel=sel===id?null:id;render();if(sel)say('עכשיו לחצו על היום של '+by[id].n)}};
+pal.addEventListener('pointerup',end);
+pal.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+const setO=o=>{document.documentElement.classList.toggle('plan-open',o);P.inert=!o;if(o){render();setTimeout(()=>P.querySelector('.pl-x').focus({preventScroll:true}),80)}else open.focus({preventScroll:true})};
+open.addEventListener('click',()=>setO(true));
+P.querySelector('.pl-x').addEventListener('click',()=>setO(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('plan-open'))setO(false)});
+})();
 (()=>{const h=document.documentElement,d=document.getElementById('drawer'),b=document.getElementById('burger');if(!d||!b)return;
 const set=o=>{h.classList.toggle('menu-open',o);d.inert=!o;b.setAttribute('aria-expanded',o);if(o)setTimeout(()=>document.getElementById('drawer-x').focus({preventScroll:true}),60);else b.focus({preventScroll:true})};
 b.addEventListener('click',()=>set(true));
