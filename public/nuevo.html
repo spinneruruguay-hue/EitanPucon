@@ -202,10 +202,10 @@ section{padding:110px 0}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}
 .burger:focus-visible,.drawer-x:focus-visible,.drawer-links a:focus-visible{outline:2px solid var(--lava-2);outline-offset:2px}
 .drawer-bg{position:fixed;inset:0;z-index:80;background:rgba(6,10,9,.45);opacity:0;pointer-events:none;transition:opacity .35s}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:90;width:min(86vw,370px);display:flex;flex-direction:column;color:#fff;
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:90;width:min(86vw,370px);display:flex;flex-direction:column;color:#fff;
   background:rgba(18,24,22,.78);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
-  border-inline-end:1px solid rgba(255,255,255,.12);box-shadow:-30px 0 60px -20px rgba(0,0,0,.6);
-  transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+  border-right:1px solid rgba(255,255,255,.12);box-shadow:30px 0 60px -20px rgba(0,0,0,.6);
+  transform:translateX(-102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
 html.menu-open .drawer{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
 html.menu-open .drawer-bg{opacity:1;pointer-events:auto}
 html.menu-open{overflow:hidden}
@@ -214,7 +214,7 @@ html.menu-open{overflow:hidden}
 .drawer-x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
 .drawer-x svg{width:18px;height:18px}
 .drawer-links{display:flex;flex-direction:column;gap:4px;padding:14px 0;overflow:auto;flex:1}
-.drawer-links a{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:16px;color:#fff;text-decoration:none;transition:background .2s;opacity:0;transform:translateX(16px)}
+.drawer-links a{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:16px;color:#fff;text-decoration:none;transition:background .2s;opacity:0;transform:translateX(-16px)}
 html.menu-open .drawer-links a{opacity:1;transform:none;transition:background .2s,opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 html.menu-open .drawer-links a:nth-child(1){transition-delay:0s,0.09s,0.09s}
 html.menu-open .drawer-links a:nth-child(2){transition-delay:0s,0.13s,0.13s}
@@ -445,6 +445,7 @@ html.plan-open{overflow:hidden}
 .pl-chip.s-full em{background:#9aa09c}
 .pl-chip:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
 .pl-total{padding:10px 16px}
+.pl-items li.dup{box-shadow:inset 0 0 0 2px #fbbf24;background:#fffaeb}
 .mc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;margin-bottom:8px;border-radius:14px;background:#fff1e8;box-shadow:inset 0 0 0 1px #ffcfb3}
 .pl-total .mc b{display:block;font-size:14.5px;line-height:1.3;color:#b8350f}
 .pl-total .mc small{flex-basis:auto;display:block;font-size:12px;font-weight:600;color:#9a5a3c}
@@ -465,8 +466,9 @@ html.plan-open{overflow:hidden}
   .money-card .money-stats{margin-bottom:0}
   .read-red{max-width:none}
   .atm-wrap{max-width:none;grid-template-columns:1fr 1fr;align-items:stretch;gap:22px}
-  .atm-alert{display:flex;flex-direction:column}
-  .atm-alert .atm-screen{margin-top:auto}
+  .atm-alert{display:flex;flex-direction:column;justify-content:center}
+  .atm-alert .aa-badge{align-self:flex-start}
+  .atm-alert .atm-screen{margin-top:4px}
   .atm-alert p:not(.scr-cap){margin-bottom:22px}
 }
 /* STEPS */
@@ -664,9 +666,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 }
 @media (max-width:1000px){
   section.volcano{padding-top:0}
-  .vol-grid .vol-photo{width:auto;margin-inline:-4vw;border-radius:0;box-shadow:none;aspect-ratio:4/5;max-height:82vh}
-  .vol-photo::before{content:"";position:absolute;inset:0 0 auto;height:28%;background:linear-gradient(to bottom,var(--ink),rgba(14,20,18,0));z-index:1;pointer-events:none}
-  .vol-photo::after{height:70%;background:linear-gradient(to top,var(--ink) 4%,rgba(14,20,18,.72) 38%,rgba(14,20,18,0))}
+  .vol-grid .vol-photo{width:100vw;max-width:none;margin-inline:-4vw;border-radius:0;box-shadow:none;aspect-ratio:auto;height:min(125vw,82vh);overflow:visible}
+  .vol-photo img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 42%,transparent 98%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 42%,transparent 98%)}
+  .vol-photo::after{display:none}
   .vol-badge{top:84px;inset-inline:5vw}
   .vol-title{margin-top:-150px;padding:0 1vw}
   .vol-title h2{font-size:clamp(40px,11vw,56px)}
@@ -1258,7 +1260,9 @@ function place(id){const day=cur()[ci];if(!day)return;const a=by[id],st=stat(id,
  if(st.s==='have'){say(a.n+' כבר נמצא ב'+day.label);return}
  if(st.s==='wx'){note={k:day.key,id,alts:best(id,day.key)};render();const e=panel.querySelector('.pl-note');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});return}
  if(st.s==='full'){say('אין שעה פנויה ל'+a.n+' ב'+day.label);return}
+ const oth=cur().filter((d,i)=>i!==ci&&d.D.some(x=>x.id===id)).map(d=>d.label);
  day.D.push({id,t:st.t});sortD(day.D);note=null;flash=id;render();flash=null;
+ if(oth.length)say('שימו לב: '+a.n+' כבר נמצא גם ב'+oth.join(', '));
  const e=panel.querySelector('.pl-items li.new');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function render(){
  if(mode==='wx'&&wk().length){const keep=new Set(wk());Object.keys(wx).forEach(d=>{if(!keep.has(d))delete wx[d]})}
@@ -1279,7 +1283,7 @@ function render(){
   panel.innerHTML='<div class="pl-pan '+anim+'"><div class="pl-dh"><b>'+day.label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del>מחיקת יום</button>':'')+'</div>'+pills
    +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="left:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
    +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
-   +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,day.key):null,wr=w&&w.lv<=1;return '<li class="'+(bad.has(j)?'bad':wr?'warn':'')+(x.id===flash?' new':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+w.t+': ייתכן שיבוטל, נעדכן בבוקר</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<div class="pl-empty"><b>'+day.label+' עדיין ריק</b>לחצו על אטרקציה מלמטה כדי להוסיף</div>')
+   +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,day.key):null,wr=w&&w.lv<=1;const oth=days.filter((d,i)=>i!==ci&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr?'warn':oth.length?'dup':'')+(x.id===flash?' new':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+w.t+': ייתכן שיבוטל, נעדכן בבוקר</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<div class="pl-empty"><b>'+day.label+' עדיין ריק</b>לחצו על אטרקציה מלמטה כדי להוסיף</div>')
    +nt+(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>';
   trayh.innerHTML='מוסיפים ל<b>'+day.label+'</b>';
   pal.innerHTML=A.map(a=>{const st=stat(a.id,day);return '<button type="button" class="pl-chip s-'+st.s+'" data-id="'+a.id+'"'+(st.s==='have'?' aria-pressed="true"':'')+'><i class="'+a.c+'"></i><span>'+a.n+'</span><em>'+(st.s==='have'?ICK:st.s==='wx'?STM:st.s==='full'?ICL:IPL)+'</em></button>'}).join('');}
