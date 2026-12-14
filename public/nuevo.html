@@ -347,6 +347,13 @@ html.plan-open{overflow:hidden}
 #tours .alert b{color:#fff}
 #tours .alert svg{color:#ff8a3d}
 #tours .cash-pill{background:rgba(255,90,31,.15);color:#ffb38a;box-shadow:inset 0 0 0 1px rgba(255,138,61,.4)}
+.pl-total{padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.pl-total div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.pl-total small{flex-basis:100%;font-size:12.5px;color:var(--muted);font-weight:700}
+.pl-total b{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.pl-total .cur{font-size:.55em;color:var(--muted);margin-inline-end:4px}
+.pl-total .ils-t{font-size:17px;font-weight:700;color:var(--lava)}
+.pl-total p{margin:4px 0 0;font-size:12px;color:var(--muted)}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -557,6 +564,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <div class="pl-head"><div><b>בנו לעצמכם לו״ז</b><small>גררו אטרקציה ליום, או לחצו עליה ואז על היום. היא נכנסת לבד לשעה שבה היא יוצאת.</small></div><button class="pl-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="pl-palette" id="pl-pal"></div>
   <div class="pl-days" id="pl-days"></div>
+  <div class="pl-total" id="pl-total" hidden></div>
   <div class="pl-foot"><button class="pl-add" id="pl-add" type="button">+ עוד יום</button><a class="btn btn-wa" id="pl-send" target="_blank" rel="noopener" href="https://wa.me/972533839795">שלחו לנו את הלו״ז</a></div>
   <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
 </div>
@@ -1001,6 +1009,7 @@ if('IntersectionObserver' in window){
 (async()=>{try{
   const r=await fetch('https://open.er-api.com/v6/latest/CLP').then(r=>r.json());
   const k=r&&r.rates&&r.rates.ILS; if(!k) return;
+  window.EP_ILS=k;document.dispatchEvent(new Event('ep-ils'));
   document.querySelectorAll('[data-clp]').forEach(b=>{
     const v=String(b.dataset.clp).split('-').map(Number).map(x=>Math.round(x*k));
     const sp=document.createElement('span');sp.className='ils';
@@ -1056,6 +1065,9 @@ fixTermas();mq.addEventListener('change',fixTermas);
 (()=>{const P=document.getElementById('planner'),open=document.getElementById('plan-open');if(!P||!open)return;
 const A=[{"id":"vol","n":"הר הגעש","c":"c-lava","t":["06:00"],"d":12},{"id":"big","n":"סנפלינג מפלים גדול","c":"c-land","t":["09:00","15:00"],"d":3},{"id":"long","n":"סנפלינג מפלים ארוך","c":"c-land","t":["09:00","15:00"],"d":3.5},{"id":"zip","n":"אומגות","c":"c-land","t":["09:00","15:50"],"d":3.5},{"id":"body","n":"באדי רפטינג","c":"c-water","t":["10:00","15:00"],"d":3.5},{"id":"raft","n":"רפטינג","c":"c-water","t":["11:00","16:00"],"d":3.5},{"id":"hot","n":"מעיינות מרטיני","c":"c-hot","t":["12:15"],"d":6.5},{"id":"sky","n":"צניחה חופשית","c":"c-air","t":[],"d":3.5},{"id":"bar","n":"ואן לברילוצ׳ה","c":"c-trip","t":["15:00"],"d":9}];
 const by=Object.fromEntries(A.map(a=>[a.id,a])),H=t=>+t.slice(0,2)+(+t.slice(3))/60;
+const PR={vol:[120000,120000],big:[45000,45000],long:[35000,35000],zip:[35000,40000],body:[35000,35000],raft:[30000,35000],hot:[68000,68000],sky:[270000,270000],bar:[39000,39000]};
+const fm=n=>n.toLocaleString('en-US'),rg=(a,b,f)=>a===b?f(a):f(a)+'–'+f(b);
+const tot=document.getElementById('pl-total');document.addEventListener('ep-ils',()=>{if(document.documentElement.classList.contains('plan-open'))render()});
 const sortD=D=>D.sort((p,q)=>(p.t?H(p.t):99)-(q.t?H(q.t):99));
 let days=null;try{days=JSON.parse(localStorage.getItem('ep-plan'))}catch(e){}
 if(!Array.isArray(days)||!days.length||!days.every(D=>Array.isArray(D)&&D.every(x=>by[x.id])))days=[[],[],[]];
@@ -1079,7 +1091,11 @@ function render(){try{localStorage.setItem('ep-plan',JSON.stringify(days))}catch
   +(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>'}).join('');
  const lines=days.map((D,i)=>D.length?'יום '+(i+1)+': '+D.map(x=>by[x.id].n+(x.t?' ('+x.t+')':'')).join(', '):'').filter(Boolean);
  send.classList.toggle('off',!lines.length);
- send.href='https://wa.me/972533839795?text='+encodeURIComponent('היי! תכננתי לו״ז באתר:\n'+lines.join('\n'));
+ let lo=0,hi=0,vol=false;days.forEach(D=>D.forEach(x=>{lo+=PR[x.id][0];hi+=PR[x.id][1];if(x.id==='vol')vol=true}));
+ const k=window.EP_ILS,clp=rg(lo,hi,fm),ils=k?rg(Math.round(lo*k),Math.round(hi*k),n=>'₪'+fm(n)):'';
+ tot.hidden=!lines.length;
+ tot.innerHTML=lines.length?'<div><small>סה״כ לתשלום לאדם</small><b><bdi dir="ltr"><span class="cur">CLP</span> '+clp+'</bdi></b>'+(ils?'<span class="ils-t"><bdi dir="ltr">≈ '+ils+'</bdi></span>':'')+'</div><p>'+(vol?'הר הגעש לפי מחיר במזומן, בלי הרכבל. ':'')+'המחיר בשקלים להמחשה, לפי שער היום.</p>':'';
+ send.href='https://wa.me/972533839795?text='+encodeURIComponent('היי! תכננתי לו״ז באתר:\n'+lines.join('\n')+(lines.length?'\nסה״כ לאדם: CLP '+clp+(ils?' (≈ '+ils+')':''):''));
  pal.querySelectorAll('.pl-chip').forEach(c=>c.classList.toggle('sel',c.dataset.id===sel));
  list.classList.toggle('picking',!!sel);add.disabled=days.length>=7;}
 list.addEventListener('click',e=>{const b=e.target.closest('button');
