@@ -230,7 +230,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .wx-c{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;border:1px solid transparent}
 .wx-c.climb{border-color:rgba(255,138,61,.55);background:rgba(255,90,31,.12)}
 .wx-c .h{font-size:12px;color:rgba(255,255,255,.65);font-weight:700}
-.wx-c .ic{font-size:24px;line-height:1}
 .wx-c .t{font-family:"Secular One";font-size:19px;line-height:1}
 .wx-c .t.cold{color:#9ad7ff}
 .wx-c .w{font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px}
@@ -242,6 +241,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .wx-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.55);margin-top:8px}
 .wx-foot a{color:#ff8a3d;text-decoration:none;font-weight:700}
 .wx-msg{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.6);direction:rtl;margin:14px 0}
+.wx-verdict{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.wx-verdict:empty{display:none}
+.v-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.v-badge{font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;color:#0e1412}
+.v-badge.lv3{background:#4ade80}.v-badge.lv2{background:#a3e635}.v-badge.lv1{background:#fbbf24}.v-badge.lv0{background:#f87171}
+.v-why{font-size:13px;color:rgba(255,255,255,.75)}.v-why small{color:rgba(255,255,255,.45)}
+.wx-verdict p{margin:8px 0 0;font-size:14.5px;color:rgba(255,255,255,.88)}
+.wx-verdict .v-best{font-size:13.5px;color:rgba(255,255,255,.65)}.v-best b{color:#fff}
+.wx-days button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
+.wx-days i.lv3{background:#4ade80}.wx-days i.lv2{background:#a3e635}.wx-days i.lv1{background:#fbbf24}.wx-days i.lv0{background:#f87171}
+.wx-c .ic{display:block;height:28px}
+.wx .wx-note{font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.45);margin:6px 0 0}
 .vlink{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--lava);text-decoration:none;background:#fff1ea;padding:6px 11px;border-radius:999px}
 .vlink:hover{background:#ffe2d3}
 .volcano .vlink{background:rgba(255,255,255,.08);color:#ff8a3d}
@@ -333,9 +344,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div><b>מזג האוויר בפסגה</b><small>וויאריקה · 2,840 מ' · מתעדכן אוטומטית</small></div>
           <span class="wx-live"><i></i>LIVE</span>
         </div>
+        <div class="wx-verdict" id="wx-verdict"></div>
         <div class="wx-days" id="wx-days"></div>
         <div class="wx-strip" id="wx-strip"><p class="wx-msg">טוען תחזית…</p></div>
         <div class="wx-foot"><span>נתונים: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · עודכן <span id="wx-upd">—</span></span><a href="https://www.mountain-forecast.com/peaks/Volcan-Villarrica/forecasts/2840" target="_blank" rel="noopener">תחזית מלאה ב-Mountain-Forecast ↗</a></div>
+        <p class="wx-note">ההמלצה היא הערכה אוטומטית לפי התחזית. ההחלטה הסופית היא של המדריכים בבוקר הטיפוס.</p>
       </div>
     </div>
     <div class="reveal">
@@ -674,17 +687,36 @@ if('IntersectionObserver' in window){
 }catch(e){}})();
 const sb=document.querySelector('.sched-box');if(sb)sb.scrollLeft=-sb.scrollWidth;
 (()=>{const box=document.getElementById('wx');if(!box)return;
-const U='https://api.open-meteo.com/v1/forecast?latitude=-39.42&longitude=-71.939&elevation=2840&hourly=temperature_2m,wind_speed_700hPa,wind_direction_700hPa,snowfall,precipitation,weather_code,is_day&timezone=America%2FSantiago&forecast_days=6';
-const ic=(c,d)=>c===0?(d?'☀️':'🌙'):c<=2?(d?'🌤️':'☁️'):c===3?'☁️':c<=48?'🌫️':c<=57?'🌦️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':c<=86?'🌨️':'⛈️';
-const days=document.getElementById('wx-days'),strip=document.getElementById('wx-strip');let H=null,sel=0;
+const U='https://api.open-meteo.com/v1/forecast?latitude=-39.42&longitude=-71.939&elevation=2840&hourly=temperature_2m,wind_speed_700hPa,wind_direction_700hPa,snowfall,precipitation,weather_code,is_day,cloud_cover&timezone=America%2FSantiago&forecast_days=6';
+const S='<svg viewBox="0 0 32 32" width="28" height="28">',E='</svg>';
+const sun='<circle cx="16" cy="16" r="6" fill="#ffc53d"/><g stroke="#ffc53d" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g>';
+const moon='<path d="M20 5a11 11 0 1 0 7 19A9 9 0 0 1 20 5z" fill="#cfd8ff"/>';
+const cl=(x,y,c)=>'<path transform="translate('+x+' '+y+')" d="M8 22h14a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0 1 10z" fill="'+c+'"/>';
+const drops='<g stroke="#6cc4ff" stroke-width="2" stroke-linecap="round"><path d="M11 25l-1.5 4M17 25l-1.5 4M23 25l-1.5 4"/></g>';
+const flakes='<g fill="#e8f4ff"><circle cx="10" cy="27" r="1.7"/><circle cx="16" cy="29" r="1.7"/><circle cx="22" cy="27" r="1.7"/></g>';
+const fog='<g stroke="#b9c3c9" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h22M3 17h26M6 22h20"/></g>';
+const bolt='<path d="M17 21l-4 7h4l-2 4 6-8h-4l2-3z" fill="#ffc53d"/>';
+const icon=(c,d)=>S+(c===0?(d?sun:moon):c<=2?(d?'<g transform="translate(-5 -5) scale(.8)">'+sun+'</g>':'<g transform="translate(-4 -4) scale(.75)">'+moon+'</g>')+cl(1,-1,'#e9eef2'):c===3?cl(0,-2,'#c7d0d6'):c<=48?fog:c<=67||(c>=80&&c<=82)?cl(0,-5,'#aab6bd')+drops:c<=77||c===85||c===86?cl(0,-5,'#d6dee3')+flakes:cl(0,-5,'#8f9aa1')+bolt)+E;
+const days=document.getElementById('wx-days'),strip=document.getElementById('wx-strip'),vd=document.getElementById('wx-verdict');let H=null,sel=0,K=[],V=[];
 const dfmt=new Intl.DateTimeFormat('he-IL',{weekday:'short',day:'numeric',month:'numeric'});
-function render(){if(!H)return;const keys=[...new Set(H.time.map(t=>t.slice(0,10)))].slice(0,6);
- days.textContent='';keys.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i===0?'היום':dfmt.format(new Date(k+'T12:00'));if(i===sel)b.className='on';b.onclick=()=>{sel=i;render()};days.appendChild(b)});
- strip.textContent='';const day=keys[sel];
+function judge(day){const idx=H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=6&&+t.slice(11,13)<=13).map(x=>x[1]);
+ if(!idx.length)return null;const mx=Math.max(...idx.map(i=>H.wind_speed_700hPa[i])),pr=idx.reduce((a,i)=>a+H.precipitation[i],0),sn=idx.reduce((a,i)=>a+H.snowfall[i],0),th=idx.some(i=>H.weather_code[i]>=95),fg=idx.filter(i=>H.weather_code[i]===45||H.weather_code[i]===48).length,cc=idx.reduce((a,i)=>a+H.cloud_cover[i],0)/idx.length;
+ const w=Math.round(mx),why=[];why.push('רוח עד '+w+' קמ"ש');why.push(pr<0.1&&sn<0.1?'בלי משקעים':sn>=0.1?'שלג '+sn.toFixed(1)+' ס"מ':'משקעים '+pr.toFixed(1)+' מ"מ');why.push(cc<35?'שמיים בהירים':cc<70?'מעונן חלקית':'מעונן');if(fg>=2)why.push('ערפל');
+ let lv,t,d;
+ if(th||mx>=60||pr>=2){lv=0;t='לא עולים';d=th?'סופות רעמים בחלון הטיפוס. לא יוצאים.':mx>=60?'רוח חזקה מדי בפסגה. בתנאים כאלה המדריכים לא עולים.':'הרבה משקעים בבוקר. לא יוצאים.'}
+ else if(mx>=45||pr>=0.5||sn>=1||fg>=3){lv=1;t='יום גבולי';d='אפשר שיצאו ויחזרו באמצע. לא היום שהייתי בוחר, עדיף יום אחר אם יש.'}
+ else if(mx<30&&cc<50&&pr<0.1){lv=3;t='יום מצוין';d='רוח חלשה, שמיים פתוחים. זה היום לטפס.'}
+ else{lv=2;t='יום טוב';d='תנאים טובים לטיפוס. כדאי לצאת מוקדם.'}
+ return {lv,t,d,why:why.join(' · ')}}
+function render(){if(!H)return;K=[...new Set(H.time.map(t=>t.slice(0,10)))].slice(0,6);V=K.map(judge);
+ days.textContent='';K.forEach((k,i)=>{const b=document.createElement('button');b.type='button';const j=V[i];b.innerHTML=(j?'<i class="lv'+j.lv+'"></i>':'')+(i===0?'היום':dfmt.format(new Date(k+'T12:00')));if(i===sel)b.className='on';b.onclick=()=>{sel=i;render()};days.appendChild(b)});
+ const best=K.map((k,i)=>[k,V[i]]).filter(([k,j],i)=>j&&j.lv>=2).map(([k],i)=>k===K[0]?'היום':dfmt.format(new Date(k+'T12:00')));
+ const j=V[sel];vd.innerHTML=j?'<div class="v-top"><span class="v-badge lv'+j.lv+'">'+j.t+'</span><span class="v-why">'+j.why+' <small>(<bdi dir="ltr">06:00–13:00</bdi>)</small></span></div><p>'+j.d+'</p><p class="v-best">'+(best.length?'הימים הכי טובים השבוע: <b>'+best.join(' · ')+'</b>':'השבוע לא נראה טוב לטיפוס. שווה לבדוק שוב בעוד יום-יומיים.')+'</p>':'';
+ strip.textContent='';const day=K[sel];
  H.time.forEach((t,i)=>{if(!t.startsWith(day))return;const hr=+t.slice(11,13);if(hr%3)return;
   const c=document.createElement('div');c.className='wx-c'+(hr>=6&&hr<=12?' climb':'');
   const tp=Math.round(H.temperature_2m[i]),ws=Math.round(H.wind_speed_700hPa[i]),wd=H.wind_direction_700hPa[i],sn=H.snowfall[i],pr=H.precipitation[i];
-  c.innerHTML='<span class="h">'+t.slice(11,16)+'</span><span class="ic">'+ic(H.weather_code[i],H.is_day[i])+'</span><span class="t'+(tp<0?' cold':'')+'">'+tp+'°</span><span class="w'+(ws>=60?' xhi':ws>=40?' hi':'')+'"><svg viewBox="0 0 12 12" style="transform:rotate('+(wd+180)+'deg)"><path d="M6 1l3.5 9L6 8 2.5 10z" fill="currentColor"/></svg>'+ws+'</span><span class="s">'+(sn>0?sn.toFixed(1)+' ס"מ':pr>0?pr.toFixed(1)+' מ"מ':'')+'</span>';
+  c.innerHTML='<span class="h">'+t.slice(11,16)+'</span><span class="ic">'+icon(H.weather_code[i],H.is_day[i])+'</span><span class="t'+(tp<0?' cold':'')+'">'+tp+'°</span><span class="w'+(ws>=60?' xhi':ws>=40?' hi':'')+'"><svg viewBox="0 0 12 12" style="transform:rotate('+(wd+180)+'deg)"><path d="M6 1l3.5 9L6 8 2.5 10z" fill="currentColor"/></svg>'+ws+'</span><span class="s">'+(sn>0?sn.toFixed(1)+' ס"מ':pr>0?pr.toFixed(1)+' מ"מ':'')+'</span>';
   strip.appendChild(c)});
 }
 async function load(){try{const r=await fetch(U).then(r=>r.json());if(!r.hourly)throw 0;H=r.hourly;render();
