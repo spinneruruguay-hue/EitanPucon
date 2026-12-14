@@ -189,6 +189,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.in{opacity:1;transform:none}
 
+[data-clp]{white-space:nowrap}
+.cur{font-family:"Heebo",sans-serif;font-size:.5em;font-weight:700;opacity:.7;letter-spacing:.04em}
+.ils{display:block;font-family:"Heebo",sans-serif;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
+.price-chip .ils,.money-stats .ils{color:rgba(255,255,255,.6)}
+.sched .lbl small b{font-weight:400}
+.sched .lbl small .ils{display:inline;margin-inline-start:6px}
+.rate-note{display:block;font-size:14px;margin-top:6px}
+.vol-more a{color:#ff8a3d}
 /* SCHEDULE */
 .sched-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .sched{min-width:820px;display:grid;grid-template-columns:200px 1fr}
@@ -276,9 +284,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <h2 class="display">טיפוס על הר הגעש וויאריקה</h2>
       <p>אחד מהרי הגעש הפעילים ביותר בדרום אמריקה והפעיל ביותר בצ'ילה. עולים בזיגזגים, בקצב איטי, עם מדריך על כל 3-4 מטיילים, עד הפסגה ולוע הר הגעש.</p>
       <div class="price-row">
-        <div class="price-chip"><small>מחיר במזומן</small><b>120,000</b></div>
-        <div class="price-chip hot"><small>עם מוצ'יקארד</small><b>110,000</b></div>
-        <div class="price-chip"><small>רכבל (מומלץ)</small><b><bdi dir="ltr">+20,000</bdi></b></div>
+        <div class="price-chip"><small>מחיר במזומן</small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></div>
+        <div class="price-chip hot"><small>עם מוצ'יקארד</small><b data-clp="110000"><bdi dir="ltr"><span class="cur">CLP</span> 110,000</bdi></b></div>
+        <div class="price-chip"><small>רכבל (מומלץ)</small><b data-clp="20000" data-plus="1"><bdi dir="ltr">+ <span class="cur">CLP</span> 20,000</bdi></b></div>
       </div>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>איסוף מההוסטל 06:00-06:30</li>
@@ -295,10 +303,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         </details>
         <details>
           <summary>מה להביא</summary>
-          <ul><li>מים, מינימום 2 ליטר</li><li>2-3 סנדוויצ'ים</li><li>קרם הגנה ומשקפי שמש (השכרה 5,000)</li><li>מכנסי טיולים או טייץ</li><li>לבוש חם בשכבות, חם צוואר</li></ul>
+          <ul><li>מים, מינימום 2 ליטר</li><li>2-3 סנדוויצ'ים</li><li>קרם הגנה</li><li>משקפי שמש: אפשר לקנות ב-CLP 2,000 ב-<a href="https://maps.google.com/?cid=5747367593936266947" target="_blank" rel="noopener">Primero Mall Chino</a> (Palguin 383)</li><li>מכנסי טיולים או טייץ</li><li>לבוש חם בשכבות, חם צוואר</li></ul>
         </details>
       </div>
-      <p style="font-size:15px;margin-top:18px">חשוב: יש הגבלת זמן בטיחותית להגעה לפסגה, בערך עד 14:00, ולכן מומלץ מאוד לקחת את הרכבל. קבוצות מתמלאות מהר, אם אתם רוצים לטפס עם חברים, תודיעו מראש.</p>
+      <p style="font-size:15px;margin-top:18px">חשוב: אפשר לעלות לפסגה רק עד 13:00, ולכן שווה לקחת את הרכבל ולהשקיע בו את הכסף. את הרכבל אפשר לקחת גם בדרך חזרה. קבוצות מתמלאות מהר, אם אתם רוצים לטפס עם חברים, תודיעו מראש.</p>
       <a class="btn btn-lava" style="margin-top:14px" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%98%D7%99%D7%A4%D7%95%D7%A1%20%D7%A2%D7%9C%20%D7%94%D7%A8%20%D7%94%D7%92%D7%A2%D7%A9%20%D7%95%D7%95%D7%99%D7%90%D7%A8%D7%99%D7%A7%D7%94" target="_blank" rel="noopener">אני רוצה לטפס ←</a>
     </div>
   </div>
@@ -309,7 +317,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">כל האטרקציות</span><h2 class="display">מה עושים בפוקון?</h2></div>
-      <p>כל המחירים בפסו צ'ילאני לאדם, כולל הסעה מההוסטל. לחצו על "פרטים" כדי לראות מה כלול ומה להביא.</p>
+      <p>כל המחירים בפסו צ'יליאני (CLP) לאדם, כולל הסעה מההוסטל. לחצו על "פרטים" כדי לראות מה כלול ומה להביא.<span class="rate-note" id="rate-note"></span></p>
     </div>
 
     <div class="tours-grid">
@@ -319,7 +327,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Skydive_Tandem_jump.jpg/1920px-Skydive_Tandem_jump.jpg" alt="צניחה חופשית בטנדם">
           <span class="tag">אדרנלין ++</span>
-          <div class="price"><small>לאדם</small><b>270,000</b></div>
+          <div class="price"><small>לאדם</small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>צניחה חופשית</h3>
@@ -340,7 +348,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rappel_estanzuela.jpg/1920px-Rappel_estanzuela.jpg" alt="סנפלינג במפל">
           <span class="tag">תמונות כלולות</span>
-          <div class="price"><small>לאדם</small><b>45,000</b></div>
+          <div class="price"><small>לאדם</small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>סנפלינג מפל גדול – 82 מטר</h3>
@@ -360,7 +368,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Canyoning_en_Bullileo.jpg/1920px-Canyoning_en_Bullileo.jpg" alt="קניונינג במפלים">
           <span class="tag">3 מפלים</span>
-          <div class="price"><small>לאדם</small><b>35,000</b></div>
+          <div class="price"><small>לאדם</small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>סנפלינג מפלים ארוך</h3>
@@ -381,7 +389,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Rafting_en_R%C3%ADo_Trancura_01.JPG/1920px-Rafting_en_R%C3%ADo_Trancura_01.JPG" alt="רפטינג בנהר טרנקורה">
           <span class="tag">בלי ניסיון</span>
-          <div class="price"><small>דרגה 3 / 4</small><b>30-35K</b></div>
+          <div class="price"><small>דרגה 3 / 4</small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>רפטינג בנהר טרנקורה</h3>
@@ -402,7 +410,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Rafting_Trancura.JPG/1920px-Rafting_Trancura.JPG" alt="באדי רפטינג בנהר">
           <span class="tag">אקסטרים</span>
-          <div class="price"><small>לאדם</small><b>35,000</b></div>
+          <div class="price"><small>לאדם</small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>באדי רפטינג</h3>
@@ -423,7 +431,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Zip_Line_Canopy_Tour_Costa_Rica.jpg/1920px-Zip_Line_Canopy_Tour_Costa_Rica.jpg" alt="אומגות ביער">
           <span class="tag">הכי מבוקש</span>
-          <div class="price"><small>לאדם</small><b>40,000</b></div>
+          <div class="price"><small>לאדם</small><b data-clp="40000"><bdi dir="ltr"><span class="cur">CLP</span> 40,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>אומגות</h3>
@@ -444,7 +452,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="tour-img" style="aspect-ratio:auto;min-height:340px">
             <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/J27_934_Termas_geom%C3%A9tricas.jpg/1920px-J27_934_Termas_geom%C3%A9tricas.jpg" alt="המעיינות החמים טרמס גאומטריקס">
             <span class="tag">המעיינות הכי מפורסמים</span>
-            <div class="price"><small>כולל כניסה והסעה</small><b>68,000</b></div>
+            <div class="price"><small>כולל כניסה והסעה</small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></div>
           </div>
           <div class="tour-body" style="padding:30px">
             <h3>מעיינות חמים – Termas Geométricas</h3>
@@ -474,14 +482,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     <div class="sched-box reveal">
       <div class="sched">
         <div class="lbl"></div><div class="trk head"><span style="left:0.0%;transform:translate(6px,-50%)">6:00</span><span style="left:11.765%">8:00</span><span style="left:23.529%">10:00</span><span style="left:35.294%">12:00</span><span style="left:47.059%">14:00</span><span style="left:58.824%">16:00</span><span style="left:70.588%">18:00</span><span style="left:82.353%">20:00</span><span style="left:94.118%">22:00</span></div>
-        <div class="lbl"><b>הר הגעש</b><small>120,000</small></div><div class="trk"><div class="bar c-lava" style="left:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="left:52.941%;width:17.647%"></div></div>
-        <div class="lbl"><b>צניחה חופשית</b><small>270,000</small></div><div class="trk"><div class="note">השעה נקבעת מדי יום · 3-4 שעות</div></div>
-        <div class="lbl"><b>סנפלינג מפל גדול</b><small>45,000</small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div></div>
-        <div class="lbl"><b>סנפלינג מפלים ארוך</b><small>35,000</small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:35.294%;width:17.647%">12:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
-        <div class="lbl"><b>אומגות</b><small>40,000–35,000</small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div></div>
-        <div class="lbl"><b>באדי רפטינג</b><small>35,000</small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
-        <div class="lbl"><b>רפטינג</b><small>35,000–30,000</small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
-        <div class="lbl"><b>מעיינות חמים</b><small>68,000</small></div><div class="trk two"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div><div class="bar c-hot r2" style="left:58.824%;width:35.294%">16:00</div><div class="bar c-hot ext r2" style="left:94.118%;width:5.882%"></div></div>
+        <div class="lbl"><b>הר הגעש</b><small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></small></div><div class="trk"><div class="bar c-lava" style="left:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="left:52.941%;width:17.647%"></div></div>
+        <div class="lbl"><b>צניחה חופשית</b><small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></small></div><div class="trk"><div class="note">השעה נקבעת מדי יום · 3-4 שעות</div></div>
+        <div class="lbl"><b>סנפלינג מפל גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div></div>
+        <div class="lbl"><b>סנפלינג מפלים ארוך</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:35.294%;width:17.647%">12:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>אומגות</b><small><b data-clp="35000-40000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div></div>
+        <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
+        <div class="lbl"><b>מעיינות חמים</b><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk two"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div><div class="bar c-hot r2" style="left:58.824%;width:35.294%">16:00</div><div class="bar c-hot ext r2" style="left:94.118%;width:5.882%"></div></div>
       </div>
     </div>
     <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה נקבעת מדי יום. כל המחירים בפסו צ'יליאני.</p>
@@ -515,8 +523,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <h3>הכספומט הכתום</h3>
         <p>בתוך הסופר, 100 מטר מההוסטל.</p>
         <div class="money-stats">
-          <div><small>עמלה</small><b>5,500</b></div>
-          <div><small>מקסימום למשיכה</small><b>600,000</b></div>
+          <div><small>עמלה</small><b data-clp="5500"><bdi dir="ltr"><span class="cur">CLP</span> 5,500</bdi></b></div>
+          <div><small>מקסימום למשיכה</small><b data-clp="600000"><bdi dir="ltr"><span class="cur">CLP</span> 600,000</bdi></b></div>
           <div><small>דולרים</small><b>לא</b></div>
         </div>
         <a class="btn btn-ghost" href="https://maps.app.goo.gl/WENJ2PFUb2k9WUEx9" target="_blank" rel="noopener">פתיחה במפות ←</a>
@@ -586,6 +594,18 @@ if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+(async()=>{try{
+  const r=await fetch('https://open.er-api.com/v6/latest/CLP').then(r=>r.json());
+  const k=r&&r.rates&&r.rates.ILS; if(!k) return;
+  document.querySelectorAll('[data-clp]').forEach(b=>{
+    const v=String(b.dataset.clp).split('-').map(Number).map(x=>Math.round(x*k));
+    const sp=document.createElement('span');sp.className='ils';
+    const bd=document.createElement('bdi');bd.dir='ltr';bd.textContent='≈ '+(b.dataset.plus?'+':'')+'₪'+v.join('–₪');sp.appendChild(bd);
+    b.after(sp);
+  });
+  const n=document.getElementById('rate-note');
+  if(n) n.textContent='שער היום: ₪1 ≈ CLP '+Math.round(1/k).toLocaleString('en-US')+' (המחיר בשקלים להמחשה בלבד)';
+}catch(e){}})();
 const sb=document.querySelector('.sched-box');if(sb)sb.scrollLeft=-sb.scrollWidth;
 const mq=matchMedia('(max-width:760px)');
 const fixTermas=()=>{const t=document.querySelector('.termas');if(t)t.style.gridTemplateColumns=mq.matches?'1fr':'1.2fr 1fr'};
