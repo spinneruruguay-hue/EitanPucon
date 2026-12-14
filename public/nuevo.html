@@ -843,6 +843,23 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .wx-days button i{width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-weight:900;font-size:12.5px;line-height:1;vertical-align:0}
 .wx-days i.lv3::before,.wx-days i.lv2::before{content:"✓";color:#4ade80}.wx-days i.lv1::before{content:"?";color:#fbbf24}.wx-days i.lv0::before{content:"✕";color:#f87171}
 .wx-days button.on i::before{color:#fff}
+.wx-ask{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;transition:background .2s}
+.wx-ask:hover{background:rgba(255,255,255,.09)}
+.wx-ask:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
+.wx-ask svg{width:18px;height:18px;flex:none;color:#ff8a3d}
+.wx-ask i{margin-inline-start:auto;font-style:normal;font-size:18px;line-height:1;color:#ffb38a;transition:transform .3s}
+.wx-ask[aria-expanded="true"] i{transform:rotate(45deg)}
+.wx-ans{margin-top:8px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85);animation:wxIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes wxIn{from{opacity:0;transform:translateY(-6px)}}
+.wx-ans b{color:#fff}
+.wx-ans .ok{color:#4ade80;font-weight:900;margin-inline-end:4px}
+.wa-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.wa-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:11px;background:rgba(255,255,255,.05);text-align:center}
+.wa-c small{font-size:11.5px;color:rgba(255,255,255,.7)}
+.wa-c b{font-size:14.5px;direction:ltr}
+.wa-c em{font-style:normal;font-size:11px;color:rgba(255,255,255,.6);direction:ltr}
+.wa-c.pm{background:rgba(255,138,61,.14)}.wa-c.pm b{color:#ffb38a}
+.wa-c.cold{background:rgba(96,165,250,.14)}.wa-c.cold b{color:#93c5fd}
 .sky-week{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;margin:14px 0 4px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .2s}
 .sky-week:hover{background:rgba(255,255,255,.08)}
 .sky-week:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
@@ -1173,6 +1190,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <h3>סנפלינג מפלים גדול</h3>
           <p class="sub">ירידה בחבל של 82 מטר לאורך המפל Salto El Claro, 15 דקות נסיעה מפוקון. אחד המקומות היפים והפופולריים באזור.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00 · 15:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3 שעות</span></div>
+          <button class="wx-ask" type="button" data-wx="cany" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=6alSWxBWIfU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: סנפלינג מפלים גדול" inert>
             <div class="sheet-head"><b>סנפלינג מפלים גדול</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1195,6 +1213,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <h3>סנפלינג 3 מפלים קטנים</h3>
           <p class="sub">שעה וחצי של הליכה במים בקניון ירוק, עם סנפלינג בשלושה מפלים בגובה 12-15 מטר.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00 · 15:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
+          <button class="wx-ask" type="button" data-wx="cany" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=qHvW-khXctg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: סנפלינג 3 מפלים קטנים" inert>
             <div class="sheet-head"><b>סנפלינג 3 מפלים קטנים</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1217,6 +1236,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <h3>רפטינג רמה 3</h3>
           <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. מסלול רגוע יותר, מתאים לכולם ולפעם ראשונה.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:00 · 14:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
+          <button class="wx-ask" type="button" data-wx="water" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: רפטינג רמה 3" inert>
             <div class="sheet-head"><b>רפטינג רמה 3</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1238,6 +1258,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <h3>רפטינג רמה 4</h3>
           <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. המסלול החזק יותר, עם מפלים ואקשן. לא צריך ניסיון.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11:00 · 16:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
+          <button class="wx-ask" type="button" data-wx="water" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: רפטינג רמה 4" inert>
             <div class="sheet-head"><b>רפטינג רמה 4</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1260,6 +1281,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <h3>באדי רפטינג</h3>
           <p class="sub">צפים על מצוף פרטי בזרם של מי הקרח שנמסים מהר הגעש. דורש כוח פיזי, וסירת רפטינג מלווה מאחור.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:00 · 15:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות (שעה במים)</span></div>
+          <button class="wx-ask" type="button" data-wx="water" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=VwncCe3zxds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: באדי רפטינג" inert>
             <div class="sheet-head"><b>באדי רפטינג</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1304,6 +1326,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
             <h3>מעיינות חמים – Martini <span class="h-paren">(גאומטריות)</span></h3>
             <p class="sub">"המעיינות של הגשר האדום": 18 בריכות טבעיות בטמפרטורות שונות, שמתחממות מהלבה של וויאריקה, בתוך קניון ירוק עם מפל בסוף. המים מתחלפים כל הזמן.</p>
             <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>6-7 שעות (3 במעיינות)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>לוקר כלול</span></div>
+          <button class="wx-ask" type="button" data-wx="hot" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>כדאי לי לעשות לפי התחזית?<i aria-hidden="true">+</i></button><div class="wx-ans" hidden></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=EJnFeI6J96k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: מעיינות חמים – Martini (גאומטריות)" inert>
             <div class="sheet-head"><b>מעיינות חמים – Martini (גאומטריות)</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1790,6 +1813,14 @@ fetch(U).then(r=>r.json()).then(r=>{const H=r.hourly;if(!H)throw 0;
  chip.setAttribute('role','button');chip.tabIndex=0;chip.setAttribute('aria-label','מתי אפשר לקפוץ? '+chip.textContent);
  const openSky=e=>{e.stopPropagation();const b=document.querySelector('[data-sheet="sky-sheet"]');if(b)b.click()};chip.addEventListener('click',openSky);chip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSky(e)}});
 }).catch(()=>{list.innerHTML='<p class="sky-msg">לא הצלחנו לטעון את התחזית כרגע</p>'});
+})();
+(()=>{const dws=new Intl.DateTimeFormat('he-IL',{weekday:'short'});
+const lab=(d,i)=>i===0?'היום':dws.format(new Date(d+'T12:00'));
+const cany=()=>{const c=(window.EP_WX||{}).cany;if(!c)return '<p style="margin:0">התחזית נטענת, נסו שוב עוד רגע.</p>';const ks=Object.keys(c).filter(k=>c[k]).slice(0,6);return '<p style="margin:0"><b>בוקר קר או גשום? עדיף לצאת ב-15:00</b>, ואחר הצהריים חם יותר בפוקון. את הבוקר אפשר לנצל לאטרקציה אחרת.</p><div class="wa-g">'+ks.map((k,i)=>{const v=c[k];return '<div class="wa-c'+(v.tip?' pm':'')+'"><small>'+lab(k,i)+'</small><b>'+(v.tip?'15:00':'09:00 / 15:00')+'</b><em>'+v.ta+'° → '+v.tp+'°</em></div>'}).join('')+'</div>'};
+const hot=()=>{const c=(window.EP_WX||{}).cany;let x='';if(c){const ks=Object.keys(c).filter(k=>c[k]).slice(0,6),cold=[...ks].sort((a,b)=>c[a].tp-c[b].tp).slice(0,3);x='<div class="wa-g">'+ks.map((k,i)=>'<div class="wa-c'+(cold.indexOf(k)>=0?' cold':'')+'"><small>'+lab(k,i)+'</small><b>'+c[k].tp+'°</b><em>'+(cold.indexOf(k)>=0?'הכי מתאים':'&nbsp;')+'</em></div>').join('')+'</div>'}return '<p style="margin:0"><b>המעיינות הכי כיפיים דווקא כשקר</b>: מים חמים, אוויר קר ואדים מעל הבריכות. ביום קר או גשום זה הזמן ללכת.</p>'+x};
+const water='<p style="margin:0"><span class="ok">✓</span><b>מתאים בכל מזג אוויר.</b> ממילא נרטבים, ומקבלים חליפת ניאופרן שמחממת. גם ביום מעונן או גשום יוצאים כרגיל.</p>';
+document.querySelectorAll('.wx-ask').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const a=b.nextElementSibling,open=a.hidden;if(open){const k=b.dataset.wx;a.innerHTML=k==='cany'?cany():k==='hot'?hot():water}a.hidden=!open;b.setAttribute('aria-expanded',open)}));
+document.querySelectorAll('.wx-ans').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
 })();
 </script>
 </body>
