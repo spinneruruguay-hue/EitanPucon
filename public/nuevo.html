@@ -419,7 +419,6 @@ html.plan-open{overflow:hidden}
 .sd-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--lava);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #f6f4ef}
 .sd-add{display:grid;place-items:center;min-width:52px;color:var(--muted);background:transparent;box-shadow:inset 0 0 0 1.5px rgba(14,20,18,.18)}
 .sd-add svg{width:20px;height:20px}
-.pl-days{display:block;touch-action:pan-y;padding-top:4px}
 .pl-pan{background:#fff;border-radius:22px;padding:16px;box-shadow:0 14px 34px -22px rgba(14,20,18,.55)}
 .pl-pan.in-next{animation:panN .38s cubic-bezier(.2,.8,.2,1)}
 .pl-pan.in-prev{animation:panP .38s cubic-bezier(.2,.8,.2,1)}
@@ -479,6 +478,36 @@ html.sheet-open{overflow:hidden}
 .sheet.modal .sheet-head{padding:20px 22px 14px}
 .sheet.modal .sheet-head b{font-size:20px}
 .sheet.modal .sheet-body{padding:4px 22px 22px}
+.sky-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sky-t{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 9px;border-radius:16px;text-align:center;background:#f1efe9;border:1.5px solid transparent}
+.sky-t.today{border-color:var(--ink)}
+.st-d{font-weight:800;font-size:14px;line-height:1.15;color:var(--ink)}
+.st-d small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.st-b{font-size:12.5px;line-height:1.2;padding:4px 8px;border-radius:999px;color:#0e1412;white-space:nowrap}
+.sky-t.t3 .st-b{background:#4ade80}.sky-t.t2 .st-b{background:#a3e635}.sky-t.t1 .st-b{background:#fbbf24}.sky-t.t0 .st-b{background:#f87171}
+.sky-t.t3{background:#ecfbf1}.sky-t.t2{background:#f4fbe6}.sky-t.t1{background:#fff8e6}.sky-t.t0{background:#fdeeee}
+.st-s{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:11.5px;font-weight:600;color:var(--muted);direction:ltr}
+.st-s span{display:inline-flex;align-items:center;gap:3px}
+.st-s svg{width:13px;height:13px}
+.st-s .rn{color:#2563eb}
+.sky-leg{margin:10px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+.sheet-body .sky-leg{background:none;padding:0;margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+.sheet-body .sky-note{margin-top:8px;padding:8px 10px;font-size:11.5px;text-align:center}
+#sky-sheet.modal{width:min(94vw,440px)}
+.pl-total{padding:8px 16px 6px}
+.pl-total .mc{padding:6px 10px;margin-bottom:6px;border-radius:12px}
+.pl-total .mc b{font-size:13.5px}
+.pl-total .mc small{font-size:11.5px}
+.mc .sw{width:38px;height:22px}
+.mc .sw::after{width:16px;height:16px}
+.mc[aria-pressed="true"] .sw::after{transform:translateX(-16px)}
+.pl-total div{row-gap:0}
+.pl-total small{line-height:1.3}
+.pl-total b{font-size:19px}
+.pl-total .ils-t{font-size:15px}
+.pl-total p{margin-top:2px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-palette{gap:6px;padding-bottom:12px}
+.pl-palette .pl-chip{padding:7px 11px;font-size:13.5px}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -704,14 +733,13 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 </header>
 <div class="drawer-bg" id="drawer-bg"></div>
 <div class="planner" id="planner" role="dialog" aria-modal="true" aria-label="בנו לעצמכם לו״ז" inert>
-  <div class="pl-head"><div><b>בנו לעצמכם לו״ז</b><small>בוחרים יום, ולוחצים על אטרקציה מלמטה. היא נכנסת לבד לשעה שבה היא יוצאת.</small></div><button class="pl-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="pl-head"><div><b>בנו לעצמכם לו״ז</b><small>גררו אטרקציה ליום, או לחצו עליה ואז על היום. היא נכנסת לבד לשעה שבה היא יוצאת.</small></div><button class="pl-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="pl-mode" role="tablist" aria-label="סוג הלו״ז"><button type="button" role="tab" data-m="free" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>לו״ז חופשי</button><button type="button" role="tab" data-m="wx" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>לפי מזג האוויר</button></div>
   <p class="pl-mnote" id="pl-mnote"></p>
-  <div class="pl-strip" id="pl-strip" role="tablist" aria-label="ימים"></div>
+  <div class="pl-palette" id="pl-pal"></div>
   <div class="pl-days" id="pl-days"></div>
-  <div class="pl-tray"><p class="pl-trayh" id="pl-trayh"></p><div class="pl-palette" id="pl-pal"></div></div>
   <div class="pl-total" id="pl-total" hidden></div>
-  <div class="pl-foot"><a class="btn btn-wa" id="pl-send" target="_blank" rel="noopener" href="https://wa.me/972533839795">שלחו לנו את הלו״ז</a></div>
+  <div class="pl-foot"><button class="pl-add" id="pl-add" type="button">+ עוד יום</button><a class="btn btn-wa" id="pl-send" target="_blank" rel="noopener" href="https://wa.me/972533839795">שלחו לנו את הלו״ז</a></div>
   <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
 </div>
 <aside class="drawer" id="drawer" aria-label="תפריט" inert>
@@ -859,7 +887,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           </div>
           <div class="sheet" id="sky-sheet" role="dialog" aria-modal="false" aria-label="מתי אפשר לקפוץ?" inert>
             <div class="sheet-head"><b>מתי אפשר לקפוץ?<small class="sh-sub">6 הימים הקרובים לפי התחזית</small></b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <div class="sheet-body"><div class="sky-list" id="sky-list"><p class="sky-msg">טוען תחזית…</p></div><p class="sky-note">הערכה אוטומטית לפי עננים נמוכים, רוח ומשקעים בשעות היום (<bdi dir="ltr">10:00–19:00</bdi>). ההחלטה הסופית היא של מועדון הצניחה, שבודק את התנאים כל בוקר. נתונים: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
+            <div class="sheet-body"><div class="sky-list" id="sky-list"><p class="sky-msg">טוען תחזית…</p></div><p class="sky-note">הערכה אוטומטית. ההחלטה הסופית של מועדון הצניחה, כל בוקר. נתונים: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A6%D7%A0%D7%99%D7%97%D7%94%20%D7%97%D7%95%D7%A4%D7%A9%D7%99%D7%AA">להזמנה</a>
         </div>
@@ -922,9 +950,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: רפטינג רגיל" inert>
             <div class="sheet-head"><b>רפטינג רגיל</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור מההוסטל</li><li>הדרכה מלאה</li><li>כל ציוד הרפטינג</li></ul>
-            <h4>להרשמה צריך</h4><ul><li>שעה מועדפת</li><li>שם מלא באנגלית</li><li>מיקום ההוסטל לאיסוף</li></ul>
-            <p>תמונות לא כלולות, כ-4,000 לאדם במקום.</p></div>
+            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור מההוסטל</li><li>מדריך ותדריך בטיחות לפני שיוצאים למים</li><li>כל הציוד: קסדה, אפוד הצלה, חליפת ניאופרן ומשוט</li></ul>
+            <h4>מה להביא</h4><ul><li>בגד ים, לובשים אותו מתחת לחליפה</li><li>מגבת</li><li>בגדים יבשים להחלפה</li><li>נעליים שמותר להרטיב, לא כפכפים</li></ul>
+            <p>עדיף להשאיר טלפון ומשקפי שמש בתיק, בסירה הם נופלים למים. תמונות לא כלולות, כ-4,000 לאדם במקום.</p></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A8%D7%A4%D7%98%D7%99%D7%A0%D7%92">להזמנה</a>
         </div>
@@ -957,7 +985,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-img">
           <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Zip_Line_Canopy_Tour_Costa_Rica.jpg/1920px-Zip_Line_Canopy_Tour_Costa_Rica.jpg" alt="אומגות ביער">
           <span class="tag">הכי מבוקש</span>
-          <div class="price"><small>לאדם</small><b data-clp="40000"><bdi dir="ltr"><span class="cur">CLP</span> 40,000</bdi></b></div>
+          <div class="price"><small>לאדם</small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></div>
         </div>
         <div class="tour-body">
           <h3>אומגות</h3>
@@ -966,7 +994,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=cNXYeHJ74fk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: אומגות" inert>
             <div class="sheet-head"><b>אומגות</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <div class="sheet-body"><h4>מחיר</h4><ul><li>40,000 לאדם (מינימום 4 אנשים)</li><li>35,000 לאדם בקבוצה של 9+</li></ul>
+            <div class="sheet-body"><h4>מחיר</h4><ul><li>45,000 לאדם (מינימום 4 אנשים)</li><li>40,000 לאדם בקבוצה של יותר מ-9 אנשים</li></ul>
             <h4>מה להביא</h4><ul><li>בגדים נוחים</li><li>נעליים סגורות או שורש, לא סנדלים</li></ul></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%95%D7%9E%D7%92%D7%95%D7%AA">להזמנה</a>
@@ -1030,7 +1058,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="lbl"><b>צניחה חופשית</b><small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></small></div><div class="trk"><div class="note">לפי זמינות · 3-4 שעות הלוך וחזור</div></div>
         <div class="lbl"><b>סנפלינג מפלים גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div></div>
         <div class="lbl"><b>סנפלינג 3 מפלים קטנים</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
-        <div class="lbl"><b>אומגות</b><small><b data-clp="35000-40000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div><div class="bar c-land" style="left:57.843%;width:20.588%">15:50</div></div>
+        <div class="lbl"><b>אומגות</b><small><b data-clp="40000-45000"><bdi dir="ltr"><span class="cur">CLP</span> 40,000–45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div><div class="bar c-land" style="left:57.843%;width:20.588%">15:50</div></div>
         <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
         <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
         <div class="lbl"><b>מעיינות מרטיני</b><small class="lbl-sub">(גאומטריות)</small><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div></div>
@@ -1239,89 +1267,89 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener(
 (()=>{const P=document.getElementById('planner'),open=document.getElementById('plan-open');if(!P||!open)return;
 const A=[{"id":"vol","n":"הר הגעש","c":"c-lava","t":["06:00"],"d":12},{"id":"big","n":"סנפלינג מפלים גדול","c":"c-land","t":["09:00","15:00"],"d":3},{"id":"long","n":"סנפלינג 3 מפלים קטנים","c":"c-land","t":["09:00","15:00"],"d":3.5},{"id":"zip","n":"אומגות","c":"c-land","t":["09:00","15:50"],"d":3.5},{"id":"body","n":"באדי רפטינג","c":"c-water","t":["10:00","15:00"],"d":3.5},{"id":"raft","n":"רפטינג","c":"c-water","t":["11:00","16:00"],"d":3.5},{"id":"hot","n":"מעיינות מרטיני","c":"c-hot","t":["12:15"],"d":6.5},{"id":"sky","n":"צניחה חופשית","c":"c-air","t":[],"d":3.5},{"id":"bar","n":"ואן לברילוצ׳ה","c":"c-trip","t":["15:00"],"d":9}];
 const by=Object.fromEntries(A.map(a=>[a.id,a])),H=t=>+t.slice(0,2)+(+t.slice(3))/60;
-const PR={vol:[120000,120000],big:[45000,45000],long:[35000,35000],zip:[35000,40000],body:[35000,35000],raft:[30000,35000],hot:[68000,68000],sky:[270000,270000],bar:[39000,39000]};
+const PR={vol:[120000,120000],big:[45000,45000],long:[35000,35000],zip:[40000,45000],body:[35000,35000],raft:[30000,35000],hot:[68000,68000],sky:[270000,270000],bar:[39000,39000]};
 const fm=n=>n.toLocaleString('en-US'),rg=(a,b,f)=>a===b?f(a):f(a)+'–'+f(b);
 const MNT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-10 3 4 2.5-3L21 20z"/></svg>',PAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 16 0z"/><path d="M4 11l8 7 8-7M12 11v7"/></svg>',STM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 16z"/><path d="M12.5 16l-2 3.5h3L11.5 23"/></svg>';
-const ICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',IPL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',ICL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 const WXN={vol:['הר הגעש',MNT],sky:['צניחה',PAR]};
 const sortD=D=>D.sort((p,q)=>(p.t?H(p.t):99)-(q.t?H(q.t):99));
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const ok=D=>Array.isArray(D)&&D.every(x=>x&&by[x.id]);
 let free=ld('ep-plan');if(!Array.isArray(free)||!free.length||!free.every(ok))free=[[],[],[]];
 let wx=ld('ep-plan-wx');if(!wx||typeof wx!=='object'||Array.isArray(wx)||!Object.values(wx).every(ok))wx={};
-let mode=ld('ep-plan-mode')==='wx'?'wx':'free',ci=0,note=null,flash=null,anim='',mc=ld('ep-mc')===true;
+let mode=ld('ep-plan-mode')==='wx'?'wx':'free',sel=null,drag=null,note=null,mc=ld('ep-mc')===true;
 const pr=id=>id==='vol'&&mc?[110000,110000]:PR[id];
-const pal=document.getElementById('pl-pal'),panel=document.getElementById('pl-days'),strip=document.getElementById('pl-strip'),trayh=document.getElementById('pl-trayh'),send=document.getElementById('pl-send'),toast=document.getElementById('pl-toast'),tot=document.getElementById('pl-total'),mnote=document.getElementById('pl-mnote'),mtabs=[...P.querySelectorAll('.pl-mode [role=tab]')];
-const dfl=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'numeric'}),dfs=new Intl.DateTimeFormat('he-IL',{weekday:'short'}),dfd=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'numeric'});
-const dt=k=>new Date(k+'T12:00'),dl=k=>dfl.format(dt(k));
+const pal=document.getElementById('pl-pal'),list=document.getElementById('pl-days'),send=document.getElementById('pl-send'),toast=document.getElementById('pl-toast'),add=document.getElementById('pl-add'),tot=document.getElementById('pl-total'),mnote=document.getElementById('pl-mnote'),mtabs=[...P.querySelectorAll('.pl-mode [role=tab]')];
+pal.innerHTML=A.map(a=>'<button type="button" class="pl-chip" data-id="'+a.id+'"><i class="'+a.c+'"></i>'+a.n+'</button>').join('');
+const dfm=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'numeric'}),dl=k=>dfm.format(new Date(k+'T12:00'));
 const W=()=>window.EP_WX||{},wk=()=>W().vol?Object.keys(W().vol).slice(0,6):[],wof=(id,k)=>(W()[id]||{})[k]||null;
+const K=v=>mode==='free'?+v:v;
 const cur=()=>mode==='free'?free.map((D,i)=>({key:i,label:'יום '+(i+1),D})):wk().map(k=>({key:k,label:dl(k),D:(wx[k]=wx[k]||[])}));
 const ov=(x,y)=>{if(!x.t||!y.t)return false;const s1=H(x.t),s2=H(y.t);return s1<s2+by[y.id].d&&s2<s1+by[x.id].d};
-const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2400)};
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2600)};
+const fx=(k,c)=>{const e=list.querySelector('.pl-day[data-day="'+k+'"]');if(e){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}};
 const best=(id,k)=>{const w=W()[id]||{};return wk().filter(d=>d!==k&&w[d]&&w[d].lv>=2&&!(wx[d]||[]).some(x=>x.id===id)).sort((p,q)=>w[q].lv-w[p].lv||p.localeCompare(q)).slice(0,3)};
-function stat(id,day){const a=by[id],D=day.D;
- if(D.some(x=>x.id===id))return {s:'have'};
- if(mode==='wx'&&WXN[id]){const w=wof(id,day.key);if(w&&w.lv===0)return {s:'wx',w}}
- if(!a.t.length)return {s:'ok',t:null};
- const t=a.t.find(t=>!D.some(x=>ov({id,t},x)));return t?{s:'ok',t}:{s:'full'}}
-function place(id){const day=cur()[ci];if(!day)return;const a=by[id],st=stat(id,day);toast.classList.remove('on');
- if(st.s==='have'){say(a.n+' כבר נמצא ב'+day.label);return}
- if(st.s==='wx'){note={k:day.key,id,alts:best(id,day.key)};render();const e=panel.querySelector('.pl-note');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});return}
- if(st.s==='full'){say('אין שעה פנויה ל'+a.n+' ב'+day.label);return}
- const oth=cur().filter((d,i)=>i!==ci&&d.D.some(x=>x.id===id)).map(d=>d.label);
- day.D.push({id,t:st.t});sortD(day.D);note=null;flash=id;render();flash=null;
- if(oth.length)say('שימו לב: '+a.n+' כבר נמצא גם ב'+oth.join(', '));
- const e=panel.querySelector('.pl-items li.new');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function place(id,k){const days=cur(),day=days.find(d=>d.key===k);if(!day)return;const a=by[id],D=day.D;
+ if(D.some(x=>x.id===id)){say(a.n+' כבר נמצא ביום הזה');fx(k,'no');return}
+ if(mode==='wx'&&WXN[id]){const w=wof(id,k);if(w&&w.lv===0){note={k,id,alts:best(id,k)};sel=null;toast.classList.remove('on');render();fx(k,'no');const e=list.querySelector('.pl-day[data-day="'+k+'"] .pl-note');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});return}}
+ const t=a.t.length?a.t.find(t=>!D.some(x=>ov({id,t},x))):null;
+ if(a.t.length&&!t){say('אין שעה פנויה ל'+a.n+' ביום הזה');fx(k,'no');return}
+ const oth=days.filter(d=>d.key!==k&&d.D.some(x=>x.id===id)).map(d=>d.label);
+ D.push({id,t});sortD(D);sel=null;note=null;toast.classList.remove('on');render();fx(k,'ok');
+ if(oth.length)say('שימו לב: '+a.n+' כבר נמצא גם ב'+oth.join(', '));}
 function render(){
  if(mode==='wx'&&wk().length){const keep=new Set(wk());Object.keys(wx).forEach(d=>{if(!keep.has(d))delete wx[d]})}
  try{localStorage.setItem('ep-plan',JSON.stringify(free));localStorage.setItem('ep-plan-wx',JSON.stringify(wx));localStorage.setItem('ep-plan-mode',JSON.stringify(mode));localStorage.setItem('ep-mc',JSON.stringify(mc))}catch(e){}
  mtabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
- mnote.textContent=mode==='free'?'מתכננים בלי תאריכים. בוחרים יום ולוחצים על אטרקציה.':'6 הימים הקרובים לפי התחזית. ביום שמזג האוויר לא מאפשר טיפוס או צניחה, לא תוכלו להוסיף אותם.';
- const days=cur();if(ci>=days.length)ci=Math.max(0,days.length-1);const day=days[ci];
- strip.innerHTML=days.map((d,i)=>{const n=d.D.length;
-  const top=mode==='free'?'יום':dfs.format(dt(d.key)),big=mode==='free'?(i+1):dfd.format(dt(d.key));
-  const dots=mode==='wx'?'<span class="sd-w">'+Object.keys(WXN).map(id=>{const w=wof(id,d.key);return w?'<i class="lvd'+w.lv+'"></i>':''}).join('')+'</span>':'';
-  return '<button type="button" role="tab" class="sd'+(i===ci?' on':'')+'" data-i="'+i+'" aria-selected="'+(i===ci)+'"><small>'+top+'</small><b>'+big+'</b>'+dots+(n?'<span class="sd-n">'+n+'</span>':'')+'</button>'}).join('')
-  +(mode==='free'&&free.length<7?'<button type="button" class="sd sd-add" data-add aria-label="הוספת יום">'+IPL+'</button>':'');
- if(!day){panel.innerHTML='<p class="pl-empty">טוען את התחזית…</p>';trayh.textContent='';pal.innerHTML='';}
- else{
-  const D=day.D,bad=new Set();D.forEach((x,j)=>D.forEach((y,k2)=>{if(j<k2&&ov(x,y)){bad.add(j);bad.add(k2)}}));
-  const pills=mode==='wx'?'<div class="pl-wx">'+Object.keys(WXN).map(id=>{const w=wof(id,day.key);return w?'<span class="wxp">'+WXN[id][1]+WXN[id][0]+': <i class="lvd'+w.lv+'"></i>'+w.t+'</span>':''}).join('')+'</div>':'';
-  const nt=note&&note.k===day.key?(()=>{const a=by[note.id],w=wof(note.id,day.key);return '<div class="pl-note" role="alert"><span class="pn-ic">'+STM+'</span><div><b>אי אפשר להוסיף את '+a.n+' ב'+day.label+'</b><p>'+w.d+'<span>'+w.why+'</span></p>'+(note.alts.length?'<div class="pn-alts"><small>ימים טובים יותר:</small>'+note.alts.map(d=>'<button type="button" data-alt="'+d+'" data-id="'+note.id+'"><i class="lvd'+W()[note.id][d].lv+'"></i>'+dl(d)+'</button>').join('')+'</div>':'<p>השבוע אין יום מתאים לפי התחזית. שווה לבדוק שוב בעוד יום-יומיים.</p>')+'</div><button type="button" class="pn-x" data-nx aria-label="סגירה">×</button></div>'})():'';
-  panel.innerHTML='<div class="pl-pan '+anim+'"><div class="pl-dh"><b>'+day.label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del>מחיקת יום</button>':'')+'</div>'+pills
-   +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="left:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
-   +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
-   +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,day.key):null,wr=w&&w.lv<=1;const oth=days.filter((d,i)=>i!==ci&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr?'warn':oth.length?'dup':'')+(x.id===flash?' new':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+w.t+': ייתכן שיבוטל, נעדכן בבוקר</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<div class="pl-empty"><b>'+day.label+' עדיין ריק</b>לחצו על אטרקציה מלמטה כדי להוסיף</div>')
-   +nt+(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>';
-  trayh.innerHTML='מוסיפים ל<b>'+day.label+'</b>';
-  pal.innerHTML=A.map(a=>{const st=stat(a.id,day);return '<button type="button" class="pl-chip s-'+st.s+'" data-id="'+a.id+'"'+(st.s==='have'?' aria-pressed="true"':'')+'><i class="'+a.c+'"></i><span>'+a.n+'</span><em>'+(st.s==='have'?ICK:st.s==='wx'?STM:st.s==='full'?ICL:IPL)+'</em></button>'}).join('');}
- anim='';
- const act=strip.querySelector('.sd.on');if(act)act.scrollIntoView({block:'nearest',inline:'nearest'});
+ mnote.textContent=mode==='free'?'מתכננים בלי תאריכים. כל אטרקציה נכנסת לבד לשעה שבה היא יוצאת.':'6 הימים הקרובים לפי התחזית. ביום שמזג האוויר לא מאפשר טיפוס או צניחה, לא תוכלו להוסיף אותם.';
+ const days=cur();
+ if(mode==='wx'&&!days.length){list.innerHTML='<p class="pl-empty">טוען את התחזית…</p>'}else
+ list.innerHTML=days.map(({key,label,D})=>{const bad=new Set();D.forEach((x,j)=>D.forEach((y,k2)=>{if(j<k2&&ov(x,y)){bad.add(j);bad.add(k2)}}));
+  const pills=mode==='wx'?'<div class="pl-wx">'+Object.keys(WXN).map(id=>{const w=wof(id,key);return w?'<span class="wxp">'+WXN[id][1]+WXN[id][0]+': <i class="lvd'+w.lv+'"></i>'+w.t+'</span>':''}).join('')+'</div>':'';
+  const n=note&&note.k===key?(()=>{const a=by[note.id],w=wof(note.id,key);return '<div class="pl-note" role="alert"><span class="pn-ic">'+STM+'</span><div><b>אי אפשר להוסיף את '+a.n+' ב'+label+'</b><p>'+w.d+'<span>'+w.why+'</span></p>'+(note.alts.length?'<div class="pn-alts"><small>ימים טובים יותר:</small>'+note.alts.map(d=>'<button type="button" data-alt="'+d+'" data-id="'+note.id+'"><i class="lvd'+W()[note.id][d].lv+'"></i>'+dl(d)+'</button>').join('')+'</div>':'<p>השבוע אין יום מתאים לפי התחזית. שווה לבדוק שוב בעוד יום-יומיים.</p>')+'</div><button type="button" class="pn-x" data-nx aria-label="סגירה">×</button></div>'})():'';
+  return '<div class="pl-day" data-day="'+key+'"><div class="pl-dh"><b>'+label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del="'+key+'">מחיקת יום</button>':'')+'</div>'+pills
+  +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="left:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
+  +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
+  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr?'warn':oth.length?'dup':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+w.t+': ייתכן שיבוטל, נעדכן בבוקר</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')
+  +n+(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>'}).join('');
  const lines=days.map(({label,D})=>D.length?label+': '+D.map(x=>by[x.id].n+(x.t?' ('+x.t+')':'')).join(', '):'').filter(Boolean);
  send.classList.toggle('off',!lines.length);
  let lo=0,hi=0,vol=false;days.forEach(({D})=>D.forEach(x=>{lo+=pr(x.id)[0];hi+=pr(x.id)[1];if(x.id==='vol')vol=true}));
  const k=window.EP_ILS,clp=rg(lo,hi,fm),ils=k?rg(Math.round(lo*k),Math.round(hi*k),n=>'₪'+fm(n)):'';
  tot.hidden=!lines.length;
  tot.innerHTML=lines.length?(vol?'<button type="button" class="mc" data-mc aria-pressed="'+mc+'"><span><b>יש לי מוצ׳יקארד</b><small>הר הגעש ב-<bdi dir="ltr">110,000</bdi> במקום <bdi dir="ltr">120,000</bdi></small></span><span class="sw" aria-hidden="true"></span></button>':'')+'<div><small>סה״כ לתשלום לאדם</small><b><bdi dir="ltr"><span class="cur">CLP</span> '+clp+'</bdi></b>'+(ils?'<span class="ils-t"><bdi dir="ltr">≈ '+ils+'</bdi></span>':'')+'</div><p>'+(vol?(mc?'הר הגעש במחיר מוצ׳יקארד, בלי הרכבל. ':'הר הגעש לפי מחיר במזומן, בלי הרכבל. '):'')+'המחיר בשקלים להמחשה, לפי שער היום.</p>':'';
- send.href='https://wa.me/972533839795?text='+encodeURIComponent((mode==='wx'?'היי! תכננתי לו״ז לפי מזג האוויר באתר:\n':'היי! תכננתי לו״ז באתר:\n')+lines.join('\n')+(lines.length?'\nסה״כ לאדם: CLP '+clp+(ils?' (≈ '+ils+')':'')+(vol&&mc?' · עם מוצ׳יקארד':''):''));}
-const go=i=>{const n=cur().length;if(i<0||i>=n||i===ci)return;anim=i>ci?'in-next':'in-prev';ci=i;note=null;render();panel.scrollTop=0};
-mtabs.forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;ci=0;note=null;render();panel.scrollTop=0}));
-strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.add!=null){free.push([]);anim='in-next';ci=free.length-1;note=null;render();return}
- go(+b.dataset.i)});
-strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(ci+1);else if(e.key==='ArrowRight')go(ci-1)});
-pal.addEventListener('click',e=>{const c=e.target.closest('.pl-chip');if(c)place(c.dataset.id)});
+ send.href='https://wa.me/972533839795?text='+encodeURIComponent((mode==='wx'?'היי! תכננתי לו״ז לפי מזג האוויר באתר:\n':'היי! תכננתי לו״ז באתר:\n')+lines.join('\n')+(lines.length?'\nסה״כ לאדם: CLP '+clp+(ils?' (≈ '+ils+')':'')+(vol&&mc?' · עם מוצ׳יקארד':''):''));
+ pal.querySelectorAll('.pl-chip').forEach(c=>c.classList.toggle('sel',c.dataset.id===sel));
+ list.classList.toggle('picking',!!sel);add.hidden=mode==='wx';add.disabled=free.length>=7;}
+mtabs.forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;sel=null;note=null;render();list.scrollTop=0}));
+list.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(b&&b.dataset.nx!=null){note=null;render();return}
+ if(b&&b.dataset.alt){place(b.dataset.id,b.dataset.alt);const d=list.querySelector('.pl-day[data-day="'+b.dataset.alt+'"]');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ const day=k=>cur().find(d=>d.key===K(k));
+ if(b&&b.dataset.rm!=null){day(b.dataset.d).D.splice(+b.dataset.rm,1);render();return}
+ if(b&&b.dataset.del!=null){free.splice(+b.dataset.del,1);render();return}
+ if(b&&b.dataset.t){const D=day(b.dataset.d).D;D[+b.dataset.j].t=b.dataset.t;sortD(D);render();return}
+ const d=e.target.closest('.pl-day');if(d&&sel)place(sel,K(d.dataset.day))});
+add.addEventListener('click',()=>{if(free.length<7){free.push([]);render();list.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})}});
 tot.addEventListener('click',e=>{if(e.target.closest('[data-mc]')){mc=!mc;render();const b=tot.querySelector('[data-mc]');if(b)b.focus({preventScroll:true})}});
-panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const day=cur()[ci];
- if(b.dataset.nx!=null){note=null;render();return}
- if(b.dataset.alt){const i=cur().findIndex(d=>d.key===b.dataset.alt);if(i>=0){note=null;anim=i>ci?'in-next':'in-prev';ci=i;place(b.dataset.id)}return}
- if(b.dataset.rm!=null){day.D.splice(+b.dataset.rm,1);render();return}
- if(b.dataset.del!=null){free.splice(ci,1);ci=Math.max(0,ci-1);render();return}
- if(b.dataset.t){day.D[+b.dataset.j].t=b.dataset.t;sortD(day.D);render()}});
-let sw=null;
-panel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sw={x:e.clientX,y:e.clientY}});
-panel.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?ci+1:ci-1)});
-panel.addEventListener('pointercancel',()=>{sw=null});
+let ay=null,araf=0;
+const auto=()=>{araf=0;if(!drag||!drag.g||ay==null)return;const r=list.getBoundingClientRect();let v=0;
+ if(ay>r.bottom-60)v=Math.min(18,(ay-(r.bottom-60))/3+3);else if(ay<r.top+50)v=-Math.min(18,((r.top+50)-ay)/3+3);
+ if(v){list.scrollTop+=v;const el=document.elementFromPoint(drag.lx,ay),d=el&&el.closest('.pl-day');list.querySelectorAll('.pl-day').forEach(x=>x.classList.toggle('over',x===d))}
+ araf=requestAnimationFrame(auto)};
+pal.addEventListener('pointerdown',e=>{const c=e.target.closest('.pl-chip');if(!c)return;drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,g:null,lx:e.clientX};try{c.setPointerCapture(e.pointerId)}catch(_){}});
+pal.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.g=drag.c.cloneNode(true);drag.g.classList.add('pl-ghost');document.body.appendChild(drag.g);sel=null;render()}
+ drag.g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-70%)';
+ drag.lx=e.clientX;ay=e.clientY;
+ const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest('.pl-day');
+ list.querySelectorAll('.pl-day').forEach(x=>x.classList.toggle('over',x===d));
+ if(!araf)araf=requestAnimationFrame(auto)});
+const end=e=>{if(!drag)return;const {g,id}=drag;drag=null;ay=null;
+ if(g){g.remove();list.querySelectorAll('.pl-day.over').forEach(x=>x.classList.remove('over'));const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest('.pl-day');if(d)place(id,K(d.dataset.day))}
+ else{sel=sel===id?null:id;render();if(sel)say('עכשיו לחצו על היום של '+by[id].n)}};
+pal.addEventListener('pointerup',end);
+pal.addEventListener('click',e=>{const c=e.target.closest('.pl-chip');if(!c||e.detail!==0)return;sel=sel===c.dataset.id?null:c.dataset.id;render();if(sel)say('עכשיו לחצו על היום של '+by[sel].n)});
+pal.addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null;ay=null});
 const isO=()=>document.documentElement.classList.contains('plan-open');
 document.addEventListener('ep-ils',()=>{if(isO())render()});
 document.addEventListener('ep-wx',()=>{if(isO())render()});
@@ -1365,8 +1393,10 @@ fetch(U).then(r=>r.json()).then(r=>{const H=r.hourly;if(!H)throw 0;
   const ok=i=>H.precipitation[i]<0.1&&H.wind_speed_10m[i]<25&&H.wind_gusts_10m[i]<35&&H.cloud_cover_low[i]<40&&H.cloud_cover_mid[i]<70&&H.weather_code[i]<45;
   const n=idx.filter(ok).length,lv=n>=6?3:n>=3?2:n>=1?1:0;
   const low=Math.round(idx.reduce((a,i)=>a+H.cloud_cover_low[i],0)/idx.length),w=Math.round(Math.max(...idx.map(i=>H.wind_gusts_10m[i]))),pr=idx.reduce((a,i)=>a+H.precipitation[i],0);
-  return {day,lv,why:'עננים נמוכים '+low+'% · משבי רוח עד '+w+' קמ"ש'+(pr>=0.1?' · גשם':'')}});
- list.innerHTML=V.map((v,i)=>'<div class="sky-row"><i class="lvd'+v.lv+'"></i><b>'+(i===0?'היום':dfmt.format(new Date(v.day+'T12:00')))+'</b><span class="bd lvd'+v.lv+'">'+L[v.lv][0]+'</span><small>'+L[v.lv][1]+' '+v.why+'</small></div>').join('');
+  return {day,lv,low,w,pr,why:'עננים נמוכים '+low+'% · משבי רוח עד '+w+' קמ"ש'+(pr>=0.1?' · גשם':'')}});
+ const dws=new Intl.DateTimeFormat('he-IL',{weekday:'short'}),ddm=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'numeric'});
+ const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>',IW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg>';
+ list.innerHTML='<div class="sky-grid">'+V.map((v,i)=>{const dd=new Date(v.day+'T12:00');return '<div class="sky-t t'+v.lv+(i===0?' today':'')+'"><span class="st-d">'+(i===0?'היום':dws.format(dd))+'<small>'+ddm.format(dd)+'</small></span><b class="st-b">'+L[v.lv][0]+'</b><span class="st-s"><span>'+IC+v.low+'%</span><span>'+IW+v.w+'</span>'+(v.pr>=0.1?'<span class="rn">גשם</span>':'')+'</span></div>'}).join('')+'</div><p class="sky-leg">ענן = עננים נמוכים · רוח = משבים בקמ״ש · שעות <bdi dir="ltr">10:00–19:00</bdi></p>';
  const t=V[0];chip.innerHTML='<i class="lvd'+t.lv+'"></i>היום: '+L[t.lv][0];chip.hidden=false;
  window.EP_WX=window.EP_WX||{};EP_WX.sky=Object.fromEntries(V.map(v=>[v.day,{lv:v.lv,t:L[v.lv][0],d:L[v.lv][1],why:v.why}]));document.dispatchEvent(new Event('ep-wx'));
  chip.setAttribute('role','button');chip.tabIndex=0;chip.setAttribute('aria-label','מתי אפשר לקפוץ? '+chip.textContent);
