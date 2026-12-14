@@ -638,6 +638,10 @@ html.sheet-open{overflow:hidden}
 #planner .pl-note b{font-size:11.5px}
 #planner .pn-alts button{padding:2px 7px;font-size:10.5px}
 #planner .pl-warn{font-size:11px}
+#planner .wxp i,#planner .pn-alts button i{width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-weight:900;font-size:11.5px;line-height:1}
+#planner .wxp i.lvd3::before,#planner .wxp i.lvd2::before,#planner .pn-alts button i::before{content:"✓";color:#15803d}
+#planner .wxp i.lvd1::before{content:"?";color:#b45309}
+#planner .wxp i.lvd0::before{content:"✕";color:#dc2626}
 #planner .pl-n small.pl-end{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.2px}
 #planner .pl-ts button{font-size:12px;padding:4px 7px}
 .pl-palette{gap:6px;padding-bottom:12px}
