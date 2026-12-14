@@ -233,6 +233,54 @@ html.menu-open .drawer-links a:nth-child(6){transition-delay:0s,0.29s,0.29s}
 .alert b{color:#4a1a04}
 .meta svg{flex:none}
 #bariloche{scroll-margin-top:90px}
+.atm-wrap{max-width:760px;margin:0 auto 26px;display:grid;gap:18px}
+.atm-alert{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:26px 22px 20px;background:linear-gradient(160deg,#b8350f 0%,#ff5a1f 100%);box-shadow:0 30px 60px -28px rgba(200,64,26,.9)}
+.atm-alert::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);top:-120px;left:-90px}
+.aa-badge{display:inline-block;background:#fff;color:#b8350f;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;position:relative;z-index:1}
+.atm-alert h3{position:relative;z-index:1;font-size:clamp(23px,5.6vw,30px);line-height:1.3;margin:14px 0 10px}
+.atm-alert h3 bdi{display:inline-block;background:#fff;color:#b8350f;padding:1px 10px;border-radius:10px;white-space:nowrap;font-size:.82em}
+.atm-alert p{position:relative;z-index:1;margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.95)}
+.atm-alert p b{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.atm-screen{position:relative;z-index:1;direction:ltr;margin:18px 0 0;background:linear-gradient(180deg,#123257,#0b2140);border:7px solid #2a3540;border-radius:18px;padding:16px 14px 14px;box-shadow:inset 0 0 30px rgba(0,0,0,.4)}
+.scr-title{text-align:center;color:#cfe3ff;font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;margin-bottom:12px}
+.scr-line{height:7px;border-radius:4px;background:rgba(207,227,255,.22);margin:0 auto 7px;width:80%}
+.scr-line.short{width:55%;margin-bottom:22px}
+.scr-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scr-b{position:relative;min-height:42px;border-radius:9px;background:rgba(207,227,255,.14);display:grid;place-items:center;font:800 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#0b2140;text-align:center;padding:4px 6px;line-height:1.2}
+.scr-b.hit{background:#fff;box-shadow:0 0 0 3px #ffb35c}
+.scr-b.hit i{position:absolute;inset:-3px;border-radius:11px;border:3px solid #ffb35c;animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+.scr-cap{font-size:12.5px!important;opacity:.8;margin-top:8px!important;text-align:center}
+.atm-steps-box{background:#fff;border-radius:28px;padding:24px 18px 20px;box-shadow:var(--shadow)}
+.atm-steps-box h3{font-size:22px;margin:0 0 14px;padding:0 4px}
+.atm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.atm-steps li{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:6px 12px;padding:14px;border-radius:18px;background:#f6f4ef}
+.st-n{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.st-t{font-weight:700;font-size:16px;line-height:1.35}
+.key{justify-self:start;direction:ltr;font:800 14px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;color:#fff;background:#123257;padding:8px 12px;border-radius:10px;box-shadow:0 3px 0 #06152b}
+.st-s{font-size:14px;color:var(--muted)}
+.atm-steps li.hot{background:#fff1e8;box-shadow:inset 0 0 0 2px var(--lava)}
+.atm-steps li.hot .st-n{background:var(--lava)}
+.atm-steps li.hot .key{background:var(--lava);box-shadow:0 3px 0 #a83a12}
+.atm-video{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:13px;border-radius:999px;background:var(--snow);color:var(--forest);font-weight:700;text-decoration:none}
+.atm-video svg{width:14px;height:14px}
+.money-grid.one{grid-template-columns:1fr;max-width:760px;margin:0 auto}
+.cash-pill{display:inline-block;margin-top:10px;background:#fff1e8;color:#b8350f;font-weight:700;font-size:14.5px;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:inset 0 0 0 1px #ffcfb3}
+.sched-m{display:none}
+.c-air{background:#5b6fd6}.c-trip{background:#7a5c3e}
+@media (max-width:760px){
+  .sched-box{display:none}
+  .sched-m{display:grid;gap:8px;background:#fff;border-radius:24px;padding:10px;box-shadow:var(--shadow)}
+  .sm-row{display:grid;grid-template-columns:6px 1fr auto;align-items:center;gap:12px;padding:12px 10px;border-radius:16px;background:#f6f4ef}
+  .sm-row>i{align-self:stretch;border-radius:4px}
+  .sm-main b{display:block;font-size:16px;line-height:1.3}
+  .sm-main small{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .sm-main bdi{white-space:nowrap}
+  .sm-times{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+  .sm-times span{direction:ltr;text-align:center;font-weight:800;font-size:14.5px;background:var(--ink);color:#fff;border-radius:10px;padding:5px 10px;font-variant-numeric:tabular-nums}
+  .sm-times span.tbd{background:#e3e0d8;color:var(--ink);font-size:13px;font-weight:700}
+  .sched-foot{display:none}
+}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -375,6 +423,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .tours-grid{grid-template-columns:repeat(2,1fr)}
   .vol-grid,.money-grid{grid-template-columns:1fr}
   .vol-side{display:contents}
+  .vol-grid>.vol-side>*{min-width:0;max-width:100%}
   .vol-side .vol-photo{order:1}.vol-text{order:2}.vol-side .wx{order:3}
   .vol-photo{aspect-ratio:16/11}
   .nav-links a:not(.btn){display:none}
@@ -428,7 +477,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     <a href="#bariloche"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a2 2 0 0 1 2-2h10l4 4h0a2 2 0 0 1 2 2v4"/><path d="M3 16h18M3 11h16"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><b>נסיעה לבריילוצ'ה</b><small>יציאה ב-15:00 לארגנטינה</small></span></a>
     <a href="#schedule"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><b>לו״ז יומי</b><small>מתי יוצאת כל אטרקציה</small></span></a>
     <a href="#how"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg></span><span><b>איך מזמינים</b><small>טופס, וואטסאפ ותשלום</small></span></a>
-    <a href="#money"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>כסף ותשלום</b><small>כספומט, המרת כסף וטיפים</small></span></a>
+    <a href="#money"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>כסף ותשלום</b><small>איך מושכים בלי להפסיד · חשוב!</small></span></a>
   </nav>
   <div class="drawer-foot">
     <a class="btn btn-wa" href="https://wa.me/972533839795" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
@@ -516,7 +565,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">כל האטרקציות</span><h2 class="display">מה עושים בפוקון?</h2></div>
-      <p>כל המחירים בפסו צ'יליאני (CLP) לאדם, כולל הסעה מההוסטל. לחצו על "פרטים" כדי לראות מה כלול ומה להביא.<span class="rate-note" id="rate-note"></span></p>
+      <p>כל המחירים בפסו צ'יליאני (CLP) לאדם, כולל הסעה מההוסטל. לחצו על "פרטים" כדי לראות מה כלול ומה להביא.<span class="rate-note" id="rate-note"></span><a class="cash-pill" href="#money">משלמים במזומן. ככה מושכים כסף בלי להפסיד ←</a></p>
     </div>
 
     <div class="tours-grid">
@@ -706,6 +755,17 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <div><span class="kicker">לו״ז יומי</span><h2 class="display">מתי יוצאת כל אטרקציה?</h2></div>
       <p>כל השעות במבט אחד, כדי לתכנן כמה אטרקציות באותו יום.</p>
     </div>
+    <div class="sched-m reveal">
+      <div class="sm-row"><i class="c-lava"></i><div class="sm-main"><b>הר הגעש</b><small>איסוף <bdi dir="ltr">06:00–06:30</bdi> · חוזרים <bdi dir="ltr">15:00–18:00</bdi> · <bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></small></div><div class="sm-times"><span>06:00</span></div></div>
+      <div class="sm-row"><i class="c-air"></i><div class="sm-main"><b>צניחה חופשית</b><small>השעה נקבעת מדי יום · 3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></small></div><div class="sm-times"><span class="tbd">משתנה</span></div></div>
+      <div class="sm-row"><i class="c-land"></i><div class="sm-main"><b>סנפלינג מפלים גדול</b><small>כ-3 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></small></div><div class="sm-times"><span>09:00</span><span>15:00</span></div></div>
+      <div class="sm-row"><i class="c-land"></i><div class="sm-main"><b>סנפלינג מפלים ארוך</b><small>3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></small></div><div class="sm-times"><span>09:00</span><span>15:00</span></div></div>
+      <div class="sm-row"><i class="c-land"></i><div class="sm-main"><b>אומגות</b><small><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></small></div><div class="sm-times"><span>09:00</span><span>15:50</span></div></div>
+      <div class="sm-row"><i class="c-water"></i><div class="sm-main"><b>באדי רפטינג</b><small>3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></small></div><div class="sm-times"><span>10:00</span><span>15:00</span></div></div>
+      <div class="sm-row"><i class="c-water"></i><div class="sm-main"><b>רפטינג</b><small>3-4 שעות · <bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></small></div><div class="sm-times"><span>11:00</span><span>16:00</span></div></div>
+      <div class="sm-row"><i class="c-hot"></i><div class="sm-main"><b>מעיינות מרטיני (גאומטריות)</b><small>6-7 שעות, 3 מהן במעיינות · <bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></small></div><div class="sm-times"><span>12:15</span></div></div>
+      <div class="sm-row"><i class="c-trip"></i><div class="sm-main"><b>נסיעה לבריילוצ'ה</b><small>בבדיקה מראש, לא כל יום · <bdi dir="ltr"><span class="cur">CLP</span> 39,000</bdi></small></div><div class="sm-times"><span>15:00</span></div></div>
+    </div>
     <div class="sched-box reveal">
       <div class="sched">
         <div class="lbl"></div><div class="trk head"><span style="left:0.0%;transform:translate(6px,-50%)">6:00</span><span style="left:11.765%">8:00</span><span style="left:23.529%">10:00</span><span style="left:35.294%">12:00</span><span style="left:47.059%">14:00</span><span style="left:58.824%">16:00</span><span style="left:70.588%">18:00</span><span style="left:82.353%">20:00</span><span style="left:94.118%">22:00</span></div>
@@ -742,11 +802,37 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <section id="money">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="kicker">טיפ שחוסך כסף</span><h2 class="display">איך מושכים כסף בלי לשלם יותר מדי</h2></div>
-      <p>רוב האטרקציות משולמות במזומן. הכי משתלם למשוך בכספומט של Banco Estado.</p>
+      <div><span class="kicker">חובה לקרוא לפני שמושכים כסף</span><h2 class="display">ככה מושכים כסף בצ'ילה בלי להפסיד</h2></div>
+      <p>רוב האטרקציות משולמות במזומן בפסו. דקה של קריאה כאן תחסוך לכם כסף.</p>
     </div>
-    <div class="money-grid">
+    <div class="atm-wrap">
+      <div class="atm-alert reveal">
+        <span class="aa-badge">הכי חשוב</span>
+        <h3>כשהכספומט מציע המרה, לוחצים <bdi dir="ltr">DECLINE CONVERSION</bdi></h3>
+        <p>הכפתור נמצא <b>למטה משמאל</b>. אם מאשרים את ההמרה, הכספומט ממיר בשער שלו, שהרבה יותר יקר. כשמסרבים, משלמים רק את עמלת הכספומט, וההמרה נעשית בשער של הכרטיס שלכם.</p>
+        <div class="atm-screen" aria-hidden="true">
+          <div class="scr-title">CASH WITHDRAWAL</div>
+          <div class="scr-line"></div><div class="scr-line short"></div>
+          <div class="scr-btns"><span class="scr-b hit">DECLINE CONVERSION<i></i></span><span class="scr-b"></span></div>
+        </div>
+        <p class="scr-cap">איור להמחשה: הכפתור הנכון מסומן.</p>
+      </div>
+      <div class="atm-steps-box reveal">
+        <h3>צעד אחר צעד בכספומט</h3>
+        <ol class="atm-steps">
+          <li><span class="st-n">1</span><span class="st-t">מכניסים את הכרטיס ובוחרים שפה</span><span class="key">ENGLISH</span></li>
+          <li><span class="st-n">2</span><span class="st-t">בוחרים סוג חשבון</span><span class="key">SAVINGS ACCOUNTS</span></li>
+          <li><span class="st-n">3</span><span class="st-t">בוחרים סכום</span><span class="key">OTHER</span></li>
+          <li><span class="st-n">4</span><span class="st-t">מקלידים סכום (עד 800.000) ומאשרים</span><span class="key">YES</span></li>
+          <li class="hot"><span class="st-n">5</span><span class="st-t">מופיעה הצעה להמרה: מסרבים!</span><span class="key">DECLINE CONVERSION</span></li>
+          <li><span class="st-n">6</span><span class="st-t">לוקחים את הכסף ואת הכרטיס</span><span class="st-s">לא לשכוח את הכרטיס בכספומט</span></li>
+        </ol>
+        <a class="atm-video" href="https://youtube.com/shorts/I__mhsqLzCo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>לסרטון ההסבר</a>
+      </div>
+    </div>
+    <div class="money-grid one">
       <div class="money-card reveal">
+        <span class="kicker" style="color:#ff8a3d">איפה מושכים?</span>
         <h3>כספומט Banco Estado</h3>
         <p>יש כספומטים של Banco Estado בתוך הסופרמרקטים Eltit. כספומטים של בנק בדרך כלל פתוחים גם כשהבנק עצמו סגור.</p>
         <div class="money-stats">
@@ -759,21 +845,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <li><a href="https://maps.app.goo.gl/WENJ2PFUb2k9WUEx9" target="_blank" rel="noopener"><b>Eltit Express (The Passo)</b><bdi dir="ltr">Av. Bernardo O'Higgins 676</bdi></a><span>ב'–ה' <bdi dir="ltr">11:00–24:00</bdi> · ו'–ש' <bdi dir="ltr">11:00–01:00</bdi> · א' סגור</span></li>
         </ul>
         <p class="atm-note">יש גם כספומטים ליד סניף Banco Estado, <a href="https://maps.app.goo.gl/7RZahtS1ASsBtLPo6" target="_blank" rel="noopener"><bdi dir="ltr">Av. Bernardo O'Higgins 240</bdi></a>. הם בדרך כלל פתוחים גם כשהסניף סגור. (השעות לפי Google Maps)</p>
-      </div>
-      <div class="tip reveal">
-        <h3>צעד אחר צעד, כמו בסרטון</h3>
-        <ol>
-          <li>מכניסים את הכרטיס ובוחרים <b>ENGLISH</b>.</li>
-          <li>בבחירת החשבון לוחצים על <b>SAVINGS ACCOUNTS</b>.</li>
-          <li>בבחירת הסכום לוחצים על <b>OTHER</b>.</li>
-          <li>מקלידים את הסכום, עד <b>800.000</b>, ולוחצים <b>YES</b>.</li>
-          <li>במסך <b>CASH WITHDRAWAL</b> לוחצים על <b>DECLINE CONVERSION</b> (הכפתור משמאל, למטה). ככה משלמים רק את עמלת הכספומט, וההמרה נעשית בשער של הכרטיס שלכם.</li>
-          <li>לוקחים את הכסף ואת הכרטיס.</li>
-        </ol>
-        <p class="why">למה לסרב להמרה? בסרטון הכספומט הציע שער של ₪1 = 257 פסו, כלומר <bdi dir="ltr">₪1,574</bdi> על משיכה של 400,000. זה הרבה יותר יקר מהשער של הבנק.</p>
-        <div class="links">
-          <a href="https://youtube.com/shorts/I__mhsqLzCo" target="_blank" rel="noopener">▶ לסרטון ההסבר</a>
-        </div>
       </div>
     </div>
     <div class="cambio reveal">
