@@ -319,6 +319,13 @@ html.plan-open{overflow:hidden}
 .pl-ts{display:flex;gap:4px}
 .pl-ts button{all:unset;cursor:pointer;direction:ltr;font-weight:700;font-size:13px;padding:5px 8px;border-radius:8px;color:var(--muted);background:#fff}
 .pl-ts button.on{background:var(--ink);color:#fff}
+.pl-ts button{display:inline-flex;align-items:center;white-space:nowrap}
+.pl-items li.w{grid-template-columns:auto 1fr auto;row-gap:6px}
+.pl-items li.w>i{grid-column:1;grid-row:1}.pl-items li.w .pl-n{grid-column:2;grid-row:1}.pl-items li.w .pl-rm{grid-column:3;grid-row:1}
+.pl-items li.w .pl-ts{grid-column:2/4;grid-row:2}
+.pl-ts button svg{width:12px;height:12px;margin-inline-start:3px;vertical-align:-1px}
+.pl-ts button .i-sun{color:#f59e0b}.pl-ts button .i-rain{color:#3b82f6}
+.pl-ts button.on .i-rain{color:#93c5fd}
 .pl-ts em{font-size:12.5px;color:var(--muted);font-style:normal}
 .pl-rm{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--muted)}
 .pl-empty{margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px;border-radius:12px;background:#f6f4ef}
@@ -1397,7 +1404,7 @@ const pick=t=>{tabs.forEach(x=>{const on=x===t,p=document.getElementById(x.getAt
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const n=tabs[(i+1)%tabs.length];pick(n);n.focus()}})});
 })();
 (()=>{const P=document.getElementById('planner'),open=document.getElementById('plan-open');if(!P||!open)return;
-const A=[{"id":"vol","n":"הר הגעש","c":"c-lava","t":["06:00"],"d":12},{"id":"big","n":"סנפלינג מפלים גדול","c":"c-land","t":["09:00","15:00"],"d":3},{"id":"long","n":"סנפלינג 3 מפלים קטנים","c":"c-land","t":["09:00","15:00"],"d":3.5},{"id":"zip","n":"אומגות","c":"c-land","t":["09:00","15:50"],"d":3.5},{"id":"body","n":"באדי רפטינג","c":"c-water","t":["10:00","15:00"],"d":3.5},{"id":"raft","n":"רפטינג","c":"c-water","t":["11:00","16:00"],"d":3.5},{"id":"hot","n":"מעיינות מרטיני","c":"c-hot","t":["12:15"],"d":6.5},{"id":"sky","n":"צניחה חופשית","c":"c-air","t":[],"d":3.5},{"id":"bar","n":"ואן לברילוצ׳ה","c":"c-trip","t":["15:00"],"d":9}];
+const A=[{"id":"vol","n":"הר הגעש","c":"c-lava","t":["06:00"],"d":12},{"id":"big","n":"סנפלינג מפלים גדול","c":"c-land","t":["09:00","15:00"],"d":3},{"id":"long","n":"סנפלינג 3 מפלים קטנים","c":"c-land","t":["09:00","15:00"],"d":3.5},{"id":"zip","n":"אומגות","c":"c-land","t":["09:00","15:50"],"d":3.5},{"id":"body","n":"באדי רפטינג","c":"c-water","t":["10:00","15:00"],"d":3.5},{"id":"raft","n":"רפטינג","c":"c-water","t":["11:00","16:00"],"d":3.5},{"id":"hot","n":"מעיינות מרטיני","c":"c-hot","t":["12:15"],"d":6.5},{"id":"sky","n":"צניחה חופשית","c":"c-air","t":["09:00","12:00","15:00"],"d":3.5},{"id":"bar","n":"ואן לברילוצ׳ה","c":"c-trip","t":["15:00"],"d":9}];
 const by=Object.fromEntries(A.map(a=>[a.id,a])),H=t=>+t.slice(0,2)+(+t.slice(3))/60;
 const PR={vol:[120000,120000],big:[45000,45000],long:[35000,35000],zip:[40000,45000],body:[35000,35000],raft:[30000,35000],hot:[68000,68000],sky:[270000,270000],bar:[39000,39000]};
 const fm=n=>n.toLocaleString('en-US'),rg=(a,b,f)=>a===b?f(a):f(a)+'–'+f(b);
@@ -1415,6 +1422,9 @@ sw.addEventListener('click',()=>{mode=mode==='wx'?'free':'wx';sel=null;note=null
 pal.innerHTML=A.map(a=>'<button type="button" class="pl-chip" data-id="'+a.id+'"><i class="'+a.c+'"></i>'+a.n+'</button>').join('');
 const dfm=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'numeric'}),dl=k=>dfm.format(new Date(k+'T12:00'));
 const W=()=>window.EP_WX||{},wk=()=>{const b=W().vol?Object.keys(W().vol).slice(0,6):[];if(!b.length)return b;const l=new Date(b[b.length-1]+'T12:00:00Z');for(let i=1;i<=wxx;i++)b.push(new Date(l.getTime()+i*864e5).toISOString().slice(0,10));return b},wof=(id,k)=>(W()[id]||{})[k]||null;
+const sl=(k,t)=>{const o=(W().slot||{})[k];return o&&t&&o[+t.slice(0,2)]!=null?o[+t.slice(0,2)]:null};
+const SUN='<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',RAIN='<svg class="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg>';
+const sic=(k,t)=>{const v=sl(k,t);return v===0?SUN:v===2?RAIN:''};
 const K=v=>mode==='free'?+v:v;
 const cur=()=>mode==='free'?free.map((D,i)=>({key:i,label:'יום '+(i+1),D})):wk().map(k=>({key:k,label:dl(k),D:(wx[k]=wx[k]||[])}));
 const ov=(x,y)=>{if(!x.t||!y.t)return false;const s1=H(x.t),s2=H(y.t);return s1<s2+by[y.id].d&&s2<s1+by[x.id].d};
@@ -1424,7 +1434,7 @@ const best=(id,k)=>{const w=W()[id]||{};return wk().filter(d=>d!==k&&w[d]&&w[d].
 function place(id,k){const days=cur(),day=days.find(d=>d.key===k);if(!day)return;const a=by[id],D=day.D;
  if(D.some(x=>x.id===id)){say(a.n+' כבר נמצא ביום הזה');fx(k,'no');return}
  if(mode==='wx'&&WXN[id]){const w=wof(id,k);if(w&&w.lv===0){note={k,id,alts:best(id,k)};sel=null;toast.classList.remove('on');render();fx(k,'no');const e=list.querySelector('.pl-day[data-day="'+k+'"] .pl-note');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});return}}
- const cn=mode==='wx'&&(id==='big'||id==='long')?(W().cany||{})[k]:null,ts=cn&&cn.tip?[...a.t].reverse():a.t;
+ const cn=mode==='wx'&&(id==='big'||id==='long')?(W().cany||{})[k]:null,ts=cn&&cn.tip?[...a.t].reverse():mode==='wx'&&a.t.length>1?[...a.t].sort((p,q)=>(sl(k,p)??1)-(sl(k,q)??1)):a.t;
  const t=ts.length?ts.find(t=>!D.some(x=>ov({id,t},x))):null;
  if(a.t.length&&!t){say('אין שעה פנויה ל'+a.n+' ביום הזה');fx(k,'no');return}
  const oth=days.filter(d=>d.key!==k&&d.D.some(x=>x.id===id)).map(d=>d.label);
@@ -1448,7 +1458,7 @@ function render(){
   return '<div class="pl-day" data-day="'+key+'"><div class="pl-dh"><b>'+ic+label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del="'+key+'">מחיקת יום</button>':mode==='wx'&&wxx&&key===days[days.length-1].key?'<button type="button" class="pl-del" data-delx="'+key+'">מחיקת יום</button>':'')+'</div>'+pills+sug
   +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="left:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
   +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
-  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,cn=mode==='wx'&&(x.id==='big'||x.id==='long')?(W().cany||{})[key]:null,ct=cn&&cn.tip,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr||(ct&&x.t==='09:00')?'warn':oth.length?'dup':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+(x.id==='vol'?'לבדוק עם איתן אם היום הזה טוב לטיפוס':'לבדוק עם איתן אם אפשר לקפוץ ביום הזה')+'</small>':'')+(ct?'<small>'+(x.t==='09:00'?'בבוקר קר יותר ('+cn.ta+'°) ואחר הצהריים חם יותר ('+cn.tp+'°). כדאי לעבור ל-15:00, ובבוקר אטרקציה אחרת':'אחר הצהריים חם יותר בפוקון ('+cn.tp+'° במקום '+cn.ta+'° בבוקר)')+'</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')
+  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,cn=mode==='wx'&&(x.id==='big'||x.id==='long')?(W().cany||{})[key]:null,ct=cn&&cn.tip,rs=mode==='wx'&&a.t.length>1&&!ct&&sl(key,x.t)===2?a.t.find(t=>sl(key,t)===0):null,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr||rs||(ct&&x.t==='09:00')?'warn':oth.length?'dup':'')+(a.t.length>2||wr||rs||ct||oth.length?' w':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+(x.id==='vol'?'לבדוק עם איתן אם היום הזה טוב לטיפוס':'לבדוק עם איתן אם אפשר לקפוץ ביום הזה')+'</small>':'')+(ct?'<small>'+(x.t==='09:00'?'בבוקר קר יותר ('+cn.ta+'°) ואחר הצהריים חם יותר ('+cn.tp+'°). כדאי לעבור ל-15:00, ובבוקר אטרקציה אחרת':'אחר הצהריים חם יותר בפוקון ('+cn.tp+'° במקום '+cn.ta+'° בבוקר)')+'</small>':'')+(rs?'<small>בשעה הזו צפוי גשם. ב-<bdi>'+rs+'</bdi> צפויה שמש בפוקון</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+(mode==='wx'&&a.t.length>1?sic(key,t):'')+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')
   +n+(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>'}).join('');
  const lines=days.map(({label,D})=>D.length?label+': '+D.map(x=>by[x.id].n+(x.t?' ('+x.t+')':'')).join(', '):'').filter(Boolean);
  send.classList.toggle('off',!lines.length);
@@ -1542,6 +1552,7 @@ fetch(U).then(r=>r.json()).then(r=>{const H=r.hourly;if(!H)throw 0;
  const t=V[0];chip.innerHTML='<i class="lvd'+t.lv+'"></i>היום: '+L[t.lv][0];chip.hidden=false;
  window.EP_WX=window.EP_WX||{};EP_WX.sky=Object.fromEntries(V.map(v=>[v.day,{lv:v.lv,t:L[v.lv][0],d:L[v.lv][1],why:v.why}]));
  EP_WX.cany=Object.fromEntries(K.map(day=>{const at=(a,b)=>H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b).map(x=>x[1]);const am=at(9,11),pm=at(15,17);if(!am.length||!pm.length||!H.temperature_2m)return [day,null];const av=ix=>ix.reduce((s,i)=>s+H.temperature_2m[i],0)/ix.length,sm=ix=>ix.reduce((s,i)=>s+H.precipitation[i],0);const ta=Math.round(av(am)),tp=Math.round(av(pm)),ra=sm(am),rp=sm(pm);return [day,{ta,tp,ra,rp,tip:(ta<14||ra>=0.3)&&(tp>=ta+2||rp<ra)}]}));
+ EP_WX.slot=Object.fromEntries(K.map(day=>{const o={};for(let h=6;h<=18;h++){const ix=H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=h&&+t.slice(11,13)<=h+2).map(x=>x[1]);if(!ix.length)continue;const pr=ix.reduce((s,i)=>s+H.precipitation[i],0),rn=pr>=0.3||ix.some(i=>H.weather_code[i]>=61),sn=!rn&&pr<0.1&&ix.every(i=>H.cloud_cover_low[i]<40&&H.cloud_cover_mid[i]<70&&H.weather_code[i]<=2);o[h]=rn?2:sn?0:1}return [day,o]}));
  document.dispatchEvent(new Event('ep-wx'));
  chip.setAttribute('role','button');chip.tabIndex=0;chip.setAttribute('aria-label','מתי אפשר לקפוץ? '+chip.textContent);
  const openSky=e=>{e.stopPropagation();const b=document.querySelector('[data-sheet="sky-sheet"]');if(b)b.click()};chip.addEventListener('click',openSky);chip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSky(e)}});
