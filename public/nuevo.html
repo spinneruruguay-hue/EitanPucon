@@ -471,6 +471,14 @@ html.plan-open{overflow:hidden}
   .atm-alert .atm-screen{margin-top:4px}
   .atm-alert p:not(.scr-cap){margin-bottom:22px}
 }
+.sheet-bg{position:fixed;inset:0;z-index:100;background:rgba(6,10,9,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+html.sheet-open{overflow:hidden}
+.sheet.modal{position:fixed;inset:auto;top:50%;left:50%;z-index:101;width:min(92vw,480px);max-height:min(82vh,680px);background:rgba(250,250,248,.97);transform:translate(-50%,-46%) scale(.96);transform-origin:50% 50%;box-shadow:0 40px 90px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.8)}
+.sheet.modal.on{transform:translate(-50%,-50%)}
+.sheet.modal .sheet-head{padding:20px 22px 14px}
+.sheet.modal .sheet-head b{font-size:20px}
+.sheet.modal .sheet-body{padding:4px 22px 22px}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -976,7 +984,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="tour-body" style="padding:30px">
             <h3>מעיינות חמים – Martini <span class="h-paren">(גאומטריות)</span></h3>
             <p class="sub">"המעיינות של הגשר האדום": 18 בריכות טבעיות בטמפרטורות שונות, שמתחממות מהלבה של וויאריקה, בתוך קניון ירוק עם מפל בסוף. המים מתחלפים כל הזמן.</p>
-            <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15 · 16:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>6-7 שעות (3 במעיינות)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>לוקר כלול</span></div>
+            <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>6-7 שעות (3 במעיינות)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>לוקר כלול</span></div>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=EJnFeI6J96k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: מעיינות חמים – Martini (גאומטריות)" inert>
             <div class="sheet-head"><b>מעיינות חמים – Martini (גאומטריות)</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1331,10 +1339,18 @@ d.querySelectorAll('.drawer-links a').forEach(a=>a.addEventListener('click',()=>
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('menu-open'))set(false)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&h.classList.contains('menu-open'))set(false)});
 })();
-(()=>{let cur=null;
-const close=f=>{if(!cur)return;const {t,sh,b}=cur;t.classList.remove('open');sh.classList.remove('on');sh.inert=true;b.setAttribute('aria-expanded','false');if(f)b.focus({preventScroll:true});cur=null};
+(()=>{let cur=null,tm=null;const html=document.documentElement;
+const bg=document.createElement('div');bg.className='sheet-bg';document.body.appendChild(bg);
+const home=new Map();
+const close=f=>{if(!cur)return;const {t,sh,b}=cur;cur=null;t.classList.remove('open');sh.classList.remove('on');bg.classList.remove('on');html.classList.remove('sheet-open');sh.inert=true;b.setAttribute('aria-expanded','false');if(f)b.focus({preventScroll:true});
+ clearTimeout(tm);tm=setTimeout(()=>{if(cur&&cur.sh===sh)return;const h=home.get(sh);sh.classList.remove('modal');if(h)h.p.insertBefore(sh,h.n)},420)};
+const openS=(t,sh,b)=>{clearTimeout(tm);if(!home.has(sh))home.set(sh,{p:sh.parentNode,n:sh.nextSibling});
+ document.querySelectorAll('.sheet.modal:not(.on)').forEach(x=>{const h=home.get(x);x.classList.remove('modal');if(h)h.p.insertBefore(x,h.n)});
+ sh.classList.add('modal');document.body.appendChild(sh);void sh.offsetWidth;
+ t.classList.add('open');sh.classList.add('on');bg.classList.add('on');html.classList.add('sheet-open');sh.inert=false;b.setAttribute('aria-expanded','true');cur={t,sh,b};
+ const body=sh.querySelector('.sheet-body');if(body)body.scrollTop=0;setTimeout(()=>sh.querySelector('.sheet-x').focus({preventScroll:true}),80)};
 document.querySelectorAll('.tour').forEach(t=>{const first=t.querySelector('.sheet');t.querySelectorAll('.more').forEach(b=>{const sh=b.dataset.sheet?document.getElementById(b.dataset.sheet):first;if(!sh)return;
- b.addEventListener('click',e=>{e.stopPropagation();close();t.classList.add('open');sh.classList.add('on');sh.inert=false;b.setAttribute('aria-expanded','true');cur={t,sh,b};setTimeout(()=>sh.querySelector('.sheet-x').focus({preventScroll:true}),80)})});
+ b.addEventListener('click',e=>{e.stopPropagation();const same=cur&&cur.sh===sh;close();if(!same)openS(t,sh,b)})});
  t.querySelectorAll('.sheet').forEach(sh=>{sh.querySelector('.sheet-x').addEventListener('click',e=>{e.stopPropagation();close(true)})})});
 document.addEventListener('click',()=>close());
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
