@@ -63,7 +63,7 @@ a{color:inherit}
 .hero-inner{padding:140px 0 70px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;backdrop-filter:blur(8px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
-.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:1;margin:0 0 20px;max-width:15ch}
+.hero h1{font-size:clamp(36px,5.4vw,76px);line-height:1.05;margin:0 0 20px;max-width:17ch}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lava-2),var(--lava));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(18px,2.1vw,22px);max-width:46ch;opacity:.95;margin:0 0 32px;font-weight:400;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .hero h1{text-shadow:0 4px 30px rgba(0,0,0,.45)}
@@ -140,6 +140,8 @@ section{padding:110px 0}
 .step::before{counter-increment:s;content:counter(s);font-family:"Secular One";font-size:64px;line-height:1;color:var(--lava);opacity:.9}
 .step h3{margin:10px 0 6px;font-size:22px}
 .step p{margin:0;color:var(--muted)}
+.step-link{display:inline-block;margin-top:14px;font-weight:700;color:var(--lava);text-decoration:none}
+.step-link:hover{text-decoration:underline}
 
 /* MONEY */
 .money-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
@@ -159,6 +161,15 @@ section{padding:110px 0}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .links a{display:inline-flex;align-items:center;gap:8px;background:var(--snow);color:var(--forest);text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px}
 .links a:hover{background:#dbe9e6}
+.atms{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;position:relative;z-index:1}
+.atms li{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.atms a{color:#fff;text-decoration:none;display:flex;flex-direction:column}
+.atms a b{font-size:16px}
+.atms bdi{font-size:14px;opacity:.8}
+.atms span{display:block;font-size:13.5px;color:rgba(255,255,255,.7);margin-top:4px}
+.atm-note{font-size:14px;position:relative;z-index:1}
+.atm-note a{color:#fff}
+.why{color:var(--muted);font-size:15px;margin:6px 0 0}
 
 /* CTA */
 .cta{position:relative;color:#fff;text-align:center;overflow:hidden;isolation:isolate;padding:140px 0}
@@ -264,8 +275,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <section class="hero" id="top">
   <div class="hero-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/VolcanVillarica.jpg/1920px-VolcanVillarica.jpg')"></div>
   <div class="wrap hero-inner">
-    <h1 class="display">כבר יותר מ-10 שנים מעלים ישראלים <em>לפסגה</em></h1>
-    <p class="lead">הר הגעש וויאריקה, צניחה חופשית, רפטינג, סנפלינג במפלים ומעיינות חמים. אנחנו מכירים את פוקון מבפנים, ודואגים לכם מהאיסוף בהוסטל ועד החזרה.</p>
+    <h1 class="display">מעל 10 שנים של טיפוסים עם אלפי ישראלים <em>להר הגעש וויאריקה</em></h1>
+    <p class="lead">ומעבר לטיפוס: צניחה חופשית, רפטינג, סנפלינג במפלים ומעיינות חמים. אנחנו דואגים לכם מהאיסוף בהוסטל ועד החזרה.</p>
     <div class="hero-ctas">
       <a class="btn btn-lava" href="#tours">לכל האטרקציות ←</a>
     </div>
@@ -450,12 +461,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <article class="tour reveal" style="grid-column:1/-1">
         <div style="display:grid;grid-template-columns:1.2fr 1fr" class="termas">
           <div class="tour-img" style="aspect-ratio:auto;min-height:340px">
-            <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/J27_934_Termas_geom%C3%A9tricas.jpg/1920px-J27_934_Termas_geom%C3%A9tricas.jpg" alt="המעיינות החמים טרמס גאומטריקס">
+            <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/J27_934_Termas_geom%C3%A9tricas.jpg/1920px-J27_934_Termas_geom%C3%A9tricas.jpg" alt="מעיינות חמים בפוקון">
             <span class="tag">המעיינות הכי מפורסמים</span>
             <div class="price"><small>כולל כניסה והסעה</small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></div>
           </div>
           <div class="tour-body" style="padding:30px">
-            <h3>מעיינות חמים – Termas Geométricas</h3>
+            <h3>מעיינות חמים – Martini</h3>
             <p class="sub">"המעיינות של הגשר האדום": 18 בריכות טבעיות בטמפרטורות שונות, שמתחממות מהלבה של וויאריקה, בתוך קניון ירוק עם מפל בסוף. המים מתחלפים כל הזמן.</p>
             <div class="meta"><span>🕘 12:15 · 16:00</span><span>⏱ 6-7 שעות (3 במעיינות)</span><span>🔑 לוקר כלול</span></div>
             <details>
@@ -489,7 +500,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="lbl"><b>אומגות</b><small><b data-clp="35000-40000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div></div>
         <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
         <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
-        <div class="lbl"><b>מעיינות חמים</b><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk two"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div><div class="bar c-hot r2" style="left:58.824%;width:35.294%">16:00</div><div class="bar c-hot ext r2" style="left:94.118%;width:5.882%"></div></div>
+        <div class="lbl"><b>מעיינות מרטיני</b><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div></div>
       </div>
     </div>
     <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה נקבעת מדי יום. כל המחירים בפסו צ'יליאני.</p>
@@ -504,8 +515,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <p>אין טפסים מסובכים. שולחים הודעה, אנחנו דואגים לכל השאר.</p>
     </div>
     <div class="steps-grid">
-      <div class="step reveal"><h3>שולחים וואטסאפ</h3><p>כותבים לנו איזו אטרקציה, באיזה תאריך ועם כמה חברים. אם אתם רוצים להיות באותה קבוצה, תגידו מראש.</p></div>
-      <div class="step reveal"><h3>שולחים פרטים</h3><p>שם מלא באנגלית, מידת נעליים וחולצה, וההוסטל שבו אתם ישנים לאיסוף.</p></div>
+      <div class="step reveal"><h3>ממלאים טופס הרשמה</h3><p>שם באנגלית, מידות, הוסטל וטלפון. באים עם חברים? בוחרים יחד מספר קבוצה אחד וכולם רושמים אותו, ככה תהיו באותה קבוצה.</p><a class="step-link" href="https://docs.google.com/forms/d/e/1FAIpQLScVoM_RZK4Lc21cnNsSa37ocps3Zl5FaTxWm-cS0ld3inWUEw/viewform" target="_blank" rel="noopener">לטופס ההרשמה ←</a></div>
+      <div class="step reveal"><h3>שולחים לנו וואטסאפ</h3><p>כותבים איזו אטרקציה ובאיזה תאריך, או לוחצים על "להזמנה" ליד האטרקציה.</p></div>
       <div class="step reveal"><h3>מקבלים סיכום</h3><p>שולחים לכם הודעה מסודרת עם התאריכים, שעות האיסוף ומה להביא לכל אטרקציה.</p></div>
     </div>
   </div>
@@ -515,31 +526,37 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <section id="money">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="kicker">טיפ שחוסך כסף</span><h2 class="display">איך מושכים כסף בלי עמלות מיותרות</h2></div>
-      <p>רוב האטרקציות משולמות במזומן. ככה מושכים בזול.</p>
+      <div><span class="kicker">טיפ שחוסך כסף</span><h2 class="display">איך מושכים כסף בלי לשלם יותר מדי</h2></div>
+      <p>רוב האטרקציות משולמות במזומן. הכי משתלם למשוך בכספומט של Banco Estado.</p>
     </div>
     <div class="money-grid">
       <div class="money-card reveal">
-        <h3>הכספומט הכתום</h3>
-        <p>בתוך הסופר, 100 מטר מההוסטל.</p>
+        <h3>כספומט Banco Estado</h3>
+        <p>יש כספומטים של Banco Estado בתוך הסופרמרקטים Eltit. כספומטים של בנק בדרך כלל פתוחים גם כשהבנק עצמו סגור.</p>
         <div class="money-stats">
           <div><small>עמלה</small><b data-clp="5500"><bdi dir="ltr"><span class="cur">CLP</span> 5,500</bdi></b></div>
-          <div><small>מקסימום למשיכה</small><b data-clp="600000"><bdi dir="ltr"><span class="cur">CLP</span> 600,000</bdi></b></div>
+          <div><small>מקסימום למשיכה</small><b data-clp="800000"><bdi dir="ltr"><span class="cur">CLP</span> 800,000</bdi></b></div>
           <div><small>דולרים</small><b>לא</b></div>
         </div>
-        <a class="btn btn-ghost" href="https://maps.app.goo.gl/WENJ2PFUb2k9WUEx9" target="_blank" rel="noopener">פתיחה במפות ←</a>
+        <ul class="atms">
+          <li><a href="https://maps.app.goo.gl/xpaKKUmWJ6UZPx9U7" target="_blank" rel="noopener"><b>סופר Eltit</b><bdi dir="ltr">Av. Bernardo O'Higgins 336</bdi></a><span>כל יום <bdi dir="ltr">08:30–21:30</bdi></span></li>
+          <li><a href="https://maps.app.goo.gl/WENJ2PFUb2k9WUEx9" target="_blank" rel="noopener"><b>Eltit Express (The Passo)</b><bdi dir="ltr">Av. Bernardo O'Higgins 676</bdi></a><span>ב'–ה' <bdi dir="ltr">11:00–24:00</bdi> · ו'–ש' <bdi dir="ltr">11:00–01:00</bdi> · א' סגור</span></li>
+        </ul>
+        <p class="atm-note">יש גם כספומטים ליד סניף Banco Estado, <a href="https://maps.app.goo.gl/7RZahtS1ASsBtLPo6" target="_blank" rel="noopener"><bdi dir="ltr">Av. Bernardo O'Higgins 240</bdi></a>. הם בדרך כלל פתוחים גם כשהסניף סגור. (השעות לפי Google Maps)</p>
       </div>
       <div class="tip reveal">
-        <h3>3 דברים שחשוב לדעת</h3>
+        <h3>צעד אחר צעד, כמו בסרטון</h3>
         <ol>
-          <li><b>לסרב לשער ההמרה</b> שהכספומט מציע, ולאשר רק את העמלה של 5,500.</li>
-          <li><b>למשוך סכום גדול בפעם אחת</b> (עד 600,000) כדי לשלם עמלה פעם אחת.</li>
-          <li><b>מוצ'יקארד</b> נותן הנחה בטיפוס על הר הגעש: 110,000 במקום 120,000.</li>
+          <li>מכניסים את הכרטיס ובוחרים <b>ENGLISH</b>.</li>
+          <li>בבחירת החשבון לוחצים על <b>SAVINGS ACCOUNTS</b>.</li>
+          <li>בבחירת הסכום לוחצים על <b>OTHER</b>.</li>
+          <li>מקלידים את הסכום, עד <b>800.000</b>, ולוחצים <b>YES</b>.</li>
+          <li>במסך <b>CASH WITHDRAWAL</b> לוחצים על <b>DECLINE CONVERSION</b> (הכפתור משמאל, למטה). ככה משלמים רק את עמלת הכספומט, וההמרה נעשית בשער של הכרטיס שלכם.</li>
+          <li>לוקחים את הכסף ואת הכרטיס.</li>
         </ol>
+        <p class="why">למה לסרב להמרה? בסרטון הכספומט הציע שער של ₪1 = 257 פסו, כלומר <bdi dir="ltr">₪1,574</bdi> על משיכה של 400,000. זה הרבה יותר יקר מהשער של הבנק.</p>
         <div class="links">
-          <a href="https://maps.app.goo.gl/xpaKKUmWJ6UZPx9U7" target="_blank" rel="noopener">📍 כספומט נוסף</a>
-          <a href="https://maps.app.goo.gl/7RZahtS1ASsBtLPo6" target="_blank" rel="noopener">📍 ליד הבנק</a>
-          <a href="https://youtube.com/shorts/I__mhsqLzCo" target="_blank" rel="noopener">▶ סרטון הסבר</a>
+          <a href="https://youtube.com/shorts/I__mhsqLzCo" target="_blank" rel="noopener">▶ לסרטון ההסבר</a>
         </div>
       </div>
     </div>
@@ -551,7 +568,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   <div class="cta-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Volcan_Villarrica_desde_el_lago_2025_Chile.jpg/1920px-Volcan_Villarrica_desde_el_lago_2025_Chile.jpg')"></div>
   <div class="wrap reveal">
     <h2 class="display">מוכנים להרפתקה?</h2>
-    <p>תכתבו לנו עכשיו ונבנה לכם את הימים הכי טובים של הטיול.</p>
+    <p>תכתבו לנו ונבנה לכם לו״ז לימים שתהיו בפוקון.</p>
     <a class="btn btn-wa" style="font-size:18px;padding:16px 30px" href="https://wa.me/972533839795" target="_blank" rel="noopener">
       <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm5.9 15.1c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.5-.3z"/></svg>
       <bdi dir="ltr">+972 53-383-9795</bdi>
