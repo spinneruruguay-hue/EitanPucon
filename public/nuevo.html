@@ -6,6 +6,7 @@
 <title>איתן פוקון | אטרקציות והרפתקאות בפוקון, צ'ילה</title>
 <meta name="description" content="טיפוס על הר הגעש וויאריקה, צניחה חופשית, רפטינג, סנפלינג מפלים, אומגות ומעיינות חמים בפוקון. הזמנה מהירה בוואטסאפ.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1412'/%3E%3Cpath d='M10 50 L27 22 L31 26 L36 21 L40 24 L54 50' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 16c-2-3 .3-6 3.3-5.5.8-3.3 5.8-3.6 6.9 0 3-.4 4.7 3.6 1.9 5.2' fill='none' stroke='%23ff8a3d' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='21' r='2.4' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.eitanpucon.com/">
 <meta name="theme-color" content="#0e1412">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,10 +48,11 @@ a{color:inherit}
 .nav-links{display:flex;gap:26px;align-items:center}
 .nav-links a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;opacity:.9}
 .nav-links a:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:700 16px "Heebo";border-radius:999px;padding:14px 24px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font:700 16px "Heebo",system-ui,sans-serif;border-radius:999px;padding:14px 24px;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-wa{background:var(--wa);color:#06331a;box-shadow:0 10px 30px -10px rgba(37,211,102,.7)}
 .btn-lava{background:var(--lava);color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,31,.8)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:0 10px 30px -12px rgba(14,20,18,.6)}
 .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .btn svg{width:20px;height:20px;flex:none}
 .nav .btn{padding:10px 18px;font-size:14px}
@@ -112,8 +114,8 @@ section{padding:110px 0}
 .vol-more ul{margin:10px 0 0;padding-inline-start:18px;color:rgba(255,255,255,.78);font-size:15px}
 
 /* TOURS GRID */
-.tours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
-.tour{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.tours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
+.tour{position:relative;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .tour:hover{transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(14,20,18,.45)}
 .tour-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#cfd8d4}
 .tour-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
@@ -124,20 +126,59 @@ section{padding:110px 0}
 .price b{font-family:"Secular One";font-weight:400;font-size:22px;color:var(--ink);line-height:1.1}
 .tour-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
 .tour h3{margin:0 0 6px;font-size:24px;line-height:1.2}
-.tour .sub{color:var(--muted);font-size:15.5px;margin:0 0 16px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tour .sub{color:var(--muted);font-size:15.5px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 16px}
 .meta span{display:inline-flex;align-items:center;gap:6px;background:var(--snow);color:var(--forest);font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:999px}
 .meta svg{width:15px;height:15px}
-.tour details{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
-.tour summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--forest);list-style:none;display:flex;justify-content:space-between}
-.tour summary::-webkit-details-marker{display:none}
-.tour summary::after{content:"+";font-size:20px;line-height:1;color:var(--lava)}
-.tour details[open] summary::after{content:"−"}
-.tour details h4{margin:14px 0 4px;font-size:14px;color:var(--ink)}
-.tour details ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:var(--muted)}
-.tour details p{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.more{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--forest);padding:6px 4px;border-radius:10px;transition:color .2s}
+.more svg{width:18px;height:18px;color:var(--lava);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.more:hover{color:var(--lava)}.more:hover svg{transform:rotate(90deg)}
+.more:focus-visible,.sheet-x:focus-visible,.vlink:focus-visible{outline:2px solid var(--lava);outline-offset:3px}
+.vlink svg{width:12px;height:12px}
+.sheet{position:absolute;inset:10px;z-index:5;border-radius:22px;display:flex;flex-direction:column;
+  background:rgba(250,250,248,.84);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px -20px rgba(14,20,18,.45),inset 0 1px 0 rgba(255,255,255,.8);
+  opacity:0;transform:translateY(14px) scale(.97);transform-origin:50% 100%;pointer-events:none;visibility:hidden;
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
+.tour.open .sheet{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.tour.open .tour-img img{transform:scale(1.04)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 12px;border-bottom:1px solid rgba(14,20,18,.08)}
+.sheet-head b{font-size:18px;line-height:1.25;color:var(--ink)}
+.sheet-x{all:unset;cursor:pointer;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(14,20,18,.07);color:var(--ink);transition:background .2s}
+.sheet-x:hover{background:rgba(14,20,18,.14)}
+.sheet-x svg{width:16px;height:16px}
+.sheet-body{overflow:auto;padding:4px 20px 20px;overscroll-behavior:contain}
+.sheet-body h4{margin:16px 0 6px;font-size:13px;letter-spacing:.02em;color:var(--lava);text-transform:uppercase}
+.sheet-body ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--ink)}
+.sheet-body li{padding:7px 0;border-bottom:1px solid rgba(14,20,18,.07);display:flex;gap:10px}
+.sheet-body li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--lava-2);margin-top:9px}
+.sheet-body li:last-child{border-bottom:0}
+.sheet-body p{font-size:14.5px;color:var(--muted);margin:14px 0 0;background:rgba(14,20,18,.05);padding:10px 12px;border-radius:12px}
+.termas .sheet{inset:10px auto 10px 10px;width:min(460px,calc(100% - 20px))}
+.h-paren{font-family:Heebo,system-ui,sans-serif;font-weight:500;font-size:.62em;color:var(--muted);white-space:nowrap}
+.sched .lbl .lbl-sub{font-size:12.5px;color:var(--muted);margin-top:-2px}
 .tour .btn{margin-top:18px;justify-content:center;width:100%;padding:13px 18px;font-size:15px}
 
+.why-us{margin:22px 0 4px;padding:22px 24px;border-radius:22px;background:linear-gradient(135deg,rgba(255,138,61,.14),rgba(255,255,255,.03));border:1px solid rgba(255,138,61,.35)}
+.why-us h3{margin:0 0 4px;font-size:21px;color:#fff}
+.volcano .why-us p{margin:0 0 12px;font-size:15px;color:rgba(255,255,255,.72)}
+.why-us ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.why-us li{display:grid;gap:1px;padding-inline-start:18px;position:relative}
+.why-us li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:8px;height:8px;border-radius:50%;background:#ff8a3d}
+.why-us li b{color:#fff;font-size:16px}
+.why-us li span{color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.5}
+.cambio{margin-top:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:#fff;border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.cambio-main{padding:36px 40px}
+.cambio-main h3{font-size:30px;margin:6px 0 8px}
+.cambio-main p{margin:0 0 16px;color:var(--muted)}
+.cambio-main p b{color:var(--ink)}
+.cambio-info{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cambio-info span{background:var(--snow);color:var(--forest);font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
+.cambio-tip{background:linear-gradient(160deg,#fff3ea,#ffe6d6);padding:36px 40px;display:flex;flex-direction:column;justify-content:center}
+.cambio-tip b{font-size:19px}
+.cambio-tip p{margin:8px 0 12px;color:#4a3a30}
+.cambio-tip small{color:var(--muted);font-size:12.5px}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -289,6 +330,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .facts,.vol-more{grid-template-columns:1fr}
   .money-stats{grid-template-columns:1fr 1fr 1fr}
   .money-card,.tip{padding:28px}
+  .cambio{grid-template-columns:1fr}.cambio-main,.cambio-tip{padding:28px}
   .brand small{display:none}
   .fab{width:56px;height:56px;bottom:16px;left:16px}
   .hero-stats b{font-size:22px}
@@ -355,6 +397,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <span class="kicker">האטרקציה מספר 1</span>
       <h2 class="display">טיפוס על הר הגעש וויאריקה</h2>
       <p>אחד מהרי הגעש הפעילים ביותר בדרום אמריקה והפעיל ביותר בצ'ילה. עולים בזיגזגים, בקצב איטי, עם מדריך על כל 3-4 מטיילים, עד הפסגה ולוע הר הגעש.</p>
+      <div class="why-us">
+        <h3>למה ישראלים סוגרים איתנו את הר הגעש?</h3>
+        <p>כבר יותר מעשור שאלפי ישראלים עולים איתנו לפסגה, וזה לא במקרה.</p>
+        <ul>
+          <li><b>מדריכים סבלניים ומנוסים</b><span>מכירים את ההר צעד אחר צעד, מתאימים את הקצב לקבוצה ולא משאירים אף אחד מאחור.</span></li>
+          <li><b>ציוד איכותי ומתוחזק</b><span>מהנעליים ועד החליפה, ציוד שמאפשר לעלות בבטחה ובנוחות.</span></li>
+          <li><b>אוהבים ישראלים</b><span>יחס אישי, חם ובגובה העיניים, מהרגע הראשון ועד שחוזרים להוסטל.</span></li>
+        </ul>
+      </div>
       <div class="price-row">
         <div class="price-chip"><small>מחיר במזומן</small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></div>
         <div class="price-chip hot"><small>עם מוצ'יקארד</small><b data-clp="110000"><bdi dir="ltr"><span class="cur">CLP</span> 110,000</bdi></b></div>
@@ -405,13 +456,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>צניחה חופשית</h3>
           <p class="sub">טיסה מעל הר הגעש וויאריקה וקפיצה מגובה 11,000 רגל עם מדריך צמוד. כולל תמונות וסרטון.</p>
-          <div class="meta"><span>⏱ 3-4 שעות</span><span>🕘 שעות לפי בירור יומי</span><a class="vlink" href="https://www.youtube.com/watch?v=RlrJ2Zkcfjc" target="_blank" rel="noopener">▶ סרטון</a></div>
-          <details>
-            <summary>פרטים</summary>
-            <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור לשדה התעופה (15 דק' מהמרכז)</li><li>תדרוך מלא וכל הציוד</li><li>מקום לשמור את הדברים</li><li>תמונות וסרטון</li></ul>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>שעות לפי בירור יומי</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=RlrJ2Zkcfjc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: צניחה חופשית" inert>
+            <div class="sheet-head"><b>צניחה חופשית</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור לשדה התעופה (15 דק' מהמרכז)</li><li>תדרוך מלא וכל הציוד</li><li>מקום לשמור את הדברים</li><li>תמונות וסרטון</li></ul>
             <h4>מה להביא</h4><ul><li>מכנס ארוך ונוח ומיקרופליז</li><li>נעליים סגורות (סניקרס, לא נעלי הרים)</li><li>כרטיס זיכרון או דיסק און קי (באייפון: איירדרופ)</li></ul>
-            <p>תשלום במזומן בפסו או בדולר. באשראי יש עמלה של 5%.</p>
-          </details>
+            <p>תשלום במזומן בפסו או בדולר. באשראי יש עמלה של 5%.</p></div>
+          </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A6%D7%A0%D7%99%D7%97%D7%94%20%D7%97%D7%95%D7%A4%D7%A9%D7%99%D7%AA">להזמנה</a>
         </div>
       </article>
@@ -424,14 +476,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="price"><small>לאדם</small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></div>
         </div>
         <div class="tour-body">
-          <h3>סנפלינג מפל גדול – 82 מטר</h3>
-          <p class="sub">ירידה בחבל לאורך המפל Salto El Claro, 15 דקות נסיעה מפוקון. אחד המקומות היפים והפופולריים באזור.</p>
-          <div class="meta"><span>🕘 יציאה 09:00</span><span>⏱ 3 שעות</span><a class="vlink" href="https://www.youtube.com/watch?v=6alSWxBWIfU" target="_blank" rel="noopener">▶ סרטון</a></div>
-          <details>
-            <summary>פרטים</summary>
-            <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li><li>תמונות</li></ul>
-            <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>שורש (מומלץ מאוד)</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
-          </details>
+          <h3>סנפלינג מפלים גדול</h3>
+          <p class="sub">ירידה בחבל של 82 מטר לאורך המפל Salto El Claro, 15 דקות נסיעה מפוקון. אחד המקומות היפים והפופולריים באזור.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00 · 15:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3 שעות</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=6alSWxBWIfU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: סנפלינג מפלים גדול" inert>
+            <div class="sheet-head"><b>סנפלינג מפלים גדול</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li><li>תמונות</li></ul>
+            <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>שורש (מומלץ מאוד)</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul></div>
+          </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A1%D7%A0%D7%A4%D7%9C%D7%99%D7%A0%D7%92%20%D7%9E%D7%A4%D7%9C%20%D7%92%D7%93%D7%95%D7%9C">להזמנה</a>
         </div>
       </article>
@@ -446,13 +499,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>סנפלינג מפלים ארוך</h3>
           <p class="sub">שעה וחצי של הליכה במים בקניון ירוק, עם סנפלינג בשלושה מפלים בגובה 12-15 מטר.</p>
-          <div class="meta"><span>🕘 09:00 · 15:00</span><span>⏱ 3-4 שעות</span><a class="vlink" href="https://www.youtube.com/watch?v=qHvW-khXctg" target="_blank" rel="noopener">▶ סרטון</a></div>
-          <details>
-            <summary>פרטים</summary>
-            <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li></ul>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00 · 15:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=qHvW-khXctg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: סנפלינג מפלים ארוך" inert>
+            <div class="sheet-head"><b>סנפלינג מפלים ארוך</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li></ul>
             <h4>מה להביא</h4><ul><li>בגד ים, מגבת ובקבוק מים</li><li>שורש (מומלץ מאוד)</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
-            <p>תמונות בתשלום נוסף בסוף, כ-3,000 לאדם.</p>
-          </details>
+            <p>תמונות בתשלום נוסף בסוף, כ-3,000 לאדם.</p></div>
+          </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A1%D7%A0%D7%A4%D7%9C%D7%99%D7%A0%D7%92%20%D7%9E%D7%A4%D7%9C%D7%99%D7%9D%20%D7%90%D7%A8%D7%95%D7%9A">להזמנה</a>
         </div>
       </article>
@@ -460,20 +514,21 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <!-- RAFTING -->
       <article class="tour reveal">
         <div class="tour-img">
-          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Rafting_en_R%C3%ADo_Trancura_01.JPG/1920px-Rafting_en_R%C3%ADo_Trancura_01.JPG" alt="רפטינג בנהר טרנקורה">
+          <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Rafting_en_R%C3%ADo_Trancura_01.JPG/1920px-Rafting_en_R%C3%ADo_Trancura_01.JPG" alt="רפטינג">
           <span class="tag">בלי ניסיון</span>
           <div class="price"><small>דרגה 3 / 4</small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></div>
         </div>
         <div class="tour-body">
-          <h3>רפטינג בנהר טרנקורה</h3>
+          <h3>רפטינג רגיל</h3>
           <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. דרגה 3 (30,000) או דרגה 4 החזקה יותר (35,000).</p>
-          <div class="meta"><span>🕘 11:00 · 16:00</span><span>⏱ 3-4 שעות</span><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener">▶ סרטון</a></div>
-          <details>
-            <summary>פרטים</summary>
-            <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור מההוסטל</li><li>הדרכה מלאה</li><li>כל ציוד הרפטינג</li></ul>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11:00 · 16:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: רפטינג רגיל" inert>
+            <div class="sheet-head"><b>רפטינג רגיל</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור מההוסטל</li><li>הדרכה מלאה</li><li>כל ציוד הרפטינג</li></ul>
             <h4>להרשמה צריך</h4><ul><li>שעה מועדפת</li><li>שם מלא באנגלית</li><li>מיקום ההוסטל לאיסוף</li></ul>
-            <p>תמונות לא כלולות, כ-4,000 לאדם במקום.</p>
-          </details>
+            <p>תמונות לא כלולות, כ-4,000 לאדם במקום.</p></div>
+          </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A8%D7%A4%D7%98%D7%99%D7%A0%D7%92">להזמנה</a>
         </div>
       </article>
@@ -488,13 +543,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>באדי רפטינג</h3>
           <p class="sub">צפים על מצוף פרטי בזרם של מי הקרח שנמסים מהר הגעש. דורש כוח פיזי, וסירת רפטינג מלווה מאחור.</p>
-          <div class="meta"><span>🕘 10:00 · 15:00</span><span>⏱ 3-4 שעות (שעה במים)</span><a class="vlink" href="https://www.youtube.com/watch?v=VwncCe3zxds" target="_blank" rel="noopener">▶ סרטון</a></div>
-          <details>
-            <summary>פרטים</summary>
-            <h4>מה כולל</h4><ul><li>הסעה מההוסטל, Arauco 272</li><li>כל הציוד</li></ul>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:00 · 15:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות (שעה במים)</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=VwncCe3zxds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: באדי רפטינג" inert>
+            <div class="sheet-head"><b>באדי רפטינג</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה מההוסטל, Arauco 272</li><li>כל הציוד</li></ul>
             <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
-            <p>תמונות לא כלולות, 2,500-5,000 במזומן למדריכים.</p>
-          </details>
+            <p>תמונות לא כלולות, 2,500-5,000 במזומן למדריכים.</p></div>
+          </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%91%D7%90%D7%93%D7%99%20%D7%A8%D7%A4%D7%98%D7%99%D7%A0%D7%92">להזמנה</a>
         </div>
       </article>
@@ -509,12 +565,13 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>אומגות</h3>
           <p class="sub">7 אומגות בטבע מדהים, כולל מעבר מעל מפל בגובה 100 מטר. האומגות שכל הישראלים מבקשים.</p>
-          <div class="meta"><span>🕘 09:00 · 15:50</span><span>👥 מינימום 4</span><a class="vlink" href="https://www.youtube.com/watch?v=cNXYeHJ74fk" target="_blank" rel="noopener">▶ סרטון</a></div>
-          <details>
-            <summary>פרטים</summary>
-            <h4>מחיר</h4><ul><li>40,000 לאדם (מינימום 4 אנשים)</li><li>35,000 לאדם בקבוצה של 9+</li></ul>
-            <h4>מה להביא</h4><ul><li>בגדים נוחים</li><li>נעליים סגורות או שורש, לא סנדלים</li></ul>
-          </details>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>09:00 · 15:50</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>מינימום 4</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=cNXYeHJ74fk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: אומגות" inert>
+            <div class="sheet-head"><b>אומגות</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מחיר</h4><ul><li>40,000 לאדם (מינימום 4 אנשים)</li><li>35,000 לאדם בקבוצה של 9+</li></ul>
+            <h4>מה להביא</h4><ul><li>בגדים נוחים</li><li>נעליים סגורות או שורש, לא סנדלים</li></ul></div>
+          </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%90%D7%95%D7%9E%D7%92%D7%95%D7%AA">להזמנה</a>
         </div>
       </article>
@@ -528,14 +585,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
             <div class="price"><small>כולל כניסה והסעה</small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></div>
           </div>
           <div class="tour-body" style="padding:30px">
-            <h3>מעיינות חמים – Martini</h3>
+            <h3>מעיינות חמים – Martini <span class="h-paren">(גאומטריות)</span></h3>
             <p class="sub">"המעיינות של הגשר האדום": 18 בריכות טבעיות בטמפרטורות שונות, שמתחממות מהלבה של וויאריקה, בתוך קניון ירוק עם מפל בסוף. המים מתחלפים כל הזמן.</p>
-            <div class="meta"><span>🕘 12:15 · 16:00</span><span>⏱ 6-7 שעות (3 במעיינות)</span><span>🔑 לוקר כלול</span><a class="vlink" href="https://www.youtube.com/watch?v=EJnFeI6J96k" target="_blank" rel="noopener">▶ סרטון</a></div>
-            <details>
-              <summary>פרטים</summary>
-              <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>בגדים חמים ליציאה</li><li>כסף לבית הקפה במקום</li></ul>
-              <p><b>אסור</b> להכניס אוכל ואלכוהול ואסור לעשן בתוך המתחם. הקנס יכול להגיע ל-150,000.</p>
-            </details>
+            <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15 · 16:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>6-7 שעות (3 במעיינות)</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg>לוקר כלול</span></div>
+          <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><a class="vlink" href="https://www.youtube.com/watch?v=EJnFeI6J96k" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
+          <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: מעיינות חמים – Martini (גאומטריות)" inert>
+            <div class="sheet-head"><b>מעיינות חמים – Martini (גאומטריות)</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <div class="sheet-body"><h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>בגדים חמים ליציאה</li><li>כסף לבית הקפה במקום</li></ul>
+              <p><b>אסור</b> להכניס אוכל ואלכוהול ואסור לעשן בתוך המתחם. הקנס יכול להגיע ל-150,000.</p></div>
+          </div>
             <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%A2%D7%99%D7%99%D7%A0%D7%95%D7%AA%20%D7%97%D7%9E%D7%99%D7%9D">להזמנה</a>
           </div>
         </div>
@@ -557,12 +615,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="lbl"></div><div class="trk head"><span style="left:0.0%;transform:translate(6px,-50%)">6:00</span><span style="left:11.765%">8:00</span><span style="left:23.529%">10:00</span><span style="left:35.294%">12:00</span><span style="left:47.059%">14:00</span><span style="left:58.824%">16:00</span><span style="left:70.588%">18:00</span><span style="left:82.353%">20:00</span><span style="left:94.118%">22:00</span></div>
         <div class="lbl"><b>הר הגעש</b><small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></small></div><div class="trk"><div class="bar c-lava" style="left:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="left:52.941%;width:17.647%"></div></div>
         <div class="lbl"><b>צניחה חופשית</b><small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></small></div><div class="trk"><div class="note">השעה נקבעת מדי יום · 3-4 שעות</div></div>
-        <div class="lbl"><b>סנפלינג מפל גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div></div>
+        <div class="lbl"><b>סנפלינג מפלים גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div></div>
         <div class="lbl"><b>סנפלינג מפלים ארוך</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
         <div class="lbl"><b>אומגות</b><small><b data-clp="35000-40000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div><div class="bar c-land" style="left:57.843%;width:20.588%">15:50</div></div>
         <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
         <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
-        <div class="lbl"><b>מעיינות מרטיני</b><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div></div>
+        <div class="lbl"><b>מעיינות מרטיני</b><small class="lbl-sub">(גאומטריות)</small><small><b data-clp="68000"><bdi dir="ltr"><span class="cur">CLP</span> 68,000</bdi></b></small></div><div class="trk"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div></div>
       </div>
     </div>
     <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה נקבעת מדי יום. כל המחירים בפסו צ'יליאני.</p>
@@ -620,6 +678,23 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="links">
           <a href="https://youtube.com/shorts/I__mhsqLzCo" target="_blank" rel="noopener">▶ לסרטון ההסבר</a>
         </div>
+      </div>
+    </div>
+    <div class="cambio reveal">
+      <div class="cambio-main">
+        <span class="kicker">צריכים להחליף כסף?</span>
+        <h3>Cambio Pucón</h3>
+        <p>בית המרה במרכז פוקון. <b>תגידו שאתם באים מטעם EITAN</b> ותקבלו שער טוב יותר.</p>
+        <div class="cambio-info">
+          <span><bdi dir="ltr">Av. Bernardo O'Higgins 261</bdi></span>
+          <span>ב'–ש' <bdi dir="ltr">09:00–19:00</bdi> · א' <bdi dir="ltr">10:00–18:00</bdi></span>
+        </div>
+        <a class="btn btn-dark" href="https://maps.google.com/?cid=12011962318236358916" target="_blank" rel="noopener">לניווט ב-Google Maps ←</a>
+      </div>
+      <div class="cambio-tip">
+        <b>מה הכי משתלם?</b>
+        <p>בצ'ילה הכי משתלם למשוך פסו מהכספומט, לפי ההסבר למעלה. את הדולרים ששמרתם עדיף לשמור למדינות כמו בוליביה, ברזיל ושאר היעדים בהמשך הטיול.</p>
+        <small>השעות לפי Google Maps</small>
       </div>
     </div>
   </div>
@@ -728,6 +803,15 @@ const lg=document.createElement('div');lg.className='wx-legend';lg.innerHTML='<s
 const mq=matchMedia('(max-width:760px)');
 const fixTermas=()=>{const t=document.querySelector('.termas');if(t)t.style.gridTemplateColumns=mq.matches?'1fr':'1.2fr 1fr'};
 fixTermas();mq.addEventListener('change',fixTermas);
+(()=>{let cur=null;
+const close=(t,f)=>{if(!t)return;t.classList.remove('open');t.querySelector('.sheet').inert=true;const b=t.querySelector('.more');b.setAttribute('aria-expanded','false');if(f)b.focus({preventScroll:true});if(cur===t)cur=null};
+document.querySelectorAll('.tour').forEach(t=>{const b=t.querySelector('.more'),sh=t.querySelector('.sheet');if(!b||!sh)return;
+ b.addEventListener('click',e=>{e.stopPropagation();if(cur&&cur!==t)close(cur);t.classList.add('open');sh.inert=false;b.setAttribute('aria-expanded','true');cur=t;setTimeout(()=>sh.querySelector('.sheet-x').focus({preventScroll:true}),80)});
+ sh.querySelector('.sheet-x').addEventListener('click',e=>{e.stopPropagation();close(t,true)});
+ sh.addEventListener('click',e=>e.stopPropagation())});
+document.addEventListener('click',()=>close(cur));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close(cur,true)});
+})();
 </script>
 </body>
 </html>
