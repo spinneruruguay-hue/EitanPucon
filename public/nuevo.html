@@ -62,7 +62,7 @@ a{color:inherit}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:#2a3b44 center/cover no-repeat;transform:scale(1.06);animation:slowzoom 22s ease-out forwards}
 @keyframes slowzoom{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,rgba(14,20,18,.55) 0%,rgba(14,20,18,0) 30%,rgba(14,20,18,.45) 55%,rgba(14,20,18,.88) 82%,#0e1412 100%),
+  linear-gradient(180deg,rgba(14,20,18,.55) 0%,rgba(14,20,18,.22) 26%,rgba(14,20,18,.62) 50%,rgba(14,20,18,.9) 82%,#0e1412 100%),
   radial-gradient(80% 50% at 85% 75%,rgba(255,90,31,.22),transparent 60%)}
 .hero{align-items:center}
 .hero-inner{padding:120px 0 80px;text-align:center}
@@ -73,7 +73,10 @@ a{color:inherit}
 .hero h1{font-size:clamp(36px,5.4vw,76px);line-height:1.05;margin:0 0 20px;max-width:17ch}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lava-2),var(--lava));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{font-size:clamp(18px,2.1vw,22px);max-width:46ch;opacity:.95;margin:0 0 32px;font-weight:400;text-shadow:0 2px 14px rgba(0,0,0,.75)}
-.hero h1{text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero h1{text-shadow:0 2px 6px rgba(0,0,0,.5),0 6px 34px rgba(0,0,0,.6)}
+.hero p.lead{opacity:1;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 18px rgba(0,0,0,.85)}
+.staff{display:inline-block;margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px}
+.staff:hover{color:#fff}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
 .hero-plan{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:16.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);transition:transform .2s,background .2s}
 .hero-plan:hover{background:rgba(255,255,255,.24)}
@@ -1044,7 +1047,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <ul>
           <li><b>מדריכים סבלניים ומנוסים</b><span>מכירים את ההר צעד אחר צעד, מתאימים את הקצב לקבוצה ולא משאירים אף אחד מאחור.</span></li>
           <li><b>ציוד איכותי ומתוחזק</b><span>מהנעליים ועד החליפה, ציוד שמאפשר לעלות בבטחה ובנוחות.</span></li>
-          <li><b>אוהבים ישראלים</b><span>יחס אישי, חם ובגובה העיניים, מהרגע הראשון ועד שחוזרים להוסטל.</span></li>
+          <li><b>אוהבים ישראלים 🇮🇱</b><span>יחס אישי, חם ובגובה העיניים, מהרגע הראשון ועד שחוזרים להוסטל.</span></li>
         </ul>
       </div>
       <div class="price-row">
@@ -1146,7 +1149,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: סנפלינג מפלים גדול" inert>
             <div class="sheet-head"><b>סנפלינג מפלים גדול</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li><li>תמונות</li></ul>
-            <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>סנדוויץ׳ (בעונה לפעמים ממשיכים ישר לאטרקציה הבאה)</li><li>שורש (מומלץ מאוד)</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
+            <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>את הדברים משאירים בוואן. הנהג נשאר לשמור עליהם, אז זה בטוח</li><li>סנדוויץ׳ (בעונה לפעמים ממשיכים ישר לאטרקציה הבאה)</li><li>שורש (מומלץ מאוד)</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
             <p>בימים קרים או גשומים, היציאה של 15:00 בדרך כלל נעימה יותר, ובבוקר אפשר לעשות אטרקציה אחרת.</p></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A1%D7%A0%D7%A4%D7%9C%D7%99%D7%A0%D7%92%20%D7%9E%D7%A4%D7%9C%20%D7%92%D7%93%D7%95%D7%9C">להזמנה</a>
@@ -1168,7 +1171,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: סנפלינג 3 מפלים קטנים" inert>
             <div class="sheet-head"><b>סנפלינג 3 מפלים קטנים</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li></ul>
-            <h4>מה להביא</h4><ul><li>בגד ים, מגבת ובקבוק מים</li><li>סנדוויץ׳ (בעונה לפעמים ממשיכים ישר לאטרקציה הבאה)</li><li>נעליים: הכי נוח שורש. אפשר גם נעלי הרים (הן יירטבו), ואם אין, מקבלים נעלי גומי במקום</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
+            <h4>מה להביא</h4><ul><li>בגד ים, מגבת ובקבוק מים</li><li>את הדברים משאירים בוואן. הנהג נשאר לשמור עליהם, אז זה בטוח</li><li>סנדוויץ׳ (בעונה לפעמים ממשיכים ישר לאטרקציה הבאה)</li><li>נעליים: הכי נוח שורש. אפשר גם נעלי הרים (הן יירטבו), ואם אין, מקבלים נעלי גומי במקום</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
             <p>תמונות בתשלום נוסף בסוף, כ-3,000 לאדם. בימים קרים או גשומים, היציאה של 15:00 בדרך כלל נעימה יותר, ובבוקר אפשר לעשות אטרקציה אחרת.</p></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A1%D7%A0%D7%A4%D7%9C%D7%99%D7%A0%D7%92%203%20%D7%9E%D7%A4%D7%9C%D7%99%D7%9D%20%D7%A7%D7%98%D7%A0%D7%99%D7%9D">להזמנה</a>
@@ -1190,7 +1193,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: רפטינג רגיל" inert>
             <div class="sheet-head"><b>רפטינג רגיל</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה הלוך וחזור מההוסטל</li><li>מדריך ותדריך בטיחות לפני שיוצאים למים</li><li>כל הציוד: קסדה, אפוד הצלה, חליפת ניאופרן ומשוט</li></ul>
-            <h4>מה להביא</h4><ul><li>בגד ים, לובשים אותו מתחת לחליפה</li><li>מגבת</li><li>בגדים יבשים להחלפה</li><li>נעליים שמותר להרטיב, לא כפכפים</li></ul>
+            <h4>מה להביא</h4><ul><li>בגד ים, לובשים אותו מתחת לחליפה</li><li>מגבת</li><li>בגדים יבשים להחלפה</li><li>נעליים שמותר להרטיב, לא כפכפים</li><li>את הדברים משאירים בוואן. הנהג נשאר לשמור עליהם, אז זה בטוח</li></ul>
             <p>עדיף להשאיר טלפון ומשקפי שמש בתיק, בסירה הם נופלים למים. תמונות לא כלולות, כ-4,000 לאדם במקום.</p></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A8%D7%A4%D7%98%D7%99%D7%A0%D7%92">להזמנה</a>
@@ -1212,7 +1215,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: באדי רפטינג" inert>
             <div class="sheet-head"><b>באדי רפטינג</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
             <div class="sheet-body"><h4>מה כולל</h4><ul><li>הסעה מההוסטל, Arauco 272</li><li>כל הציוד</li></ul>
-            <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li></ul>
+            <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>בגדים חמים ליציאה</li><li>GoPro לקסדה (אופציונלי)</li><li>את הדברים משאירים בוואן. הנהג נשאר לשמור עליהם, אז זה בטוח</li></ul>
             <p>תמונות לא כלולות, 2,500-5,000 במזומן למדריכים.</p></div>
           </div>
           <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%91%D7%90%D7%93%D7%99%20%D7%A8%D7%A4%D7%98%D7%99%D7%A0%D7%92">להזמנה</a>
@@ -1454,6 +1457,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <div><b style="color:#fff;font-family:'Secular One';font-size:22px;font-weight:400">איתן פוקון</b><br>Pucón, Chile<details class="hostels"><summary>ההוסטלים שלנו</summary><ul><li>Palguin 261</li><li>Arauco 265</li><li>Arauco 272</li></ul></details></div>
       <div>וואטסאפ: <a href="https://wa.me/972533839795" target="_blank" rel="noopener"><bdi dir="ltr">+972 53-383-9795</bdi></a></div>
     </div>
+    <a class="staff" href="/luz-eitan.html">כניסת צוות · לו״ז ללקוח</a>
     <div class="credits">
       Photos: Wikimedia Commons —
       <a href="https://commons.wikimedia.org/wiki/File:VolcanVillarica.jpg">LissaBix</a> (CC BY-SA 4.0),
