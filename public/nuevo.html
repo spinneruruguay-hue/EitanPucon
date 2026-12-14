@@ -840,6 +840,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .wx-verdict .v-best{font-size:13.5px;color:rgba(255,255,255,.65)}.v-best b{color:#fff}
 .wx-days button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
 .wx-days i.lv3{background:#4ade80}.wx-days i.lv2{background:#a3e635}.wx-days i.lv1{background:#fbbf24}.wx-days i.lv0{background:#f87171}
+.wx-days button i{width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-weight:900;font-size:12.5px;line-height:1;vertical-align:0}
+.wx-days i.lv3::before,.wx-days i.lv2::before{content:"✓";color:#4ade80}.wx-days i.lv1::before{content:"?";color:#fbbf24}.wx-days i.lv0::before{content:"✕";color:#f87171}
+.wx-days button.on i::before{color:#fff}
+.gear-grid li.must{grid-column:1/-1;align-items:flex-start;background:rgba(255,90,31,.12);border-color:rgba(255,120,60,.55)}
+.gear-grid li.must .gi{background:#ff5a1f;color:#fff}
+.gear-grid li.must small{color:rgba(255,255,255,.82);font-size:13px}
+.gear-grid .req{font-style:normal;font-size:11.5px;font-weight:800;background:#ff5a1f;color:#fff;padding:2px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:2px}
+.gear-grid a.buy{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;color:#ffb38a;text-decoration:none;border-bottom:1px solid rgba(255,179,138,.5)}
 .wx-c .ic{display:block;height:28px}
 .wx .wx-note{font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.45);margin:6px 0 0}
 .vlink{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--lava);text-decoration:none;background:#fff1ea;padding:6px 11px;border-radius:999px}
@@ -1088,11 +1096,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           </ul>
         </div>
         <div class="gear-panel" id="gear-bring" role="tabpanel" aria-labelledby="gt-bring" hidden>
-          <ul class="gear-grid">
+          <ul class="gear-grid"><li class="must"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="14" r="3"/><circle cx="17" cy="14" r="3"/><path d="M10 14h4M4.2 13 5.5 8H8M19.8 13 18.5 8H16"/></svg></span><span><b>משקפי שמש <em class="req">חובה</em></b><small>בלי משקפי שמש לא עולים. השמש על השלג מסנוורת ופוגעת בעיניים.</small><a class="buy" href="https://maps.google.com/?cid=5747367593936266947" target="_blank" rel="noopener">אין לכם? קונים ב-<bdi dir="ltr">CLP 2,000</bdi> ב-Primero Mall Chino · למיקום ←</a></span></li>
             <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10.5 3v3L8 9v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2.5-3V3"/><path d="M8 13h8"/></svg></span><span><b>מים</b><small>מינימום 2 ליטר</small></span></li>
             <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 5l9 5.5z"/><path d="M4 13.5h16M5 16.5h14"/></svg></span><span><b>2-3 סנדוויצ'ים</b></span></li>
             <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="8" height="13" rx="2"/><path d="M10 8V4.5h4V8"/><circle cx="12" cy="14.5" r="2"/></svg></span><span><b>קרם הגנה</b></span></li>
-            <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="14" r="3"/><circle cx="17" cy="14" r="3"/><path d="M10 14h4M4.2 13 5.5 8H8M19.8 13 18.5 8H16"/></svg></span><span><b>משקפי שמש</b><small><a href="https://maps.google.com/?cid=5747367593936266947" target="_blank" rel="noopener">Primero Mall Chino</a> · <bdi dir="ltr">CLP 2,000</bdi></small></span></li>
+            
             <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l1 18h-4l-2-11-2 11H6z"/></svg></span><span><b>מכנסי טיולים או טייץ</b></span></li>
             <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 12 5.5 15.5 3 20 7l-2 3v11H6V10L4 7z"/><path d="M12 5.5V21M9 13h1.5M13.5 13H15"/></svg></span><span><b>לבוש חם בשכבות</b></span></li>
             <li><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="6" ry="2.5"/><path d="M6 8v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V8"/></svg></span><span><b>חם צוואר</b></span></li>
