@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איתן פוקון | אטרקציות והרפתקאות בפוקון, צ'ילה</title>
 <meta name="description" content="טיפוס על הר הגעש וויאריקה, צניחה חופשית, רפטינג, סנפלינג מפלים, אומגות ומעיינות חמים בפוקון. הזמנה מהירה בוואטסאפ.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1412'/%3E%3Cpath d='M10 50 L27 22 L31 26 L36 21 L40 24 L54 50' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 16c-2-3 .3-6 3.3-5.5.8-3.3 5.8-3.6 6.9 0 3-.4 4.7 3.6 1.9 5.2' fill='none' stroke='%23ff8a3d' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='31' cy='21' r='2.4' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0e1412">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +62,10 @@ a{color:inherit}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,rgba(14,20,18,.55) 0%,rgba(14,20,18,0) 30%,rgba(14,20,18,.45) 55%,rgba(14,20,18,.94) 100%),
   radial-gradient(80% 60% at 85% 100%,rgba(255,90,31,.35),transparent 60%)}
-.hero-inner{padding:140px 0 70px}
+.hero{align-items:center}
+.hero-inner{padding:120px 0 80px;text-align:center}
+.hero-inner h1,.hero-inner p.lead{margin-inline:auto}
+.hero-ctas{justify-content:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;backdrop-filter:blur(8px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
 .hero h1{font-size:clamp(36px,5.4vw,76px);line-height:1.05;margin:0 0 20px;max-width:17ch}
@@ -83,7 +88,7 @@ section{padding:110px 0}
 /* FEATURE: VOLCANO */
 .volcano{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .volcano::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.28),transparent 60%);top:-300px;left:-300px}
-.vol-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;position:relative}
+.vol-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;position:relative}
 .vol-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
 .vol-photo img{width:100%;height:100%;object-fit:cover}
 .vol-badge{position:absolute;bottom:18px;inset-inline-start:18px;background:rgba(14,20,18,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 16px;font-size:14px}
@@ -98,7 +103,7 @@ section{padding:110px 0}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px;margin:22px 0 30px;padding:0;list-style:none}
 .facts li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:rgba(255,255,255,.88)}
 .facts svg{width:20px;height:20px;flex:none;color:var(--lava-2);margin-top:3px}
-.vol-more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.vol-more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;align-items:start}
 .vol-more details{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px}
 .vol-more summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .vol-more summary::-webkit-details-marker{display:none}
@@ -107,7 +112,7 @@ section{padding:110px 0}
 .vol-more ul{margin:10px 0 0;padding-inline-start:18px;color:rgba(255,255,255,.78);font-size:15px}
 
 /* TOURS GRID */
-.tours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
 .tour{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .tour:hover{transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(14,20,18,.45)}
 .tour-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#cfd8d4}
@@ -208,6 +213,38 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .sched .lbl small .ils{display:inline;margin-inline-start:6px}
 .rate-note{display:block;font-size:14px;margin-top:6px}
 .vol-more a{color:#ff8a3d}
+/* WEATHER */
+.vol-grid>*{min-width:0}
+.vol-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.vol-side .vol-photo{aspect-ratio:4/3}
+.wx{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:16px 16px 12px;backdrop-filter:blur(8px)}
+.wx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.wx-head b{display:block;font-size:18px}
+.wx-head small{color:rgba(255,255,255,.6);font-size:13px}
+.wx-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#4ade80;background:rgba(74,222,128,.12);padding:5px 9px;border-radius:999px}
+.wx-live i{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:ping 1.8s infinite}
+.wx-days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.wx-days button{flex:none;border:1px solid rgba(255,255,255,.15);background:transparent;color:#fff;font:600 13px "Heebo";padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .2s}
+.wx-days button.on{background:#ff5a1f;border-color:#ff5a1f}
+.wx-strip{display:grid;grid-template-columns:repeat(8,minmax(62px,1fr));gap:6px;overflow-x:auto;direction:ltr;padding:8px 0 4px}
+.wx-c{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center;border:1px solid transparent}
+.wx-c.climb{border-color:rgba(255,138,61,.55);background:rgba(255,90,31,.12)}
+.wx-c .h{font-size:12px;color:rgba(255,255,255,.65);font-weight:700}
+.wx-c .ic{font-size:24px;line-height:1}
+.wx-c .t{font-family:"Secular One";font-size:19px;line-height:1}
+.wx-c .t.cold{color:#9ad7ff}
+.wx-c .w{font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px}
+.wx-c .w svg{width:12px;height:12px}
+.wx-c .w.hi{color:#ffb26b}.wx-c .w.xhi{color:#ff6b6b}
+.wx-c .s{font-size:11px;color:#bfe3ff;min-height:14px}
+.wx-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.6);margin:6px 0 2px}
+.wx-legend b{display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(255,90,31,.35);border:1px solid rgba(255,138,61,.7);vertical-align:-1px;margin-inline-end:4px}
+.wx-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.55);margin-top:8px}
+.wx-foot a{color:#ff8a3d;text-decoration:none;font-weight:700}
+.wx-msg{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.6);direction:rtl;margin:14px 0}
+.vlink{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--lava);text-decoration:none;background:#fff1ea;padding:6px 11px;border-radius:999px}
+.vlink:hover{background:#ffe2d3}
+.volcano .vlink{background:rgba(255,255,255,.08);color:#ff8a3d}
 /* SCHEDULE */
 .sched-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .sched{min-width:820px;display:grid;grid-template-columns:200px 1fr}
@@ -286,9 +323,20 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <!-- VOLCANO FEATURE -->
 <section class="volcano" id="volcan">
   <div class="wrap vol-grid">
-    <div class="vol-photo reveal">
+    <div class="vol-side reveal">
+    <div class="vol-photo">
       <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Volcan_Villarrica.JPG/1920px-Volcan_Villarrica.JPG" alt="מטפסים בדרך לפסגת הר הגעש וויאריקה">
       <div class="vol-badge"><b>●</b> אור ירוק: אין סכנת התפרצות כרגע</div>
+    </div>
+      <div class="wx" id="wx">
+        <div class="wx-head">
+          <div><b>מזג האוויר בפסגה</b><small>וויאריקה · 2,840 מ' · מתעדכן אוטומטית</small></div>
+          <span class="wx-live"><i></i>LIVE</span>
+        </div>
+        <div class="wx-days" id="wx-days"></div>
+        <div class="wx-strip" id="wx-strip"><p class="wx-msg">טוען תחזית…</p></div>
+        <div class="wx-foot"><span>נתונים: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · עודכן <span id="wx-upd">—</span></span><a href="https://www.mountain-forecast.com/peaks/Volcan-Villarrica/forecasts/2840" target="_blank" rel="noopener">תחזית מלאה ב-Mountain-Forecast ↗</a></div>
+      </div>
     </div>
     <div class="reveal">
       <span class="kicker">האטרקציה מספר 1</span>
@@ -317,8 +365,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <ul><li>מים, מינימום 2 ליטר</li><li>2-3 סנדוויצ'ים</li><li>קרם הגנה</li><li>משקפי שמש: אפשר לקנות ב-CLP 2,000 ב-<a href="https://maps.google.com/?cid=5747367593936266947" target="_blank" rel="noopener">Primero Mall Chino</a> (Palguin 383)</li><li>מכנסי טיולים או טייץ</li><li>לבוש חם בשכבות, חם צוואר</li></ul>
         </details>
       </div>
-      <p style="font-size:15px;margin-top:18px">חשוב: אפשר לעלות לפסגה רק עד 13:00, ולכן שווה לקחת את הרכבל ולהשקיע בו את הכסף. את הרכבל אפשר לקחת גם בדרך חזרה. קבוצות מתמלאות מהר, אם אתם רוצים לטפס עם חברים, תודיעו מראש.</p>
+      <p style="font-size:15px;margin-top:18px">חשוב: אפשר לעלות לפסגה רק עד 13:00, ולכן שווה לקחת את הרכבל ולהשקיע בו את הכסף. את הרכבל אפשר לקחת גם בדרך חזרה. באים עם חברים? רשמו בטופס ההרשמה את אותו מספר קבוצה, ונשבץ אתכם יחד.</p>
       <a class="btn btn-lava" style="margin-top:14px" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%98%D7%99%D7%A4%D7%95%D7%A1%20%D7%A2%D7%9C%20%D7%94%D7%A8%20%D7%94%D7%92%D7%A2%D7%A9%20%D7%95%D7%95%D7%99%D7%90%D7%A8%D7%99%D7%A7%D7%94" target="_blank" rel="noopener">אני רוצה לטפס ←</a>
+      <a class="vlink" style="margin-top:14px;margin-inline-start:10px" href="https://www.youtube.com/watch?v=pm-luSFB_Vw" target="_blank" rel="noopener">▶ סרטון הטיפוס</a>
     </div>
   </div>
 </section>
@@ -343,7 +392,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>צניחה חופשית</h3>
           <p class="sub">טיסה מעל הר הגעש וויאריקה וקפיצה מגובה 11,000 רגל עם מדריך צמוד. כולל תמונות וסרטון.</p>
-          <div class="meta"><span>⏱ 3-4 שעות</span><span>🕘 שעות לפי בירור יומי</span></div>
+          <div class="meta"><span>⏱ 3-4 שעות</span><span>🕘 שעות לפי בירור יומי</span><a class="vlink" href="https://www.youtube.com/watch?v=RlrJ2Zkcfjc" target="_blank" rel="noopener">▶ סרטון</a></div>
           <details>
             <summary>פרטים</summary>
             <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור לשדה התעופה (15 דק' מהמרכז)</li><li>תדרוך מלא וכל הציוד</li><li>מקום לשמור את הדברים</li><li>תמונות וסרטון</li></ul>
@@ -364,7 +413,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>סנפלינג מפל גדול – 82 מטר</h3>
           <p class="sub">ירידה בחבל לאורך המפל Salto El Claro, 15 דקות נסיעה מפוקון. אחד המקומות היפים והפופולריים באזור.</p>
-          <div class="meta"><span>🕘 יציאה 09:00</span><span>⏱ 3 שעות</span></div>
+          <div class="meta"><span>🕘 יציאה 09:00</span><span>⏱ 3 שעות</span><a class="vlink" href="https://www.youtube.com/watch?v=6alSWxBWIfU" target="_blank" rel="noopener">▶ סרטון</a></div>
           <details>
             <summary>פרטים</summary>
             <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li><li>תמונות</li></ul>
@@ -384,7 +433,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>סנפלינג מפלים ארוך</h3>
           <p class="sub">שעה וחצי של הליכה במים בקניון ירוק, עם סנפלינג בשלושה מפלים בגובה 12-15 מטר.</p>
-          <div class="meta"><span>🕘 09:00 · 12:00 · 15:00</span><span>⏱ 3-4 שעות</span></div>
+          <div class="meta"><span>🕘 09:00 · 15:00</span><span>⏱ 3-4 שעות</span><a class="vlink" href="https://www.youtube.com/watch?v=qHvW-khXctg" target="_blank" rel="noopener">▶ סרטון</a></div>
           <details>
             <summary>פרטים</summary>
             <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור</li><li>חליפה מלאה ונעלי גומי</li><li>כל ציוד הסנפלינג</li></ul>
@@ -404,8 +453,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         </div>
         <div class="tour-body">
           <h3>רפטינג בנהר טרנקורה</h3>
-          <p class="sub">סירה של שישה אנשים ומדריך, כשעה של מפלי מים. דרגה 3 (30,000) או דרגה 4 החזקה יותר (35,000).</p>
-          <div class="meta"><span>🕘 11:00 · 16:00</span><span>⏱ 3-4 שעות</span></div>
+          <p class="sub">סירה של שישה אנשים ומדריך, כשעה של רפטינג על הנהר. דרגה 3 (30,000) או דרגה 4 החזקה יותר (35,000).</p>
+          <div class="meta"><span>🕘 11:00 · 16:00</span><span>⏱ 3-4 שעות</span><a class="vlink" href="https://www.youtube.com/watch?v=Jw_cnrlG_4I" target="_blank" rel="noopener">▶ סרטון</a></div>
           <details>
             <summary>פרטים</summary>
             <h4>מה כולל</h4><ul><li>הסעה הלוך וחזור מההוסטל</li><li>הדרכה מלאה</li><li>כל ציוד הרפטינג</li></ul>
@@ -426,7 +475,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>באדי רפטינג</h3>
           <p class="sub">צפים על מצוף פרטי בזרם של מי הקרח שנמסים מהר הגעש. דורש כוח פיזי, וסירת רפטינג מלווה מאחור.</p>
-          <div class="meta"><span>🕘 10:00 · 15:00</span><span>⏱ 3-4 שעות (שעה במים)</span></div>
+          <div class="meta"><span>🕘 10:00 · 15:00</span><span>⏱ 3-4 שעות (שעה במים)</span><a class="vlink" href="https://www.youtube.com/watch?v=VwncCe3zxds" target="_blank" rel="noopener">▶ סרטון</a></div>
           <details>
             <summary>פרטים</summary>
             <h4>מה כולל</h4><ul><li>הסעה מההוסטל, Arauco 272</li><li>כל הציוד</li></ul>
@@ -447,7 +496,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="tour-body">
           <h3>אומגות</h3>
           <p class="sub">7 אומגות בטבע מדהים, כולל מעבר מעל מפל בגובה 100 מטר. האומגות שכל הישראלים מבקשים.</p>
-          <div class="meta"><span>🕘 09:00-12:30</span><span>👥 מינימום 4</span></div>
+          <div class="meta"><span>🕘 09:00-12:30</span><span>👥 מינימום 4</span><a class="vlink" href="https://www.youtube.com/watch?v=cNXYeHJ74fk" target="_blank" rel="noopener">▶ סרטון</a></div>
           <details>
             <summary>פרטים</summary>
             <h4>מחיר</h4><ul><li>40,000 לאדם (מינימום 4 אנשים)</li><li>35,000 לאדם בקבוצה של 9+</li></ul>
@@ -468,7 +517,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <div class="tour-body" style="padding:30px">
             <h3>מעיינות חמים – Martini</h3>
             <p class="sub">"המעיינות של הגשר האדום": 18 בריכות טבעיות בטמפרטורות שונות, שמתחממות מהלבה של וויאריקה, בתוך קניון ירוק עם מפל בסוף. המים מתחלפים כל הזמן.</p>
-            <div class="meta"><span>🕘 12:15 · 16:00</span><span>⏱ 6-7 שעות (3 במעיינות)</span><span>🔑 לוקר כלול</span></div>
+            <div class="meta"><span>🕘 12:15 · 16:00</span><span>⏱ 6-7 שעות (3 במעיינות)</span><span>🔑 לוקר כלול</span><a class="vlink" href="https://www.youtube.com/watch?v=EJnFeI6J96k" target="_blank" rel="noopener">▶ סרטון</a></div>
             <details>
               <summary>פרטים</summary>
               <h4>מה להביא</h4><ul><li>בגד ים ומגבת</li><li>בגדים חמים ליציאה</li><li>כסף לבית הקפה במקום</li></ul>
@@ -496,7 +545,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <div class="lbl"><b>הר הגעש</b><small><b data-clp="120000"><bdi dir="ltr"><span class="cur">CLP</span> 120,000</bdi></b></small></div><div class="trk"><div class="bar c-lava" style="left:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="left:52.941%;width:17.647%"></div></div>
         <div class="lbl"><b>צניחה חופשית</b><small><b data-clp="270000"><bdi dir="ltr"><span class="cur">CLP</span> 270,000</bdi></b></small></div><div class="trk"><div class="note">השעה נקבעת מדי יום · 3-4 שעות</div></div>
         <div class="lbl"><b>סנפלינג מפל גדול</b><small><b data-clp="45000"><bdi dir="ltr"><span class="cur">CLP</span> 45,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div></div>
-        <div class="lbl"><b>סנפלינג מפלים ארוך</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:35.294%;width:17.647%">12:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>סנפלינג מפלים ארוך</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
         <div class="lbl"><b>אומגות</b><small><b data-clp="35000-40000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000–40,000</bdi></b></small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div></div>
         <div class="lbl"><b>באדי רפטינג</b><small><b data-clp="35000"><bdi dir="ltr"><span class="cur">CLP</span> 35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
         <div class="lbl"><b>רפטינג</b><small><b data-clp="30000-35000"><bdi dir="ltr"><span class="cur">CLP</span> 30,000–35,000</bdi></b></small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
@@ -624,6 +673,26 @@ if('IntersectionObserver' in window){
   if(n) n.textContent='שער היום: ₪1 ≈ CLP '+Math.round(1/k).toLocaleString('en-US')+' (המחיר בשקלים להמחשה בלבד)';
 }catch(e){}})();
 const sb=document.querySelector('.sched-box');if(sb)sb.scrollLeft=-sb.scrollWidth;
+(()=>{const box=document.getElementById('wx');if(!box)return;
+const U='https://api.open-meteo.com/v1/forecast?latitude=-39.42&longitude=-71.939&elevation=2840&hourly=temperature_2m,wind_speed_700hPa,wind_direction_700hPa,snowfall,precipitation,weather_code,is_day&timezone=America%2FSantiago&forecast_days=6';
+const ic=(c,d)=>c===0?(d?'☀️':'🌙'):c<=2?(d?'🌤️':'☁️'):c===3?'☁️':c<=48?'🌫️':c<=57?'🌦️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':c<=86?'🌨️':'⛈️';
+const days=document.getElementById('wx-days'),strip=document.getElementById('wx-strip');let H=null,sel=0;
+const dfmt=new Intl.DateTimeFormat('he-IL',{weekday:'short',day:'numeric',month:'numeric'});
+function render(){if(!H)return;const keys=[...new Set(H.time.map(t=>t.slice(0,10)))].slice(0,6);
+ days.textContent='';keys.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i===0?'היום':dfmt.format(new Date(k+'T12:00'));if(i===sel)b.className='on';b.onclick=()=>{sel=i;render()};days.appendChild(b)});
+ strip.textContent='';const day=keys[sel];
+ H.time.forEach((t,i)=>{if(!t.startsWith(day))return;const hr=+t.slice(11,13);if(hr%3)return;
+  const c=document.createElement('div');c.className='wx-c'+(hr>=6&&hr<=12?' climb':'');
+  const tp=Math.round(H.temperature_2m[i]),ws=Math.round(H.wind_speed_700hPa[i]),wd=H.wind_direction_700hPa[i],sn=H.snowfall[i],pr=H.precipitation[i];
+  c.innerHTML='<span class="h">'+t.slice(11,16)+'</span><span class="ic">'+ic(H.weather_code[i],H.is_day[i])+'</span><span class="t'+(tp<0?' cold':'')+'">'+tp+'°</span><span class="w'+(ws>=60?' xhi':ws>=40?' hi':'')+'"><svg viewBox="0 0 12 12" style="transform:rotate('+(wd+180)+'deg)"><path d="M6 1l3.5 9L6 8 2.5 10z" fill="currentColor"/></svg>'+ws+'</span><span class="s">'+(sn>0?sn.toFixed(1)+' ס"מ':pr>0?pr.toFixed(1)+' מ"מ':'')+'</span>';
+  strip.appendChild(c)});
+}
+async function load(){try{const r=await fetch(U).then(r=>r.json());if(!r.hourly)throw 0;H=r.hourly;render();
+ document.getElementById('wx-upd').textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+}catch(e){if(!H)strip.innerHTML='<p class="wx-msg">לא הצלחנו לטעון את התחזית כרגע</p>'}}
+load();setInterval(load,30*60*1000);
+const lg=document.createElement('div');lg.className='wx-legend';lg.innerHTML='<span><b></b>שעות הטיפוס</span><span>רוח בקמ"ש · שלג בס"מ</span>';strip.after(lg);
+})();
 const mq=matchMedia('(max-width:760px)');
 const fixTermas=()=>{const t=document.querySelector('.termas');if(t)t.style.gridTemplateColumns=mq.matches?'1fr':'1.2fr 1fr'};
 fixTermas();mq.addEventListener('change',fixTermas);
