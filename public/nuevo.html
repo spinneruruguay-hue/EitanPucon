@@ -843,6 +843,21 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .wx-days button i{width:auto;height:auto;border-radius:0;background:none!important;font-style:normal;font-weight:900;font-size:12.5px;line-height:1;vertical-align:0}
 .wx-days i.lv3::before,.wx-days i.lv2::before{content:"✓";color:#4ade80}.wx-days i.lv1::before{content:"?";color:#fbbf24}.wx-days i.lv0::before{content:"✕";color:#f87171}
 .wx-days button.on i::before{color:#fff}
+.sky-week{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;margin:14px 0 4px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .2s}
+.sky-week:hover{background:rgba(255,255,255,.08)}
+.sky-week:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
+.sky-week[hidden]{display:none}
+.sw-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#fff;margin-bottom:9px}
+.sw-h em{font-style:normal;font-size:12.5px;color:#ffb38a;white-space:nowrap}
+.sw-d{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.sw-c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;border-radius:10px;background:rgba(255,255,255,.05);opacity:0;transform:translateY(8px);transition:opacity .4s ease calc(var(--i)*.09s),transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.09s)}
+.sky-week.in .sw-c{opacity:1;transform:none}
+.sw-c small{font-size:11px;color:rgba(255,255,255,.72);white-space:nowrap}
+.sw-c b{font-size:15px;line-height:1;font-weight:900}
+.sw-c.t3 b,.sw-c.t2 b{color:#4ade80}.sw-c.t1 b{color:#fbbf24}.sw-c.t0 b{color:#f87171}
+.sw-c.t3,.sw-c.t2{background:rgba(74,222,128,.1)}
+.sky-week:not([hidden]) ~ .tour-foot [data-sheet="sky-sheet"]{display:none}
+@media (prefers-reduced-motion:reduce){.sw-c{opacity:1;transform:none;transition:none}}
 .gear-grid li.must{grid-column:1/-1;align-items:flex-start;background:rgba(255,90,31,.12);border-color:rgba(255,120,60,.55)}
 .gear-grid li.must .gi{background:#ff5a1f;color:#fff}
 .gear-grid li.must small{color:rgba(255,255,255,.82);font-size:13px}
@@ -1131,6 +1146,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           <h3>צניחה חופשית</h3>
           <p class="sub">טיסה מעל הר הגעש וויאריקה וקפיצה מגובה 11,000 רגל עם מדריך צמוד. כולל תמונות וסרטון.</p>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>לפי זמינות</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>3-4 שעות הלוך וחזור</span></div>
+          <button class="sky-week" id="sky-week" type="button" hidden></button>
           <div class="tour-foot"><button class="more" type="button" aria-expanded="false">פרטים<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="more" type="button" aria-expanded="false" data-sheet="sky-sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>מתי אפשר לקפוץ?</button><a class="vlink" href="https://www.youtube.com/watch?v=RlrJ2Zkcfjc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>סרטון</a></div>
           <div class="sheet" role="dialog" aria-modal="false" aria-label="פרטים: צניחה חופשית" inert>
             <div class="sheet-head"><b>צניחה חופשית</b><button class="sheet-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1764,6 +1780,9 @@ fetch(U).then(r=>r.json()).then(r=>{const H=r.hourly;if(!H)throw 0;
  list.innerHTML='<div class="sky-grid">'+V.slice(0,6).map((v,i)=>{const dd=new Date(v.day+'T12:00');return '<div class="sky-t t'+v.lv+(i===0?' today':'')+'"><span class="st-d">'+(i===0?'היום':dws.format(dd))+'<small>'+ddm.format(dd)+'</small></span><b class="st-b">'+L[v.lv][0]+'</b><span class="st-s"><span>'+IC+v.low+'%</span><span>'+IW+v.w+'</span>'+(v.pr>=0.1?'<span class="rn">גשם</span>':'')+'</span></div>'}).join('')+'</div><p class="sky-leg">ענן = עננים נמוכים · רוח = משבים בקמ״ש · שעות <bdi dir="ltr">10:00–19:00</bdi></p>';
  const t=V[0],g=V.findIndex((v,i)=>i>0&&v.lv>=2),cl=t.lv>=1?t.lv:g>0?V[g].lv:0;
  chip.innerHTML='<i class="lvd'+cl+'"></i>'+(t.lv===3?'היום יום מצוין לקפוץ':t.lv===2?'היום יום טוב לקפוץ':t.lv===1?'היום יש חלון קצר לקפיצה':g===1?'מחר נראה טוב לקפיצה':g>1?dws.format(new Date(V[g].day+'T12:00'))+' נראה טוב לקפיצה':'מזג האוויר לימים הבאים')+' ←';chip.hidden=false;
+ const wk=document.getElementById('sky-week');if(wk){wk.innerHTML='<span class="sw-h">מתי אפשר לקפוץ השבוע?<em>לתחזית המלאה ←</em></span><span class="sw-d">'+V.slice(0,6).map((v,i)=>'<span class="sw-c t'+v.lv+'" style="--i:'+i+'"><small>'+(i===0?'היום':dws.format(new Date(v.day+'T12:00')))+'</small><b>'+(v.lv>=2?'✓':v.lv===1?'?':'✕')+'</b></span>').join('')+'</span>';wk.hidden=false;
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wk.classList.add('in');io.disconnect()}}),{threshold:.4});io.observe(wk)}else wk.classList.add('in');
+  wk.onclick=e=>{e.stopPropagation();const b=document.querySelector('[data-sheet="sky-sheet"]');if(b)b.click()}}
  window.EP_WX=window.EP_WX||{};EP_WX.sky=Object.fromEntries(V.map(v=>[v.day,{lv:v.lv,t:L[v.lv][0],d:L[v.lv][1],why:v.why}]));
  EP_WX.cany=Object.fromEntries(K.map(day=>{const at=(a,b)=>H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=a&&+t.slice(11,13)<=b).map(x=>x[1]);const am=at(9,11),pm=at(15,17);if(!am.length||!pm.length||!H.temperature_2m)return [day,null];const av=ix=>ix.reduce((s,i)=>s+H.temperature_2m[i],0)/ix.length,sm=ix=>ix.reduce((s,i)=>s+H.precipitation[i],0);const ta=Math.round(av(am)),tp=Math.round(av(pm)),ra=sm(am),rp=sm(pm);return [day,{ta,tp,ra,rp,tip:(ta<14||ra>=0.3)&&(tp>=ta+2||rp<ra)}]}));
  EP_WX.slot=Object.fromEntries(K.map(day=>{const o={};for(let h=6;h<=18;h++){const ix=H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(day)&&+t.slice(11,13)>=h&&+t.slice(11,13)<=h+2).map(x=>x[1]);if(!ix.length)continue;const pr=ix.reduce((s,i)=>s+H.precipitation[i],0),rn=pr>=0.3||ix.some(i=>H.weather_code[i]>=61),sn=!rn&&pr<0.1&&ix.every(i=>H.cloud_cover_low[i]<40&&H.cloud_cover_mid[i]<70&&H.weather_code[i]<=2);o[h]=rn?2:sn?0:1}return [day,o]}));
