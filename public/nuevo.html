@@ -526,6 +526,16 @@ html.sheet-open{overflow:hidden}
 .last-min strong{color:#ffb38a}
 .last-min .btn{flex:none;margin-inline-start:auto;padding:11px 18px}
 @media (max-width:640px){.route{grid-template-columns:1fr}.last-min{flex-wrap:wrap}.last-min>div{flex:1 1 200px}.last-min .btn{width:100%;justify-content:center}}
+.d-ic{display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-end:6px;vertical-align:-6px;border-radius:8px;background:#26313a}
+.d-ic svg{width:22px;height:22px}
+.pl-sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;padding:8px 10px;border-radius:12px;font-size:13px;font-weight:700}
+.pl-sug span{flex:1 1 auto}
+.pl-sug em{font-style:normal;font-weight:600;opacity:.8}
+.pl-sug button{all:unset;cursor:pointer;background:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.pl-sug button:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
+.pl-sug.good{background:#ecfbf1;color:#1f6b3a}
+.pl-sug.bad{background:#fdeeee;color:#8a2a20}
+.pl-ghost{transition:none!important;will-change:transform}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -752,7 +762,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <div class="drawer-bg" id="drawer-bg"></div>
 <div class="planner" id="planner" role="dialog" aria-modal="true" aria-label="בנו לעצמכם לו״ז" inert>
   <div class="pl-head"><div><b>בנו לעצמכם לו״ז</b><small>גררו אטרקציה ליום, או לחצו עליה ואז על היום. היא נכנסת לבד לשעה שבה היא יוצאת.</small></div><button class="pl-x" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="pl-mode" role="tablist" aria-label="סוג הלו״ז"><button type="button" role="tab" data-m="free" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>לו״ז חופשי</button><button type="button" role="tab" data-m="wx" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>לפי מזג האוויר</button></div>
+  <div class="pl-mode" role="tablist" aria-label="סוג הלו״ז"><button type="button" role="tab" data-m="wx" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg>לפי מזג האוויר</button><button type="button" role="tab" data-m="free" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>לו״ז חופשי</button></div>
   <p class="pl-mnote" id="pl-mnote"></p>
   <div class="pl-palette" id="pl-pal"></div>
   <div class="pl-days" id="pl-days"></div>
@@ -1297,7 +1307,7 @@ function render(){if(!H)return;K=[...new Set(H.time.map(t=>t.slice(0,10)))].slic
   strip.appendChild(c)});
 }
 async function load(){try{const r=await fetch(U).then(r=>r.json());if(!r.hourly)throw 0;H=r.hourly;render();
- window.EP_WX=window.EP_WX||{};EP_WX.vol=Object.fromEntries([...new Set(H.time.map(t=>t.slice(0,10)))].slice(0,6).map(k=>[k,judge(k)]).filter(x=>x[1]));document.dispatchEvent(new Event('ep-wx'));
+ window.EP_WX=window.EP_WX||{};EP_WX.vol=Object.fromEntries([...new Set(H.time.map(t=>t.slice(0,10)))].slice(0,6).map(k=>{const j=judge(k);if(j){const ix=H.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(k)&&+t.slice(11,13)>=9&&+t.slice(11,13)<=15).map(x=>x[1]);if(ix.length)j.ic=icon(Math.max(...ix.map(i=>H.weather_code[i])),1)}return [k,j]}).filter(x=>x[1]));document.dispatchEvent(new Event('ep-wx'));
  document.getElementById('wx-upd').textContent=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
 }catch(e){if(!H)strip.innerHTML='<p class="wx-msg">לא הצלחנו לטעון את התחזית כרגע</p>'}}
 load();setInterval(load,30*60*1000);
@@ -1322,7 +1332,7 @@ const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null
 const ok=D=>Array.isArray(D)&&D.every(x=>x&&by[x.id]);
 let free=ld('ep-plan');if(!Array.isArray(free)||!free.length||!free.every(ok))free=[[],[],[]];
 let wx=ld('ep-plan-wx');if(!wx||typeof wx!=='object'||Array.isArray(wx)||!Object.values(wx).every(ok))wx={};
-let mode=ld('ep-plan-mode')==='wx'?'wx':'free',sel=null,drag=null,note=null,mc=ld('ep-mc')===true;
+let mode=ld('ep-plan-mode')==='free'?'free':'wx',sel=null,drag=null,note=null,mc=ld('ep-mc')===true;
 const pr=id=>id==='vol'&&mc?[110000,110000]:PR[id];
 const pal=document.getElementById('pl-pal'),list=document.getElementById('pl-days'),send=document.getElementById('pl-send'),toast=document.getElementById('pl-toast'),add=document.getElementById('pl-add'),tot=document.getElementById('pl-total'),mnote=document.getElementById('pl-mnote'),mtabs=[...P.querySelectorAll('.pl-mode [role=tab]')];
 pal.innerHTML=A.map(a=>'<button type="button" class="pl-chip" data-id="'+a.id+'"><i class="'+a.c+'"></i>'+a.n+'</button>').join('');
@@ -1352,10 +1362,13 @@ function render(){
  list.innerHTML=days.map(({key,label,D})=>{const bad=new Set();D.forEach((x,j)=>D.forEach((y,k2)=>{if(j<k2&&ov(x,y)){bad.add(j);bad.add(k2)}}));
   const pills=mode==='wx'?'<div class="pl-wx">'+Object.keys(WXN).map(id=>{const w=wof(id,key);return w?'<span class="wxp">'+WXN[id][1]+WXN[id][0]+': <i class="lvd'+w.lv+'"></i>'+w.t+'</span>':''}).join('')+'</div>':'';
   const n=note&&note.k===key?(()=>{const a=by[note.id],w=wof(note.id,key);return '<div class="pl-note" role="alert"><span class="pn-ic">'+STM+'</span><div><b>אי אפשר להוסיף את '+a.n+' ב'+label+'</b><p>'+w.d+'<span>'+w.why+'</span></p>'+(note.alts.length?'<div class="pn-alts"><small>ימים טובים יותר:</small>'+note.alts.map(d=>'<button type="button" data-alt="'+d+'" data-id="'+note.id+'"><i class="lvd'+W()[note.id][d].lv+'"></i>'+dl(d)+'</button>').join('')+'</div>':'<p>השבוע אין יום מתאים לפי התחזית. שווה לבדוק שוב בעוד יום-יומיים.</p>')+'</div><button type="button" class="pn-x" data-nx aria-label="סגירה">×</button></div>'})():'';
-  return '<div class="pl-day" data-day="'+key+'"><div class="pl-dh"><b>'+label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del="'+key+'">מחיקת יום</button>':'')+'</div>'+pills
+  const vw=mode==='wx'?wof('vol',key):null,ic=vw&&vw.ic?'<span class="d-ic">'+vw.ic+'</span>':'';let sug='';
+  if(vw&&vw.lv>=2&&!days.some(d=>d.D.some(x=>x.id==='vol')))sug='<div class="pl-sug good"><span>'+(vw.lv===3?'יום מצוין':'יום טוב')+' לטיפוס להר הגעש</span><button type="button" data-sug="vol" data-d="'+key+'">+ להוסיף</button></div>';
+  else if(vw&&vw.lv===0){const alt=['hot','long','zip'].filter(id=>!D.some(x=>x.id===id)).slice(0,2);sug='<div class="pl-sug bad"><span>מזג האוויר ביום הזה לא טוב להר הגעש</span>'+(alt.length?'<em>אפשר במקום:</em>'+alt.map(id=>'<button type="button" data-sug="'+id+'" data-d="'+key+'">+ '+by[id].n+'</button>').join(''):'')+'</div>'}
+  return '<div class="pl-day" data-day="'+key+'"><div class="pl-dh"><b>'+ic+label+'</b>'+(mode==='free'&&days.length>1?'<button type="button" class="pl-del" data-del="'+key+'">מחיקת יום</button>':'')+'</div>'+pills+sug
   +'<div class="pl-track">'+D.filter(x=>x.t).map(x=>{const a=by[x.id],st=H(x.t)-6,w=Math.min(a.d,18-st);return '<span class="'+a.c+'" style="left:'+(st/18*100).toFixed(2)+'%;width:'+(w/18*100).toFixed(2)+'%"></span>'}).join('')+'</div>'
   +'<div class="pl-scale"><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
-  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr?'warn':oth.length?'dup':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+w.t+': ייתכן שיבוטל, נעדכן בבוקר</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')
+  +(D.length?'<ul class="pl-items">'+D.map((x,j)=>{const a=by[x.id],w=mode==='wx'&&WXN[x.id]?wof(x.id,key):null,wr=w&&w.lv<=1,oth=days.filter(d=>d.key!==key&&d.D.some(y=>y.id===x.id)).map(d=>d.label);return '<li class="'+(bad.has(j)?'bad':wr?'warn':oth.length?'dup':'')+'"><i class="'+a.c+'"></i><span class="pl-n">'+a.n+(wr?'<small>'+(x.id==='vol'?'מזג האוויר ביום הזה לא אידיאלי להר הגעש':'תנאים גבוליים לצניחה ביום הזה')+'</small>':'')+(oth.length?'<small>מופיע פעמיים: גם ב'+oth.join(', ')+'</small>':'')+'</span><span class="pl-ts">'+(a.t.length?a.t.map(t=>'<button type="button" data-d="'+key+'" data-j="'+j+'" data-t="'+t+'" class="'+(t===x.t?'on':'')+'">'+t+'</button>').join(''):'<em>לפי זמינות</em>')+'</span><button type="button" class="pl-rm" data-d="'+key+'" data-rm="'+j+'" aria-label="הסרת '+a.n+'">×</button></li>'}).join('')+'</ul>':'<p class="pl-empty">גררו לכאן אטרקציה</p>')
   +n+(bad.size?'<p class="pl-warn">יש התנגשות בשעות ביום הזה</p>':'')+'</div>'}).join('');
  const lines=days.map(({label,D})=>D.length?label+': '+D.map(x=>by[x.id].n+(x.t?' ('+x.t+')':'')).join(', '):'').filter(Boolean);
  send.classList.toggle('off',!lines.length);
@@ -1369,6 +1382,7 @@ function render(){
 mtabs.forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;sel=null;note=null;render();list.scrollTop=0}));
 list.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b&&b.dataset.nx!=null){note=null;render();return}
+ if(b&&b.dataset.sug){place(b.dataset.sug,K(b.dataset.d));return}
  if(b&&b.dataset.alt){place(b.dataset.id,b.dataset.alt);const d=list.querySelector('.pl-day[data-day="'+b.dataset.alt+'"]');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'});return}
  const day=k=>cur().find(d=>d.key===K(k));
  if(b&&b.dataset.rm!=null){day(b.dataset.d).D.splice(+b.dataset.rm,1);render();return}
@@ -1379,12 +1393,13 @@ add.addEventListener('click',()=>{if(free.length<7){free.push([]);render();list.
 tot.addEventListener('click',e=>{if(e.target.closest('[data-mc]')){mc=!mc;render();const b=tot.querySelector('[data-mc]');if(b)b.focus({preventScroll:true})}});
 let ay=null,araf=0;
 const auto=()=>{araf=0;if(!drag||!drag.g||ay==null)return;const r=list.getBoundingClientRect();let v=0;
- if(ay>r.bottom-60)v=Math.min(18,(ay-(r.bottom-60))/3+3);else if(ay<r.top+50)v=-Math.min(18,((r.top+50)-ay)/3+3);
- if(v){list.scrollTop+=v;const el=document.elementFromPoint(drag.lx,ay),d=el&&el.closest('.pl-day');list.querySelectorAll('.pl-day').forEach(x=>x.classList.toggle('over',x===d))}
+ if(ay>r.top&&ay<r.top+46)v=-(3+9*(r.top+46-ay)/46);else if(ay<r.bottom&&ay>r.bottom-56)v=3+9*(ay-(r.bottom-56))/56;
+ if(!v)drag.t0=0;else if(!drag.t0)drag.t0=performance.now();
+ if(v&&performance.now()-drag.t0>300){list.scrollTop+=v;const el=document.elementFromPoint(drag.lx,ay),d=el&&el.closest('.pl-day');list.querySelectorAll('.pl-day').forEach(x=>x.classList.toggle('over',x===d))}
  araf=requestAnimationFrame(auto)};
 pal.addEventListener('pointerdown',e=>{const c=e.target.closest('.pl-chip');if(!c)return;drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,g:null,lx:e.clientX};try{c.setPointerCapture(e.pointerId)}catch(_){}});
 pal.addEventListener('pointermove',e=>{if(!drag)return;
- if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.g=drag.c.cloneNode(true);drag.g.classList.add('pl-ghost');document.body.appendChild(drag.g);sel=null;render()}
+ if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.g=drag.c.cloneNode(true);drag.g.classList.add('pl-ghost');document.body.appendChild(drag.g);if(sel){sel=null;pal.querySelectorAll('.pl-chip.sel').forEach(c=>c.classList.remove('sel'));list.classList.remove('picking')}}
  drag.g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-70%)';
  drag.lx=e.clientX;ay=e.clientY;
  const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest('.pl-day');
