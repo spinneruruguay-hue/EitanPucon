@@ -186,6 +186,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.in{opacity:1;transform:none}
 
+/* SCHEDULE */
+.sched-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sched{min-width:820px;display:grid;grid-template-columns:200px 1fr}
+.sched .lbl{position:sticky;right:0;z-index:2;background:#fff;padding:16px 18px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.sched .lbl b{font-size:17px;line-height:1.25}
+.sched .lbl small{color:var(--muted);font-size:13.5px}
+.sched .trk{position:relative;direction:ltr;border-bottom:1px solid var(--line);min-height:74px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 17) 100%}
+.sched .head{min-height:52px;background:none}
+.sched .head span{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--muted);font-weight:600}
+.sched .bar{position:absolute;top:50%;transform:translateY(-50%);height:34px;border-radius:10px;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.sched .bar.ext{opacity:.28;box-shadow:none}
+.sched .trk.two .bar{top:30%}
+.sched .trk.two .bar.r2{top:72%}
+.sched .trk.two{min-height:100px}
+.sched .note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:rtl;color:var(--muted);font-size:14.5px;font-weight:600}
+.c-lava{background:#c8502e}.c-land{background:#3a7745}.c-water{background:#336f80}.c-hot{background:#a83e62}
+.sched-foot{color:var(--muted);font-size:14.5px;margin-top:14px}
+.sched .lbl:last-of-type,.sched .trk:last-child{border-bottom:0}
+
 /* RESPONSIVE */
 @media (max-width:1000px){
   .tours-grid{grid-template-columns:repeat(2,1fr)}
@@ -204,6 +223,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .fab{width:56px;height:56px;bottom:16px;left:16px}
   .hero-stats b{font-size:22px}
   .hero-stats div{padding:14px}
+  .sched{grid-template-columns:118px 1fr}
+  .sched .lbl{padding:12px}
+  .sched .lbl b{font-size:14px}
+  .sched .lbl small{font-size:12px}
 }
 </style>
 </head>
@@ -219,6 +242,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     <nav class="nav-links">
       <a href="#volcan">הר הגעש</a>
       <a href="#tours">אטרקציות</a>
+      <a href="#schedule">לו״ז</a>
       <a href="#how">איך מזמינים</a>
       <a href="#money">כסף ותשלום</a>
       <a class="btn btn-wa" href="https://wa.me/972533839795" target="_blank" rel="noopener">
@@ -452,6 +476,30 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   </div>
 </section>
 
+<!-- SCHEDULE -->
+<section id="schedule" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">לו״ז יומי</span><h2 class="display">מתי יוצאת כל אטרקציה?</h2></div>
+      <p>כל השעות במבט אחד, כדי לתכנן כמה אטרקציות באותו יום.</p>
+    </div>
+    <div class="sched-box reveal">
+      <div class="sched">
+        <div class="lbl"></div><div class="trk head"><span style="left:0.0%;transform:translate(6px,-50%)">6:00</span><span style="left:11.765%">8:00</span><span style="left:23.529%">10:00</span><span style="left:35.294%">12:00</span><span style="left:47.059%">14:00</span><span style="left:58.824%">16:00</span><span style="left:70.588%">18:00</span><span style="left:82.353%">20:00</span><span style="left:94.118%">22:00</span></div>
+        <div class="lbl"><b>הר הגעש</b><small>120,000</small></div><div class="trk"><div class="bar c-lava" style="left:0.0%;width:52.941%">6:00</div><div class="bar c-lava ext" style="left:52.941%;width:17.647%"></div></div>
+        <div class="lbl"><b>צניחה חופשית</b><small>270,000</small></div><div class="trk"><div class="note">השעה נקבעת מדי יום · 3-4 שעות</div></div>
+        <div class="lbl"><b>סנפלינג מפל גדול</b><small>45,000</small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div></div>
+        <div class="lbl"><b>סנפלינג מפלים ארוך</b><small>35,000</small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:17.647%">9:00</div><div class="bar c-land" style="left:35.294%;width:17.647%">12:00</div><div class="bar c-land" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-land ext" style="left:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>אומגות</b><small>40,000–35,000</small></div><div class="trk"><div class="bar c-land" style="left:17.647%;width:20.588%">9:00</div></div>
+        <div class="lbl"><b>באדי רפטינג</b><small>35,000</small></div><div class="trk"><div class="bar c-water" style="left:23.529%;width:17.647%">10:00</div><div class="bar c-water ext" style="left:41.176%;width:5.882%"></div><div class="bar c-water" style="left:52.941%;width:17.647%">15:00</div><div class="bar c-water ext" style="left:70.588%;width:5.882%"></div></div>
+        <div class="lbl"><b>רפטינג</b><small>35,000–30,000</small></div><div class="trk"><div class="bar c-water" style="left:29.412%;width:17.647%">11:00</div><div class="bar c-water ext" style="left:47.059%;width:5.882%"></div><div class="bar c-water" style="left:58.824%;width:17.647%">16:00</div><div class="bar c-water ext" style="left:76.471%;width:5.882%"></div></div>
+        <div class="lbl"><b>מעיינות חמים</b><small>68,000</small></div><div class="trk two"><div class="bar c-hot" style="left:36.765%;width:35.294%">12:15</div><div class="bar c-hot ext" style="left:72.059%;width:5.882%"></div><div class="bar c-hot r2" style="left:58.824%;width:35.294%">16:00</div><div class="bar c-hot ext r2" style="left:94.118%;width:5.882%"></div></div>
+      </div>
+    </div>
+    <p class="sched-foot reveal">החלק הבהיר בסוף כל פס הוא זמן נוסף אפשרי, לפי הקבוצה ומזג האוויר. בצניחה חופשית השעה נקבעת מדי יום. כל המחירים בפסו צ'יליאני.</p>
+  </div>
+</section>
+
 <!-- HOW -->
 <section class="steps" id="how">
   <div class="wrap">
@@ -550,6 +598,7 @@ if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+const sb=document.querySelector('.sched-box');if(sb)sb.scrollLeft=-sb.scrollWidth;
 const mq=matchMedia('(max-width:760px)');
 const fixTermas=()=>{const t=document.querySelector('.termas');if(t)t.style.gridTemplateColumns=mq.matches?'1fr':'1.2fr 1fr'};
 fixTermas();mq.addEventListener('change',fixTermas);
