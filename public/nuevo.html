@@ -192,6 +192,47 @@ section{padding:110px 0}
 .cambio-tip b{font-size:19px}
 .cambio-tip p{margin:8px 0 12px;color:#4a3a30}
 .cambio-tip small{color:var(--muted);font-size:12.5px}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}
+.burger:focus-visible,.drawer-x:focus-visible,.drawer-links a:focus-visible{outline:2px solid var(--lava-2);outline-offset:2px}
+.drawer-bg{position:fixed;inset:0;z-index:80;background:rgba(6,10,9,.45);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:90;width:min(86vw,370px);display:flex;flex-direction:column;color:#fff;
+  background:rgba(18,24,22,.78);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
+  border-inline-end:1px solid rgba(255,255,255,.12);box-shadow:-30px 0 60px -20px rgba(0,0,0,.6);
+  transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+html.menu-open .drawer{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+html.menu-open .drawer-bg{opacity:1;pointer-events:auto}
+html.menu-open{overflow:hidden}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer-head b{font-size:20px}
+.drawer-x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.drawer-x svg{width:18px;height:18px}
+.drawer-links{display:flex;flex-direction:column;gap:4px;padding:14px 0;overflow:auto;flex:1}
+.drawer-links a{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:16px;color:#fff;text-decoration:none;transition:background .2s;opacity:0;transform:translateX(16px)}
+html.menu-open .drawer-links a{opacity:1;transform:none;transition:background .2s,opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+html.menu-open .drawer-links a:nth-child(1){transition-delay:0s,0.09s,0.09s}
+html.menu-open .drawer-links a:nth-child(2){transition-delay:0s,0.13s,0.13s}
+html.menu-open .drawer-links a:nth-child(3){transition-delay:0s,0.17s,0.17s}
+html.menu-open .drawer-links a:nth-child(4){transition-delay:0s,0.21s,0.21s}
+html.menu-open .drawer-links a:nth-child(5){transition-delay:0s,0.25s,0.25s}
+html.menu-open .drawer-links a:nth-child(6){transition-delay:0s,0.29s,0.29s}
+.drawer-links a:hover,.drawer-links a:active{background:rgba(255,255,255,.08)}
+.drawer-links .di{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,138,61,.16);color:#ff8a3d}
+.drawer-links .di svg{width:22px;height:22px}
+.drawer-links b{display:block;font-size:16.5px;line-height:1.3}
+.drawer-links small{display:block;font-size:13px;color:rgba(255,255,255,.6);line-height:1.4}
+.drawer-foot{display:grid;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.drawer-foot .btn{justify-content:center}
+.drawer-form{text-align:center;color:#ff8a3d;font-weight:700;text-decoration:none;font-size:15px;padding:6px}
+.wide{display:grid;grid-template-columns:1.2fr 1fr}
+.wide .tour-img{aspect-ratio:auto;min-height:340px}
+.wide.rev{direction:ltr}.wide.rev>*{direction:rtl}
+.alert{display:flex;gap:12px;align-items:flex-start;background:#fff3eb;border:1px solid #ffcfb3;border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.alert svg{flex:none;width:22px;height:22px;color:var(--lava);margin-top:2px}
+.alert p{margin:0;font-size:15px;color:#6b2a0c;line-height:1.55}
+.alert b{color:#4a1a04}
+.meta svg{flex:none}
+#bariloche{scroll-margin-top:90px}
 /* STEPS */
 .steps{background:linear-gradient(180deg,var(--paper),#ece6dc)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -337,6 +378,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .vol-side .vol-photo{order:1}.vol-text{order:2}.vol-side .wx{order:3}
   .vol-photo{aspect-ratio:16/11}
   .nav-links a:not(.btn){display:none}
+  .burger{display:flex}
 }
 @media (max-width:640px){
   section{padding:76px 0}
@@ -345,6 +387,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .facts,.vol-more{grid-template-columns:1fr}
   .money-stats{grid-template-columns:1fr 1fr 1fr}
   .money-card,.tip{padding:28px}
+  .wide{grid-template-columns:1fr}.wide .tour-img{min-height:240px}
   .cambio{grid-template-columns:1fr}.cambio-main,.cambio-tip{padding:28px}
   .brand small{display:none}
   .fab{width:56px;height:56px;bottom:16px;left:16px}
@@ -373,15 +416,32 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a href="#how">איך מזמינים</a>
       <a href="#money">כסף ותשלום</a>
     </nav>
+    <button class="burger" id="burger" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
 </header>
+<div class="drawer-bg" id="drawer-bg"></div>
+<aside class="drawer" id="drawer" aria-label="תפריט" inert>
+  <div class="drawer-head"><b>לאן ממשיכים?</b><button class="drawer-x" id="drawer-x" type="button" aria-label="סגירת תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="drawer-links">
+    <a href="#volcan"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-10 3 4 2.5-3L21 20z"/><path d="M12.5 7.5c-.8-1.3.2-2.6 1.4-2.3.4-1.4 2.5-1.5 2.9 0"/></svg></span><span><b>הר הגעש וויאריקה</b><small>טיפוס לפסגה, מחירים ומזג אוויר</small></span></a>
+    <a href="#tours"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>כל האטרקציות</b><small>צניחה, רפטינג, סנפלינג, אומגות ומעיינות</small></span></a>
+    <a href="#bariloche"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a2 2 0 0 1 2-2h10l4 4h0a2 2 0 0 1 2 2v4"/><path d="M3 16h18M3 11h16"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><b>נסיעה לבריילוצ'ה</b><small>יציאה ב-15:00 לארגנטינה</small></span></a>
+    <a href="#schedule"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><b>לו״ז יומי</b><small>מתי יוצאת כל אטרקציה</small></span></a>
+    <a href="#how"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg></span><span><b>איך מזמינים</b><small>טופס, וואטסאפ ותשלום</small></span></a>
+    <a href="#money"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>כסף ותשלום</b><small>כספומט, המרת כסף וטיפים</small></span></a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-wa" href="https://wa.me/972533839795" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
+    <a class="drawer-form" href="https://docs.google.com/forms/d/e/1FAIpQLScVoM_RZK4Lc21cnNsSa37ocps3Zl5FaTxWm-cS0ld3inWUEw/viewform" target="_blank" rel="noopener">לטופס ההרשמה ←</a>
+  </div>
+</aside>
 
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/VolcanVillarica.jpg/1920px-VolcanVillarica.jpg')"></div>
   <div class="wrap hero-inner">
-    <h1 class="display">מעל 10 שנים של טיפוסים עם אלפי ישראלים <em>להר הגעש וויאריקה</em></h1>
-    <p class="lead">ומעבר לטיפוס: צניחה חופשית, רפטינג, סנפלינג במפלים ומעיינות חמים. אנחנו דואגים לכם מהאיסוף בהוסטל ועד החזרה.</p>
+    <h1 class="display">מעל 10 שנים של טיפוסים עם אלפי ישראלים <em>להר געש וויאריקה</em></h1>
+    <p class="lead">צניחה חופשית, רפטינג, סנפלינג במפלים ומעיינות חמים. אנחנו דואגים לכם מהאיסוף בהוסטל ועד החזרה.</p>
     <div class="hero-ctas">
       <a class="btn btn-lava" href="#tours">לכל האטרקציות ←</a>
     </div>
@@ -619,6 +679,22 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         </div>
       </article>
 
+      <!-- BARILOCHE -->
+      <article class="tour reveal wide rev" id="bariloche" style="grid-column:1/-1">
+        <div class="tour-img">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1688619103602-35c5b27a6619?auto=format&fit=crop&w=1600&q=80" alt="ואן בכביש הררי">
+          <span class="tag">ארגנטינה</span>
+          <div class="price"><small>לאדם</small><b data-clp="39000"><bdi dir="ltr"><span class="cur">CLP</span> 39,000</bdi></b></div>
+        </div>
+        <div class="tour-body" style="padding:30px">
+          <h3>נסיעה לבריילוצ'ה</h3>
+          <p class="sub">ממשיכים לארגנטינה? יש לנו ואן מפוקון לבריילוצ'ה, עם יציאה בשעה 15:00. לא בכל יום יש יציאה, אז כתבו לנו לפני ונבדוק את התאריך שלכם.</p>
+          <div class="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><p><b>חובה להביא את הפתק של ה-PDI</b> שקיבלתם בכניסה לצ'ילה. בלי הפתק לא נותנים לעלות לוואן, אז שמרו עליו.</p></div>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>יציאה 15:00, בבדיקה מראש</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>פוקון ← בריילוצ'ה</span></div>
+          <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%9D%20%D7%99%D7%A9%20%D7%99%D7%A6%D7%99%D7%90%D7%94%20%D7%9C%D7%91%D7%A8%D7%99%D7%99%D7%9C%D7%95%D7%A6'%D7%94%20%D7%91%D7%AA%D7%90%D7%A8%D7%99%D7%9A%20">לבדוק תאריך</a>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -751,6 +827,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a href="https://commons.wikimedia.org/wiki/File:Zip_Line_Canopy_Tour_Costa_Rica.jpg">Costaricapro</a> (CC BY-SA 3.0),
       <a href="https://commons.wikimedia.org/wiki/File:J27_934_Termas_geom%C3%A9tricas.jpg">Falk2</a> (CC BY-SA 4.0),
       <a href="https://commons.wikimedia.org/wiki/File:Volcan_Villarrica_desde_el_lago_2025_Chile.jpg">Elquimeras</a> (CC BY-SA 4.0).
+      Van: <a href="https://unsplash.com/photos/gssQ3d6_zxk">Negley Stockman</a> (Unsplash).
     </div>
   </div>
 </footer>
@@ -823,6 +900,15 @@ const lg=document.createElement('div');lg.className='wx-legend';lg.innerHTML='<s
 const mq=matchMedia('(max-width:760px)');
 const fixTermas=()=>{const t=document.querySelector('.termas');if(t)t.style.gridTemplateColumns=mq.matches?'1fr':'1.2fr 1fr'};
 fixTermas();mq.addEventListener('change',fixTermas);
+(()=>{const h=document.documentElement,d=document.getElementById('drawer'),b=document.getElementById('burger');if(!d||!b)return;
+const set=o=>{h.classList.toggle('menu-open',o);d.inert=!o;b.setAttribute('aria-expanded',o);if(o)setTimeout(()=>document.getElementById('drawer-x').focus({preventScroll:true}),60);else b.focus({preventScroll:true})};
+b.addEventListener('click',()=>set(true));
+document.getElementById('drawer-x').addEventListener('click',()=>set(false));
+document.getElementById('drawer-bg').addEventListener('click',()=>set(false));
+d.querySelectorAll('.drawer-links a').forEach(a=>a.addEventListener('click',()=>{h.classList.remove('menu-open');d.inert=true;b.setAttribute('aria-expanded','false')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('menu-open'))set(false)});
+matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&h.classList.contains('menu-open'))set(false)});
+})();
 (()=>{let cur=null;
 const close=f=>{if(!cur)return;const {t,sh,b}=cur;t.classList.remove('open');sh.classList.remove('on');sh.inert=true;b.setAttribute('aria-expanded','false');if(f)b.focus({preventScroll:true});cur=null};
 document.querySelectorAll('.tour').forEach(t=>{const first=t.querySelector('.sheet');t.querySelectorAll('.more').forEach(b=>{const sh=b.dataset.sheet?document.getElementById(b.dataset.sheet):first;if(!sh)return;
