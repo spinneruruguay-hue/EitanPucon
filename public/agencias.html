@@ -743,6 +743,9 @@ body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
 .seats.lock{background:repeating-linear-gradient(135deg,#f1f5f9 0 8px,#e2e8f0 8px 16px);color:#334155}
 .seats.bad{background:#fef2f2;color:#b91c1c;box-shadow:inset 0 0 0 1.5px #fecaca}.seats.bad .st-d i.f{background:#f87171}
 .seats.q{background:var(--fill);color:var(--ink2)}.seats.q .st-set{background:#10b981;color:#fff;box-shadow:none}
+.sc2-add{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:38px;height:38px;border-radius:12px;background:#4f46e5;color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(79,70,229,.3)}.sc2-add svg{width:20px;height:20px}.sc2-add:active{transform:scale(.94)}.sc2.empty .sc2-add{margin-left:auto}
+.stl{display:flex;gap:4px;margin-top:4px}.stl button{all:unset;box-sizing:border-box;cursor:pointer;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;background:var(--fill);color:var(--ink2)}.stl .tpl{background:#4f46e5;color:#fff}.stl .tpl svg{width:17px;height:17px}.stl .tlk.on{background:#334155;color:#fff}.stl button:active{transform:scale(.92)}
+.ph2{display:grid;grid-template-columns:56% 1fr;gap:8px}.ph2 #ok_cc{padding:0 10px;font-size:15px}.ph2 input{box-sizing:border-box;width:100%}.ph2h{display:block;margin-top:4px;font-size:11.5px;color:var(--faint)}
 </style>
 </head>
 <body>
@@ -1008,7 +1011,7 @@ function renderMain(){
  h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
 ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
- if(!v.admin&&myKeys().includes("SKYDIVE"))h+=`<div class="agbar"><button class="addc" data-act="own">${I.plus}<span>Agregar cliente mío</span></button><button data-act="blk"><b>🔒</b><span>Bloquear horarios</span></button></div>`;
+ if(false)h+=`<div class="agbar"><button class="addc" data-act="own">${I.plus}<span>Agregar cliente mío</span></button><button data-act="blk"><b>🔒</b><span>Bloquear horarios</span></button></div>`;
  h+=payBanner(rows);
  h+=apBanner();
  if(v.admin)h+=naBanner(k)+capBanner(k);
@@ -1016,7 +1019,7 @@ ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-
  {const nk=(S.tf?[S.tf]:[...new Set(rows.map(r=>r.key))]).filter(x=>x!=="SKYDIVE");if(nk.length)h+=daySum(k,rows.filter(r=>r.key!=="SKYDIVE"),nk)}
  if(rows.length)h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
  if(!pick&&mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
- if(!rows.length){h+=emptyDay(k);m.innerHTML=h;return}
+ if(!rows.length&&!canOwn()){h+=emptyDay(k);m.innerHTML=h;return}
  h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
  m.innerHTML=h;
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)window.scrollTo(0,Math.max(0,window.scrollY+r.top-hb-62))})}
@@ -1042,6 +1045,13 @@ function capPill(key,d,t,used,mini){const c=capOf(key,d,t),id=esc(key+"|"+d+"|"+
  const left=c.n-used,bad=left<0,full=c.n===0;
  return`<button class="cap${bad?" bad":full?" full":left<=2?" low":""}" data-cap="${id}"><span>🎟 ${full?"Sin cupo":mini?c.n+" cupos":"Quedan "+Math.max(0,left)+" de "+c.n}${c.set?"":" · normal"}</span>${bad?`<em>⚠ ${used} reservados</em>`:""}<u>Cambiar</u></button>`}
 /* v20: cupos como asientos: la agencia marca cuántos le quedan (− / +) o cierra el horario; Eitan lo ve y si se pasa, rojo + mail */
+const canOwn=()=>!S.d.view.admin&&myKeys().includes("SKYDIVE");
+function slotTools(d,t,keys,past,lk){if(S.d.view.admin||!t||past||!/^\d\d:\d\d$/.test(t))return"";const id=esc(d+"|"+t);
+ return`<span class="stl">${canOwn()&&!lk?`<button class="tpl" data-ownadd="${esc((S.tf||keys[0]||"SKYDIVE")+"|"+d+"|"+t)}" aria-label="Agregar cliente a las ${t}" title="Agregar cliente">${I.plus}</button>`:""}<button class="tlk${lk?" on":""}" data-tlk="${id}" aria-label="${lk?"Desbloquear":"Bloquear"} ${t}" title="${lk?"Desbloquear":"Bloquear"} esta hora">${lk?"🔓":"🔒"}</button></span>`}
+function slotLock(id){const [d,t]=id.split("|"),keys=S.tf?[S.tf]:myKeys(),on=!keys.some(k=>isLock(k,d,t));
+ const C=S.d.caps=(S.d.caps||[]).filter(c=>!(keys.includes(c.key)&&c.date===d&&(c.time||"")===t));if(on)keys.forEach(k=>C.push({ag:S.d.view.name,key:k,date:d,time:t,n:0}));buzz();render();toast(on?"🔒 "+t+" bloqueado":"🔓 "+t+" desbloqueado");
+ keys.reduce((q,k)=>q.then(()=>api({action:"cap",token:tok(),as:S.as||undefined,key:k,date:d,time:t,n:on?0:""}).then(r=>{if(r.ok){S.d.caps=r.caps;saveCache()}else handleErr(r)})),Promise.resolve()).then(()=>render()).catch(()=>toast(ERR.net))}
+function ownPlus(key,d,t){return canOwn()&&!isLock(key,d,t)?`<button class="sc2-add" data-ownadd="${esc(key+"|"+d+"|"+t)}" aria-label="Agregar cliente a las ${esc(t)}" title="Agregar cliente a las ${esc(t)}">${I.plus}</button>`:""}
 function seatBox(n,u,who,id,def){
  if(n==null)return id?`<div class="seats q"><div class="st-h"><b>🎟 ¿Cuántos cupos te quedan?</b></div><div class="st-ctl"><button class="st-set" data-cap="${id}">Marcar cupos</button><button class="lk" data-cz="${id}">🔒 Cerrar horario</button></div></div>`:"";
  const lock=n===0,over=u>n,left=n-u,tot=Math.max(n,u);
@@ -1086,15 +1096,17 @@ function setPaid(p,st){toast(st==="si"?"Anotando que pagó…":"Anotando que tod
   const np=S.d.rows.find(x=>x.r===p.r&&x.c===p.c&&x.e===p.e);if(np&&SH)openPax(np.id);toast(st==="si"?"✓ Listo: pagó (quedó escrito en la planilla)":"Listo: todavía no pagó (quedó escrito en la planilla)")}).catch(()=>toast(ERR.net))}
 /* ---------- clientes propios de la agencia ---------- */
 function ownKeys(){return myKeys().filter(k=>TM[k])}
-function openOwn(p){const ks=ownKeys();if(!ks.length)return;const ed=!!(p&&p.own),k0=ed?p.key:(S.tf&&ks.includes(S.tf)?S.tf:ks[0]);
- const tOpts=k=>{const ts=slotTimes([],[k]);return`<option value="">Sin hora todavía</option>`+ts.map(t=>`<option${(ed?p.time:"")===t?" selected":""}>${t}</option>`).join("")};
+const CCS=["🇮🇱 Israel +972","🇨🇱 Chile +56","🇦🇷 Argentina +54","🇺🇾 Uruguay +598","🇧🇷 Brasil +55","🇺🇸 Estados Unidos +1","🇨🇦 Canadá +1","🇲🇽 México +52","🇨🇴 Colombia +57","🇵🇪 Perú +51","🇧🇴 Bolivia +591","🇪🇨 Ecuador +593","🇵🇾 Paraguay +595","🇻🇪 Venezuela +58","🇪🇸 España +34","🇫🇷 Francia +33","🇩🇪 Alemania +49","🇬🇧 Reino Unido +44","🇮🇹 Italia +39","🇳🇱 Holanda +31","🇧🇪 Bélgica +32","🇨🇭 Suiza +41","🇦🇹 Austria +43","🇵🇹 Portugal +351","🇮🇪 Irlanda +353","🇸🇪 Suecia +46","🇳🇴 Noruega +47","🇩🇰 Dinamarca +45","🇫🇮 Finlandia +358","🇵🇱 Polonia +48","🇨🇿 Chequia +420","🇷🇺 Rusia +7","🇺🇦 Ucrania +380","🇹🇷 Turquía +90","🇬🇷 Grecia +30","🇦🇺 Australia +61","🇳🇿 Nueva Zelanda +64","🇮🇳 India +91","🇨🇳 China +86","🇯🇵 Japón +81","🇰🇷 Corea del Sur +82","🇿🇦 Sudáfrica +27"];
+function fullPh(cc,n){n=String(n||"").trim();if(!n)return"";if(/^\+/.test(n))return n;const m=String(cc||"").match(/\+\s*(\d{1,4})/)||String(cc||"").match(/^\s*(\d{1,4})\s*$/);const d=n.replace(/\D/g,"").replace(/^0+/,"");return m?"+"+m[1]+d:d}
+function openOwn(p,pre){const ks=ownKeys();if(!ks.length)return;const ed=!!(p&&p.own),k0=ed?p.key:pre&&ks.includes(pre.key)?pre.key:(S.tf&&ks.includes(S.tf)?S.tf:ks[0]);
+ const tOpts=k=>{const ts=slotTimes([],[k]);return`<option value="">Sin hora todavía</option>`+ts.map(t=>`<option${(ed?p.time:pre&&pre.time||"")===t?" selected":""}>${t}</option>`).join("")};
  const el=openSheet(`<div class="sh-h"><h3>${ed?"Tu cliente":"Agregar un cliente tuyo"}</h3><p>${ed?"Puedes cambiar sus datos o borrarlo.":"Lo ves solo tú (y Eitan). Queda guardado junto a los pasajeros de Eitan."}</p></div>
  <div class="sh-sc of">${ks.length>1?`<label class="fl"><span>Tour</span><select id="ok_k">${ks.map(k=>`<option value="${k}"${k===k0?" selected":""}>${tm(k).e} ${esc(tm(k).s)}</option>`).join("")}</select></label>`:`<p class="of-t">${tm(k0).e} ${esc(tm(k0).es)}</p>`}
- <div class="of2"><label class="fl"><span>Día</span><input type="date" id="ok_d" value="${ed?p.date:S.day}"></label><label class="fl"><span>Hora</span><select id="ok_t">${tOpts(k0)}</select></label></div>
+ <div class="of2"><label class="fl"><span>Día</span><input type="date" id="ok_d" value="${ed?p.date:pre&&pre.date||S.day}"></label><label class="fl"><span>Hora</span><select id="ok_t">${tOpts(k0)}</select></label></div>
  <label class="fl"><span>Nombre y apellido *</span><input id="ok_n" autocomplete="off" value="${ed?esc(p.name):""}" placeholder="Ej: Juan Pérez"></label>
- <label class="fl"><span>WhatsApp</span><input id="ok_p" inputmode="tel" autocomplete="off" value="${ed&&p.phone?"+"+esc(p.phone):""}" placeholder="+56 9 1234 5678"></label>
+ <div class="fl"><span>WhatsApp</span><div class="ph2"><input id="ok_cc" list="ok_ccl" autocomplete="off" value="${ed&&p.phone?"":"🇮🇱 Israel +972"}" placeholder="País" aria-label="Código de país"><input id="ok_p" inputmode="tel" autocomplete="off" value="${ed&&p.phone?"+"+esc(p.phone):""}" placeholder="50 123 4567" aria-label="Número"></div><datalist id="ok_ccl">${CCS.map(c=>`<option value="${c}">`).join("")}</datalist><small class="ph2h">Toca el país para cambiarlo: escribe el nombre o el código</small></div>
  <label class="fl"><span>Hostel o dirección (para ir a buscarlo)</span><input id="ok_h" autocomplete="off" value="${ed?esc(p.hostel||""):""}" placeholder="Ej: Arauco 272"></label>
- <label class="fl"><span>Tallas (opcional)</span><input id="ok_z" autocomplete="off" value="${ed?esc(p.sizes||""):""}" placeholder="Ej: 40 M"></label>
+ ${tm(k0).sz?`<label class="fl"><span>Tallas (opcional)</span><input id="ok_z" autocomplete="off" value="${ed?esc(p.sizes||""):""}" placeholder="Ej: 40 M"></label>`:""}
  <label class="fl"><span>Nota (opcional)</span><input id="ok_o" autocomplete="off" value="${ed?esc(p.onote||""):""}" placeholder="Ej: pagó 50%"></label>
  ${ed&&p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener">${waI}WhatsApp · ${esc(phf(p.phone))}</a>`:""}</div>
  <div class="sh-f"><div class="row">${ed?`<button class="btn soft del" id="ok_x">🗑 Borrar</button>`:`<button class="btn soft" id="ok_c">Cancelar</button>`}<button class="btn" id="ok_s">${ed?"Guardar cambios":"✓ Agregar"}</button></div></div>`);
@@ -1103,8 +1115,9 @@ function openOwn(p){const ks=ownKeys();if(!ks.length)return;const ed=!!(p&&p.own
  const send=(op,it)=>{const b=$("#ok_s",el);b.disabled=true;b.innerHTML='<span class="spin"></span>Guardando…';api({action:"own",token:tok(),as:S.as||undefined,op,it}).then(r=>{if(!r.ok){b.disabled=false;b.textContent="Reintentar";handleErr(r);return}S.d.own=r.own;saveCache();closeSheet(true);render();toast(op==="del"?"Listo: cliente borrado":op==="add"?"✓ Cliente agregado":"✓ Guardado")}).catch(()=>{b.disabled=false;b.textContent="Reintentar";toast(ERR.net)})};
  $("#ok_s",el).onclick=()=>{const n=$("#ok_n",el).value.trim();if(!n){toast("Escribe el nombre");$("#ok_n",el).focus();return}const key=kS?kS.value:k0,d=$("#ok_d",el).value||S.day,t=$("#ok_t",el).value;
   if(t&&isLock(key,d,t)){toast("🔒 Ese horario lo tienes bloqueado. Desbloquéalo primero.");return}
-  send(ed?"edit":"add",{oid:ed?p.oid:undefined,key,date:d,time:t,name:n,phone:$("#ok_p",el).value.trim(),hostel:$("#ok_h",el).value.trim(),sizes:$("#ok_z",el).value.trim(),note:$("#ok_o",el).value.trim()});if(!ed&&d!==S.day){S.day=d;S.scrollDays=true}};
+  send(ed?"edit":"add",{oid:ed?p.oid:undefined,key,date:d,time:t,name:n,phone:fullPh($("#ok_cc",el).value,$("#ok_p",el).value),hostel:$("#ok_h",el).value.trim(),sizes:$("#ok_z",el)?$("#ok_z",el).value.trim():(ed?p.sizes||"":""),note:$("#ok_o",el).value.trim()});if(!ed&&d!==S.day){S.day=d;S.scrollDays=true}};
  const x=$("#ok_x",el);if(x)x.onclick=()=>{if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="¿Seguro? Toca otra vez";return}send("del",{oid:p.oid})};
+ {const cc=$("#ok_cc",el);cc.addEventListener("focus",()=>{cc.dataset.v=cc.value;cc.value=""});cc.addEventListener("blur",()=>{if(!cc.value.trim())cc.value=cc.dataset.v||""})}
  if(!ed)setTimeout(()=>{const i=$("#ok_n",el);if(i&&!MOB)i.focus()},250);
 }
 /* ---------- bloquear horarios (la agencia) ---------- */
@@ -1132,9 +1145,9 @@ function daySum(k,rows,keys){
   [...set].sort().forEach(t=>cards.push({key,T,t,ps:R0.filter(r=>tLab(r.time,[r])===t)}))});
  if(!cards.length)return"";
  return`<div class="sl2${cards.length===1?" one":""}">`+cards.map(c=>{const ps=sortPs(c.ps),n=ps.length,id=esc(c.key+"|"+c.t);
-  if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span>${adm?`<p class="sc2-e">Libre</p>`:""}</div>${seats(c.key,k,c.t,[])}</div>`;
+  if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span>${adm?`<p class="sc2-e">Libre</p>`:""}${ownPlus(c.key,k,c.t)}</div>${seats(c.key,k,c.t,[])}</div>`;
   const z=szTxt(ps),R=routeOrder(hostMap(ps)),u=routeURL(R),txt=guideText(k,ps),wa=ps.filter(p=>p.phone).length;
-  return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${n===1?"persona":"personas"}</small></span></div>
+  return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${n===1?"persona":"personas"}</small></span>${ownPlus(c.key,k,c.t)}</div>
   ${seats(c.key,k,c.t,ps)}
   ${ps.some(x=>x.pay==="no")?`<div class="sc2-np">⚠ No ${ps.filter(x=>x.pay==="no").length===1?"pagó":"pagaron"} todavía: ${esc(ps.filter(x=>x.pay==="no").map(x=>firstName(x.name)).join(", "))}</div>`:""}
   ${c.T.sz&&(z.z||z.r)?`<div class="sc2-z">${z.z?`<span>👟 ${esc(z.z)}</span>`:""}${z.r?`<span>👕 ${esc(z.r)}</span>`:""}</div>`:""}
@@ -1278,7 +1291,7 @@ function emptyDay(k){
 function boardHTML(k,rows,all,mv){
  const n=nowCL(),isT=k===n.d,isPastDay=k<n.d,keys=S.tf?[S.tf]:S.d.view.admin?[...new Set(all.map(r=>r.key))]:myKeys(),gc=groupColors(all),multi=new Set(rows.map(r=>r.key)).size>1&&!S.tf;
  const by={};rows.forEach(r=>{(by[r.time||""]=by[r.time||""]||[]).push(r)});
- let times=mv?slotTimes(rows,keys):Object.keys(by).filter(Boolean).sort();
+ let times=mv||canOwn()?slotTimes(rows,keys):Object.keys(by).filter(Boolean).sort();
  if(by[""])times=[""].concat(times);
  const curH=Math.floor(n.m/60);
  return`<div class="board" id="board">`+times.map(t=>{
@@ -1293,7 +1306,7 @@ function boardHTML(k,rows,all,mv){
    });
   }
   const wa=ps.filter(p=>p.phone).length;
-  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${lk?`<small class="lk">🔒 Bloqueado</small>`:""}${c?`<small>${pl(c,"persona","personas")}</small>`:""}${wa?`<button class="wab" data-wab="${t}" aria-label="WhatsApp a todos los de ${tLab(t)}" title="WhatsApp a todos los de este horario">${waI}</button>`:""}</div><div class="sl-b">${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
+  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${lk?`<small class="lk">🔒 Bloqueado</small>`:""}${slotTools(k,t,keys,past,lk)}${c?`<small>${pl(c,"persona","personas")}</small>`:""}${wa?`<button class="wab" data-wab="${t}" aria-label="WhatsApp a todos los de ${tLab(t)}" title="WhatsApp a todos los de este horario">${waI}</button>`:""}</div><div class="sl-b">${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
  }).join("")+`</div>`;
 }
 function card(p,o){
@@ -1900,6 +1913,8 @@ document.addEventListener("click",e=>{
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const cpb=t.closest("[data-cap]");if(cpb){openCap(cpb.dataset.cap);return}
+ const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
+ const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
  const cnb=t.closest("[data-cn]");if(cnb){capBump(cnb.dataset.id,+cnb.dataset.cn);return}
  const czb=t.closest("[data-cz]");if(czb){const [key,d,tt]=czb.dataset.cz.split("|");buzz();saveCap(key,d,tt,czb.dataset.open?"":0);return}
  const wb2=t.closest("[data-wab2]");if(wb2){const [kk,tt]=wb2.dataset.wab2.split("|");openNotifyPeople(S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt),"rem");return}
