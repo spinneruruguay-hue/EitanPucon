@@ -80,10 +80,15 @@ button,input,textarea{font:inherit;color:inherit}input,textarea{font-size:16px}b
 /* ---------- barra superior + días ---------- */
 .bar{position:sticky;top:0;z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line);padding-top:var(--st)}
 .bar-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px 6px}
-.who{flex:1;min-width:0}
-.who small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.who b{display:block;font-size:18px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.who button{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--acc-t);margin-top:1px}
+.who{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.who-t{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.who-t b{max-width:100%;font-size:17px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.who-t small{max-width:100%;font-size:12.5px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.who-t button{all:unset;cursor:pointer;font-size:12px;font-weight:700;color:var(--acc-t);margin-top:1px}
+.lgo{position:relative;flex:none;width:40px;height:40px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--lc,#6d28d9);color:#fff;font-weight:800;font-size:14.5px;letter-spacing:.02em}
+.lgo i{font-style:normal}
+.lgo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+.lgo.ep{background:#0f172a}.lgo.ep svg{width:22px;height:29px}
 .sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;background:none;border:0;padding:6px 4px}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .sync.off i{background:var(--bad)}.sync.ld i{background:var(--faint);animation:pl 1s infinite}
@@ -135,7 +140,7 @@ body.drag .dp:not(.cal){box-shadow:inset 0 0 0 2px var(--acc2)}
 .tm .wab{all:unset;cursor:pointer;margin-top:6px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--wa-bg);color:var(--wa-t)}
 .tm .wab svg{width:16px;height:16px}
 .slot.free .tm b{color:var(--faint);font-weight:700;font-size:15.5px}
-.slot.nt .tm b{font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--al-t)}
+.slot.nt .tm b{color:var(--ink)}
 .slot.now .tm b::before{content:"";position:absolute;left:4px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--now)}
 .slot.past:not(.has){opacity:.55}
 .sl-b{min-width:0;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
@@ -368,16 +373,108 @@ html.lock,html.lock body{overflow:hidden}
 .help{background:var(--fill);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--ink2)}
 .help p{margin:0}.help p+p{margin-top:6px}
 
+/* ---------- v6: secciones, recogida, tallas, mensajes, historial ---------- */
+.tfs.secs{margin-bottom:14px}.tfs.secs .tf{height:40px;font-size:14.5px;padding:0 15px}
+.seg.md{margin:0 0 12px}.seg.md .ic{width:17px;height:17px}
+.szs{display:flex;flex-wrap:wrap;gap:6px}
+.szs span{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px;background:var(--fill);border-radius:10px;padding:5px 10px;font-size:13.5px;font-weight:650;color:var(--ink2);line-height:1.5}
+.szs b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.szs i{font-style:normal;font-weight:800;color:#c2410c;font-size:12.5px}
+.szs em{font-style:normal;color:var(--faint);margin:0 4px}
+.szs .ms{color:var(--al-t);background:var(--al-bg);font-weight:750}
+.tag.rt{background:var(--wa-bg);color:var(--wa-t)}
+.tag.ag{background:var(--fill);color:var(--ink2);text-transform:none;letter-spacing:0;font-weight:700}
+.tag.na{background:var(--al-bg);color:var(--al-t)}
+.nab{display:flex;align-items:center;gap:12px;background:var(--al-bg);color:var(--al-t);border-radius:16px;padding:11px 12px;margin:0 0 12px}
+.nab-i{font-size:20px;flex:none}
+.nab>div{flex:1;min-width:0}
+.nab b{display:block;font-size:14.5px;line-height:1.3}
+.nab small{display:block;font-size:12.5px;font-weight:650;margin-top:2px;opacity:.92}
+.pk .tm .pk-n{color:var(--muted);font-weight:800;margin-top:2px}
+.pk .tm .pk-n.all{color:var(--ok)}
+.hb{display:flex;flex-direction:column;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.hb-h{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:var(--fill);font-size:13.5px;font-weight:800}
+.hb-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb-h em{font-style:normal;color:var(--muted);font-weight:800}
+.hb-h a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--acc-t);font-weight:800;font-size:13px;background:var(--acc-bg);border-radius:999px;padding:6px 11px}
+.hb-h a .ic{width:15px;height:15px}
+.pr{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;transition:background .2s}
+.pr+.pr{box-shadow:inset 0 1px 0 var(--line2)}
+.pr-m{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:2px 0}
+.pr-m b{max-width:100%;font-size:15.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-m small{font-size:12.5px;color:var(--muted);font-weight:600}
+.rtl{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:var(--ok)}
+.rtl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pr.in{background:rgba(22,163,74,.08)}
+.pr.in .pr-m b{color:var(--wa-t)}
+.wab2{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--wa-bg);color:var(--wa-t)}
+.wab2 svg{width:19px;height:19px}
+.rtb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:54px;margin:14px 0 2px;padding:8px 14px;border-radius:14px;background:var(--fill);font-weight:800;font-size:15px;color:var(--ink2)}
+.rtb svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;padding:4px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+.rtb span{flex:1}
+.rtb small{font-weight:650;font-size:12px;opacity:.85}
+.rtb.on{background:var(--ok);color:#fff}
+.rtb.on svg{background:#fff;color:var(--ok);box-shadow:none}
+.pkf{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--fill);border-radius:14px;padding:7px 7px 7px 14px;margin:0 0 10px}
+.pkf label{font-size:14px;font-weight:750}
+.pkf input{height:42px;border:0;border-radius:11px;background:var(--card);padding:0 10px;font-weight:750;box-shadow:inset 0 0 0 1px var(--line);min-width:118px}
+.bubt{display:block;width:100%;min-height:170px;border:0;outline:0;resize:none;font:inherit;font-size:15px;line-height:1.5;overflow:auto;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s;cursor:text}
+.bubt:focus{box-shadow:inset 0 0 0 2px #25a35a}
+.edh{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.edh p{margin:0}.edh b{color:var(--ink2)}
+.tpx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.tpx:empty{display:none}
+.tpx .btn{background:#16a34a;color:#fff}
+.seg.hf{margin:2px 0 10px}
+.tfs.hag{margin:0 -20px 6px;padding:0 20px}
+.hday{position:sticky;top:0;z-index:1;background:var(--sheet);padding:12px 0 6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hi{display:flex;gap:12px;padding:10px 0}
+.hi+.hi{box-shadow:inset 0 1px 0 var(--line2)}
+.hi time{flex:none;width:44px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink2);padding-top:1px}
+.hi-b{flex:1;min-width:0}
+.hi-b p{margin:0;font-size:14.5px;line-height:1.4}
+.hi-ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.hi-ch span{background:var(--fill);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:750;color:var(--muted)}
+.hi-ch span.to{background:var(--acc-bg);color:var(--acc-t)}
+.hi-ch i{font-style:normal;color:var(--faint);font-weight:800}
+.hi-t{margin-top:5px;font-size:12.5px;color:var(--muted);font-weight:650}
+.hi-cf{margin-top:6px;font-size:12.5px;font-weight:750;color:var(--bad)}
+.hi-un{margin-top:6px;font-size:12.5px;font-weight:750;color:var(--muted)}
+.hi.undone .hi-ch span.to{background:var(--fill);color:var(--muted);text-decoration:line-through}
+.hi.k-un time,.hi.k-un .hi-b p{color:var(--muted)}
+.hi.k-ap .hi-b p b:first-child{color:#2563eb}
+#prt{display:none}
+@media (prefers-color-scheme:dark){.szs i{color:#fb923c}.pr.in{background:rgba(34,197,94,.1)}.hi.k-ap .hi-b p b:first-child{color:#93c5fd}}
+@media (max-width:480px){.nab{flex-wrap:wrap}.nab .btn{flex:1 1 100%}.who-t b{font-size:16px}}
+
+.dsum{background:var(--card);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line),var(--sh);padding:14px;margin:0 0 12px;display:flex;flex-direction:column;gap:12px}
+.ds-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ds-h b{font-size:19px;letter-spacing:-.01em}.ds-h span{font-size:13px;color:var(--muted);font-weight:700;text-align:right}
+.ds-sz{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ds-sz>div{background:var(--fill);border-radius:12px;padding:8px 10px}
+.dsum small{display:block;font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.ds-sz b{font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.ds-r{display:flex;align-items:center;gap:10px;padding:7px 0}
+.ds-r+.ds-r{box-shadow:inset 0 1px 0 var(--line2)}
+.ds-r span{flex:1;min-width:0;font-size:14px}
+.ds-r em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-r a{flex:none;display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--acc-t);font-weight:800;font-size:13px;background:var(--acc-bg);border-radius:999px;padding:7px 11px}
+.ds-r a .ic{width:15px;height:15px}
+.ds-a{display:flex;gap:8px}.ds-a .btn{flex:1}.ds-a .btn.soft{flex:0 0 auto}
+@media (max-width:480px){.ds-sz{grid-template-columns:1fr}.ds-a .btn.soft span{display:none}}
+@media print{.ds-a{display:none}}
+
 /* ---------- escritorio ---------- */
 @media (min-width:760px){
  .slot{grid-template-columns:86px minmax(0,1fr)}
  .tm{padding-left:18px}
  .sl-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start;gap:8px}
- .gb{grid-column:1/-1}
+ .gb,.szs{grid-column:1/-1}
+ .pk .sl-b{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
  .gb-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
  .dh h1{font-size:28px}
 }
-@media print{.bar,.hint,.ro,.tfs,.dh-a,.snack,.toast,.grip,.ck,.tm .wab,.apb,.cf-a,.apn{display:none!important}body{background:#fff}.wrap{padding:0}.board{box-shadow:none;border:1px solid #ccc}.slot.free{display:none}.pc{box-shadow:inset 0 0 0 1px #ddd;break-inside:avoid}.wnum{background:none;padding:0}}
+@media print{body.ph>*:not(#prt){display:none!important}body.ph #prt{display:block!important}#prt h2{font-size:18px;margin:0 0 10px}#prt .seg,#prt .tfs{display:none}.bar,.hint,.ro,.tfs,.dh-a,.snack,.toast,.grip,.ck,.tm .wab,.apb,.cf-a,.apn,.nab,.seg.md,.wab2{display:none!important}body{background:#fff}.wrap{padding:0}.board{box-shadow:none;border:1px solid #ccc}.slot.free{display:none}.pc{box-shadow:inset 0 0 0 1px #ddd;break-inside:avoid}.wnum{background:none;padding:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -394,7 +491,7 @@ var SHEET="https://docs.google.com/spreadsheets/d/1tNYehGq1O6E4Gius1WUz87IdypeM-
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const K={tok:"ep_ag_tok",mail:"ep_ag_mail",cache:"ep_ag_c4",sent:"ep_ag_sent",lang:"ep_ag_lang",as:"ep_ag_as",name:"ep_ag_name",hint:"ep_ag_hint4"};
+const K={tok:"ep_ag_tok",mail:"ep_ag_mail",cache:"ep_ag_c6",sent:"ep_ag_sent",lang:"ep_ag_lang",as:"ep_ag_as",name:"ep_ag_name",hint:"ep_ag_hint4",mode:"ep_ag_mode"};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>("0"+n).slice(-2);
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -454,6 +551,7 @@ const I={
  ref:ic('<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'),
  out:ic('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
  hist:ic('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>'),
+ undo:ic('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
  help:ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/>')
 };
 const MARK='<svg viewBox="9.4 -0.6 27.2 36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 34 L10.9 13 L35.1 13 Z" stroke="#4d8dff" stroke-width="2.4"/><path d="M10.9 27 L21.4 8.8 L24.6 8.8 L35.1 27 Z" stroke="#fff" stroke-width="2.4"/><path d="M20.6 5.4c-1.4-2 .2-4 2.2-3.7.6-2.2 3.9-2.4 4.6 0 2-.3 3.1 2.4 1.3 3.5" stroke="#ff8a3d" stroke-width="2.1"/></svg>';
@@ -464,7 +562,7 @@ const TM={
  "VOLCAN":{e:"🌋",es:"Volcán Villarrica",s:"Volcán",he:"הטיפוס על הר הגעש וילריקה",en:"Villarrica volcano climb",sz:1},
  "SKYDIVE":{e:"🪂",es:"Paracaidismo",s:"Paracaidismo",he:"הצניחה החופשית",en:"skydive"},
  "SNAPLING M. 3":{e:"💦",es:"Canyoning 3 cascadas",s:"Canyoning",he:"הסנפלינג ב-3 המפלים",en:"canyoning (3 waterfalls)"},
- "CLARO 82":{e:"🧗",es:"Rappel cascada grande",s:"Rappel",he:"הסנפלינג במפל הגדול",en:"big waterfall rappel"},
+ "CLARO 82":{e:"🧗",es:"Canyoning 90 m",s:"Canyoning 90 m",he:"הסנפלינג במפל הגדול",en:"90 m waterfall canyoning"},
  "RAFTING ALTO":{e:"🚣",es:"Rafting Trancura Alto",s:"Rafting",he:"הרפטינג",en:"rafting"},
  "HYDROSPEED":{e:"🌊",es:"Hidrospeed",s:"Hidrospeed",he:"הבאדי רפטינג",en:"hydrospeed"},
  "GEOMETRICAS":{e:"♨️",es:"Termas Geométricas",s:"Geométricas",he:"המעיינות החמים הגאומטריים",en:"Geométricas hot springs"},
@@ -478,7 +576,7 @@ const tm=k=>TM[k]||{e:"📍",es:k,s:k,he:"הפעילות",en:"activity"};
 const GC=["#7c3aed","#ea580c","#0891b2","#16a34a","#db2777","#ca8a04","#2563eb","#0d9488","#9333ea","#dc2626","#65a30d","#c2410c"];
 
 /* ================= estado + datos ================= */
-const S={apP:{},apAt:"",byR:{},scrollBoard:true,d:null,day:null,tf:"",as:LS.g(K.as)||"",last:0,off:false,loading:false,timer:0,ov:{},q:Promise.resolve(),gen:0,jobs:[],pend:{},rv:[],dirty:false,snackJob:null,scrollDays:true};
+const S={mode:LS.g(K.mode)==="pick"?"pick":"grp",tfInit:"",gnc:{},apP:{},apAt:"",byR:{},scrollBoard:true,d:null,day:null,tf:"",as:LS.g(K.as)||"",last:0,off:false,loading:false,timer:0,ov:{},q:Promise.resolve(),gen:0,jobs:[],pend:{},rv:[],dirty:false,snackJob:null,scrollDays:true};
 let SENT={};try{SENT=JSON.parse(LS.g(K.sent)||"{}")}catch(e){}
 function markSent(k){SENT[k]=Date.now();const cut=Date.now()-6*864e5;Object.keys(SENT).forEach(x=>{if(SENT[x]<cut)delete SENT[x]});LS.s(K.sent,JSON.stringify(SENT))}
 const tok=()=>LS.g(K.tok);
@@ -516,9 +614,23 @@ function sameDay(p,d,t,skip){const w=win(p.key,t);return(S.byR[p.r]||[]).filter(
 const cfOf=(p,d,t,skip)=>sameDay(p,d,t,skip).filter(c=>c.lv);
 function cfLevel(rows,d,t){const skip=new Set(rows.map(r=>r.id));let lv=0,first=null;rows.forEach(p=>cfOf(p,d,t,skip).forEach(c=>{if(c.lv>lv){lv=c.lv;first={p,c}}}));return{lv,first}}
 const cfShort=c=>tm(c.x.key).e+" "+tm(c.x.key).s+" "+spanTxt(c.x);
-const who0=()=>{const v=S.d.view;return v.approver||cleanName(v.name)};
-function eitanMsg(people,d,t){const v=S.d.view,skip=new Set(people.map(p=>p.id));const L=people.map(p=>{const c=cfOf(p,d,t,skip).filter(x=>x.lv===2);return"• "+title(p.name)+": "+tm(p.key).s+" → "+relDm(d)+" "+(t||"sin hora")+(c.length?" ⚠ choca con "+c.map(x=>tm(x.x.key).s+" "+spanTxt(x.x)).join(", "):"")}).join("\n");return"Hola Eitan! 👋 Soy "+who0()+" ("+cleanName(v.name)+").\n"+L+"\nTiene otro tour a esa hora. ¿Cómo le reorganizamos el día?"}
+const who0=()=>{const v=S.d.view;return v.contact||v.approver||cleanName(v.name)};
+function eitanMsg(people,d,t){const v=S.d.view,skip=new Set(people.map(p=>p.id));const L=people.map(p=>{const c=cfOf(p,d,t,skip).filter(x=>x.lv===2);return"• "+title(p.name)+": "+tm(p.key).s+" → "+relDm(d)+" "+(tLab(t))+(c.length?" ⚠ choca con "+c.map(x=>tm(x.x.key).s+" "+spanTxt(x.x)).join(", "):"")}).join("\n");return"Hola Eitan! 👋 Soy "+who0()+" ("+cleanName(v.name)+").\n"+L+"\nTiene otro tour a esa hora. ¿Cómo le reorganizamos el día?"}
 function groupColors(rows){const m={};let i=0;rows.slice().sort((a,b)=>(a.time||"").localeCompare(b.time||"")).forEach(r=>{if(r.group&&!(r.group in m))m[r.group]=GC[i++%GC.length]});return m}
+const ini=s=>String(s||"").replace(/\(.*?\)/g,"").split(/[\s·]+/).filter(w=>/[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"·";
+const lcol=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return GC[h%GC.length]};
+/* grupos numerados 1, 2, 3… por día (a las agencias no les importa el número de la planilla) */
+function gnum(day){if(S.gnc[day])return S.gnc[day];const f={};S.rv.forEach(r=>{if(r.date!==day||!r.group)return;const t=r.time||DEFT[r.key]||"99:99";if(!(r.group in f)||t<f[r.group])f[r.group]=t});const m={};Object.keys(f).sort((a,b)=>f[a].localeCompare(f[b])||(parseFloat(a)||0)-(parseFloat(b)||0)||a.localeCompare(b)).forEach((g,i)=>m[g]=i+1);return S.gnc[day]=m}
+const gl=p=>{const n=p&&p.group?gnum(p.date)[p.group]:0;return n?"Grupo "+n:""};
+/* tallas de la salida: siempre con ×N (también ×1) */
+const SORD="XS S S/M M M/L L L/XL XL XXL".split(" ");
+function szSum(ps){const sh={},tt={};let miss=0,any=false;ps.forEach(p=>{if(!tm(p.key).sz)return;any=true;if(p.shoe)sh[p.shoe]=(sh[p.shoe]||0)+1;if(p.shirt)tt[p.shirt]=(tt[p.shirt]||0)+1;if(!p.shoe&&!p.shirt)miss++});
+ if(!any)return"";const ks=Object.keys(sh).sort((a,b)=>parseFloat(a)-parseFloat(b)),kt=Object.keys(tt).sort((a,b)=>SORD.indexOf(a)-SORD.indexOf(b)),li=(o,k)=>k.map(x=>`<b>${esc(x)}</b><i>×${o[x]}</i>`).join("<em>·</em>");
+ return`<div class="szs">${ks.length?`<span title="Zapatos">👟 ${li(sh,ks)}</span>`:""}${kt.length?`<span title="Ropa">👕 ${li(tt,kt)}</span>`:""}${miss?`<span class="ms">${miss} sin talla</span>`:""}</div>`}
+const fmtLab=s=>{const m=String(s||"").match(/^(\d{1,2})\.(\d{1,2})(?:\s+(\d\d:\d\d))?/);if(!m)return String(s||"");const t0=dt(TD()),y=t0.getFullYear();let d=new Date(y,+m[2]-1,+m[1],12);if(d-t0>200*864e5)d=new Date(y-1,+m[2]-1,+m[1],12);else if(t0-d>165*864e5)d=new Date(y+1,+m[2]-1,+m[1],12);return wd(iso(d))+" "+(+m[1])+"."+(+m[2])+(m[3]?" · "+m[3]:"")};
+const stampMs=s=>{const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):0};
+const nowMsCL=()=>{const n=nowCL();return stampMs(n.d+" "+n.hm)};
+const secKeys=()=>S.d.view.admin?[]:myKeys();
 
 /* ================= partner login ================= */
 function loginView(step,email){
@@ -571,10 +683,13 @@ function syncUI(){const s=$("#sync");if(!s||!S.d)return;s.className="sync"+(S.of
 function render(){
  if(!S.d||!$("#main"))return;
  if(DR.st===3){S.dirty=true;return}
- S.rv=viewRows();S.byR={};S.rv.concat(S.d.others||[]).forEach(x=>{(S.byR[x.r]=S.byR[x.r]||[]).push(x)});
- const dk=new Set(S.rv.filter(r=>r.date===S.day).map(r=>r.key));if(S.tf&&dk.size&&!dk.has(S.tf))S.tf="";
- const v=S.d.view,adm=S.d.me.admin;
- $("#who").innerHTML=`<small>${v.approver?'<span class="hs">Eitan Pucón Partners · </span>'+esc(cleanName(v.name)):"Eitan Pucón Partners"}</small><b>${v.approver?"Hola, "+esc(v.approver)+" 👋":esc(cleanName(v.name))}</b>`+(adm?`<button data-act="as">${v.admin?"Vista de admin":"Viendo como esta agencia"} ▾</button>`:"");
+ S.rv=viewRows();S.gnc={};S.byR={};S.rv.concat(S.d.others||[]).forEach(x=>{(S.byR[x.r]=S.byR[x.r]||[]).push(x)});
+ const v=S.d.view,adm=S.d.me.admin,sk=secKeys(),vid=String(v.row||"")+(v.admin?"a":"");
+ if(S.tfInit!==vid){S.tfInit=vid;S.tf=sk.length>1?(sk.find(k=>S.rv.some(r=>r.key===k&&r.date>=TD()))||sk[0]):""}
+ if(sk.length<2){const dk=new Set(S.rv.filter(r=>r.date===S.day).map(r=>r.key));if(S.tf&&dk.size&&!dk.has(S.tf))S.tf=""}
+ const nm=cleanName(v.name),hi=v.contact||v.approver;
+ const logo=v.admin?`<span class="lgo ep">${MARK}</span>`:`<span class="lgo" style="--lc:${lcol(nm)}"><i>${esc(ini(nm))}</i>${v.logo?`<img src="${esc(v.logo)}" alt="" onerror="this.remove()">`:""}</span>`;
+ $("#who").innerHTML=logo+`<div class="who-t"><b>${esc(v.admin?"Eitan Pucón":nm)}</b><small>${v.admin?"Admin · todas las agencias":hi?"Hola, "+esc(hi)+" 👋":"Partner de Eitan Pucón"}</small>${adm?`<button data-act="as">${v.admin?"Ver como una agencia":"Viendo como esta agencia"} ▾</button>`:""}</div>`;
  syncUI();renderDays();renderMain();
 }
 function dayCounts(){const c={};S.rv.forEach(r=>{if(!S.tf||r.key===S.tf)c[r.date]=(c[r.date]||0)+1});return c}
@@ -601,19 +716,23 @@ function slotTimes(rows,keys){
  return[...set].sort();
 }
 function renderMain(){
- const m=$("#main"),k=S.day,t=TD(),v=S.d.view,mv=canMove();
+ const m=$("#main"),k=S.day,t=TD(),v=S.d.view,mv=canMove(),sk=secKeys();
  const all=S.rv.filter(r=>r.date===k),keys=[...new Set(all.map(r=>r.key))];
-  const rows=S.tf?all.filter(r=>r.key===S.tf):all,al=rows.filter(r=>r.alla).length;
- const nT=new Set(rows.map(r=>r.time||"")).size;
- let h=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
+ const rows=S.tf?all.filter(r=>r.key===S.tf):all,al=rows.filter(r=>r.alla).length;
+ const nT=new Set(rows.map(r=>r.time||"")).size,pick=S.mode==="pick",undo=mv&&!!lastUndo();
+ let h="";
+ if(sk.length>1)h+=`<div class="tfs secs">`+sk.map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length]).concat([["","Todo",all.length]]).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
+ h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
- ${rows.length?`<div class="dh-a"><button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button></div>`:""}</div>`;
+ ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
  h+=apBanner();
- if(keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
- if(mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
- if(!mv&&rows.length)h+=`<div class="ro">Para cambiar un horario, escríbele a Eitan · <a href="https://wa.me/${EITAN_WA}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+ if(v.admin)h+=naBanner(k);
+ if(sk.length<2&&keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
+ if(rows.length&&rows.some(r=>r.key!=="SKYDIVE"))h+=daySum(k,rows.filter(r=>r.key!=="SKYDIVE"));
+ if(rows.length)h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
+ if(!pick&&mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
  if(!rows.length){h+=emptyDay(k);m.innerHTML=h;return}
- h+=boardHTML(k,rows,all,mv);
+ h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
  m.innerHTML=h;
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)window.scrollTo(0,Math.max(0,window.scrollY+r.top-hb-62))})}
 }
@@ -623,6 +742,33 @@ function apBanner(){
  const ds=Object.keys(byD).sort(),here=pend.filter(r=>r.date===S.day&&(!S.tf||r.key===S.tf)),list=`<small>${ds.map(d=>esc(relDm(d))+" ("+byD[d]+")").join(" · ")}</small>`;
  if(v.admin)return`<div class="apn"><div class="apn-i">🕓</div><div><b>${pend.length===1?"1 reserva espera":pend.length+" reservas esperan"} la aprobación de ${esc(name)}</b>${list}</div>${here.length?"":`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
  return`<div class="apn"><div class="apn-i">✨</div><div><b>${esc(name)}, ${pend.length===1?"tienes 1 reserva nueva":"tienes "+pend.length+" reservas nuevas"} de Eitan</b>${list}</div>${here.length?`<button class="btn sm apall" data-apall="${esc(here.map(r=>r.id).join(","))}">✓ Aprobar ${here.length===1?"":"las "+here.length}</button>`:`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
+}
+/* hora a mostrar: nunca "sin hora" (volcán = 06:00; si no hay hora, "Salida") */
+const tLab=(t,ps)=>t||(ps&&ps.length&&DEFT[ps[0].key])||"Salida";
+function hostMap(ps){const hs={},lab={};ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"Sin dirección";(hs[h]=hs[h]||[]).push(p)});return Object.keys(hs).sort((a,b)=>a==="~"?1:b==="~"?-1:lab[a].localeCompare(lab[b])).map(h=>({h,lab:lab[h],ps:hs[h]}))}
+function szTxt(ps){const sh={},tt={};ps.forEach(p=>{if(p.shoe)sh[p.shoe]=(sh[p.shoe]||0)+1;if(p.shirt)tt[p.shirt]=(tt[p.shirt]||0)+1});const ks=Object.keys(sh).sort((a,b)=>parseFloat(a)-parseFloat(b)),kt=Object.keys(tt).sort((a,b)=>SORD.indexOf(a)-SORD.indexOf(b));return{z:ks.map(x=>x+" ×"+sh[x]).join(", "),r:kt.map(x=>x+" ×"+tt[x]).join(", ")}}
+/* resumen del día: quién va, tallas totales y dónde buscarlos, listo para mandar a los guías */
+function daySum(k,rows){
+ const T=[...new Set(rows.map(r=>r.key))],sz=T.some(x=>tm(x).sz),z=szTxt(rows),H=hostMap(rows);
+ return`<div class="dsum"><div class="ds-h"><b>${pl(rows.length,"persona","personas")}</b><span>${esc(T.map(x=>tm(x).e+" "+tm(x).s).join(" · "))}</span></div>
+ ${sz?`<div class="ds-sz"><div><small>👟 Zapatos</small><b>${esc(z.z||"—")}</b></div><div><small>👕 Ropa</small><b>${esc(z.r||"—")}</b></div></div>`:""}
+ <div class="ds-pk"><small>📍 Dónde buscarlos</small>${H.map(x=>`<div class="ds-r"><span><b>${esc(x.lab)}</b> · ${x.ps.length}<em>${esc(x.ps.map(p=>firstName(p.name)).join(", "))}</em></span>${x.h!=="~"?`<a href="${maps(x.lab)}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>`).join("")}</div>
+ <div class="ds-a"><a class="btn wa sm" href="${(MOB?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(guideText(k,rows))}" target="${WT}" rel="noopener">${waI.replace("<svg",'<svg width="18" height="18"')}Enviar a mis guías</a><button class="btn soft sm" data-act="gcopy">${I.copy}<span>Copiar</span></button></div></div>`;
+}
+function guideText(k,rows){
+ const by={};rows.forEach(r=>{const t=tLab(r.time,[r]);(by[t]=by[t]||[]).push(r)});
+ let t="";Object.keys(by).sort().forEach(h=>{const ps=sortPs(by[h]),T=[...new Set(ps.map(p=>p.key))],z=szTxt(ps);
+  t+=`*${T.map(x=>tm(x).es).join(" + ")} · ${longD(k)} · ${h}*\n${pl(ps.length,"persona","personas")}\n`;
+  if(T.some(x=>tm(x).sz))t+=`\n👟 Zapatos: ${z.z||"—"}\n👕 Ropa: ${z.r||"—"}\n`;
+  t+=`\n📍 *Recogida*\n`;hostMap(ps).forEach(x=>{t+=`• ${x.lab} (${x.ps.length}): ${x.ps.map(p=>title(p.name)).join(", ")}\n`+(x.h!=="~"?`  ${maps(x.lab)}\n`:"")});
+  t+=`\n👥 *Pasajeros*\n`;ps.forEach((p,i)=>{t+=`${i+1}. ${title(p.name)}${tm(p.key).sz&&(p.shoe||p.shirt)?" · "+[p.shoe,p.shirt].filter(Boolean).join(" "):""}${p.phone?" · "+phf(p.phone):""}\n`});t+="\n"});
+ return t.trim();
+}
+/* admin: pasajeros que ninguna agencia tiene (la celda no dice de quién son) */
+function naBanner(k){
+ const t=TD(),na=S.rv.filter(r=>r.na&&r.date>=t);if(!na.length)return"";
+ const here=na.filter(r=>r.date===k),by={};na.forEach(r=>by[r.date]=(by[r.date]||0)+1);const ds=Object.keys(by).sort();
+ return`<div class="nab"><div class="nab-i">⚠️</div><div><b>${here.length?pl(here.length,"pasajero sin agencia","pasajeros sin agencia")+" este día":pl(na.length,"pasajero sin agencia","pasajeros sin agencia")+" en los próximos días"}</b><small>${here.length?esc(here.map(r=>title(r.name)+" ("+tm(r.key).s+")").join(", "))+". Escribe en su celda el nombre de la agencia (ej. DANIEL, KIMBERLY, NATIVOS).":ds.map(d=>esc(relDm(d))+" ("+by[d]+")").join(" · ")}</small></div>${here.length?"":`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
 }
 function emptyDay(k){
  const cnt=dayCounts(),nx=Object.keys(cnt).filter(x=>x>k).sort()[0],pv=Object.keys(cnt).filter(x=>x<k&&x>=TD()).sort().pop();
@@ -637,23 +783,23 @@ function boardHTML(k,rows,all,mv){
  return`<div class="board" id="board">`+times.map(t=>{
   const ps=sortPs(by[t]||[]),c=ps.length,past=isPastDay||(isT&&t&&tmin(t)+59<n.m),now=isT&&t&&+t.slice(0,2)===curH;
   const cls="slot"+(c?" has":" free")+(t?"":" nt")+(past?" past":"")+(now?" now":"");
-  let body="";
+  let body=c?szSum(ps):"";
   if(c){
    const grp=new Map();ps.forEach(p=>{const g=p.group||"";if(!grp.has(g))grp.set(g,[]);grp.get(g).push(p)});
    grp.forEach((list,g)=>{
-    if(g&&list.length>1)body+=`<div class="gb" style="--gc:${gc[g]}" data-g="${esc(g)}"><div class="gb-h${mv?" mv":""}" data-gh="${esc(g)}">${mv?`<span class="grip">${GRIP}</span>`:""}Grupo ${esc(g)}<em>· ${list.length} personas</em></div><div class="gb-c">${list.map(p=>card(p,{multi,isT,showGroup:false})).join("")}</div></div>`;
+    if(g&&list.length>1)body+=`<div class="gb" style="--gc:${gc[g]}" data-g="${esc(g)}"><div class="gb-h${mv?" mv":""}" data-gh="${esc(gnum(k)[g]||g)}">${mv?`<span class="grip">${GRIP}</span>`:""}Grupo ${esc(gnum(k)[g]||g)}<em>· ${list.length} personas</em></div><div class="gb-c">${list.map(p=>card(p,{multi,isT,showGroup:false})).join("")}</div></div>`;
     else body+=list.map(p=>card(p,{multi,isT,showGroup:true})).join("");
    });
   }
   const wa=ps.filter(p=>p.phone).length;
-  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${t||"Sin hora"}</b>${c?`<small>${pl(c,"persona","personas")}</small>`:""}${wa?`<button class="wab" data-wab="${t}" aria-label="WhatsApp a todos los de ${t||"sin hora"}" title="WhatsApp a todos los de este horario">${waI}</button>`:""}</div><div class="sl-b">${body}<div class="drop">Soltar aquí · ${t||"sin hora"}</div></div></div>`;
+  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${c?`<small>${pl(c,"persona","personas")}</small>`:""}${wa?`<button class="wab" data-wab="${t}" aria-label="WhatsApp a todos los de ${tLab(t)}" title="WhatsApp a todos los de este horario">${waI}</button>`:""}</div><div class="sl-b">${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
  }).join("")+`</div>`;
 }
 function card(p,o){
  const T=tm(p.key),a=att(p),mv=canMove(),adm=S.d.view.admin,sd=sameDay(p,p.date,p.time),red=sd.filter(c=>c.lv===2),amb=sd.filter(c=>c.lv===1),inf=sd.filter(c=>!c.lv);
  const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
- const tags=(pend?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="no"?'<span class="tag ns">No vino</span>':"");
- const sub=[o.showGroup&&p.group?"Grupo "+p.group:"",p.hostel].filter(Boolean).map(esc).join(" · ");
+ const tags=(pend?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
+ const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
  let ex="";const fn=esc(firstName(p.name)),lang=LS.g(K.lang)||"he+en";
@@ -666,7 +812,20 @@ function card(p,o){
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
  <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}</div>
  ${sub?`<div class="pc-s">${sub}</div>`:""}${sz}${p.note?`<div class="pc-nt">${esc(p.note)}</div>`:""}</div>
- ${o.isT?`<button class="ck${a?" "+a:""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Llegó (toca para desmarcar)":"Marcar que llegó"}" title="${a==="in"?"Llegó":"Marcar que llegó"}">${a==="no"?XI:CKI}</button>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
+ ${o.isT?`<button class="ck${a==="in"?" in":""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}" title="${a==="in"?"Retirado del hostel":"Marcar: retirado del hostel"}">${CKI}</button>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
+}
+/* recogida: por hostel, con mapa y tick de "retirado del hostel" (sin tallas) */
+function pickHTML(k,rows){
+ const isT=k===TD(),by={},multi=new Set(rows.map(r=>r.key)).size>1;rows.forEach(r=>{(by[r.time||""]=by[r.time||""]||[]).push(r)});
+ return`<div class="board pk" id="board">`+Object.keys(by).sort().map(t=>{
+  const ps=by[t],done=ps.filter(p=>att(p)==="in").length,hs={},lab={},wa=ps.filter(p=>p.phone).length;
+  ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"Sin hostel";(hs[h]=hs[h]||[]).push(p)});
+  const ks=Object.keys(hs).sort((a,b)=>a==="~"?1:b==="~"?-1:lab[a].localeCompare(lab[b]));
+  return`<div class="slot has${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${pl(ps.length,"persona","personas")}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}${wa?`<button class="wab" data-wab="${t}" aria-label="WhatsApp a todos los de ${tLab(t)}" title="WhatsApp a todos los de este horario">${waI}</button>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>📍 ${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
+}
+function pkRow(p,isT,multi){
+ const a=att(p)==="in",sub=[gl(p),multi?tm(p.key).e+" "+tm(p.key).s:""].filter(Boolean).join(" · ");
+ return`<div class="pr${a?" in":""}"><button class="pr-m" data-pax="${esc(p.id)}"><b>${esc(title(p.name))}</b>${a?`<span class="rtl">${CKI}Retirado del hostel</span>`:sub?`<small>${esc(sub)}</small>`:""}</button>${p.phone?`<a class="wab2" href="${waURL(p.phone)}" target="${WT}" rel="noopener" aria-label="WhatsApp a ${esc(title(p.name))}">${waI}</a>`:""}${isT?`<button class="ck${a?" in":""}" data-ck="${esc(p.id)}" aria-label="${a?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}">${CKI}</button>`:""}</div>`;
 }
 function flash(ids,scroll){
  let first=null;ids.forEach(id=>{const e=$(`.pc[data-id="${CSS.escape(id)}"]`);if(e){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");first=first||e}});
@@ -713,7 +872,7 @@ function startDrag(x,y){
  (s.el.classList.contains("gb")?$$(".pc",s.el):[s.el]).forEach(e=>e.classList.add("src"));
  const sl=s.el.closest(".slot");if(sl)sl.classList.add("src");
  DR.cf={};
- $$("#board .slot").forEach(x=>{const t=x.dataset.t,c=cfLevel(rows,S.day,t);DR.cf[S.day+"|"+t]=c;x.classList.remove("cf1","cf2");if(c.lv)x.classList.add("cf"+c.lv);const dz=x.querySelector(".drop");if(dz)dz.textContent=c.lv?(c.lv===2?"⚠ Choca con ":"Ojo: ")+cfShort(c.first.c):"Soltar aquí · "+(t||"sin hora")});
+ $$("#board .slot").forEach(x=>{const t=x.dataset.t,c=cfLevel(rows,S.day,t);DR.cf[S.day+"|"+t]=c;x.classList.remove("cf1","cf2");if(c.lv)x.classList.add("cf"+c.lv);const dz=x.querySelector(".drop");if(dz)dz.textContent=c.lv?(c.lv===2?"⚠ Choca con ":"Ojo: ")+cfShort(c.first.c):"Soltar aquí · "+(tLab(t))});
  $$(".dp[data-d]").forEach(x=>{const c=cfLevel(rows,x.dataset.d,DR.from.t);DR.cf[x.dataset.d+"|"+DR.from.t]=c;if(c.lv)x.classList.add("cf"+c.lv)});
  const g=document.createElement("div");g.className="ghost";
  g.innerHTML=rows.length===1?`<span>${esc(title(rows[0].name))}</span><em></em>`:`<span>${esc(s.label||"Grupo")}</span><small>${rows.length} personas</small><em></em>`;
@@ -742,7 +901,7 @@ function hit(){
  DR.over=tg;
  const cf=tg&&DR.cf?DR.cf[tg.d+"|"+tg.t]:null,bad=!!(cf&&cf.lv);
  if(DR.g)DR.g.classList.toggle("bad",bad);
- const em=DR.g&&DR.g.querySelector("em");if(em)em.textContent=tg?"→ "+(tg.day?relDm(tg.d)+(tg.t?" · "+tg.t:""):(tg.t||"sin hora"))+(bad?(cf.lv===2?" ⚠ choca":" ⚠"):""):"";
+ const em=DR.g&&DR.g.querySelector("em");if(em)em.textContent=tg?"→ "+(tg.day?relDm(tg.d)+(tg.t?" · "+tg.t:""):(tLab(tg.t)))+(bad?(cf.lv===2?" ⚠ choca":" ⚠"):""):"";
 }
 function endDrag(drop){
  cancelAnimationFrame(DR.raf);
@@ -799,14 +958,14 @@ function showSnack(job){
    if(b.dataset.sn==="x")hideSnack();
    else if(b.dataset.sn==="undo")undoJob(j);
    else if(b.dataset.sn==="wa1"){markSent("m"+j.t+j.d+":"+j.ids[0]);setTimeout(hideSnack,600)}
-   else if(b.dataset.sn==="wan")openNotifyPeople(j.people,"change","Avisar el cambio");});
+   else if(b.dataset.sn==="wan")openNotifyPeople(j.people,"change");});
   el.addEventListener("mouseenter",()=>clearTimeout(S.snackT));el.addEventListener("mouseleave",()=>{clearTimeout(S.snackT);S.snackT=setTimeout(hideSnack,6000)});}
  updSnack(job);requestAnimationFrame(()=>el.classList.add("on"));
  clearTimeout(S.snackT);S.snackT=setTimeout(hideSnack,14000);
 }
 function updSnack(job){
  if(S.snackJob!==job)return;const el=$("#snack");if(!el)return;
- const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(job.t||"sin hora"),who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
+ const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(tLab(job.t)),who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
  const st=job.st==="saving"?'<span class="spin"></span>Guardando…':job.st==="ok"?"✓ Guardado en la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Cambio deshecho":"No se pudo guardar";
  const live=job.st==="saving"||job.st==="ok",p0=job.people[0],lang=LS.g(K.lang)||"he+en";
  const cf=live&&job.cfp.length,cfl=cf?`<small class="cfs">⚠ Choca con ${esc(cfShort(job.cfp[0].c[0]))}${job.cfp.length>1?" (+"+(job.cfp.length-1)+")":""} · avisa a Eitan</small>`:"";
@@ -857,26 +1016,27 @@ function openPax(id){
  const sd=sameDay(p,p.date,p.time),lvOf=x=>{const c=sd.find(z=>z.x===x);return c?c.lv:-1};
  const agd=(S.byR[p.r]||[]).slice().sort((x,y)=>x.date.localeCompare(y.date)||(x.time||DEFT[x.key]||"").localeCompare(y.time||DEFT[y.key]||""));
  const szT=[p.shoe&&"Zapato "+p.shoe,p.shirt&&"Ropa "+p.shirt].filter(Boolean).join(" · "),pend=!!(p.apn&&!p.ap&&p.date>=TD()),adm=S.d.view.admin&&!S.as;
- const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${p.time||"sin hora"}</p></div>
+ const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${tLab(p.time)}</p></div>
  <div class="sh-sc">
  ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button>`):""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
-  ${p.group?`<li>${I.users}<div><small>Grupo</small><b>${esc(p.group)}</b>${mates.length>1?`<em>${mates.length} personas del grupo a esta hora</em>`:""}</div></li>`:""}
+  ${p.group?`<li>${I.users}<div><small>Grupo</small><b>${esc(gl(p))}</b>${mates.length>1?`<em>${mates.length} personas del grupo a esta hora</em>`:""}${S.d.view.admin&&!S.as?`<em>N.º ${esc(p.group)} en la planilla</em>`:""}</div></li>`:""}
+  ${S.d.view.admin&&!S.as&&(p.ow||p.na)?`<li>${I.users}<div><small>Agencia</small><b>${p.na?"Sin agencia":esc(p.ow)}</b>${p.na?"<em>Escribe en su celda el nombre de la agencia</em>":""}</div></li>`:""}
   <li>${I.pin}<div><small>Hostel</small><b>${esc(p.hostel||"—")}</b></div>${p.hostel?`<a class="act" href="${maps(p.hostel)}" target="_blank" rel="noopener">Mapa</a>`:""}</li>
   ${T.sz?`<li>${I.shirt}<div><small>Tallas</small><b>${esc(szT||"—")}</b>${p.sizes?`<em>Escribió: “${esc(p.sizes)}”</em>`:""}</div></li>`:""}
   ${p.alla?`<li>${I.cash}<div><small>Pago</small><b>Paga allá</b></div></li>`:""}
   ${p.lvl?`<li>${I.note}<div><small>Nivel</small><b>Nivel ${p.lvl}</b></div></li>`:""}
   ${p.note?`<li>${I.note}<div><small>Nota de Eitan</small><b>${esc(p.note)}</b></div></li>`:""}
  </ul>
- ${isT?`<div class="h4">Asistencia de hoy</div><div class="seg att">${[["","Sin marcar"],["in","✓ Llegó"],["no","✕ No vino"]].map(x=>`<button class="${a===x[0]?"on ":""}${x[0]}" data-at="${x[0]}">${x[1]}</button>`).join("")}</div>`:""}
+ ${isT?`<button class="rtb${a==="in"?" on":""}" data-at="${a==="in"?"":"in"}">${CKI}<span>${a==="in"?"Retirado del hostel":"Marcar: retirado del hostel"}</span>${a==="in"?"<small>toca para desmarcar</small>":""}</button>`:""}
  <div class="h4">Su agenda con Eitan Pucón</div>
  <ul class="agd">${agd.map(x=>{const me=x.id&&x.id===p.id,lv=me?-1:x.date===p.date?lvOf(x):-1;return`<li class="${me?"me":""}${lv===2?" r":lv===1?" a":""}"><span>${esc(relDm(x.date))}</span><b>${tm(x.key).e} ${esc(tm(x.key).es)}</b><em>${esc(spanTxt(x))}${me?" · esta reserva":lv===2?" · ⚠ choca":lv===1?" · mismo día":""}</em></li>`}).join("")}</ul>
  <p class="agd-n">Horarios aproximados según la duración de cada tour.</p>
  </div>
  ${canMove()?`<div class="sh-f"><div class="row"><button class="btn soft" data-act="mv" data-ids="${esc(p.id)}">${I.move}Cambiar hora</button>${mates.length>1?`<button class="btn soft" data-act="mv" data-ids="${esc(mates.map(r=>r.id).join(","))}">${I.users}Mover grupo (${mates.length})</button>`:""}</div></div>`:""}`);
- el.addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;setAtt(p,b.dataset.at);$$("[data-at]",el).forEach(x=>x.classList.toggle("on",x===b))});
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;setAtt(p,b.dataset.at);buzz();openPax(id)});
 }
 /* aviso antes de mover a alguien que tiene otro tour */
 function openClash(rows,d,t,srv){
@@ -886,7 +1046,7 @@ function openClash(rows,d,t,srv){
  if(!items.length&&srv&&srv.length)items=srv.map(z=>({p:rows.find(r=>r.id===z.id)||{name:z.name},c:(z.list||[]).map(c=>({lv:c.lv,line:(TM[c.key]?TM[c.key].e+" ":"")+c.tour+" · "+relDm(c.date)+" · "+(c.time||"hora sin definir")}))}));
  if(!items.length){doMove(rows,d,t);return}
  const one=items.length===1,nm=esc(firstName(items[0].p.name)),red=items.some(x=>x.c.some(c=>c.lv===2));
- const el=openSheet(`<div class="sh-h"><h3>⚠ ${one?nm+" tiene otro tour":items.length+" personas tienen otro tour"}</h3><p>Quieres ${rows.length===1?"pasarlo":"pasarlos"} a ${esc(relDm(d))} · ${t||"sin hora"}</p></div>
+ const el=openSheet(`<div class="sh-h"><h3>⚠ ${one?nm+" tiene otro tour":items.length+" personas tienen otro tour"}</h3><p>Quieres ${rows.length===1?"pasarlo":"pasarlos"} a ${esc(relDm(d))} · ${tLab(t)}</p></div>
  <div class="sh-sc">${items.map(x=>`<div class="clx"><b>${esc(title(x.p.name))}</b>${x.c.map(c=>`<div class="clr ${c.lv===2?"r":"a"}">${esc(c.line)}<em>${c.lv===2?"Se cruza con la nueva hora":"Ese mismo día (hora sin definir)"}</em></div>`).join("")}</div>`).join("")}
  <div class="help" style="margin-top:12px"><p>${red?"Si lo mueves igual, se le cruzan los tours.":"Revisa que no se le cruce."} Hay que avisarle a <b>Eitan</b> y a <b>${one?nm:"cada pasajero"}</b> para reorganizar su día.</p></div></div>
  <div class="sh-f"><div class="row"><button class="btn soft" data-act="close">No, dejarlo como está</button><button class="btn danger" id="cfgo">Mover igual</button></div></div>`);
@@ -910,7 +1070,7 @@ function openMove(ids){
  const p0=rows[0],from={d:p0.date,t:p0.time||""},M={d:from.d,t:from.t,other:false},idset=new Set(ids);
  const t0=TD(),days=[];for(let i=0;i<=30;i++)days.push(addD(t0,i));if(days.indexOf(from.d)<0)days.unshift(from.d);
  const keys=[...new Set(rows.map(r=>r.key))];
- const el=openSheet(`<div class="sh-h"><h3>${rows.length===1?"Cambiar hora de "+esc(firstName(p0.name)):"Mover "+rows.length+" personas"}</h3><p>Ahora: ${esc(relDm(from.d))} · ${from.t||"sin hora"}</p></div>
+ const el=openSheet(`<div class="sh-h"><h3>${rows.length===1?"Cambiar hora de "+esc(firstName(p0.name)):"Mover "+rows.length+" personas"}</h3><p>Ahora: ${esc(relDm(from.d))} · ${tLab(from.t)}</p></div>
  <div class="sh-sc"><div class="h4">Día</div><div class="mvd" id="mvd"></div><div class="h4">Hora</div><div class="mvt" id="mvt"></div></div>
  <div class="sh-f"><button class="btn" id="mgo">Mover</button></div>`);
  function draw(){
@@ -920,7 +1080,7 @@ function openMove(ids){
   const cnt=t=>others.filter(r=>r.date===M.d&&(r.time||"")===t).length;
   $("#mvt",el).innerHTML=[...set].sort().map(t=>{const cur=M.d===from.d&&t===from.t,c=cur?{lv:0}:cfLevel(rows,M.d,t);return`<button class="${!M.other&&M.t===t?"on":""}${cur?" cur":""}${c.lv?" cf"+c.lv:""}" data-mt="${t}">${t}<small>${cur?"actual":c.lv===2?"⚠ choca":c.lv===1?"⚠ mismo día":cnt(t)?cnt(t)+" pers.":"libre"}</small></button>`}).join("")+(M.other?`<input type="time" id="mto" step="300" value="${esc(M.t)}" aria-label="Otra hora">`:`<button data-mt="other">Otra<small>escribir</small></button>`);
   const same=M.d===from.d&&M.t===from.t,go=$("#mgo",el);go.disabled=same||(M.other&&!M.t);
-  go.textContent=same?"Elige otro día u hora":"Mover a "+(M.d!==from.d?relDm(M.d)+" · ":"")+(M.t||"sin hora");
+  go.textContent=same?"Elige otro día u hora":"Mover a "+(M.d!==from.d?relDm(M.d)+" · ":"")+(tLab(M.t));
   const mi=$("#mto",el);if(mi){mi.addEventListener("change",()=>{M.t=/^\d{2}:\d{2}$/.test(mi.value)?mi.value:"";draw()});if(!M.t)setTimeout(()=>{try{mi.focus();mi.showPicker&&mi.showPicker()}catch(e){}},50)}
  }
  el.addEventListener("click",e=>{
@@ -932,45 +1092,63 @@ function openMove(ids){
  draw();const on=$("#mvd .on",el),ms=$("#mvd",el);if(on)ms.scrollLeft=on.offsetLeft-ms.clientWidth/2+on.offsetWidth/2;
 }
 
-/* mensajes de WhatsApp */
-function sig(){const v=S.d.view;return v.admin?"Eitan Pucón":cleanName(v.name)+" · Eitan Pucón"}
-function tpl(kind,lang,p){
- const T=tm(p.key),n=p.name==="{nombre}"?"{nombre}":firstName(p.name),d=p.date,t=p.time,t0=TD(),isT=d===t0,isM=d===addD(t0,1);
- const he=()=>kind==="change"?`שלום ${n} 👋\nבגלל מזג האוויר ושיקולי ארגון, שינינו את המועד של ${T.he}.\n📅 המועד החדש: ${isT?"היום, ":isM?"מחר, ":""}${HEW.format(dt(d))} ${dm(d)}${t?" בשעה "+t:""}\nתודה על ההבנה, נתראה! 🙏`:`שלום ${n} 👋\nרק מזכירים: ${T.he} ${isT?"היום":isM?"מחר":"ב"+HEW.format(dt(d))+" "+dm(d)}${t?" בשעה "+t:""} 🙌\nנתראה!`;
- const en=()=>kind==="change"?`Hi ${n} 👋\nDue to the weather and organizational reasons, we've rescheduled your ${T.en}.\n📅 New time: ${isT?"today, ":isM?"tomorrow, ":""}${ENW.format(dt(d))} ${dm(d)}${t?" at "+t:""}\nThanks for understanding, see you there! 🙏`:`Hi ${n} 👋\nJust a reminder: your ${T.en} is ${isT?"today":isM?"tomorrow":"on "+ENW.format(dt(d))+" "+dm(d)}${t?" at "+t:""} 🙌\nSee you!`;
- const es=()=>kind==="change"?`¡Hola ${n}! 👋\nPor el clima y temas de organización, cambiamos el horario de tu salida de ${T.es}.\n📅 Nuevo horario: ${isT?"hoy, ":isM?"mañana, ":""}${FWL.format(dt(d))} ${dm(d)}${t?" a las "+t:""}\n¡Gracias por la comprensión, nos vemos! 🙏`:`¡Hola ${n}! 👋\nTe recordamos tu salida de ${T.es} ${isT?"hoy":isM?"mañana":"el "+FWL.format(dt(d))+" "+dm(d)}${t?" a las "+t:""} 🙌\n¡Nos vemos!`;
- const s="\n\n— "+sig();
- return lang==="en"?en()+s:lang==="es"?es()+s:he()+"\n\n"+en()+s;
+/* mensajes de WhatsApp: plantillas con {nombre}, {tour_xx}, {cuando_xx}, {nueva_xx}, {recogida_xx}; cada agencia puede guardar la suya */
+function sig(){const v=S.d.view;return v.admin?"Eitan Pucón":[v.contact,cleanName(v.name)].filter(Boolean).join(" · ")+" · Eitan Pucón"}
+const TPL={
+ rem:{he:"שלום {nombre} 👋\nרק מזכירים: {tour_he} {cuando_he} 🙌\n{recogida_he}\nנתראה!",en:"Hi {nombre} 👋\nJust a reminder: your {tour_en} is {cuando_en} 🙌\n{recogida_en}\nSee you!",es:"¡Hola {nombre}! 👋\nTe recordamos tu salida de {tour_es} {cuando_es} 🙌\n{recogida_es}\n¡Nos vemos!"},
+ change:{he:"שלום {nombre} 👋\nבגלל מזג האוויר ושיקולי ארגון, שינינו את המועד של {tour_he}.\n📅 המועד החדש: {nueva_he}\nתודה על ההבנה, נתראה! 🙏",en:"Hi {nombre} 👋\nDue to the weather and organizational reasons, we've rescheduled your {tour_en}.\n📅 New time: {nueva_en}\nThanks for understanding, see you there! 🙏",es:"¡Hola {nombre}! 👋\nPor el clima y temas de organización, cambiamos el horario de tu salida de {tour_es}.\n📅 Nuevo horario: {nueva_es}\n¡Gracias por la comprensión, nos vemos! 🙏"},
+ free:{he:"שלום {nombre} 👋\n",en:"Hi {nombre} 👋\n",es:"¡Hola {nombre}! 👋\n"}};
+function baseTpl(kind,lang){const sv=S.d&&S.d.tpl&&S.d.tpl[kind+"|"+lang];if(sv)return sv;const T=TPL[kind]||TPL.rem;return(lang==="he+en"?T.he+"\n\n"+T.en:T[lang]||T.en)+"\n\n— "+sig()}
+function tokv(p,pk){
+ const T=tm(p.key),d=p.date,t=p.time||"",t0=TD(),isT=d===t0,isM=d===addD(t0,1),h=String(p.hostel||"").trim();
+ return{nombre:firstName(p.name),tour_he:T.he,tour_en:T.en,tour_es:T.es,
+  cuando_he:(isT?"היום":isM?"מחר":"ב"+HEW.format(dt(d))+" "+dm(d))+(t?" בשעה "+t:""),
+  cuando_en:(isT?"today":isM?"tomorrow":"on "+ENW.format(dt(d))+" "+dm(d))+(t?" at "+t:""),
+  cuando_es:(isT?"hoy":isM?"mañana":"el "+FWL.format(dt(d))+" "+dm(d))+(t?" a las "+t:""),
+  nueva_he:(isT?"היום, ":isM?"מחר, ":"")+HEW.format(dt(d))+" "+dm(d)+(t?" בשעה "+t:""),
+  nueva_en:(isT?"today, ":isM?"tomorrow, ":"")+ENW.format(dt(d))+" "+dm(d)+(t?" at "+t:""),
+  nueva_es:(isT?"hoy, ":isM?"mañana, ":"")+FWL.format(dt(d))+" "+dm(d)+(t?" a las "+t:""),
+  recogida_he:h||pk?"🚐 "+(h?"נאסוף אותך מ-"+h:"איסוף")+(pk?" בשעה "+pk:""):"",
+  recogida_en:h||pk?"🚐 Pickup: "+[h,pk].filter(Boolean).join(", "):"",
+  recogida_es:h||pk?"🚐 Te buscamos"+(h?" en "+h:"")+(pk?" a las "+pk:""):""};
 }
-const bubble=t=>t.split(/\n\n/).map(x=>`<p dir="auto">${esc(x)}</p>`).join("");
-function openNotifyPeople(people,kind,head){
+function fill(tp,v){return String(tp).split("\n").filter(l=>{const m=l.trim().match(/^\{(\w+)\}$/);return!(m&&(m[1] in v)&&!v[m[1]])}).join("\n").replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m)}
+function repW(s,val,tk){const q=val.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");let re;try{re=new RegExp("(^|[^\\p{L}\\p{N}])("+q+")(?=$|[^\\p{L}\\p{N}])","gu")}catch(e){return s.split(val).join(tk)}return s.replace(re,(m,a)=>a+tk)}
+/* lo que la agencia escribió encima del mensaje de la primera persona vuelve a ser plantilla: su nombre, hostel, día y hora se cambian solos */
+function unfill(txt,v){return Object.keys(v).filter(k=>String(v[k]||"").length>=2).map(k=>[String(v[k]),"{"+k+"}"]).sort((a,b)=>b[0].length-a[0].length).reduce((o,x)=>repW(o,x[0],x[1]),txt)}
+function tpl(kind,lang,p,pk){return fill(baseTpl(kind,lang),tokv(p,pk))}
+function openNotifyPeople(people,kind){
  people=sortPs(people);if(!people.length)return;
- const p0=people[0],T=tm(p0.key),C={kind:kind||"rem",lang:LS.g(K.lang)||"he+en",custom:null,edit:false},withPh=people.filter(p=>p.phone),sk0="n"+p0.date+(p0.time||"")+":";
- const el=openSheet(`<div class="sh-h"><h3>${esc(head||"WhatsApp")} · ${people.length===1?esc(firstName(p0.name)):people.length+" personas"}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p0.date))} · ${p0.time||"sin hora"}</p></div><div class="sh-sc" id="cmp"></div>`);
- const box=$("#cmp",el),raw=()=>tpl(C.kind,C.lang,Object.assign({},p0,{name:"{nombre}"}));
- const txt=p=>C.custom!=null?C.custom.replace(/\{nombre\}/gi,firstName(p.name)):tpl(C.kind,C.lang,p);
- const sk=p=>sk0+C.kind+":"+p.id;
+ const withPh=people.filter(p=>p.phone),p0=withPh[0]||people[0],T=tm(p0.key),C={kind:kind||"rem",lang:LS.g(K.lang)||"he+en",pk:"",tp:null,dirty:false},sk0="n"+p0.date+(p0.time||"")+":";
+ const el=openSheet(`<div class="sh-h"><h3>Avisar a ${people.length===1?esc(firstName(p0.name)):people.length+" personas"}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p0.date))} · ${tLab(p0.time,[p0])}</p></div><div class="sh-sc" id="cmp"></div>`);
+ const box=$("#cmp",el),sk=p=>sk0+C.kind+":"+p.id,cur=()=>C.tp!=null?C.tp:baseTpl(C.kind,C.lang),txt=p=>fill(cur(),tokv(p,C.pk));
+ const saved=()=>!!(S.d.tpl&&S.d.tpl[C.kind+"|"+C.lang]);
  function links(){$$("a.snd",box).forEach(a=>{const p=people.find(x=>x.id===a.dataset.id);if(p)a.href=waURL(p.phone,txt(p))})}
+ function tools(){const t=$("#tpx",box);if(!t)return;t.innerHTML=(C.dirty?`<button class="btn sm" data-c="save">${I.okS}Guardar como mi mensaje</button>`:"")+(C.dirty||saved()?`<button class="lnk" data-c="reset">${C.dirty?"Deshacer lo que escribí":"Volver al mensaje original"}</button>`:"")}
+ function grow(ta){ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight+2,Math.max(220,innerHeight*.5))+"px"}
  function draw(){
   const sent=withPh.filter(p=>SENT[sk(p)]).length;
-  let h=`<div class="seg" data-c="kind" style="margin:4px 0 10px">${[["rem","Recordatorio"],["change","Cambio de hora"]].map(a=>`<button class="${C.kind===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
-  h+=`<div class="seg" data-c="lang" style="margin-bottom:12px">${[["he+en","עברית + EN"],["en","English"],["es","Español"]].map(a=>`<button class="${C.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
-  if(C.edit)h+=`<textarea class="ta" id="ta" dir="auto">${esc(C.custom!=null?C.custom:raw())}</textarea><div class="bx"><small>{nombre} = nombre de cada persona</small><button class="lnk" data-c="reset">Texto original</button></div>`;
-  else h+=`<div class="bub">${bubble(txt(p0))}</div><div class="bx"><small>Así le llega a ${esc(firstName(p0.name))}</small><button class="lnk" data-c="edit">Editar texto</button></div>`;
+  let h=`<div class="seg" data-c="kind" style="margin:4px 0 10px">${[["rem","Recordatorio"],["change","Cambio de hora"],["free","Libre"]].map(a=>`<button class="${C.kind===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
+  if(C.kind==="rem")h+=`<div class="pkf"><label for="pk">Hora de recogida en el hostel</label><input id="pk" type="time" step="300" value="${esc(C.pk)}"></div>`;
+  if(C.kind!=="free")h+=`<div class="seg" data-c="lang" style="margin-bottom:12px">${[["he+en","עברית + EN"],["en","English"],["es","Español"]].map(a=>`<button class="${C.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
+  h+=`<textarea class="bub bubt" id="ta" dir="auto" spellcheck="false" aria-label="Mensaje de WhatsApp">${esc(txt(p0))}</textarea>`;
+  h+=`<div class="edh"><span>✏️</span><p>Toca el mensaje y escribe lo que quieras. ${people.length>1?"El nombre y el hostel se cambian solos para cada persona.":"Así le llega a "+esc(firstName(p0.name))+"."}${saved()&&!C.dirty?" <b>Es tu mensaje guardado.</b>":""}</p></div><div class="tpx" id="tpx"></div>`;
   h+=`<div class="h4" style="display:flex;justify-content:space-between;gap:10px"><span>${withPh.length===people.length?pl(people.length,"persona","personas"):withPh.length+" de "+people.length+" con WhatsApp"}</span><span>${sent?sent+" de "+withPh.length+" enviados":"toca Enviar en cada una"}</span></div>`;
   h+=people.map(p=>{const ok=SENT[sk(p)];return`<div class="rc"><div><b>${esc(title(p.name))}</b><small>${p.phone?esc(phf(p.phone)):"Sin teléfono en la planilla"}</small></div>${p.phone?`<a class="snd${ok?" ok":""}" href="#" target="${WT}" rel="noopener" data-id="${esc(p.id)}">${ok?I.okS+"Enviado":waI+"Enviar"}</a>`:""}</div>`}).join("");
-  box.innerHTML=h;links();
+  box.innerHTML=h;links();tools();const ta=$("#ta",box);if(ta)grow(ta);
  }
+ function saveTpl(text,msg){api({action:"tpl",token:tok(),as:S.as||undefined,kind:C.kind,lang:C.lang,text}).then(r=>{if(!r.ok){handleErr(r);return}S.d.tpl=r.tpl||{};saveCache();C.tp=null;C.dirty=false;draw();toast(msg)}).catch(()=>toast(ERR.net))}
  box.addEventListener("click",e=>{
   const a=e.target.closest("a.snd");if(a){const p=people.find(x=>x.id===a.dataset.id);if(p){markSent(sk(p));setTimeout(draw,400)}return}
   const b=e.target.closest("[data-k]"),sg=b&&b.parentElement.dataset.c;
-  if(sg==="kind"){C.kind=b.dataset.k;C.custom=null;C.edit=false;draw();return}
-  if(sg==="lang"){C.lang=b.dataset.k;LS.s(K.lang,C.lang);C.custom=null;C.edit=false;draw();return}
+  if(sg==="kind"){C.kind=b.dataset.k;C.tp=null;C.dirty=false;draw();return}
+  if(sg==="lang"){C.lang=b.dataset.k;LS.s(K.lang,C.lang);C.tp=null;C.dirty=false;draw();return}
   const c=e.target.closest("[data-c]");if(!c)return;
-  if(c.dataset.c==="edit"){C.edit=true;C.custom=raw();draw();const t=$("#ta",box);if(t)t.focus()}
-  else if(c.dataset.c==="reset"){C.edit=false;C.custom=null;draw()}
+  if(c.dataset.c==="save")saveTpl(C.tp,"Guardado. La próxima vez sale tu mensaje.");
+  else if(c.dataset.c==="reset"){if(C.dirty){C.tp=null;C.dirty=false;draw()}else saveTpl("","Listo, volvió el mensaje original")}
  });
- box.addEventListener("input",e=>{if(e.target.id==="ta"){C.custom=e.target.value;links()}});
+ box.addEventListener("input",e=>{if(e.target.id!=="ta")return;C.tp=unfill(e.target.value,tokv(p0,C.pk));const was=C.dirty;C.dirty=true;grow(e.target);links();if(!was)tools()});
+ box.addEventListener("change",e=>{if(e.target.id==="pk"){C.pk=/^\d{2}:\d{2}$/.test(e.target.value)?e.target.value:"";draw()}});
  draw();
 }
 
@@ -983,7 +1161,7 @@ function openSearch(){
   let rs=S.rv.filter(r=>r.date>=addD(t0,-1));
   if(v)rs=rs.filter(r=>fold(r.name).indexOf(v)>=0||fold(r.group).indexOf(v)>=0||fold(r.hostel).indexOf(v)>=0||(dg.length>=4&&r.phone.indexOf(dg)>=0));
   rs.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")||a.name.localeCompare(b.name));
-  out.innerHTML=rs.length?rs.slice(0,80).map(r=>`<button class="rs" data-go="${esc(r.id)}"><div><b>${esc(title(r.name))}</b><small>${tm(r.key).e} ${esc(tm(r.key).s)}${r.group?" · Grupo "+esc(r.group):""}${r.hostel?" · "+esc(r.hostel):""}</small></div><div class="when">${esc(relDm(r.date))}<small>${r.time||"sin hora"}</small></div></button>`).join(""):`<p style="color:var(--muted);text-align:center;margin:26px 0">No encontramos a nadie con “${esc(q.value)}”.</p>`;
+  out.innerHTML=rs.length?rs.slice(0,80).map(r=>`<button class="rs" data-go="${esc(r.id)}"><div><b>${esc(title(r.name))}</b><small>${tm(r.key).e} ${esc(tm(r.key).s)}${gl(r)?" · "+esc(gl(r)):""}${r.hostel?" · "+esc(r.hostel):""}</small></div><div class="when">${esc(relDm(r.date))}<small>${tLab(r.time)}</small></div></button>`).join(""):`<p style="color:var(--muted);text-align:center;margin:26px 0">No encontramos a nadie con “${esc(q.value)}”.</p>`;
  }
  q.addEventListener("input",draw);
  el.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const p=byIdV(b.dataset.go);closeSheet();if(p){S.tf="";goDay(p.date,[p.id])}});
@@ -992,11 +1170,13 @@ function openSearch(){
 
 /* lista para copiar / imprimir */
 function dayText(){
- const k=S.day,rows=S.rv.filter(r=>r.date===k&&(!S.tf||r.key===S.tf)),by={};
+ const k=S.day,rows=S.rv.filter(r=>r.date===k&&(!S.tf||r.key===S.tf)),by={},pick=S.mode==="pick";
  rows.forEach(r=>{(by[r.time||""]=by[r.time||""]||[]).push(r)});
  const keys=[...new Set(rows.map(r=>r.key))];
- let t=`*${keys.map(x=>tm(x).es).join(" + ")} · ${longD(k)}*\n`;
- Object.keys(by).sort().forEach(h=>{const ps=sortPs(by[h]);t+=`\n*${h||"Sin hora"}* (${ps.length})\n`;ps.forEach((p,i)=>{const T=tm(p.key);t+=`${i+1}. ${title(p.name)}${p.phone?" · "+phf(p.phone):""}${p.group?" · grupo "+p.group:""}${p.hostel?" · "+p.hostel:""}${T.sz&&(p.shoe||p.shirt)?" · "+[p.shoe&&"zapato "+p.shoe,p.shirt&&"ropa "+p.shirt].filter(Boolean).join(" "):""}${p.alla?" · PAGA ALLÁ":""}${keys.length>1?" · "+T.s:""}\n`})});
+ let t=`*${keys.map(x=>tm(x).es).join(" + ")} · ${longD(k)}*${pick?" · recogida":""}\n`;
+ Object.keys(by).sort().forEach(h=>{const ps=sortPs(by[h]);t+=`\n*${tLab(h)}* (${ps.length})\n`;
+  if(pick){const hs={},lab={};ps.forEach(p=>{const x=fold(p.hostel)||"~";lab[x]=lab[x]||p.hostel||"Sin hostel";(hs[x]=hs[x]||[]).push(p)});Object.keys(hs).sort((a,b)=>a==="~"?1:b==="~"?-1:lab[a].localeCompare(lab[b])).forEach(x=>{t+=`📍 ${lab[x]} (${hs[x].length})\n`;hs[x].forEach(p=>{t+=`   ${att(p)==="in"?"✅":"▫️"} ${title(p.name)}${p.phone?" · "+phf(p.phone):""}\n`})});return}
+  ps.forEach((p,i)=>{const T=tm(p.key);t+=`${i+1}. ${title(p.name)}${p.phone?" · "+phf(p.phone):""}${gl(p)?" · "+gl(p).toLowerCase():""}${p.hostel?" · "+p.hostel:""}${T.sz&&(p.shoe||p.shirt)?" · "+[p.shoe&&"zapato "+p.shoe,p.shirt&&"ropa "+p.shirt].filter(Boolean).join(" "):""}${p.alla?" · PAGA ALLÁ":""}${keys.length>1?" · "+T.s:""}\n`})});
  return t;
 }
 function copyText(t,m){const ok=()=>toast(m||"Copiado");if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb();
@@ -1004,18 +1184,20 @@ function copyText(t,m){const ok=()=>toast(m||"Copiado");if(navigator.clipboard&&
 
 /* menú */
 function openMenu(){
- const d=S.d,v=d.view,me=d.me,log=d.log||[];
+ const d=S.d,v=d.view,me=d.me,mv=canMove();
  const el=openSheet(`<div class="sh-h"><h3>${esc(cleanName(me.name))}</h3><p>${esc(me.email)}</p></div><div class="sh-sc">
- ${canMove()?`<div class="help"><p><b>Cambiar un horario:</b> ${MOB?"mantén apretada a la persona y arrástrala":"arrastra a la persona"} a otra hora. Para mover a todo un grupo, arrastra el título del grupo. Para pasarla a otro día, suéltala sobre el día, arriba.</p><p>Después del cambio aparece <b>Avisar</b> (WhatsApp con el mensaje listo) y <b>Deshacer</b>.</p></div>`:`<div class="help"><p>Aquí ves a tus pasajeros por hora. Toca el número para abrir WhatsApp. Para cambiar un horario, escríbele a Eitan.</p></div>`}
- <div class="help" style="margin-top:8px"><p><b>Choques de horario:</b> si una persona tiene otro tour ese día, su tarjeta se pone <b style="color:var(--bad)">roja</b> y antes de moverla te avisamos. Si igual la mueves, avísale a Eitan y al pasajero.</p>${S.d.view.approver?`<p><b>Reservas nuevas:</b> lo que agrega Eitan aparece en <b style="color:#2563eb">azul</b> hasta que toques “Aprobado por ${esc(S.d.view.approver)}”.</p>`:""}</div>
  <div class="h4">Opciones</div>
+ ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
+ <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
  <button class="mi" data-act="print">${I.print}<span>Imprimir el día</span></button>
  <button class="mi" data-act="refresh">${I.ref}<span>Actualizar ahora</span><small>${esc(d.at)}</small></button>
  ${me.admin?`<button class="mi" data-act="as">${I.eye}<span>Ver como una agencia</span></button><a class="mi" href="${SHEET}" target="_blank" rel="noopener">${I.sheet}<span>Abrir la planilla</span></a>`:""}
  <button class="mi" data-act="logout">${I.out}<span>Cerrar sesión</span></button>
- <div class="h4">Últimos cambios</div>
- ${log.length?log.slice(0,25).map(x=>`<div class="lgi"><time>${esc(fmtStamp(x.at))}</time><div><b>${esc(title(x.name))}</b> · ${esc(x.tour)}<br><span style="color:var(--muted)">${esc(x.from)} → ${esc(x.to)}${x.who?" · "+esc(x.who):""}</span></div></div>`).join(""):`<p style="color:var(--muted);font-size:13.5px;margin:4px 0">Todavía no hay cambios.</p>`}
+ <div class="h4">Cómo se usa</div>
+ <div class="help">${mv?`<p><b>Cambiar un horario:</b> ${MOB?"mantén apretada a la persona y arrástrala":"arrastra a la persona"} a otra hora. Para mover a todo un grupo, arrastra el título del grupo. Para pasarla a otro día, suéltala sobre el día, arriba.</p><p><b>Deshacer:</b> después de cada cambio aparece <b>Deshacer</b>${MOB?"":" (o Ctrl+Z)"}. Todo queda en el <b>Historial de cambios</b>.</p>`:`<p>Aquí ves a tus pasajeros por hora. Toca el número para abrir WhatsApp. Para cambiar un horario, escríbele a Eitan.</p>`}
+ <p><b>Recogida:</b> arriba de la lista elige <b>Recogida</b> para ver a la gente por hostel. Toca el círculo cuando la retires: queda en verde, <b>Retirado del hostel</b>.</p>
+ <p><b>Choques de horario:</b> si una persona tiene otro tour ese día, su tarjeta se pone <b style="color:var(--bad)">roja</b> y antes de moverla te avisamos.</p>${v.approver?`<p><b>Reservas nuevas:</b> lo que agrega Eitan aparece en <b style="color:#2563eb">azul</b> hasta que toques “Aprobado por ${esc(v.approver)}”.</p>`:""}</div>
  </div>`);
  return el;
 }
@@ -1023,7 +1205,53 @@ function openAs(){
  const ags=(S.d.agencies||[]).filter(a=>!a.admin);
  openSheet(`<div class="sh-h"><h3>Ver como una agencia</h3><p>Ves exactamente lo que ve esa agencia.</p></div><div class="sh-sc">
  <button class="mi" data-asrow="">${I.eye}<span>Vista de admin (todo)</span>${!S.as?"<small>actual</small>":""}</button>
- ${ags.map(a=>`<button class="mi" data-asrow="${esc(a.row)}">${I.users}<span>${esc(cleanName(a.name))}<br><small>${esc(a.cols||"")}${a.filter?" · "+esc(a.filter):""}${a.email?"":" · falta el email"}${a.active?"":" · inactiva"}</small></span>${String(S.as)===String(a.row)?"<small>actual</small>":""}</button>`).join("")}</div>`);
+ ${ags.map(a=>`<button class="mi" data-asrow="${esc(a.row)}">${I.users}<span>${esc(cleanName(a.name))}${a.contact?" · "+esc(a.contact):""}<br><small>${esc((a.keys||[]).map(x=>tm(x).e+" "+tm(x).s).join(", "))}${a.email?"":" · falta el email"}${a.active?"":" · inactiva"}${a.mail?" · aviso por mail":""}</small></span>${String(S.as)===String(a.row)?"<small>actual</small>":""}</button>`).join("")}</div>`);
+}
+/* deshacer el último cambio propio (botón, menú o Ctrl+Z) */
+function lastUndo(){
+ const j=[...S.jobs].reverse().find(j=>j.st==="ok"&&j.undo);if(j)return{job:j};
+ const n=nowMsCL(),e=(S.d&&S.d.log||[]).find(x=>x.mine&&x.id&&!x.st&&!S.jobs.some(j=>j.undo===x.id)&&n-stampMs(x.at)<6*36e5-12e4);
+ return e?{e}:null;
+}
+function undoLast(){
+ if(!canMove())return;const u=lastUndo();if(!u){toast("No hay cambios tuyos para deshacer");return}
+ if(u.job){undoJob(u.job);return}
+ const e=u.e;S.jobs.push({undo:e.id,st:"undoing",ids:[]});S.loading=true;syncUI();
+ S.q=S.q.then(()=>api({action:"undo",token:tok(),as:S.as||undefined,id:e.id}).then(r=>{S.loading=false;
+  if(!r.ok){syncUI();if(r.error==="expired"){toast("Ese cambio ya no se puede deshacer (pasaron más de 6 horas).");load();return}handleErr(r);return}
+  S.gen++;S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();
+  const c=r.ch||[];toast(c.length?"Deshecho: "+(c.length===1?title(c[0].name):c.length+" personas")+" vuelve a "+fmtLab(c[0].from):"Cambio deshecho");
+ }).catch(()=>{S.loading=false;syncUI();toast(ERR.net)}));
+}
+/* historial de cambios: frases simples con hora y quién */
+function openHist(){
+ const v=S.d.view,adm=v.admin&&!S.as,who=adm?"todas las agencias":cleanName(v.name);
+ const el=openSheet(`<div class="sh-h"><h3>Historial de cambios</h3><p>${esc(who)} · qué se cambió, cuándo y quién</p></div><div class="sh-sc" id="hs"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sh-f"><div class="row"><button class="btn soft" id="hcp">${I.copy}Copiar</button><button class="btn soft" id="hpr">${I.print}Imprimir</button></div></div>`);
+ const H={f:"7",ag:"",items:null},box=$("#hs",el);
+ const nm=a=>a.map(title).reduce((s,n,i,arr)=>s+(i?(i===arr.length-1?" y ":", "):"")+n,"");
+ const grp=list=>{const o=[];list.forEach(x=>{const l=o[o.length-1];if(l&&x.k!=="ap"&&l.k===x.k&&l.at===x.at&&l.who===x.who&&l.tour===x.tour&&l.from===x.from&&l.to===x.to&&(l.id||"")===(x.id||"")&&!!l.st===!!x.st)l.names.push(x.name);else o.push(Object.assign({},x,{names:[x.name]}))});return o};
+ const filt=()=>{const t=TD();return(H.items||[]).filter(x=>{const d=x.at.slice(0,10);if(H.f==="1"&&d!==t)return false;if(H.f==="7"&&d<addD(t,-6))return false;if(H.ag&&String(x.ag||"").split(/\s*,\s*/).indexOf(H.ag)<0)return false;return true})};
+ const tn=g=>{const T=TM[g.key];return T?T.e+" "+T.es:g.tour};
+ function line(g){
+  if(g.k==="ap")return`<p><b>${esc(g.who)}</b> aprobó a <b>${esc(nm(g.names))}</b></p><div class="hi-t">${esc(tn(g))} · ${esc(fmtLab(g.to))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
+  if(g.k==="un")return`<p><b>${esc(g.who)}</b> deshizo un cambio: <b>${esc(nm(g.names))}</b> ${g.names.length>1?"vuelven":"vuelve"} a <b>${esc(fmtLab(g.to))}</b></p><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
+  return`<p><b>${esc(g.who)}</b> movió a <b>${esc(nm(g.names))}</b></p><div class="hi-ch"><span>${esc(fmtLab(g.from))}</span><i>→</i><span class="to">${esc(fmtLab(g.to))}</span></div><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>${g.cf?`<div class="hi-cf">⚠ ${esc(g.cf)}</div>`:""}${g.st?`<div class="hi-un">↩ Se deshizo después</div>`:""}`;
+ }
+ function draw(){
+  if(!H.items)return;
+  const ags=adm?[...new Set(H.items.flatMap(x=>String(x.ag||"").split(/\s*,\s*/)).filter(Boolean))].sort():[];
+  let h=`<div class="seg hf">${[["1","Hoy"],["7","Últimos 7 días"],["all","Todo"]].map(a=>`<button class="${H.f===a[0]?"on":""}" data-hf="${a[0]}">${a[1]}</button>`).join("")}</div>`;
+  if(ags.length>1)h+=`<div class="tfs hag">`+[["","Todas"]].concat(ags.map(a=>[a,a])).map(a=>`<button class="tf${H.ag===a[0]?" on":""}" data-hag="${esc(a[0])}">${esc(a[1])}</button>`).join("")+`</div>`;
+  const L=grp(filt());
+  if(!L.length)h+=`<div class="empty"><div class="em">🗒️</div><b>No hay cambios${H.f==="1"?" hoy":H.f==="7"?" en los últimos 7 días":""}</b><p>Cuando alguien mueva un horario, aparece aquí con la hora y el nombre de quien lo hizo.</p></div>`;
+  let day="";L.forEach(g=>{const d=g.at.slice(0,10);if(d!==day){day=d;h+=`<div class="hday">${esc(rel(d))} · ${esc(longD(d))}</div>`}h+=`<div class="hi k-${g.k}${g.st?" undone":""}"><time>${esc(g.at.slice(11,16))}</time><div class="hi-b">${line(g)}</div></div>`});
+  box.innerHTML=h;
+ }
+ box.addEventListener("click",e=>{const f=e.target.closest("[data-hf]");if(f){H.f=f.dataset.hf;draw();return}const a=e.target.closest("[data-hag]");if(a){H.ag=a.dataset.hag;draw()}});
+ api({action:"history",token:tok(),as:S.as||undefined}).then(r=>{if(!r.ok){if(r.error==="auth"){handleErr(r);return}box.innerHTML=errBox(ERR[r.error]||ERR.server);return}H.items=r.items||[];draw()}).catch(()=>{box.innerHTML=errBox(ERR.net)});
+ const txt=()=>{let t=`*Historial de cambios · ${who}*\n`,day="";grp(filt()).forEach(g=>{const d=g.at.slice(0,10);if(d!==day){day=d;t+=`\n*${rel(d)} · ${longD(d)}*\n`}t+=`${g.at.slice(11,16)} · ${g.who}: `+(g.k==="ap"?`aprobó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.to)})`:g.k==="un"?`deshizo un cambio; ${nm(g.names)} vuelve a ${fmtLab(g.to)} (${g.tour})`:`movió a ${nm(g.names)} (${g.tour}) de ${fmtLab(g.from)} a ${fmtLab(g.to)}${g.cf?" ⚠ "+g.cf:""}${g.st?" (se deshizo después)":""}`)+"\n"});return t};
+ $("#hcp",el).onclick=()=>{if(H.items)copyText(txt(),"Historial copiado")};
+ $("#hpr",el).onclick=()=>{if(!H.items)return;let pr=$("#prt");if(!pr){pr=document.createElement("div");pr.id="prt";document.body.appendChild(pr)}pr.innerHTML=`<h2>Historial de cambios · ${esc(who)}</h2>`+box.innerHTML;document.body.classList.add("ph");const done=()=>{document.body.classList.remove("ph");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)};
 }
 function setAs(row){S.as=row||"";LS.s(K.as,S.as||null);S.d=null;S.ov={};S.tf="";closeSheet(true);hideSnack();$("#main").innerHTML='<div class="sk" style="height:70px;width:60%"></div><div class="sk"></div><div class="sk"></div>';load(true)}
 
@@ -1038,9 +1266,12 @@ document.addEventListener("click",e=>{
   case "search":openSearch();break;
   case "refresh":closeSheet();S.loading=false;load();break;
   case "copy":copyText(dayText(),"Lista copiada. Pégala en WhatsApp.");closeSheet();break;
+  case "gcopy":copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key!=="SKYDIVE"&&(!S.tf||r.key===S.tf))),"Copiado. Pégalo en el WhatsApp de tus guías.");break;
   case "print":closeSheet();setTimeout(()=>print(),450);break;
   case "hint":LS.s(K.hint,"1");renderMain();break;
   case "as":openAs();break;
+  case "undo":if(SH)closeSheet(true);undoLast();break;
+  case "hist":openHist();break;
   case "mv":openMove(String(a.dataset.ids).split(","));break;
   case "logout":if(a.dataset.sure){logout()}else{a.dataset.sure="1";a.querySelector("span").textContent="Toca de nuevo para salir";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.querySelector("span").textContent="Cerrar sesión"}},3500)}break;
  }return}
@@ -1048,16 +1279,19 @@ document.addEventListener("click",e=>{
  const asr=t.closest("[data-asrow]");if(asr){setAs(asr.dataset.asrow);return}
  const apb=t.closest("[data-ap]");if(apb){approve([apb.dataset.ap]);if(SH)closeSheet();return}
  const apa=t.closest("[data-apall]");if(apa){approve(String(apa.dataset.apall).split(","));return}
+ const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode==="pick"?"pick":"grp";LS.s(K.mode,S.mode);S.scrollBoard=true;renderMain();return}
+ const px=t.closest("[data-pax]");if(px){openPax(px.dataset.pax);return}
  const ck=t.closest("[data-ck]");if(ck){const p=byIdV(ck.dataset.ck);if(p)setAtt(p,att(p)==="in"?"":"in");return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
- const wb=t.closest("[data-wab]");if(wb){const tt=wb.dataset.wab;openNotifyPeople(S.rv.filter(r=>r.date===S.day&&(r.time||"")===tt&&(!S.tf||r.key===S.tf)),"rem","WhatsApp");return}
+ const wb=t.closest("[data-wab]");if(wb){const tt=wb.dataset.wab;openNotifyPeople(S.rv.filter(r=>r.date===S.day&&(r.time||"")===tt&&(!S.tf||r.key===S.tf)),"rem");return}
  if(t.closest("a"))return;
  const gh=t.closest(".gb-h");if(gh&&canMove()){openMove($$(".pc",gh.closest(".gb")).map(x=>x.dataset.id));return}
  const pc=t.closest(".pc[data-id]");if(pc){openPax(pc.dataset.id);return}
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&SH){closeSheet();return}
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&String(e.key).toLowerCase()==="z"){const tg=e.target,ty=tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));if(!ty&&!SH&&S.d&&canMove()&&!DR.st){e.preventDefault();undoLast();return}}
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("pc")){e.preventDefault();openPax(e.target.dataset.id)}
 });
 document.addEventListener("change",e=>{if(e.target.id==="dpick"&&/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))goDay(e.target.value)});
