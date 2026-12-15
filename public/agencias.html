@@ -641,8 +641,8 @@ function toast(m){const t=$("#toast"),sn=$("#snack");t.textContent=m;t.classList
 function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 /* WhatsApp: en el celular abre la app; en el computador abre WhatsApp Web (siempre en la misma pestaña) */
 const MOB=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const WT=MOB?"_blank":"ep_whatsapp";
-const waURL=(p,t)=>MOB?"https://wa.me/"+p+(t?"?text="+encodeURIComponent(t):""):"https://web.whatsapp.com/send?phone="+p+(t?"&text="+encodeURIComponent(t):"");
+const WT=MOB?"_blank":"_self";/*v12: compu abre la app de WhatsApp*/
+const waURL=(p,t)=>MOB?"https://wa.me/"+p+(t?"?text="+encodeURIComponent(t):""):"whatsapp://send?phone="+p+(t?"&text="+encodeURIComponent(t):"");
 
 /* ================= íconos ================= */
 const ic=(d,x)=>`<svg class="ic" viewBox="0 0 24 24"${x||""}>${d}</svg>`;
@@ -891,7 +891,7 @@ function daySum(k,rows){
  <div class="ds-pk"><small>📍 Dónde buscarlos · <span class="ds-ord">${geoN?"ordenando por cercanía…":"en orden, desde el centro de Pucón"}</span></small>${pk}</div>
  <div class="ds-g"><small>📲 Mandar el resumen a mis guías</small><div class="gch">${G.map((g,i)=>`<a class="gbtn" href="${waURL(g.phone,txt)}" target="${WT}" rel="noopener">${waI}<span>${esc(g.name)}</span></a>`).join("")}${adm?"":`<button class="gbtn add" data-act="gadd">${I.plus}<span>${G.length?"Agregar":"Agregar guía"}</span></button>`}</div>
  ${!G.length&&!adm?`<p class="ds-gh">Guarda el WhatsApp de tus guías y les mandas el resumen con un toque.</p>`:""}</div>
- <div class="ds-a"><a class="btn soft sm" href="${(MOB?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(txt)}" target="${WT}" rel="noopener">${waI.replace("<svg",'<svg width="17" height="17"')}<span>Otro número</span></a><button class="btn soft sm" data-act="gcopy">${I.copy}<span>Copiar</span></button>${G.length&&!adm?`<button class="btn soft sm" data-act="gman" aria-label="Editar guías">${I.users}<span>Guías</span></button>`:""}</div></div>`;
+ <div class="ds-a"><a class="btn soft sm" href="${(MOB?"https://wa.me/?text=":"whatsapp://send?text=")+encodeURIComponent(txt)}" target="${WT}" rel="noopener">${waI.replace("<svg",'<svg width="17" height="17"')}<span>Otro número</span></a><button class="btn soft sm" data-act="gcopy">${I.copy}<span>Copiar</span></button>${G.length&&!adm?`<button class="btn soft sm" data-act="gman" aria-label="Editar guías">${I.users}<span>Guías</span></button>`:""}</div></div>`;
 }
 function guideText(k,rows){
  const by={};rows.forEach(r=>{const t=tLab(r.time,[r]);(by[t]=by[t]||[]).push(r)});
