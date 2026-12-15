@@ -668,6 +668,19 @@ html.lock,html.lock body{overflow:hidden}
 .pc-ok{font-size:10px!important}
 @media (max-width:480px){.pc-n{font-size:12.5px!important}.wnum{height:21px;font-size:11px}.pc-s{font-size:10.5px}}
 
+/* v17: pagos a Eitan */
+.tag.np{background:#fee2e2;color:#b91c1c}.tag.ps{background:#dcfce7;color:#15803d}
+.payw{background:#fef2f2;border-radius:16px;box-shadow:inset 0 0 0 1.5px #fecaca;padding:10px 12px;margin:0 0 12px;color:#991b1b}
+.payw>b{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.payw>div{display:flex;flex-wrap:wrap;gap:6px}
+.payw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #fecaca;font-size:12.5px;font-weight:700;color:#7f1d1d}
+.payw button small{font-size:11px;font-weight:600;opacity:.75}
+.payl.ok b{color:#15803d}.payl.bad b{color:#b91c1c}.payl.mid b{color:#92400e}
+.payb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.payb button{all:unset;cursor:pointer;padding:8px 12px;border-radius:11px;background:var(--fill);font-size:13px;font-weight:750;color:var(--ink2)}
+.payb button.on{background:#16a34a;color:#fff}.payb button.no.on{background:#dc2626;color:#fff}
+.sc2-np{font-size:12px;font-weight:750;color:#b91c1c;background:#fef2f2;border-radius:10px;padding:6px 9px}
+
 /* v11: lista de cambios para avisar */
 #chg{position:fixed;z-index:60;font-size:14px}
 #chg.closed{left:0;right:0;bottom:calc(14px + var(--sb,0px));display:flex;justify-content:center;pointer-events:none}
@@ -950,6 +963,7 @@ function renderMain(){
  h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
  ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
+ h+=payBanner(rows);
  h+=apBanner();
  if(v.admin)h+=naBanner(k)+capBanner(k);
  if(sk.length<2&&keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
@@ -999,6 +1013,16 @@ function capBanner(k){const C=(S.d.caps||[]);if(!C.length)return"";
  const today=C.filter(c=>c.date===k).map(c=>Object.assign({u:used(c)},c)),over=C.filter(c=>c.date!==k&&c.date>=TD()&&used(c)>c.n).map(c=>Object.assign({u:used(c)},c));
  if(!today.length&&!over.length)return"";
  return`<div class="capb"><div class="capb-h">🎟 Cupos de las agencias</div>${today.map(c=>`<div class="capr${c.u>c.n?" bad":c.n===0?" full":""}"><b>${esc(cleanName(c.ag))}</b><span>${tm(c.key).e} ${esc(tm(c.key).s)}${c.time?" · "+esc(c.time):""}</span><em>${c.n===0?"Sin cupo":c.n+" cupos"} · tienes ${c.u}${c.u>c.n?" ⚠ te pasaste por "+(c.u-c.n):" · quedan "+(c.n-c.u)}</em></div>`).join("")}${over.map(c=>`<button class="capr bad" data-d="${c.date}"><b>${esc(cleanName(c.ag))}</b><span>${esc(relDm(c.date))} · ${tm(c.key).e} ${esc(tm(c.key).s)}${c.time?" · "+esc(c.time):""}</span><em>⚠ tiene ${c.n}, vendiste ${c.u} · ver</em></button>`).join("")}</div>`}
+/* ---------- ¿ya le pagaron a Eitan? ---------- */
+const PAYT={si:["ok","✓ Le pagó a Eitan"],no:["bad","⚠ Todavía no le pagó a Eitan"],dir:["mid","Le pagó directo a la agencia"]};
+function payLi(p){const st=p.alla&&p.pay!=="no"?"dir":p.pay,adm=S.d.me&&S.d.me.admin,t=PAYT[st];
+ if(!t&&!adm)return"";
+ return`<li class="payl ${t?t[0]:""}">${I.cash}<div><small>Pago</small><b>${t?t[1]:"Sin anotar en la planilla"}</b>${adm?`<div class="payb"><button class="${st==="si"?"on":""}" data-pay="si">✓ Me pagó</button><button class="no${st==="no"?" on":""}" data-pay="no">⚠ Todavía no me pagó</button></div>`:""}</div></li>`}
+function payBanner(rows){const no=rows.filter(r=>r.pay==="no");if(!no.length)return"";
+ return`<div class="payw"><b>⚠ Todavía no le ${no.length===1?"pagó":"pagaron"} a Eitan · ${no.length}</b><div>${no.map(r=>`<button data-pax="${esc(r.id)}">${esc(title(r.name))}<small>${tm(r.key).e} ${esc(tLab(r.time,[r]))}</small></button>`).join("")}</div></div>`}
+function setPaid(p,st){toast(st==="si"?"Anotando que pagó…":"Anotando que todavía no pagó…");
+ api({action:"paid",token:tok(),as:S.as||undefined,id:p.id,h:p.h,st}).then(r=>{if(!r.ok){handleErr(r);return}S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();
+  const np=S.d.rows.find(x=>x.r===p.r&&x.c===p.c&&x.e===p.e);if(np&&SH)openPax(np.id);toast(st==="si"?"✓ Listo: pagó (quedó escrito en la planilla)":"Listo: todavía no pagó (quedó escrito en la planilla)")}).catch(()=>toast(ERR.net))}
 function daySum(k,rows,keys){
  const adm=S.d.view.admin,G=S.d.guides||[];
  ensureGeo(rows.map(r=>r.hostel));
@@ -1012,6 +1036,7 @@ function daySum(k,rows,keys){
   const z=szTxt(ps),R=routeOrder(hostMap(ps)),u=routeURL(R),txt=guideText(k,ps),wa=ps.filter(p=>p.phone).length;
   return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${n===1?"persona":"personas"}</small></span></div>
   ${adm?"":capPill(c.key,k,c.t,n)}
+  ${ps.some(x=>x.pay==="no")?`<div class="sc2-np">⚠ No ${ps.filter(x=>x.pay==="no").length===1?"pagó":"pagaron"} todavía: ${esc(ps.filter(x=>x.pay==="no").map(x=>firstName(x.name)).join(", "))}</div>`:""}
   ${c.T.sz&&(z.z||z.r)?`<div class="sc2-z">${z.z?`<span>👟 ${esc(z.z)}</span>`:""}${z.r?`<span>👕 ${esc(z.r)}</span>`:""}</div>`:""}
   <ol class="sc2-p">${R.map(x=>`<li><i class="${x.g?"":"q"}">${x.n||"·"}</i><span><b>${esc(x.lab)}</b><em>${esc(x.ps.map(p=>firstName(p.name)).join(", "))}</em></span>${x.h!=="~"?`<a href="${maps(x.lab)}" target="_blank" rel="noopener" aria-label="Mapa">${I.pin}</a>`:""}</li>`).join("")}</ol>
   <div class="sc2-a">${wa?`<button class="b w" data-wab2="${id}">${waI}<span>Avisar a ${n===1?firstName(ps[0].name):"los "+n}</span></button>`:""}${u?`<a class="b" href="${u}" target="_blank" rel="noopener">${I.route}<span>Ruta</span></a>`:""}</div>
@@ -1174,7 +1199,7 @@ function boardHTML(k,rows,all,mv){
 function card(p,o){
  const T=tm(p.key),a=att(p),mv=canMove(),adm=S.d.view.admin,sd=sameDay(p,p.date,p.time),red=sd.filter(c=>c.lv===2),amb=sd.filter(c=>c.lv===1),inf=sd.filter(c=>!c.lv);
  const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&!isRej(p)&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
- const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':a==="no"?'<span class="tag nsh">✗ No se presentó</span>':"")+(p.dup?'<span class="tag dup">⚠ Duplicado</span>':p.dupN?'<span class="tag dup">⚠ Repetido '+(p.dupN+1)+'×</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
+ const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.pay==="no"?'<span class="tag np">💰 No pagó</span>':p.alla?'<span class="tag al">Paga allá</span>':p.pay==="dir"?'<span class="tag al">Pagó a la agencia</span>':p.pay==="si"?'<span class="tag ps">✓ Pagó</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':a==="no"?'<span class="tag nsh">✗ No se presentó</span>':"")+(p.dup?'<span class="tag dup">⚠ Duplicado</span>':p.dupN?'<span class="tag dup">⚠ Repetido '+(p.dupN+1)+'×</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
  const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
@@ -1478,12 +1503,12 @@ function openPax(id){
  ${p.date<=TD()?`<div class="atr"><button class="${att(p)==="in"?"on":""}" data-ck="${esc(p.id)}">✓ Retirado del hostel</button><button class="no${att(p)==="no"?" on":""}" data-ns="${esc(p.id)}">✗ No se presentó</button></div>`:""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
+  ${payLi(p)}
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
   ${p.group?`<li>${I.users}<div><small>Grupo</small><b>${esc(gl(p))}</b>${mates.length>1?`<em>${mates.length} personas del grupo a esta hora</em>`:""}${S.d.view.admin&&!S.as?`<em>N.º ${esc(p.group)} en la planilla</em>`:""}</div></li>`:""}
   ${S.d.view.admin&&!S.as&&(p.ow||p.na)?`<li>${I.users}<div><small>Agencia</small><b>${p.na?"Sin agencia":esc(p.ow)}</b>${p.na?"<em>Escribe en su celda el nombre de la agencia</em>":""}</div></li>`:""}
   <li>${I.pin}<div><small>Hostel</small><b>${esc(p.hostel||"—")}</b></div>${p.hostel?`<a class="act" href="${maps(p.hostel)}" target="_blank" rel="noopener">Mapa</a>`:""}</li>
   ${T.sz?`<li>${I.shirt}<div><small>Tallas</small><b>${esc(szT||"—")}</b>${p.sizes?`<em>Escribió: “${esc(p.sizes)}”</em>`:""}</div></li>`:""}
-  ${p.alla?`<li>${I.cash}<div><small>Pago</small><b>Paga allá</b></div></li>`:""}
   ${p.lvl?`<li>${I.note}<div><small>Nivel</small><b>Nivel ${p.lvl}</b></div></li>`:""}
   ${p.note?`<li>${I.note}<div><small>Nota de Eitan</small><b>${esc(p.note)}</b></div></li>`:""}
  </ul>
@@ -1493,7 +1518,7 @@ function openPax(id){
  <p class="agd-n">Horarios aproximados según la duración de cada tour.</p>
  </div>
  ${canMove()?`<div class="sh-f"><div class="row"><button class="btn soft" data-act="mv" data-ids="${esc(p.id)}">${I.move}Cambiar hora</button>${mates.length>1?`<button class="btn soft" data-act="mv" data-ids="${esc(mates.map(r=>r.id).join(","))}">${I.users}Mover grupo (${mates.length})</button>`:""}</div><button class="btn del" data-del="${esc(p.id)}">🗑 Eliminar de este tour</button></div>`:""}`);
- el.addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;setAtt(p,b.dataset.at);buzz();openPax(id)});
+ el.addEventListener("click",e=>{const pb=e.target.closest("[data-pay]");if(pb){setPaid(p,pb.dataset.pay);return}const b=e.target.closest("[data-at]");if(!b)return;setAtt(p,b.dataset.at);buzz();openPax(id)});
 }
 /* aviso antes de mover a alguien que tiene otro tour */
 function openClash(rows,d,t,srv){
