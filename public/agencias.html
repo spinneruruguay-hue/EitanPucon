@@ -722,6 +722,7 @@ html.lock,html.lock body{overflow:hidden}
 .chg-f{display:flex;gap:8px;padding:10px 12px calc(10px + var(--sb,0px));box-shadow:0 -1px 0 var(--line2)}.chg-f .btn{flex:1}
 body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
 @media print{#chg{display:none}}
+.kk{display:grid;gap:8px;margin-top:10px}.kk input{text-transform:uppercase;letter-spacing:.12em;font-weight:800}
 </style>
 </head>
 <body>
@@ -900,12 +901,16 @@ function loginView(step,email){
   <div class="lc-x"><button type="button" class="lnk" id="back">Use another email</button><button type="button" class="lnk" id="re">Resend code</button></div>`:`
   <h1>Partner login</h1><p>Use the email registered with Eitan Pucón. We'll send you a one-time code — no password needed.</p>
   <label for="m">Email</label><input class="fld" id="m" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@agency.com" value="${esc(LS.g(K.mail)||"")}">
-  <button class="btn grad" id="go">Continue</button>`}
+  <button class="btn grad" id="go">Continue</button>
+  <div class="lc-x"><button type="button" class="lnk" id="kk">I have an access code</button></div><div class="kk" id="kkb" hidden><label for="kv">Access code</label><input class="fld" id="kv" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-2345"><button type="button" class="btn grad" id="kgo">Enter</button></div>`}
   <p class="msg" id="msg" role="alert"></p></form>
  <p class="lg-f">Need access? <a href="https://wa.me/${EITAN_WA}?text=${encodeURIComponent("Hi Eitan! I'd like access to the partner portal 🙌")}" target="_blank" rel="noopener">Message Eitan</a></p></div>`;
  const f=$("#lf"),msg=$("#msg"),go=$("#go"),err=t=>{msg.className="msg err";msg.textContent=t};
  const busy=(b,l)=>{go.disabled=b;go.innerHTML=b?'<span class="spin"></span>'+l:l};
  if(step===1){
+  $("#kk").onclick=()=>{$("#kkb").hidden=false;$("#kk").hidden=true;$("#kv").focus()};
+  $("#kgo").onclick=()=>{const v=$("#kv").value.trim();if(v.replace(/[\s-]/g,"").length<6)return err("Enter the access code Eitan sent you.");msg.textContent="";const b=$("#kgo");b.disabled=true;b.innerHTML='<span class="spin"></span>Entering…';keyIn(v,r=>{b.disabled=false;b.textContent="Enter";err(r.error==="net"?LERR.net:"That access code doesn't work. Ask Eitan for a new one.")})};
+  $("#kv").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#kgo").click()}});
   const m=$("#m");setTimeout(()=>{try{m.focus({preventScroll:true})}catch(e){}},60);
   f.onsubmit=e=>{e.preventDefault();msg.textContent="";const v=m.value.trim().toLowerCase();
    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return err(LERR.email);
@@ -1886,7 +1891,12 @@ function boot(){
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>8000)load()});
 dragInit();
-boot();
+/* v19: acceso directo con clave: /partners#k=CLAVE */
+function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r);return}LS.s(K.tok,r.token);LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.name,r.name||"");S.as="";S.d=null;S.day=null;boot()}).catch(()=>done&&done({error:"net"}))}
+(()=>{const m=(location.hash+"&"+location.search).match(/[#&?]k=([A-Za-z0-9-]{6,})/);if(!m){boot();return}
+ try{history.replaceState(null,"",location.pathname)}catch(e){}
+ $("#app").innerHTML='<div class="lg"><div class="lg-b"><span class="mk">'+MARK+'</span><b>Eitan Pucón</b><small>Entrando…</small></div><div class="lc" style="text-align:center"><span class="spin"></span></div></div>';
+ keyIn(m[1],r=>{loginView(1);const g=$("#msg");if(g){g.className="msg err";g.textContent=r.error==="net"?LERR.net:"Ese código de acceso no funciona. Pídele uno nuevo a Eitan."}})})();
 })();
 </script>
 </body>
