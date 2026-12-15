@@ -989,7 +989,7 @@ function render(){
  const v=S.d.view,adm=S.d.me.admin,sk=secKeys(),vid=String(v.row||"")+(v.admin?"a":"");
  if(S.tfInit!==vid){S.tfInit=vid;S.tf=sk.length>1?(sk.find(k=>S.rv.some(r=>r.key===k&&r.date===S.day))||sk.map(k=>[k,S.rv.filter(r=>r.key===k&&r.date>=TD()).map(r=>r.date).sort()[0]||"9"]).sort((a,b)=>a[1].localeCompare(b[1]))[0][0]):""}
  if(sk.length<2){const dk=new Set(S.rv.filter(r=>r.date===S.day).map(r=>r.key));if(S.tf&&dk.size&&!dk.has(S.tf))S.tf=""}
- const nm=cleanName(v.name),hi=v.contact||v.approver;
+ const nm=cleanName(v.name),hi=String(v.contact||v.approver||"").split(/\s*,\s*/).filter(Boolean).join(" y ");
  const logo=v.admin?`<span class="lgo ep">${MARK}</span>`:`<span class="lgo" style="--lc:${lcol(nm)}"><i>${esc(ini(nm))}</i>${logoOf(v)?`<img class="${v.logo?"":"full"}" src="${esc(logoOf(v))}" alt="${esc(nm)}" onerror="this.remove()">`:""}</span>`;
  $("#who").innerHTML=logo+`<div class="who-t"><b>${esc(v.admin?"Eitan Pucón":nm)}</b><small>${v.admin?"Admin · todas las agencias":hi?"Hola, "+esc(hi)+" 👋":"Partner de Eitan Pucón"}</small>${adm?`<button data-act="as">${v.admin?"Ver como una agencia":"Viendo como esta agencia"} ▾</button>`:""}</div>`;
  syncUI();bellUI();renderDays();renderMain();chgUI();
