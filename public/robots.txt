@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /luz-eitan.html
+
+Sitemap: https://www.eitanpucon.com/sitemap.xml
