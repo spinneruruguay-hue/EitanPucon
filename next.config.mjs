@@ -4,7 +4,7 @@ const nextConfig = {
   // El inicio anterior sigue disponible en /anterior-9fa67f91 (link privado).
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/nuevo.html" }],
+      beforeFiles: [{ source: "/", destination: "/nuevo.html" }, { source: "/agencias", destination: "/agencias.html" }],
     };
   },
 };
