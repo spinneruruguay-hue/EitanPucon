@@ -2,9 +2,13 @@
 const nextConfig = {
   // La pagina principal (eitanpucon.com) muestra la pagina nueva (public/nuevo.html).
   // El inicio anterior sigue disponible en /anterior-9fa67f91 (link privado).
+  // /agencias ahora lleva a /partners (el portal de agencias)
+  async redirects() {
+    return [{ source: "/agencias", destination: "/partners", permanent: false }];
+  },
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/nuevo.html" }, { source: "/agencias", destination: "/agencias.html" }, { source: "/partners", destination: "/agencias.html" }, { source: "/luz", destination: "/luz.html" }],
+      beforeFiles: [{ source: "/", destination: "/nuevo.html" }, { source: "/partners", destination: "/agencias.html" }, { source: "/luz", destination: "/luz.html" }],
     };
   },
 };
