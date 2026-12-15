@@ -661,6 +661,13 @@ html.lock,html.lock body{overflow:hidden}
 .capr.full{background:#f1f5f9;color:#334155}.capr.bad{background:#fef2f2;color:#b91c1c;box-shadow:inset 0 0 0 1.5px #fecaca;cursor:pointer}
 .btn.paid{background:#16a34a;color:#fff;width:100%}
 
+/* v16: nombres más finos y "ocupado" muy chico */
+.pc-n{font-weight:620!important;letter-spacing:0}
+.pc-in{font-size:10px!important;font-weight:600!important;margin-top:2px!important;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-am{font-size:10px!important;padding:3px 6px!important}
+.pc-ok{font-size:10px!important}
+@media (max-width:480px){.pc-n{font-size:12.5px!important}.wnum{height:21px;font-size:11px}.pc-s{font-size:10.5px}}
+
 /* v11: lista de cambios para avisar */
 #chg{position:fixed;z-index:60;font-size:14px}
 #chg.closed{left:0;right:0;bottom:calc(14px + var(--sb,0px));display:flex;justify-content:center;pointer-events:none}
@@ -1174,7 +1181,7 @@ function card(p,o){
  let ex="";const fn=esc(firstName(p.name)),lang=LS.g(K.lang)||"he+en";
  if(red.length)ex+=`<div class="pc-cf"><b>⚠ Choca con ${esc(red.map(cfShort).join(" y "))}</b><span>${adm?"Avísale a "+fn+" y reorganiza su día.":"Hay que avisarle a Eitan y a "+fn+": tiene otro tour a esa hora."}</span><div class="cf-a">${adm?"":`<a class="cfb" href="${waURL(EITAN_WA,eitanMsg([p],p.date,p.time))}" target="${WT}" rel="noopener">${waI}Avisar a Eitan</a>`}${p.phone?`<a class="cfb" href="${waURL(p.phone,tpl("change",lang,p))}" target="${WT}" rel="noopener">${waI}Avisar a ${fn}</a>`:""}</div></div>`;
  else if(amb.length)ex+=`<div class="pc-am">Ojo: ese día también tiene ${esc(amb.map(cfShort).join(" y "))}</div>`;
- if(inf.length)ex+=`<div class="pc-in">Ese día también: ${esc(inf.map(cfShort).join(" · "))}</div>`;
+ if(inf.length)ex+=`<div class="pc-in">${esc(inf.map(c=>"Ocupado "+spanTxt(c.x)+" · "+tm(c.x.key).s).join(" · "))}</div>`;
  if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`;
  else if(isRej(p))ex+=`<div class="pc-rj">✗ Rechazado por ${esc(rejBy(p))}${adm&&!S.as?" · reorganízalo y avísale":" · Eitan lo va a reorganizar"}</div>${adm&&!S.as?"":`<button class="lnk" data-ap="${esc(p.id)}">Me equivoqué: aprobarlo</button>`}`;
  else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}${adm&&!S.as?"":` <button class="lnk" data-unap="${esc(p.id)}">Deshacer</button>`}</div>`;
