@@ -537,6 +537,30 @@ html.lock,html.lock body{overflow:hidden}
 .pc-x .lnk,.sh-sc .lnk{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--acc-t);text-decoration:underline}
 .nab.rjb{background:var(--bad-bg);box-shadow:inset 0 0 0 1px #fecaca}.nab.rjb .nab-i{color:var(--bad);font-weight:900}
 .k-rj .hi-b p b:first-child{color:var(--bad)}
+
+/* v9: tarjetas compactas (pensado para 80 personas) */
+.pc{gap:6px;padding:7px 8px 7px 6px;border-radius:12px}
+.pc-n{font-size:14.5px;gap:3px 6px;line-height:1.2}
+.pc-n .tag{font-size:10px;padding:2px 5px}
+.pc-l{margin-top:4px;gap:4px 8px}
+.wnum{height:27px;padding:0 9px 0 7px;gap:5px;font-size:13px}
+.wnum svg{width:15px;height:15px}
+.pc-s{font-size:12px;margin-top:3px}
+.pc-z{gap:4px;margin-top:4px}.pc-z span{font-size:12px;padding:2px 7px;border-radius:7px}.pc-z span small{font-size:10px}
+.pc-nt{font-size:12px;padding:4px 7px;margin-top:4px}
+.pc-in,.pc-ok{font-size:11.5px;margin-top:4px}
+.pc-am{font-size:11.5px;padding:5px 7px;margin-top:5px}
+.pc-cf{font-size:12px;padding:7px 8px;margin-top:6px}.pc-cf b{font-size:12.5px}.pc-cf .cf-a{margin-top:6px}
+.ck{width:30px;height:30px}.ck svg{width:15px;height:15px}
+.pc .grip{transform:scale(.85)}
+.gb{gap:5px;padding-left:8px}.gb-c{gap:5px}.gb-h{font-size:11px}
+.apr{flex-direction:row;gap:6px;margin-top:6px}
+.apr .apb{flex:1 1 0;min-width:0;min-height:34px;padding:4px 8px;font-size:12.5px;line-height:1.15;white-space:normal;text-align:center;border-radius:10px}
+.apr .apb.no{min-height:34px;font-size:12.5px}
+.apr .apb.big,.apr .apb.big.no{min-height:44px;font-size:14px;margin:2px 0 10px}
+.pc-ok .lnk{margin:0 0 0 6px;font-size:11.5px}
+.pc-rj{font-size:11.5px;padding:5px 8px;margin-top:5px}
+@media (max-width:480px){.pc-n{font-size:14px}.slot .tm b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -792,7 +816,7 @@ function renderMain(){
  if(sk.length>1)h+=`<div class="tfs secs">`+sk.map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length]).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
  h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
- ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
+ ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
  h+=apBanner();
  if(v.admin)h+=naBanner(k);
  if(sk.length<2&&keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
@@ -975,7 +999,7 @@ function boardHTML(k,rows,all,mv){
   if(c){
    const grp=new Map();ps.forEach(p=>{const g=p.group||"";if(!grp.has(g))grp.set(g,[]);grp.get(g).push(p)});
    grp.forEach((list,g)=>{
-    if(g&&list.length>1)body+=`<div class="gb" style="--gc:${gc[g]}" data-g="${esc(g)}"><div class="gb-h${mv?" mv":""}" data-gh="${esc(gnum(k)[g]||g)}">${mv?`<span class="grip">${GRIP}</span>`:""}Grupo ${esc(gnum(k)[g]||g)}<em>· ${list.length} personas</em></div><div class="gb-c">${list.map(p=>card(p,{multi,isT,showGroup:false})).join("")}</div></div>`;
+    if(g)body+=`<div class="gb" style="--gc:${gc[g]}" data-g="${esc(g)}"><div class="gb-h${mv?" mv":""}" data-gh="${esc(gnum(k)[g]||g)}">${mv?`<span class="grip">${GRIP}</span>`:""}Grupo ${esc(gnum(k)[g]||g)}<em>· ${pl(list.length,"persona","personas")}</em></div><div class="gb-c">${list.map(p=>card(p,{multi,isT,showGroup:false})).join("")}</div></div>`;
     else body+=list.map(p=>card(p,{multi,isT,showGroup:true})).join("");
    });
   }
@@ -994,9 +1018,9 @@ function card(p,o){
  if(red.length)ex+=`<div class="pc-cf"><b>⚠ Choca con ${esc(red.map(cfShort).join(" y "))}</b><span>${adm?"Avísale a "+fn+" y reorganiza su día.":"Hay que avisarle a Eitan y a "+fn+": tiene otro tour a esa hora."}</span><div class="cf-a">${adm?"":`<a class="cfb" href="${waURL(EITAN_WA,eitanMsg([p],p.date,p.time))}" target="${WT}" rel="noopener">${waI}Avisar a Eitan</a>`}${p.phone?`<a class="cfb" href="${waURL(p.phone,tpl("change",lang,p))}" target="${WT}" rel="noopener">${waI}Avisar a ${fn}</a>`:""}</div></div>`;
  else if(amb.length)ex+=`<div class="pc-am">Ojo: ese día también tiene ${esc(amb.map(cfShort).join(" y "))}</div>`;
  if(inf.length)ex+=`<div class="pc-in">Ese día también: ${esc(inf.map(cfShort).join(" · "))}</div>`;
- if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb no" data-rj="${esc(p.id)}">✗ Rechazar</button></div>`;
+ if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`;
  else if(isRej(p))ex+=`<div class="pc-rj">✗ Rechazado por ${esc(rejBy(p))}${adm&&!S.as?" · reorganízalo y avísale":" · Eitan lo va a reorganizar"}</div>${adm&&!S.as?"":`<button class="lnk" data-ap="${esc(p.id)}">Me equivoqué: aprobarlo</button>`}`;
- else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}</div>`;
+ else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}${adm&&!S.as?"":` <button class="lnk" data-unap="${esc(p.id)}">Deshacer</button>`}</div>`;
  return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
  <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}</div>
@@ -1220,7 +1244,7 @@ function openPax(id){
  const szT=[p.shoe&&"Zapato "+p.shoe,p.shirt&&"Ropa "+p.shirt].filter(Boolean).join(" · "),pend=!!(p.apn&&!p.ap&&p.date>=TD()),adm=S.d.view.admin&&!S.as;
  const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${tLab(p.time)}</p></div>
  <div class="sh-sc">
- ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb big no" data-rj="${esc(p.id)}">✗ Rechazar</button></div>`):isRej(p)?`<div class="pc-rj" style="margin:2px 0 10px">✗ Rechazado por ${esc(rejBy(p))}</div>`:""}
+ ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb big no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`):isRej(p)?`<div class="pc-rj" style="margin:2px 0 10px">✗ Rechazado por ${esc(rejBy(p))}</div>`:""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
@@ -1267,6 +1291,10 @@ function reject(ids){
    S.gen++;S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();
    const c=r.ch||[],bk=c.filter(x=>x.back);toast(bk.length?"Rechazado: "+(c.length===1?title(c[0].name)+" vuelve a "+fmtLab(c[0].back):c.length+" reservas"):"Rechazado. Le avisamos a Eitan.");
   }).catch(()=>{S.loading=false;syncUI();closeSheet();toast(ERR.net)})};
+}
+function unapprove(id){
+ const r=S.d.rows.find(x=>x.id===id);if(!r||!r.ap)return;const was={ap:r.ap,apAt:r.apAt};r.ap="";r.apAt="";S.gen++;render();
+ api({action:"approve",undo:1,token:tok(),as:S.as||undefined,ids:[id]}).then(x=>{if(!x.ok){Object.assign(r,was);render();handleErr(x);return}saveCache();toast("Listo: vuelve a quedar pendiente")}).catch(()=>{Object.assign(r,was);render();toast(ERR.net)});
 }
 function approve(ids){
  ids=ids.filter(id=>{const r=S.d.rows.find(x=>x.id===id);return r&&(!r.ap||isRej(r))&&!S.apP[id]});if(!ids.length)return;
@@ -1451,6 +1479,7 @@ function openHist(){
  const tn=g=>{const T=TM[g.key];return T?T.e+" "+T.es:g.tour};
  function line(g){
   if(g.k==="ap")return`<p><b>${esc(g.who)}</b> aprobó a <b>${esc(nm(g.names))}</b></p><div class="hi-t">${esc(tn(g))} · ${esc(fmtLab(g.to))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
+  if(g.k==="ud")return`<p><b>${esc(g.who)}</b> deshizo su aprobación de <b>${esc(nm(g.names))}</b></p><div class="hi-t">${esc(tn(g))} · ${esc(fmtLab(g.to))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
   if(g.k==="rj")return`<p><b>${esc(g.who)}</b> rechazó a <b>${esc(nm(g.names))}</b>${g.from?` · ${g.names.length>1?"vuelven":"vuelve"} a <b>${esc(fmtLab(g.to))}</b>`:""}</p><div class="hi-t">${esc(tn(g))} · ${esc(fmtLab(g.from||g.to))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
   if(g.k==="un")return`<p><b>${esc(g.who)}</b> deshizo un cambio: <b>${esc(nm(g.names))}</b> ${g.names.length>1?"vuelven":"vuelve"} a <b>${esc(fmtLab(g.to))}</b></p><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
   return`<p><b>${esc(g.who)}</b> movió a <b>${esc(nm(g.names))}</b></p><div class="hi-ch"><span>${esc(fmtLab(g.from))}</span><i>→</i><span class="to">${esc(fmtLab(g.to))}</span></div><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>${g.cf?`<div class="hi-cf">⚠ ${esc(g.cf)}</div>`:""}${g.st?`<div class="hi-un">${/^RECHAZ/.test(g.st)?"✗ Rechazado después"+(g.st.split("·")[1]?" por "+esc(g.st.split("·")[1].trim()):""):"↩ Se deshizo después"}</div>`:""}`;
@@ -1467,7 +1496,7 @@ function openHist(){
  }
  box.addEventListener("click",e=>{const f=e.target.closest("[data-hf]");if(f){H.f=f.dataset.hf;draw();return}const a=e.target.closest("[data-hag]");if(a){H.ag=a.dataset.hag;draw()}});
  api({action:"history",token:tok(),as:S.as||undefined}).then(r=>{if(!r.ok){if(r.error==="auth"){handleErr(r);return}box.innerHTML=errBox(ERR[r.error]||ERR.server);return}H.items=r.items||[];draw()}).catch(()=>{box.innerHTML=errBox(ERR.net)});
- const txt=()=>{let t=`*Historial de cambios · ${who}*\n`,day="";grp(filt()).forEach(g=>{const d=g.at.slice(0,10);if(d!==day){day=d;t+=`\n*${rel(d)} · ${longD(d)}*\n`}t+=`${g.at.slice(11,16)} · ${g.who}: `+(g.k==="ap"?`aprobó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.to)})`:g.k==="rj"?`rechazó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.from||g.to)})${g.from?" · vuelve a "+fmtLab(g.to):""}`:g.k==="un"?`deshizo un cambio; ${nm(g.names)} vuelve a ${fmtLab(g.to)} (${g.tour})`:`movió a ${nm(g.names)} (${g.tour}) de ${fmtLab(g.from)} a ${fmtLab(g.to)}${g.cf?" ⚠ "+g.cf:""}${g.st?" (se deshizo después)":""}`)+"\n"});return t};
+ const txt=()=>{let t=`*Historial de cambios · ${who}*\n`,day="";grp(filt()).forEach(g=>{const d=g.at.slice(0,10);if(d!==day){day=d;t+=`\n*${rel(d)} · ${longD(d)}*\n`}t+=`${g.at.slice(11,16)} · ${g.who}: `+(g.k==="ap"?`aprobó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.to)})`:g.k==="ud"?`deshizo su aprobación de ${nm(g.names)} (${g.tour}, ${fmtLab(g.to)})`:g.k==="rj"?`rechazó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.from||g.to)})${g.from?" · vuelve a "+fmtLab(g.to):""}`:g.k==="un"?`deshizo un cambio; ${nm(g.names)} vuelve a ${fmtLab(g.to)} (${g.tour})`:`movió a ${nm(g.names)} (${g.tour}) de ${fmtLab(g.from)} a ${fmtLab(g.to)}${g.cf?" ⚠ "+g.cf:""}${g.st?" (se deshizo después)":""}`)+"\n"});return t};
  $("#hcp",el).onclick=()=>{if(H.items)copyText(txt(),"Historial copiado")};
  $("#hpr",el).onclick=()=>{if(!H.items)return;let pr=$("#prt");if(!pr){pr=document.createElement("div");pr.id="prt";document.body.appendChild(pr)}pr.innerHTML=`<h2>Historial de cambios · ${esc(who)}</h2>`+box.innerHTML;document.body.classList.add("ph");const done=()=>{document.body.classList.remove("ph");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)};
 }
@@ -1501,6 +1530,7 @@ document.addEventListener("click",e=>{
  const asr=t.closest("[data-asrow]");if(asr){setAs(asr.dataset.asrow);return}
  const apb=t.closest("[data-ap]");if(apb){approve([apb.dataset.ap]);if(SH)closeSheet();return}
  const rjb=t.closest("[data-rj]");if(rjb){reject([rjb.dataset.rj]);return}
+ const uab=t.closest("[data-unap]");if(uab){unapprove(uab.dataset.unap);return}
  const apa=t.closest("[data-apall]");if(apa){approve(String(apa.dataset.apall).split(","));return}
  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode==="pick"?"pick":"grp";LS.s(K.mode,S.mode);S.scrollBoard=true;renderMain();return}
  const px=t.closest("[data-pax]");if(px){openPax(px.dataset.pax);return}
