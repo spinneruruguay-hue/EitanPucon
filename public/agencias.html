@@ -561,6 +561,19 @@ html.lock,html.lock body{overflow:hidden}
 .pc-ok .lnk{margin:0 0 0 6px;font-size:11.5px}
 .pc-rj{font-size:11.5px;padding:5px 8px;margin-top:5px}
 @media (max-width:480px){.pc-n{font-size:14px}.slot .tm b{font-size:15px}}
+
+/* v10: no se presentó */
+.cks{display:flex;flex-direction:column;gap:5px;flex:none}
+.ck.ns{width:26px;height:26px;align-self:center}.ck.ns svg{width:12px;height:12px}
+.ck.ns:hover{color:var(--bad);box-shadow:inset 0 0 0 2px #fca5a5}
+.ck.ns.on{background:var(--bad);color:#fff;box-shadow:none}
+.tag.nsh{background:var(--bad-bg);color:var(--bad)}
+.pc.nos{opacity:.62}.pc.nos .pc-n>span:first-child{text-decoration:line-through;text-decoration-thickness:1.5px}
+.pr.nos .pr-m b{color:var(--muted);text-decoration:line-through}.rtl.no{color:var(--bad)}
+.pr .ck.ns{margin-right:2px}
+.atr{display:flex;gap:6px;margin:2px 0 8px}
+.atr button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;min-height:40px;padding:6px 8px;border-radius:12px;font-weight:800;font-size:13.5px;background:var(--fill);color:var(--ink2)}
+.atr button.on{background:var(--wa);color:#fff}.atr button.no.on{background:var(--bad);color:#fff}
 </style>
 </head>
 <body>
@@ -1010,7 +1023,7 @@ function boardHTML(k,rows,all,mv){
 function card(p,o){
  const T=tm(p.key),a=att(p),mv=canMove(),adm=S.d.view.admin,sd=sameDay(p,p.date,p.time),red=sd.filter(c=>c.lv===2),amb=sd.filter(c=>c.lv===1),inf=sd.filter(c=>!c.lv);
  const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&!isRej(p)&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
- const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
+ const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':a==="no"?'<span class="tag nsh">✗ No se presentó</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
  const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
@@ -1021,11 +1034,11 @@ function card(p,o){
  if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`;
  else if(isRej(p))ex+=`<div class="pc-rj">✗ Rechazado por ${esc(rejBy(p))}${adm&&!S.as?" · reorganízalo y avísale":" · Eitan lo va a reorganizar"}</div>${adm&&!S.as?"":`<button class="lnk" data-ap="${esc(p.id)}">Me equivoqué: aprobarlo</button>`}`;
  else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}${adm&&!S.as?"":` <button class="lnk" data-unap="${esc(p.id)}">Deshacer</button>`}</div>`;
- return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
+ return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${a==="no"?" nos":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
  <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}</div>
  ${sub?`<div class="pc-s">${sub}</div>`:""}${sz}${p.note?`<div class="pc-nt">${esc(p.note)}</div>`:""}</div>
- ${o.isT?`<button class="ck${a==="in"?" in":""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}" title="${a==="in"?"Retirado del hostel":"Marcar: retirado del hostel"}">${CKI}</button>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
+ ${o.isT||p.date<TD()?`<div class="cks">${o.isT?`<button class="ck${a==="in"?" in":""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}" title="${a==="in"?"Retirado del hostel":"Marcar: retirado del hostel"}">${CKI}</button>`:""}<button class="ck ns${a==="no"?" on":""}" data-ns="${esc(p.id)}" aria-label="${a==="no"?"No se presentó (toca para desmarcar)":"Marcar: no se presentó"}" title="No se presentó"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
 }
 /* recogida: por hostel, con mapa y tick de "retirado del hostel" (sin tallas) */
 function pickHTML(k,rows){
@@ -1037,8 +1050,8 @@ function pickHTML(k,rows){
   return`<div class="slot has${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${pl(ps.length,"persona","personas")}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}${wa?`<button class="wab" data-wab="${t}" aria-label="WhatsApp a todos los de ${tLab(t)}" title="WhatsApp a todos los de este horario">${waI}</button>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
 }
 function pkRow(p,isT,multi){
- const a=att(p)==="in",sub=[gl(p),multi?tm(p.key).e+" "+tm(p.key).s:""].filter(Boolean).join(" · ");
- return`<div class="pr${a?" in":""}"><button class="pr-m" data-pax="${esc(p.id)}"><b>${esc(title(p.name))}${isNew(p)?' <span class="tag nw">Nuevo</span>':""}</b>${a?`<span class="rtl">${CKI}Retirado del hostel</span>`:sub?`<small>${esc(sub)}</small>`:""}</button>${p.phone?`<a class="wab2" href="${waURL(p.phone)}" target="${WT}" rel="noopener" aria-label="WhatsApp a ${esc(title(p.name))}">${waI}</a>`:""}${isT?`<button class="ck${a?" in":""}" data-ck="${esc(p.id)}" aria-label="${a?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}">${CKI}</button>`:""}</div>`;
+ const st=att(p),a=st==="in",nsh=st==="no",sub=[gl(p),multi?tm(p.key).e+" "+tm(p.key).s:""].filter(Boolean).join(" · ");
+ return`<div class="pr${a?" in":""}${nsh?" nos":""}"><button class="pr-m" data-pax="${esc(p.id)}"><b>${esc(title(p.name))}${isNew(p)?' <span class="tag nw">Nuevo</span>':""}</b>${a?`<span class="rtl">${CKI}Retirado del hostel</span>`:nsh?`<span class="rtl no">✗ No se presentó</span>`:sub?`<small>${esc(sub)}</small>`:""}</button>${p.phone?`<a class="wab2" href="${waURL(p.phone)}" target="${WT}" rel="noopener" aria-label="WhatsApp a ${esc(title(p.name))}">${waI}</a>`:""}${isT?`<button class="ck ns${nsh?" on":""}" data-ns="${esc(p.id)}" aria-label="${nsh?"No se presentó (toca para desmarcar)":"Marcar: no se presentó"}"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button><button class="ck${a?" in":""}" data-ck="${esc(p.id)}" aria-label="${a?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}">${CKI}</button>`:""}</div>`;
 }
 function flash(ids,scroll){
  let first=null;ids.forEach(id=>{const e=$(`.pc[data-id="${CSS.escape(id)}"]`);if(e){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");first=first||e}});
@@ -1245,6 +1258,7 @@ function openPax(id){
  const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${tLab(p.time)}</p></div>
  <div class="sh-sc">
  ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb big no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`):isRej(p)?`<div class="pc-rj" style="margin:2px 0 10px">✗ Rechazado por ${esc(rejBy(p))}</div>`:""}
+ ${p.date<=TD()?`<div class="atr"><button class="${att(p)==="in"?"on":""}" data-ck="${esc(p.id)}">✓ Retirado del hostel</button><button class="no${att(p)==="no"?" on":""}" data-ns="${esc(p.id)}">✗ No se presentó</button></div>`:""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
@@ -1534,7 +1548,8 @@ document.addEventListener("click",e=>{
  const apa=t.closest("[data-apall]");if(apa){approve(String(apa.dataset.apall).split(","));return}
  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode==="pick"?"pick":"grp";LS.s(K.mode,S.mode);S.scrollBoard=true;renderMain();return}
  const px=t.closest("[data-pax]");if(px){openPax(px.dataset.pax);return}
- const ck=t.closest("[data-ck]");if(ck){const p=byIdV(ck.dataset.ck);if(p)setAtt(p,att(p)==="in"?"":"in");return}
+ const ck=t.closest("[data-ck]");if(ck){const p=byIdV(ck.dataset.ck);if(p){setAtt(p,att(p)==="in"?"":"in");if(SH&&ck.closest(".atr"))closeSheet()}return}
+ const nsb=t.closest("[data-ns]");if(nsb){const p=byIdV(nsb.dataset.ns);if(p){const on=att(p)!=="no";setAtt(p,on?"no":"");if(on)toast("Marcado: "+firstName(p.name)+" no se presentó");if(SH&&nsb.closest(".atr"))closeSheet()}return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const wb=t.closest("[data-wab]");if(wb){const tt=wb.dataset.wab;openNotifyPeople(S.rv.filter(r=>r.date===S.day&&(r.time||"")===tt&&(!S.tf||r.key===S.tf)),"rem");return}
