@@ -89,44 +89,9 @@ a{color:inherit}
 .hero p.lead{font-size:clamp(18px,2.1vw,22px);max-width:46ch;opacity:.95;margin:0 0 32px;font-weight:400;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .hero h1{text-shadow:0 2px 6px rgba(0,0,0,.5),0 6px 34px rgba(0,0,0,.6)}
 .hero p.lead{opacity:1;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 18px rgba(0,0,0,.85)}
-.agx{display:flex;align-items:center;gap:22px 28px;flex-wrap:wrap;padding:22px;margin:0 0 38px;border-radius:24px;background:linear-gradient(135deg,rgba(109,40,217,.28),rgba(192,38,211,.12) 55%,rgba(249,115,22,.16));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#fff}
-.agx-h{display:flex;align-items:center;gap:14px;flex:1 1 300px;min-width:0}
-.agx-i{flex:none;width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#6d28d9,#c026d3 55%,#f97316);display:grid;place-items:center;box-shadow:0 12px 26px -12px rgba(192,38,211,.95)}
-.agx-i svg{width:25px;height:25px}
-.agx-t{min-width:0}
-.agx-t b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;line-height:1.3;color:#fff}
-.agx-t b small{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(255,255,255,.88)}
-.agx-t span{display:block;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.66);margin-top:4px}
-.agx-f{flex:1 1 360px;min-width:0;margin:0;text-align:left}
-.agx-r{display:flex;gap:8px}
-.agx-f input.agx-m{flex:1;min-width:0;height:50px;border-radius:15px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;padding:0 15px;font-size:16px;outline:0;font-family:inherit;transition:.2s;-webkit-appearance:none;appearance:none}
-.agx-f input.agx-m::placeholder{color:rgba(255,255,255,.5)}
-.agx-f input.agx-m:focus{border-color:rgba(196,181,253,.85);background:rgba(255,255,255,.12);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
-.agx-go{flex:none;height:50px;padding:0 20px;border:0;border-radius:15px;background:#fff;color:#111614;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:inherit;white-space:nowrap;transition:transform .15s,opacity .2s}
-.agx-go:active{transform:scale(.97)}
-.agx-go[disabled]{opacity:.6;pointer-events:none}
-.agx-sp{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(17,22,20,.2);border-top-color:#111614;animation:agxs .8s linear infinite}
-@keyframes agxs{to{transform:rotate(1turn)}}
-.agx-msg{margin:8px 2px 0;font-size:13px;line-height:1.4;min-height:18px;color:#fca5a5}
-.agx-msg.ok{color:#86efac}
-.agx-hint{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.78)}
-.agx-hint b{color:#fff}
-.agx-otp{position:relative;height:56px}
-.agx-otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;z-index:2;caret-color:transparent}
-.agx-otp>div{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;height:100%}
-.agx-otp i{display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);font-style:normal;font-size:23px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;transition:.15s}
-.agx-otp.f i.cur{border-color:#c4b5fd;background:rgba(255,255,255,.14);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
-.agx-otp.bad>div{animation:agxk .35s}
-@keyframes agxk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.agx-x{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
-.agx-x button{background:none;border:0;color:rgba(255,255,255,.66);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px;font-family:inherit}
-.agx-in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.agx-in p{margin:0;flex:1 1 180px;font-size:14px;color:rgba(255,255,255,.8)}
-.agx-in p b{color:#fff}
-.agx-otp{max-width:420px}
-@media(max-width:560px){.agx{padding:18px;gap:16px}.agx-r{flex-direction:column}.agx-f input.agx-m{flex:none;width:100%}.agx-go{width:100%}.agx-in .agx-go{width:100%}}
 .staff{display:inline-block;margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px}
 .staff:hover{color:#fff}
+.staff+.staff{margin-inline-start:6px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
 .bo-fl{display:inline-block;flex:none;width:22px;height:15px;border-radius:3px;background:linear-gradient(#d52b1e 0 33.3%,#f9e300 0 66.6%,#007934 0);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .hero-bo{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:12px auto 0;white-space:nowrap;padding:9px 18px 9px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(91,45,74,.75),rgba(46,107,216,.6));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);transition:transform .2s}.hero-bo:hover{transform:translateY(-2px)}.hero-bo small{font-weight:500;opacity:.85}@media(max-width:560px){.hero-bo small{display:none}}
@@ -1137,7 +1102,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     <a href="#schedule"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><b>שעות יציאה</b><small>מתי יוצאת כל אטרקציה</small></span></a>
     <a href="#how"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg></span><span><b>איך מזמינים</b><small>טופס, וואטסאפ ותשלום</small></span></a>
     <a href="#money"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>כסף ותשלום</b><small>איך מושכים בלי להפסיד · חשוב!</small></span></a>
-    <a href="/agencias"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span><span><b>סוכנויות שותפות</b><small dir="auto">Portal de agencias · כניסה לסוכנויות</small></span></a>
   </nav>
   <div class="drawer-foot">
     <div class="lng-seg" role="group" aria-label="שפה"><a href="/" lang="he" class="on" aria-current="true"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="1.6" width="20" height="2.1" fill="#0038b8"/><rect y="10.3" width="20" height="2.1" fill="#0038b8"/><path d="M10 4.2l2.4 4.1H7.6zM10 9.8L7.6 5.7h4.8z" fill="none" stroke="#0038b8" stroke-width=".75"/></svg>עברית</a><a href="/en.html" lang="en"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><path d="M0 0h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.16h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.16h20V14H0z" fill="#b22234"/><rect width="8.6" height="7.54" fill="#3c3b6e"/></svg>English</a><span class="soon" aria-disabled="true" lang="es" title="בקרוב"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg>Español</span></div>
@@ -1652,48 +1616,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 
 <footer>
   <div class="wrap">
-    <div class="agx" id="agencias"><div class="agx-h"><span class="agx-i"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span><div class="agx-t"><b>סוכנויות שותפות <small dir="ltr">Portal de agencias</small></b><span>רשימות נוסעים, שעות ושינויים בזמן אמת, לסוכנויות שעובדות איתנו.</span></div></div><form class="agx-f" id="agx-f" dir="ltr" lang="es" novalidate></form></div>
-<script>
-(function(){
-var A="https://script.google.com/macros/s/AKfycbyhOygdosTCG_wkGsjuXeep7zT9XR4-B5TqfDG6n8coXWBx_tPnEfPrI6rt6VGYsZU-/exec",f=document.getElementById("agx-f");if(!f)return;
-function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function s(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
-function e(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function post(o){return fetch(A,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
-var E={email:"Ese correo no parece válido.",wait:"Demasiados intentos. Prueba de nuevo en una hora.",expired:"El código venció. Pide uno nuevo.",code:"Código incorrecto. Revísalo e intenta de nuevo.",denied:"Este correo no está registrado como agencia. Pídele a Eitan que te agregue.",server:"Algo falló. Prueba de nuevo.",net:"Sin conexión. Prueba de nuevo."};
-function msg(t,ok){var m=f.querySelector(".agx-msg");if(m){m.className="agx-msg"+(ok?" ok":"");m.textContent=t||""}}
-function busy(b,l){var x=f.querySelector(".agx-go");if(!x)return;x.disabled=b;x.innerHTML=b?'<span class="agx-sp"></span>'+l:l}
-function inside(){var n=g("ep_ag_name");f.innerHTML='<div class="agx-in"><p>'+(n?"Hola, <b>"+e(n.replace(/\s*\(admin\)\s*$/i,""))+"</b>. Tu sesión está abierta.":"Tu sesión está abierta en este dispositivo.")+'</p><a class="agx-go" href="/agencias">Entrar al portal →</a></div>';f.onsubmit=function(ev){ev.preventDefault()}}
-function step1(){
- f.innerHTML='<div class="agx-r"><input class="agx-m" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Correo de la agencia" aria-label="Correo de la agencia" value="'+e(g("ep_ag_mail")||"")+'"><button class="agx-go" type="submit">Recibir código →</button></div><p class="agx-msg" role="alert"></p>';
- var m=f.querySelector(".agx-m");
- f.onsubmit=function(ev){ev.preventDefault();msg("");var v=m.value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return msg(E.email);
-  busy(true,"Enviando…");post({action:"code",email:v}).then(function(r){if(!r.ok){busy(false,"Recibir código →");return msg(E[r.error]||E.server)}s("ep_ag_mail",v);step2(v)}).catch(function(){busy(false,"Recibir código →");msg(E.net)})};
-}
-function step2(mail){
- f.innerHTML='<p class="agx-hint">Te enviamos un código de 6 números a <b>'+e(mail)+'</b>. Puede tardar un minuto (mira también en Spam).</p><div class="agx-otp"><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" aria-label="Código de 6 números"><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="agx-x"><button type="button" data-a="b">Cambiar correo</button><button type="button" data-a="r">Reenviar código</button></div><p class="agx-msg" role="alert"></p>';
- var box=f.querySelector(".agx-otp"),inp=box.querySelector("input"),cells=box.querySelectorAll("i"),going=false,cool=0;
- function paint(){var v=inp.value;for(var i=0;i<6;i++){cells[i].textContent=v[i]||"";cells[i].className=i===Math.min(v.length,5)?"cur":""}}
- inp.addEventListener("focus",function(){box.classList.add("f")});inp.addEventListener("blur",function(){box.classList.remove("f")});
- inp.addEventListener("input",function(){inp.value=inp.value.replace(/\D/g,"").slice(0,6);paint();if(inp.value.length===6)go()});
- function go(){if(going)return;going=true;msg("Entrando…",1);
-  post({action:"login",email:mail,code:inp.value}).then(function(r){going=false;
-   if(!r.ok){msg(E[r.error]||E.server);inp.value="";paint();box.classList.remove("bad");void box.offsetWidth;box.classList.add("bad");inp.focus();return}
-   s("ep_ag_tok",r.token);s("ep_ag_cache2",null);s("ep_ag_as",null);s("ep_ag_name",r.name||"");msg("¡Listo! Abriendo tu portal…",1);location.href="/agencias"})
-  .catch(function(){going=false;msg(E.net)})}
- f.onsubmit=function(ev){ev.preventDefault();if(inp.value.length===6)go()};
- f.querySelector('[data-a="b"]').onclick=step1;
- var re=f.querySelector('[data-a="r"]');re.onclick=function(){if(cool>0)return;cool=30;post({action:"code",email:mail}).then(function(){msg("Te mandamos un código nuevo.",1)},function(){msg(E.net)});var t=setInterval(function(){cool--;re.textContent=cool>0?"Reenviar en "+cool+" s":"Reenviar código";if(cool<=0)clearInterval(t)},1000)};
- paint();setTimeout(function(){try{inp.focus({preventScroll:true})}catch(x){}},80);
-}
-if(g("ep_ag_tok"))inside();else step1();
-})();
-</script>
-
     <div class="foot">
       <div><b style="color:#fff;font-family:'Secular One';font-size:22px;font-weight:400">איתן פוקון</b><br>Pucón, Chile<details class="hostels"><summary>ההוסטלים שלנו</summary><ul><li>Palguin 261</li><li>Arauco 265</li><li>Arauco 272</li></ul></details></div>
       <div class="copy" dir="ltr">© 2027 Eitan Pucón</div>
     </div>
     <a class="staff" href="/luz-eitan.html">כניסת צוות · לו״ז ללקוח</a>
+    <a class="staff" href="/partners" lang="en" dir="ltr">Partner login</a>
     <details class="cred-d"><summary>קרדיט לתמונות</summary><div class="credits">
       Photos: Wikimedia Commons —
       <a href="https://commons.wikimedia.org/wiki/File:VolcanVillarica.jpg">LissaBix</a> (CC BY-SA 4.0),
