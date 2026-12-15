@@ -561,7 +561,14 @@ section.volcano{padding-bottom:28px}
 .mc:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
 .pl-total b{font-size:21px}
 @media (min-width:1001px){
-  .vol-side{position:sticky;top:96px}
+  .vol-side{position:static}
+  section.volcano .vol-grid{grid-template-columns:1fr;grid-template-areas:none;grid-template-rows:none;row-gap:28px;column-gap:0}
+  section.volcano .vol-grid>*{grid-area:auto;grid-column:1}
+  section.volcano .vol-side{display:block}
+  section.volcano .vol-grid .vol-photo{aspect-ratio:auto;height:min(520px,62vh);max-height:none;width:100%}
+  section.volcano .vol-photo img{object-position:center 45%}
+  section.volcano .vol-text{columns:2;column-gap:64px}
+  section.volcano .vol-text>*{break-inside:avoid}
   .money-grid.one{max-width:none}
   .money-card{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
   .money-card>*{grid-column:1}
