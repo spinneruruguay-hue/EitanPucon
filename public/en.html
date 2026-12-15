@@ -93,6 +93,9 @@ a{color:inherit}
 .staff{display:inline-block;margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px}
 .staff:hover{color:#fff}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.bo-fl{display:inline-block;flex:none;width:22px;height:15px;border-radius:3px;background:linear-gradient(#d52b1e 0 33.3%,#f9e300 0 66.6%,#007934 0);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.hero-bo{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;margin:12px auto 0;white-space:nowrap;padding:9px 18px 9px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(91,45,74,.75),rgba(46,107,216,.6));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);transition:transform .2s}.hero-bo:hover{transform:translateY(-2px)}.hero-bo small{font-weight:500;opacity:.85}@media(max-width:560px){.hero-bo small{display:none}}
+.nav-links a.nav-bo{display:inline-flex;align-items:center;gap:7px;font-weight:700}
 .hero-plan{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:16.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.55);transition:transform .2s,background .2s}
 .hero-plan:hover{background:rgba(255,255,255,.24)}
 .hero-plan:active{transform:scale(.97)}
@@ -1056,6 +1059,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <span><b>Eitan Pucón</b><small>EITAN PUCÓN</small></span>
     </a>
     <nav class="nav-links">
+      <a class="nav-bo" href="/bolivia-en.html"><i class="bo-fl" aria-hidden="true"></i>Bolivia</a>
       <a href="#volcan">Volcano</a>
       <a href="#tours">Activities</a>
       <a href="#schedule">Planner</a>
@@ -1080,6 +1084,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <aside class="drawer" id="drawer" aria-label="Menu" inert>
   <div class="drawer-head"><b>Where to?</b><button class="drawer-x" id="drawer-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <nav class="drawer-links">
+    <a href="/bolivia-en.html"><span class="di"><i class="bo-fl" aria-hidden="true"></i></span><span><b>Eitan Pucón Bolivia</b><small>New! Salar de Uyuni · 3 days by 4x4</small></span></a>
     <a href="#plan" data-open-plan><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg></span><span><b>Plan by the weather</b><small>Best days, times and prices in one place</small></span></a>
     <a href="#volcan"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-10 3 4 2.5-3L21 20z"/><path d="M12.5 7.5c-.8-1.3.2-2.6 1.4-2.3.4-1.4 2.5-1.5 2.9 0"/></svg></span><span><b>Villarrica Volcano</b><small>Summit climb, prices and weather</small></span></a>
     <a href="#tours"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span><b>All activities</b><small>Skydiving, rafting, rappelling, ziplines and hot springs</small></span></a>
@@ -1108,6 +1113,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a class="btn btn-ghost" href="#money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/></svg>Money tips</a>
     </div>
     <button class="hero-plan" type="button" data-open-plan><span class="hp-new">New!</span>Smart planner <span class="hp-arr">→</span></button>
+    <a class="hero-bo" href="/bolivia-en.html"><i class="bo-fl" aria-hidden="true"></i>New: Eitan Pucón Bolivia <small>· Salar de Uyuni</small> →</a>
   </div>
 </section>
 
