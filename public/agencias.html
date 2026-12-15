@@ -156,12 +156,15 @@ body.drag .slot.free:not(.src) .drop{display:flex;position:absolute;inset:7px 10
 .gb-c{display:flex;flex-direction:column;gap:6px}
 
 /* tarjeta de pasajero */
-.pc{position:relative;display:flex;align-items:flex-start;gap:8px;padding:10px 10px 10px 8px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),var(--sh);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:opacity .2s,box-shadow .2s}
+.pc{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:10px 10px 10px 8px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),var(--sh);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:opacity .2s,box-shadow .2s}
 .pc:hover{box-shadow:inset 0 0 0 1px var(--fill2),0 4px 14px -8px rgba(15,23,42,.3)}
 .pc.mv{cursor:grab}
 .grip{flex:none;width:18px;align-self:stretch;display:grid;place-items:center;color:var(--faint);touch-action:none;cursor:grab;margin:-4px 0}
 .grip svg{width:12px;height:20px}
 .pc-m{flex:1;min-width:0}
+.pc-x{flex:1 1 100%;min-width:0;margin-top:-4px}
+.pc.mv .pc-x{padding-left:26px}
+.pc-x>:first-child{margin-top:0}
 .pc-n{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:16px;font-weight:750;line-height:1.25;letter-spacing:-.005em}
 .tag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:7px;text-transform:uppercase;line-height:1.2;white-space:nowrap}
 .tag.al{background:var(--al-bg);color:var(--al-t)}
@@ -190,6 +193,66 @@ body.drag .slot.free:not(.src) .drop{display:flex;position:absolute;inset:7px 10
 @keyframes fl{0%,40%{box-shadow:inset 0 0 0 2px var(--acc2),0 0 0 6px var(--acc-bg)}}
 .pc.in .pc-n{color:var(--muted)}
 
+/* reservas nuevas (aprobación) */
+.pc.new{background:linear-gradient(0deg,rgba(37,99,235,.06),rgba(37,99,235,.06)),var(--card);box-shadow:inset 0 0 0 2px #3b82f6,var(--sh)}
+.tag.nw{background:#2563eb;color:#fff}
+.apb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin-top:9px;padding:0 12px;border-radius:12px;background:#2563eb;color:#fff;font-weight:800;font-size:14.5px;text-align:center;box-shadow:0 8px 18px -10px rgba(37,99,235,.9)}
+.apb:active{transform:scale(.98)}
+.apb.big{min-height:50px;font-size:16px;margin:4px 0 10px}
+.pc-wait{margin-top:8px;font-size:12.5px;font-weight:750;color:#1d4ed8;background:#dbeafe;border-radius:9px;padding:6px 9px}
+.pc-ok{margin-top:7px;font-size:12.5px;font-weight:750;color:var(--ok)}
+.apn{display:flex;align-items:center;gap:12px;background:#eff6ff;box-shadow:inset 0 0 0 1px #bfdbfe;color:#1e3a8a;border-radius:16px;padding:11px 12px;margin:0 0 12px}
+.apn-i{font-size:22px;flex:none}
+.apn>div{flex:1;min-width:0}
+.apn b{display:block;font-size:14.5px;line-height:1.3}
+.apn small{display:block;font-size:12.5px;color:#3b5bdb;font-weight:650;margin-top:2px}
+.apn .btn{flex:none}
+.apn>.apn-i{flex:none}
+.apn .btn.apall{background:#2563eb;color:#fff}
+.dp s{position:absolute;top:6px;left:7px;width:9px;height:9px;border-radius:50%;background:#2563eb;box-shadow:0 0 0 2px var(--card)}
+.dp.on s{box-shadow:0 0 0 2px var(--ink)}
+/* choques de horario */
+.pc.cf2{background:linear-gradient(0deg,rgba(220,38,38,.05),rgba(220,38,38,.05)),var(--card);box-shadow:inset 0 0 0 2px var(--bad),var(--sh)}
+.pc.cf2 .pc-n>span:first-child{color:var(--bad)}
+.pc.cf1{box-shadow:inset 0 0 0 2px #f59e0b,var(--sh)}
+.pc-cf{margin-top:9px;background:var(--bad-bg);color:#991b1b;border-radius:12px;padding:9px 10px;font-size:13px;line-height:1.35}
+.pc-cf b{display:block;font-size:13.5px;margin-bottom:2px}
+.pc-cf .cf-a{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cfb{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:999px;background:var(--bad);color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;white-space:nowrap}
+.cfb svg{width:14px;height:14px;flex:none}
+.pc-am{margin-top:8px;background:var(--al-bg);color:var(--al-t);border-radius:10px;padding:7px 9px;font-size:12.5px;font-weight:700}
+.pc-in{margin-top:7px;font-size:12.5px;color:var(--muted);font-weight:650}
+.slot.cf2{background:rgba(220,38,38,.07)!important}
+.slot.cf2 .tm b{color:var(--bad)!important}
+body.drag .slot.free.cf2 .drop{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.slot.cf1{background:rgba(245,158,11,.08)}
+body.drag .slot.free.cf1 .drop{border-color:#f59e0b;color:var(--al-t)}
+.slot.over.cf2{background:rgba(220,38,38,.16)!important}.slot.over.cf2::before{background:var(--bad)}
+.slot.over.cf2 .drop{border-color:var(--bad)!important;color:var(--bad)!important}
+.dp.cf2{box-shadow:inset 0 0 0 2px var(--bad)!important}
+.ghost.bad em{background:var(--bad)}
+.btn.danger{background:var(--bad);color:#fff}
+.snack.bad{background:#7f1d1d}
+.snack .t small.cfs{opacity:1;color:#fecaca;font-weight:750}
+.sb.e{background:#fff;color:#991b1b}
+.mvt button.cf2{background:var(--bad-bg);color:var(--bad)}.mvt button.cf2 small{color:var(--bad)}
+.mvt button.cf1{background:var(--al-bg)}
+.clx{background:var(--fill);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.clx b{font-size:15.5px}
+.clr{margin-top:7px;font-size:14px;font-weight:750}
+.clr.r{color:var(--bad)}.clr.a{color:var(--al-t)}
+.clr em{display:block;font-style:normal;font-weight:600;font-size:12.5px;opacity:.85}
+.agd{list-style:none;margin:0;padding:0}
+.agd li{display:grid;grid-template-columns:92px 1fr;gap:1px 10px;padding:9px 0;font-size:14px}
+.agd li+li{box-shadow:inset 0 1px 0 var(--line2)}
+.agd li span{grid-row:span 2;color:var(--muted);font-weight:700;font-size:13px;padding-top:1px}
+.agd li b{font-weight:750}
+.agd li em{font-style:normal;color:var(--muted);font-size:12.5px;font-weight:600}
+.agd li.me b{color:var(--acc-t)}
+.agd li.r b,.agd li.r em{color:var(--bad)}
+.agd li.a em{color:var(--al-t)}
+.agd-n{font-size:11.5px;color:var(--faint);margin:6px 0 0}
+@media (prefers-color-scheme:dark){.pc.new{background:linear-gradient(0deg,rgba(59,130,246,.12),rgba(59,130,246,.12)),var(--card)}.pc-wait{background:#172554;color:#93c5fd}.apn{background:#0f1d3a;box-shadow:inset 0 0 0 1px #1e3a8a;color:#dbeafe}.apn small{color:#93c5fd}.pc.cf2{background:linear-gradient(0deg,rgba(239,68,68,.12),rgba(239,68,68,.12)),var(--card)}.pc-cf{color:#fecaca}}
 /* fantasma de arrastre */
 body.drag,body.drag *{cursor:grabbing!important}
 body.drag{-webkit-user-select:none;user-select:none}
@@ -211,7 +274,7 @@ body.drag{-webkit-user-select:none;user-select:none}
 .sb.w{background:var(--wa);color:#fff}
 .sb.u{background:rgba(255,255,255,.13);color:#fff}
 .sb.x{width:34px;padding:0;justify-content:center;background:none;opacity:.6}
-@media (max-width:480px){.snack{flex-wrap:wrap;row-gap:8px;padding:12px 10px 10px 14px}.snack .t{flex:1 1 calc(100% - 44px);white-space:normal}.snack .sb.x{order:2;margin:-4px -2px 0 0;align-self:flex-start}.snack .sb.w,.snack .sb.u{order:3;flex:1;justify-content:center;height:42px}}
+@media (max-width:480px){.snack{flex-wrap:wrap;row-gap:8px;padding:12px 10px 10px 14px}.snack .t{flex:1 1 calc(100% - 44px);white-space:normal}.snack .sb.x{order:2;margin:-4px -2px 0 0;align-self:flex-start}.snack .sb.w,.snack .sb.u,.snack .sb.e{order:3;flex:1;justify-content:center;height:42px}.who .hs{display:none}.apn{flex-wrap:wrap}.apn .btn{flex:1 1 100%}}
 .sb[disabled]{opacity:.35;pointer-events:none}
 
 /* vacío / errores */
@@ -314,7 +377,7 @@ html.lock,html.lock body{overflow:hidden}
  .gb-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
  .dh h1{font-size:28px}
 }
-@media print{.bar,.hint,.ro,.tfs,.dh-a,.snack,.toast,.grip,.ck,.tm .wab{display:none!important}body{background:#fff}.wrap{padding:0}.board{box-shadow:none;border:1px solid #ccc}.slot.free{display:none}.pc{box-shadow:inset 0 0 0 1px #ddd;break-inside:avoid}.wnum{background:none;padding:0}}
+@media print{.bar,.hint,.ro,.tfs,.dh-a,.snack,.toast,.grip,.ck,.tm .wab,.apb,.cf-a,.apn{display:none!important}body{background:#fff}.wrap{padding:0}.board{box-shadow:none;border:1px solid #ccc}.slot.free{display:none}.pc{box-shadow:inset 0 0 0 1px #ddd;break-inside:avoid}.wnum{background:none;padding:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -415,7 +478,7 @@ const tm=k=>TM[k]||{e:"📍",es:k,s:k,he:"הפעילות",en:"activity"};
 const GC=["#7c3aed","#ea580c","#0891b2","#16a34a","#db2777","#ca8a04","#2563eb","#0d9488","#9333ea","#dc2626","#65a30d","#c2410c"];
 
 /* ================= estado + datos ================= */
-const S={scrollBoard:true,d:null,day:null,tf:"",as:LS.g(K.as)||"",last:0,off:false,loading:false,timer:0,ov:{},q:Promise.resolve(),gen:0,jobs:[],pend:{},rv:[],dirty:false,snackJob:null,scrollDays:true};
+const S={apP:{},apAt:"",byR:{},scrollBoard:true,d:null,day:null,tf:"",as:LS.g(K.as)||"",last:0,off:false,loading:false,timer:0,ov:{},q:Promise.resolve(),gen:0,jobs:[],pend:{},rv:[],dirty:false,snackJob:null,scrollDays:true};
 let SENT={};try{SENT=JSON.parse(LS.g(K.sent)||"{}")}catch(e){}
 function markSent(k){SENT[k]=Date.now();const cut=Date.now()-6*864e5;Object.keys(SENT).forEach(x=>{if(SENT[x]<cut)delete SENT[x]});LS.s(K.sent,JSON.stringify(SENT))}
 const tok=()=>LS.g(K.tok);
@@ -440,10 +503,21 @@ function logout(){LS.s(K.tok,null);LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.nam
 const canMove=()=>!!(S.d&&S.d.view&&S.d.view.move);
 const att=p=>S.d&&S.d.att?S.d.att[p.id+"@"+p.date]||"":"";
 /* filas con los cambios que todavía se están guardando */
-function viewRows(){return S.d.rows.map(r=>S.ov[r.id]?Object.assign({},r,S.ov[r.id],{pend:1}):r)}
+function viewRows(){return S.d.rows.map(r=>{let x=S.ov[r.id]?Object.assign({},r,S.ov[r.id],{pend:1}):r;if(S.apP[r.id]&&!x.ap)x=Object.assign({},x,{ap:S.apP[r.id],apAt:S.apAt});return x})}
 const byIdV=id=>S.rv.find(r=>r.id===id);
 const myKeys=()=>{const v=S.d.view;if(v.admin)return[...new Set(S.rv.map(r=>r.key))];return String(v.cols||"").split(",").map(x=>x.trim().toUpperCase()).filter(x=>TM[x])};
 const sortPs=ps=>ps.slice().sort((a,b)=>((a.group?0:1)-(b.group?0:1))||String(a.group).localeCompare(String(b.group))||a.name.localeCompare(b.name));
+/* agenda completa de cada pasajero y choques de horario */
+const DUR={"VOLCAN":600,"SKYDIVE":180,"SNAPLING M. 3":270,"CLARO 82":240,"RAFTING ALTO":240,"HYDROSPEED":240,"GEOMETRICAS":360,"PATIPERROS CANN 3":240,"OMEGOT":180,"POZONES":240,"CABALLOS":180,"PAINTBALL":120},DEFT={"VOLCAN":"06:00"},BUF=30;
+const hm=m=>pad(Math.floor(m/60)%24)+":"+pad(m%60);
+function win(k,t){t=t||DEFT[k]||"";if(!/^\d\d:\d\d$/.test(t))return null;const s=tmin(t);return[s,s+(DUR[k]||180)]}
+const spanTxt=x=>{const w=win(x.key,x.time);return w?hm(w[0])+"–"+hm(w[1]):"hora sin definir"};
+function sameDay(p,d,t,skip){const w=win(p.key,t);return(S.byR[p.r]||[]).filter(x=>x.id!==p.id&&!(skip&&x.id&&skip.has(x.id))&&x.date===d).map(x=>{const w2=win(x.key,x.time);return{x,lv:(!w||!w2)?1:(w[0]<w2[1]+BUF&&w2[0]<w[1]+BUF?2:0)}}).sort((a,b)=>b.lv-a.lv)}
+const cfOf=(p,d,t,skip)=>sameDay(p,d,t,skip).filter(c=>c.lv);
+function cfLevel(rows,d,t){const skip=new Set(rows.map(r=>r.id));let lv=0,first=null;rows.forEach(p=>cfOf(p,d,t,skip).forEach(c=>{if(c.lv>lv){lv=c.lv;first={p,c}}}));return{lv,first}}
+const cfShort=c=>tm(c.x.key).e+" "+tm(c.x.key).s+" "+spanTxt(c.x);
+const who0=()=>{const v=S.d.view;return v.approver||cleanName(v.name)};
+function eitanMsg(people,d,t){const v=S.d.view,skip=new Set(people.map(p=>p.id));const L=people.map(p=>{const c=cfOf(p,d,t,skip).filter(x=>x.lv===2);return"• "+title(p.name)+": "+tm(p.key).s+" → "+relDm(d)+" "+(t||"sin hora")+(c.length?" ⚠ choca con "+c.map(x=>tm(x.x.key).s+" "+spanTxt(x.x)).join(", "):"")}).join("\n");return"Hola Eitan! 👋 Soy "+who0()+" ("+cleanName(v.name)+").\n"+L+"\nTiene otro tour a esa hora. ¿Cómo le reorganizamos el día?"}
 function groupColors(rows){const m={};let i=0;rows.slice().sort((a,b)=>(a.time||"").localeCompare(b.time||"")).forEach(r=>{if(r.group&&!(r.group in m))m[r.group]=GC[i++%GC.length]});return m}
 
 /* ================= partner login ================= */
@@ -497,19 +571,19 @@ function syncUI(){const s=$("#sync");if(!s||!S.d)return;s.className="sync"+(S.of
 function render(){
  if(!S.d||!$("#main"))return;
  if(DR.st===3){S.dirty=true;return}
- S.rv=viewRows();
+ S.rv=viewRows();S.byR={};S.rv.concat(S.d.others||[]).forEach(x=>{(S.byR[x.r]=S.byR[x.r]||[]).push(x)});
  const dk=new Set(S.rv.filter(r=>r.date===S.day).map(r=>r.key));if(S.tf&&dk.size&&!dk.has(S.tf))S.tf="";
  const v=S.d.view,adm=S.d.me.admin;
- $("#who").innerHTML=`<small>Eitan Pucón Partners</small><b>${esc(cleanName(v.name))}</b>`+(adm?`<button data-act="as">${v.admin?"Vista de admin":"Viendo como esta agencia"} ▾</button>`:"");
+ $("#who").innerHTML=`<small>${v.approver?'<span class="hs">Eitan Pucón Partners · </span>'+esc(cleanName(v.name)):"Eitan Pucón Partners"}</small><b>${v.approver?"Hola, "+esc(v.approver)+" 👋":esc(cleanName(v.name))}</b>`+(adm?`<button data-act="as">${v.admin?"Vista de admin":"Viendo como esta agencia"} ▾</button>`:"");
  syncUI();renderDays();renderMain();
 }
 function dayCounts(){const c={};S.rv.forEach(r=>{if(!S.tf||r.key===S.tf)c[r.date]=(c[r.date]||0)+1});return c}
 function renderDays(){
- const t=TD(),cnt=dayCounts(),ks=[];for(let i=-1;i<=13;i++)ks.push(addD(t,i));
+ const t=TD(),cnt=dayCounts(),ks=[],pd=new Set(S.rv.filter(r=>r.apn&&!r.ap&&r.date>=t).map(r=>r.date));for(let i=-1;i<=13;i++)ks.push(addD(t,i));
  Object.keys(cnt).filter(k=>k>addD(t,13)).sort().slice(0,12).forEach(k=>ks.push(k));
  if(ks.indexOf(S.day)<0){ks.push(S.day);ks.sort()}
  const el=$("#days"),sx=el.scrollLeft;
- el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${cnt[k]||""}</i></button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
+ el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${cnt[k]||""}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
  if(S.scrollDays){S.scrollDays=false;const on=el.querySelector(".dp.on");if(on)el.scrollLeft=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2)}else el.scrollLeft=sx;
 }
 function goDay(k,flashIds){
@@ -534,6 +608,7 @@ function renderMain(){
  let h=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
  ${rows.length?`<div class="dh-a"><button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button></div>`:""}</div>`;
+ h+=apBanner();
  if(keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
  if(mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
  if(!mv&&rows.length)h+=`<div class="ro">Para cambiar un horario, escríbele a Eitan · <a href="https://wa.me/${EITAN_WA}" target="_blank" rel="noopener">WhatsApp</a></div>`;
@@ -541,6 +616,13 @@ function renderMain(){
  h+=boardHTML(k,rows,all,mv);
  m.innerHTML=h;
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)window.scrollTo(0,Math.max(0,window.scrollY+r.top-hb-62))})}
+}
+function apBanner(){
+ const v=S.d.view,t=TD(),pend=S.rv.filter(r=>r.apn&&!r.ap&&r.date>=t);if(!pend.length)return"";
+ const name=pend[0].apn,byD={};pend.forEach(r=>byD[r.date]=(byD[r.date]||0)+1);
+ const ds=Object.keys(byD).sort(),here=pend.filter(r=>r.date===S.day&&(!S.tf||r.key===S.tf)),list=`<small>${ds.map(d=>esc(relDm(d))+" ("+byD[d]+")").join(" · ")}</small>`;
+ if(v.admin)return`<div class="apn"><div class="apn-i">🕓</div><div><b>${pend.length===1?"1 reserva espera":pend.length+" reservas esperan"} la aprobación de ${esc(name)}</b>${list}</div>${here.length?"":`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
+ return`<div class="apn"><div class="apn-i">✨</div><div><b>${esc(name)}, ${pend.length===1?"tienes 1 reserva nueva":"tienes "+pend.length+" reservas nuevas"} de Eitan</b>${list}</div>${here.length?`<button class="btn sm apall" data-apall="${esc(here.map(r=>r.id).join(","))}">✓ Aprobar ${here.length===1?"":"las "+here.length}</button>`:`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
 }
 function emptyDay(k){
  const cnt=dayCounts(),nx=Object.keys(cnt).filter(x=>x>k).sort()[0],pv=Object.keys(cnt).filter(x=>x<k&&x>=TD()).sort().pop();
@@ -568,16 +650,23 @@ function boardHTML(k,rows,all,mv){
  }).join("")+`</div>`;
 }
 function card(p,o){
- const T=tm(p.key),a=att(p),mv=canMove();
- const tags=(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="no"?'<span class="tag ns">No vino</span>':"");
+ const T=tm(p.key),a=att(p),mv=canMove(),adm=S.d.view.admin,sd=sameDay(p,p.date,p.time),red=sd.filter(c=>c.lv===2),amb=sd.filter(c=>c.lv===1),inf=sd.filter(c=>!c.lv);
+ const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
+ const tags=(pend?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="no"?'<span class="tag ns">No vino</span>':"");
  const sub=[o.showGroup&&p.group?"Grupo "+p.group:"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
- return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
+ let ex="";const fn=esc(firstName(p.name)),lang=LS.g(K.lang)||"he+en";
+ if(red.length)ex+=`<div class="pc-cf"><b>⚠ Choca con ${esc(red.map(cfShort).join(" y "))}</b><span>${adm?"Avísale a "+fn+" y reorganiza su día.":"Hay que avisarle a Eitan y a "+fn+": tiene otro tour a esa hora."}</span><div class="cf-a">${adm?"":`<a class="cfb" href="${waURL(EITAN_WA,eitanMsg([p],p.date,p.time))}" target="${WT}" rel="noopener">${waI}Avisar a Eitan</a>`}${p.phone?`<a class="cfb" href="${waURL(p.phone,tpl("change",lang,p))}" target="${WT}" rel="noopener">${waI}Avisar a ${fn}</a>`:""}</div></div>`;
+ else if(amb.length)ex+=`<div class="pc-am">Ojo: ese día también tiene ${esc(amb.map(cfShort).join(" y "))}</div>`;
+ if(inf.length)ex+=`<div class="pc-in">Ese día también: ${esc(inf.map(cfShort).join(" · "))}</div>`;
+ if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button>`;
+ else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}</div>`;
+ return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${red.length?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
  <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}</div>
  ${sub?`<div class="pc-s">${sub}</div>`:""}${sz}${p.note?`<div class="pc-nt">${esc(p.note)}</div>`:""}</div>
- ${o.isT?`<button class="ck${a?" "+a:""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Llegó (toca para desmarcar)":"Marcar que llegó"}" title="${a==="in"?"Llegó":"Marcar que llegó"}">${a==="no"?XI:CKI}</button>`:""}</div>`;
+ ${o.isT?`<button class="ck${a?" "+a:""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Llegó (toca para desmarcar)":"Marcar que llegó"}" title="${a==="in"?"Llegó":"Marcar que llegó"}">${a==="no"?XI:CKI}</button>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
 }
 function flash(ids,scroll){
  let first=null;ids.forEach(id=>{const e=$(`.pc[data-id="${CSS.escape(id)}"]`);if(e){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");first=first||e}});
@@ -588,7 +677,7 @@ function flash(ids,scroll){
 const DR={st:0};
 function dragSrc(t){
  if(!canMove()||SH||!t||!t.closest)return null;
- if(t.closest("a,button,input,textarea,label,.ck"))return null;
+ if(t.closest("a,button,input,textarea,label,.ck,.pc-cf"))return null;
  const gh=t.closest(".gb-h.mv");if(gh){const gb=gh.closest(".gb");return{ids:$$(".pc",gb).map(e=>e.dataset.id),el:gb,label:"Grupo "+gh.dataset.gh}}
  const pc=t.closest(".pc.mv");if(pc&&!pc.classList.contains("pend"))return{ids:[pc.dataset.id],el:pc};
  return null;
@@ -623,6 +712,9 @@ function startDrag(x,y){
  document.body.classList.add("drag");
  (s.el.classList.contains("gb")?$$(".pc",s.el):[s.el]).forEach(e=>e.classList.add("src"));
  const sl=s.el.closest(".slot");if(sl)sl.classList.add("src");
+ DR.cf={};
+ $$("#board .slot").forEach(x=>{const t=x.dataset.t,c=cfLevel(rows,S.day,t);DR.cf[S.day+"|"+t]=c;x.classList.remove("cf1","cf2");if(c.lv)x.classList.add("cf"+c.lv);const dz=x.querySelector(".drop");if(dz)dz.textContent=c.lv?(c.lv===2?"⚠ Choca con ":"Ojo: ")+cfShort(c.first.c):"Soltar aquí · "+(t||"sin hora")});
+ $$(".dp[data-d]").forEach(x=>{const c=cfLevel(rows,x.dataset.d,DR.from.t);DR.cf[x.dataset.d+"|"+DR.from.t]=c;if(c.lv)x.classList.add("cf"+c.lv)});
  const g=document.createElement("div");g.className="ghost";
  g.innerHTML=rows.length===1?`<span>${esc(title(rows[0].name))}</span><em></em>`:`<span>${esc(s.label||"Grupo")}</span><small>${rows.length} personas</small><em></em>`;
  document.body.appendChild(g);DR.g=g;DR.gw=g.offsetWidth;DR.gh=g.offsetHeight;
@@ -648,24 +740,27 @@ function hit(){
  if(tg&&tg.d===DR.from.d&&tg.t===DR.from.t)tg=null;
  const prev=DR.over&&DR.over.el;if(prev!==(tg&&tg.el)){if(prev)prev.classList.remove("over");if(tg)tg.el.classList.add("over")}
  DR.over=tg;
- const em=DR.g&&DR.g.querySelector("em");if(em)em.textContent=tg?"→ "+(tg.day?relDm(tg.d)+(tg.t?" · "+tg.t:""):(tg.t||"sin hora")):"";
+ const cf=tg&&DR.cf?DR.cf[tg.d+"|"+tg.t]:null,bad=!!(cf&&cf.lv);
+ if(DR.g)DR.g.classList.toggle("bad",bad);
+ const em=DR.g&&DR.g.querySelector("em");if(em)em.textContent=tg?"→ "+(tg.day?relDm(tg.d)+(tg.t?" · "+tg.t:""):(tg.t||"sin hora"))+(bad?(cf.lv===2?" ⚠ choca":" ⚠"):""):"";
 }
 function endDrag(drop){
  cancelAnimationFrame(DR.raf);
  const tg=drop?DR.over:null,rows=DR.rows;
  document.body.classList.remove("drag");
- $$(".over").forEach(e=>e.classList.remove("over"));$$(".src").forEach(e=>e.classList.remove("src"));
+ $$(".over").forEach(e=>e.classList.remove("over"));$$(".src").forEach(e=>e.classList.remove("src"));$$(".cf1,.cf2").forEach(e=>{if(e.classList.contains("slot")||e.classList.contains("dp"))e.classList.remove("cf1","cf2")});
  if(DR.g)DR.g.remove();
  DR.st=0;DR.g=null;DR.src=null;DR.over=null;DR.rows=null;DR.done=Date.now();
- if(tg&&rows)doMove(rows,tg.d,tg.t);
+ if(tg&&rows){const c=cfLevel(rows,tg.d,tg.t);if(c.lv){if(S.dirty){S.dirty=false;render()}openClash(rows,tg.d,tg.t)}else doMove(rows,tg.d,tg.t)}
  else if(S.dirty){S.dirty=false;render()}
 }
 
 /* ================= mover (guardado en orden, con deshacer) ================= */
-function doMove(rows,d,t){
- const ids=rows.map(r=>r.id),from={d:rows[0].date,t:rows[0].time||""};
+function doMove(rows,d,t,opt){
+ opt=opt||{};const ids=rows.map(r=>r.id),from={d:rows[0].date,t:rows[0].time||""},skip=new Set(ids);
+ const cfp=rows.map(p=>({p:Object.assign({},p,{date:d,time:t,pend:0}),c:cfOf(p,d,t,skip).filter(c=>c.lv===2)})).filter(x=>x.c.length);
  ids.forEach(id=>S.ov[id]={date:d,time:t});
- const job={ids,d,t,from,names:rows.map(r=>r.name),people:rows.map(r=>Object.assign({},r,{date:d,time:t,pend:0})),st:"saving",undo:null};
+ const job={ids,d,t,from,names:rows.map(r=>r.name),people:rows.map(r=>Object.assign({},r,{date:d,time:t,pend:0})),st:"saving",undo:null,force:!!opt.force,cfp,rows0:rows};
  S.jobs.push(job);S.dirty=false;
  render();
  if(d===S.day)setTimeout(()=>flash(ids),20);
@@ -674,15 +769,16 @@ function doMove(rows,d,t){
 }
 function sendMove(job){
  const items=[];for(const id of job.ids){const r=S.d.rows.find(x=>x.id===id);if(!r){return failMove(job,"changed")}items.push({r:r.r,c:r.c,e:r.e,h:r.h})}
- return api({action:"move",token:tok(),as:S.as||undefined,date:job.d,time:job.t,items}).then(r=>{
-  if(!r.ok)return failMove(job,r.error);
+ return api({action:"move",token:tok(),as:S.as||undefined,date:job.d,time:job.t,items,force:job.force||undefined}).then(r=>{
+  if(!r.ok)return failMove(job,r.error,r);
   S.gen++;job.undo=r.undo;job.st="ok";job.ids.forEach(id=>delete S.ov[id]);
-  S.d.rows=r.rows;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();updSnack(job);
+  S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();updSnack(job);
  }).catch(()=>failMove(job,"net"));
 }
-function failMove(job,err){
+function failMove(job,err,r){
  job.st="err";job.ids.forEach(id=>delete S.ov[id]);render();updSnack(job);
  if(err==="auth"){handleErr({error:"auth"});return}
+ if(err==="conflict"){hideSnack();openClash(job.rows0.map(x=>byIdV(x.id)||x),job.d,job.t,r&&r.conflicts);return}
  toast(ERR[err]||ERR.server);if(err==="changed")load();
 }
 function undoJob(job){
@@ -691,7 +787,7 @@ function undoJob(job){
  S.q=S.q.then(()=>api({action:"undo",token:tok(),as:S.as||undefined,id:job.undo}).then(r=>{
   job.ids.forEach(id=>delete S.ov[id]);
   if(!r.ok){job.st="ok";render();updSnack(job);handleErr(r);return}
-  S.gen++;job.st="undone";S.d.rows=r.rows;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();updSnack(job);
+  S.gen++;job.st="undone";S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();updSnack(job);
   if(job.from.d===S.day)setTimeout(()=>flash(job.ids),20);
   clearTimeout(S.snackT);S.snackT=setTimeout(hideSnack,4000);
  }).catch(()=>{job.ids.forEach(id=>delete S.ov[id]);job.st="ok";render();updSnack(job);toast(ERR.net)}));
@@ -713,8 +809,11 @@ function updSnack(job){
  const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(job.t||"sin hora"),who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
  const st=job.st==="saving"?'<span class="spin"></span>Guardando…':job.st==="ok"?"✓ Guardado en la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Cambio deshecho":"No se pudo guardar";
  const live=job.st==="saving"||job.st==="ok",p0=job.people[0],lang=LS.g(K.lang)||"he+en";
- el.innerHTML=`<div class="t">${esc(who)} → ${esc(to)}<small>${st}</small></div>`+
-  (live?(n===1?(p0.phone?`<a class="sb w" data-sn="wa1" href="${waURL(p0.phone,tpl("change",lang,p0))}" target="${WT}" rel="noopener">${waI}Avisar</a>`:""):`<button class="sb w" data-sn="wan">${waI}Avisar (${job.people.filter(p=>p.phone).length})</button>`):"")+
+ const cf=live&&job.cfp.length,cfl=cf?`<small class="cfs">⚠ Choca con ${esc(cfShort(job.cfp[0].c[0]))}${job.cfp.length>1?" (+"+(job.cfp.length-1)+")":""} · avisa a Eitan</small>`:"";
+ el.classList.toggle("bad",!!cf);
+ el.innerHTML=`<div class="t">${esc(who)} → ${esc(to)}<small>${st}</small>${cfl}</div>`+
+  (cf&&!S.d.view.admin?`<a class="sb e" href="${waURL(EITAN_WA,eitanMsg(job.rows0,job.d,job.t))}" target="${WT}" rel="noopener">${waI}Eitan</a>`:"")+
+  (live?(n===1?(p0.phone?`<a class="sb w" data-sn="wa1" href="${waURL(p0.phone,tpl("change",lang,p0))}" target="${WT}" rel="noopener">${waI}${cf?esc(firstName(p0.name)):"Avisar"}</a>`:""):`<button class="sb w" data-sn="wan">${waI}Avisar (${job.people.filter(p=>p.phone).length})</button>`):"")+
   (job.st==="ok"&&job.undo?`<button class="sb u" data-sn="undo">Deshacer</button>`:"")+
   `<button class="sb x" data-sn="x" aria-label="Cerrar">${I.xs}</button>`;
 }
@@ -755,10 +854,12 @@ function closeSheet(now){
 function openPax(id){
  const p=byIdV(id);if(!p)return;
  const T=tm(p.key),a=att(p),isT=p.date===TD(),mates=S.rv.filter(r=>r.date===p.date&&(r.time||"")===(p.time||"")&&p.group&&r.group===p.group);
- const also=S.rv.filter(r=>r.r===p.r&&r.id!==p.id).sort((x,y)=>x.date.localeCompare(y.date)||(x.time||"").localeCompare(y.time||""));
- const szT=[p.shoe&&"Zapato "+p.shoe,p.shirt&&"Ropa "+p.shirt].filter(Boolean).join(" · ");
+ const sd=sameDay(p,p.date,p.time),lvOf=x=>{const c=sd.find(z=>z.x===x);return c?c.lv:-1};
+ const agd=(S.byR[p.r]||[]).slice().sort((x,y)=>x.date.localeCompare(y.date)||(x.time||DEFT[x.key]||"").localeCompare(y.time||DEFT[y.key]||""));
+ const szT=[p.shoe&&"Zapato "+p.shoe,p.shirt&&"Ropa "+p.shirt].filter(Boolean).join(" · "),pend=!!(p.apn&&!p.ap&&p.date>=TD()),adm=S.d.view.admin&&!S.as;
  const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${p.time||"sin hora"}</p></div>
  <div class="sh-sc">
+ ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button>`):""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
@@ -770,10 +871,37 @@ function openPax(id){
   ${p.note?`<li>${I.note}<div><small>Nota de Eitan</small><b>${esc(p.note)}</b></div></li>`:""}
  </ul>
  ${isT?`<div class="h4">Asistencia de hoy</div><div class="seg att">${[["","Sin marcar"],["in","✓ Llegó"],["no","✕ No vino"]].map(x=>`<button class="${a===x[0]?"on ":""}${x[0]}" data-at="${x[0]}">${x[1]}</button>`).join("")}</div>`:""}
- ${also.length?`<div class="h4">También tiene reservado</div><ul class="inf">${also.map(r=>`<li><div><b>${tm(r.key).e} ${esc(tm(r.key).es)}</b><em>${esc(relDm(r.date))} · ${r.time||"sin hora"}</em></div></li>`).join("")}</ul>`:""}
+ <div class="h4">Su agenda con Eitan Pucón</div>
+ <ul class="agd">${agd.map(x=>{const me=x.id&&x.id===p.id,lv=me?-1:x.date===p.date?lvOf(x):-1;return`<li class="${me?"me":""}${lv===2?" r":lv===1?" a":""}"><span>${esc(relDm(x.date))}</span><b>${tm(x.key).e} ${esc(tm(x.key).es)}</b><em>${esc(spanTxt(x))}${me?" · esta reserva":lv===2?" · ⚠ choca":lv===1?" · mismo día":""}</em></li>`}).join("")}</ul>
+ <p class="agd-n">Horarios aproximados según la duración de cada tour.</p>
  </div>
  ${canMove()?`<div class="sh-f"><div class="row"><button class="btn soft" data-act="mv" data-ids="${esc(p.id)}">${I.move}Cambiar hora</button>${mates.length>1?`<button class="btn soft" data-act="mv" data-ids="${esc(mates.map(r=>r.id).join(","))}">${I.users}Mover grupo (${mates.length})</button>`:""}</div></div>`:""}`);
  el.addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;setAtt(p,b.dataset.at);$$("[data-at]",el).forEach(x=>x.classList.toggle("on",x===b))});
+}
+/* aviso antes de mover a alguien que tiene otro tour */
+function openClash(rows,d,t,srv){
+ rows=rows.filter(Boolean);if(!rows.length)return;
+ const skip=new Set(rows.map(r=>r.id));
+ let items=rows.map(p=>({p,c:cfOf(p,d,t,skip).map(c=>({lv:c.lv,line:tm(c.x.key).e+" "+tm(c.x.key).es+" · "+relDm(c.x.date)+" · "+spanTxt(c.x)}))})).filter(x=>x.c.length);
+ if(!items.length&&srv&&srv.length)items=srv.map(z=>({p:rows.find(r=>r.id===z.id)||{name:z.name},c:(z.list||[]).map(c=>({lv:c.lv,line:(TM[c.key]?TM[c.key].e+" ":"")+c.tour+" · "+relDm(c.date)+" · "+(c.time||"hora sin definir")}))}));
+ if(!items.length){doMove(rows,d,t);return}
+ const one=items.length===1,nm=esc(firstName(items[0].p.name)),red=items.some(x=>x.c.some(c=>c.lv===2));
+ const el=openSheet(`<div class="sh-h"><h3>⚠ ${one?nm+" tiene otro tour":items.length+" personas tienen otro tour"}</h3><p>Quieres ${rows.length===1?"pasarlo":"pasarlos"} a ${esc(relDm(d))} · ${t||"sin hora"}</p></div>
+ <div class="sh-sc">${items.map(x=>`<div class="clx"><b>${esc(title(x.p.name))}</b>${x.c.map(c=>`<div class="clr ${c.lv===2?"r":"a"}">${esc(c.line)}<em>${c.lv===2?"Se cruza con la nueva hora":"Ese mismo día (hora sin definir)"}</em></div>`).join("")}</div>`).join("")}
+ <div class="help" style="margin-top:12px"><p>${red?"Si lo mueves igual, se le cruzan los tours.":"Revisa que no se le cruce."} Hay que avisarle a <b>Eitan</b> y a <b>${one?nm:"cada pasajero"}</b> para reorganizar su día.</p></div></div>
+ <div class="sh-f"><div class="row"><button class="btn soft" data-act="close">No, dejarlo como está</button><button class="btn danger" id="cfgo">Mover igual</button></div></div>`);
+ $("#cfgo",el).onclick=()=>{closeSheet();doMove(rows,d,t,{force:true})};
+}
+/* aprobar reservas nuevas */
+function approve(ids){
+ ids=ids.filter(id=>{const r=S.d.rows.find(x=>x.id===id);return r&&!r.ap&&!S.apP[id]});if(!ids.length)return;
+ const v=S.d.view,name=S.d.me.admin&&!v.approver?cleanName(S.d.me.name):(v.approver||cleanName(v.name));
+ const now=nowCL();S.apAt=now.d+" "+now.hm;ids.forEach(id=>S.apP[id]=name);S.gen++;render();buzz();
+ toast(ids.length===1?"¡Listo"+(v.approver?", "+v.approver:"")+"! Aprobado ✓":"¡Listo! "+ids.length+" reservas aprobadas ✓");
+ api({action:"approve",token:tok(),as:S.as||undefined,ids}).then(r=>{
+  if(!r.ok){ids.forEach(id=>delete S.apP[id]);render();handleErr(r);return}
+  ids.forEach(id=>{const x=S.d.rows.find(y=>y.id===id);if(x){x.ap=r.who;x.apAt=r.at}delete S.apP[id]});saveCache();render();
+ }).catch(()=>{ids.forEach(id=>delete S.apP[id]);render();toast(ERR.net)});
 }
 
 /* cambiar hora sin arrastrar */
@@ -790,7 +918,7 @@ function openMove(ids){
   mvd.innerHTML=days.map(d=>`<button class="${d===M.d?"on":""}${d===from.d?" cur":""}" data-md="${d}"><small>${d===t0?"Hoy":esc(wd(d))}</small>${dt(d).getDate()}</button>`).join("");mvd.scrollLeft=sx;
   const ts=slotTimes(others.filter(r=>r.date===M.d),keys);const set=new Set(ts);for(let h=6;h<=21;h++)set.add(pad(h)+":00");if(from.t)set.add(from.t);
   const cnt=t=>others.filter(r=>r.date===M.d&&(r.time||"")===t).length;
-  $("#mvt",el).innerHTML=[...set].sort().map(t=>`<button class="${!M.other&&M.t===t?"on":""}${M.d===from.d&&t===from.t?" cur":""}" data-mt="${t}">${t}<small>${M.d===from.d&&t===from.t?"actual":cnt(t)?cnt(t)+" pers.":"libre"}</small></button>`).join("")+(M.other?`<input type="time" id="mto" step="300" value="${esc(M.t)}" aria-label="Otra hora">`:`<button data-mt="other">Otra<small>escribir</small></button>`);
+  $("#mvt",el).innerHTML=[...set].sort().map(t=>{const cur=M.d===from.d&&t===from.t,c=cur?{lv:0}:cfLevel(rows,M.d,t);return`<button class="${!M.other&&M.t===t?"on":""}${cur?" cur":""}${c.lv?" cf"+c.lv:""}" data-mt="${t}">${t}<small>${cur?"actual":c.lv===2?"⚠ choca":c.lv===1?"⚠ mismo día":cnt(t)?cnt(t)+" pers.":"libre"}</small></button>`}).join("")+(M.other?`<input type="time" id="mto" step="300" value="${esc(M.t)}" aria-label="Otra hora">`:`<button data-mt="other">Otra<small>escribir</small></button>`);
   const same=M.d===from.d&&M.t===from.t,go=$("#mgo",el);go.disabled=same||(M.other&&!M.t);
   go.textContent=same?"Elige otro día u hora":"Mover a "+(M.d!==from.d?relDm(M.d)+" · ":"")+(M.t||"sin hora");
   const mi=$("#mto",el);if(mi){mi.addEventListener("change",()=>{M.t=/^\d{2}:\d{2}$/.test(mi.value)?mi.value:"";draw()});if(!M.t)setTimeout(()=>{try{mi.focus();mi.showPicker&&mi.showPicker()}catch(e){}},50)}
@@ -799,7 +927,7 @@ function openMove(ids){
   if(e.target.tagName==="INPUT")return;
   const d=e.target.closest("[data-md]");if(d){M.d=d.dataset.md;draw();return}
   const t=e.target.closest("[data-mt]");if(t){if(t.dataset.mt==="other"){M.other=true;M.t=""}else{M.other=false;M.t=t.dataset.mt}draw();return}
-  if(e.target.closest("#mgo")){closeSheet();if(M.d!==S.day)S.day=M.d;S.scrollDays=true;doMove(rows,M.d,M.t);window.scrollTo(0,0)}
+  if(e.target.closest("#mgo")){const c=cfLevel(rows,M.d,M.t);if(c.lv){openClash(rows,M.d,M.t);return}closeSheet();if(M.d!==S.day)S.day=M.d;S.scrollDays=true;doMove(rows,M.d,M.t);window.scrollTo(0,0)}
  });
  draw();const on=$("#mvd .on",el),ms=$("#mvd",el);if(on)ms.scrollLeft=on.offsetLeft-ms.clientWidth/2+on.offsetWidth/2;
 }
@@ -879,6 +1007,7 @@ function openMenu(){
  const d=S.d,v=d.view,me=d.me,log=d.log||[];
  const el=openSheet(`<div class="sh-h"><h3>${esc(cleanName(me.name))}</h3><p>${esc(me.email)}</p></div><div class="sh-sc">
  ${canMove()?`<div class="help"><p><b>Cambiar un horario:</b> ${MOB?"mantén apretada a la persona y arrástrala":"arrastra a la persona"} a otra hora. Para mover a todo un grupo, arrastra el título del grupo. Para pasarla a otro día, suéltala sobre el día, arriba.</p><p>Después del cambio aparece <b>Avisar</b> (WhatsApp con el mensaje listo) y <b>Deshacer</b>.</p></div>`:`<div class="help"><p>Aquí ves a tus pasajeros por hora. Toca el número para abrir WhatsApp. Para cambiar un horario, escríbele a Eitan.</p></div>`}
+ <div class="help" style="margin-top:8px"><p><b>Choques de horario:</b> si una persona tiene otro tour ese día, su tarjeta se pone <b style="color:var(--bad)">roja</b> y antes de moverla te avisamos. Si igual la mueves, avísale a Eitan y al pasajero.</p>${S.d.view.approver?`<p><b>Reservas nuevas:</b> lo que agrega Eitan aparece en <b style="color:#2563eb">azul</b> hasta que toques “Aprobado por ${esc(S.d.view.approver)}”.</p>`:""}</div>
  <div class="h4">Opciones</div>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
  <button class="mi" data-act="print">${I.print}<span>Imprimir el día</span></button>
@@ -917,6 +1046,8 @@ document.addEventListener("click",e=>{
  }return}
  const cal=t.closest(".dp.cal");if(cal){const i=$("input",cal);try{i.showPicker&&i.showPicker()}catch(x){}return}
  const asr=t.closest("[data-asrow]");if(asr){setAs(asr.dataset.asrow);return}
+ const apb=t.closest("[data-ap]");if(apb){approve([apb.dataset.ap]);if(SH)closeSheet();return}
+ const apa=t.closest("[data-apall]");if(apa){approve(String(apa.dataset.apall).split(","));return}
  const ck=t.closest("[data-ck]");if(ck){const p=byIdV(ck.dataset.ck);if(p)setAtt(p,att(p)==="in"?"":"in");return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
