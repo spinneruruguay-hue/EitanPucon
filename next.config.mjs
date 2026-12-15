@@ -4,7 +4,7 @@ const nextConfig = {
   // El inicio anterior sigue disponible en /anterior-9fa67f91 (link privado).
   // /agencias ahora lleva a /partners (el portal de agencias)
   async redirects() {
-    return [{ source: "/agencias", destination: "/partners", permanent: false }];
+    return [{ source: "/agencias", destination: "/partners", permanent: false }, { source: "/miluz", destination: "/#mi-luz", permanent: false }, { source: "/mi-luz", destination: "/#mi-luz", permanent: false }, { source: "/myplan", destination: "/en.html#mi-luz", permanent: false }];
   },
   async rewrites() {
     return {
