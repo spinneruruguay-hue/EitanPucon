@@ -641,6 +641,26 @@ html.lock,html.lock body{overflow:hidden}
 .sc2-g .gc.ic{background:var(--fill);color:var(--ink2);padding:0 8px}
 @media (max-width:480px){.sc2{flex-basis:100%;min-width:0}}
 
+/* v15: cupos + pagos */
+.cap{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:11px;background:#ecfdf5;color:#065f46;font-size:12.5px;font-weight:750}
+.cap u{margin-left:auto;text-decoration:none;font-size:11.5px;font-weight:800;opacity:.75}
+.cap em{font-style:normal;font-weight:800}
+.cap.low{background:#fffbeb;color:#92400e}.cap.full{background:#f1f5f9;color:#475569}.cap.bad{background:#fef2f2;color:#b91c1c;box-shadow:inset 0 0 0 1.5px #fecaca}
+.cap.q{background:var(--fill);color:var(--ink2)}
+.sc2.empty .cap{padding:5px 9px;font-size:12px}.sc2.empty .cap u{margin-left:6px}
+.capst{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 4px}
+.capst button{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:28px;font-weight:700}
+.capst b{font-size:52px;font-weight:850;min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
+.capq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.capq button{all:unset;cursor:pointer;padding:9px 14px;border-radius:12px;background:var(--fill);font-weight:750;font-size:13.5px}
+.capq button:first-child{background:#fef2f2;color:#b91c1c}
+.capb{background:var(--card);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line),var(--sh);padding:10px 12px;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.capb-h{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.capr{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 10px;border-radius:10px;background:#ecfdf5;color:#065f46;font-size:13px}
+.capr b{font-weight:800}.capr span{color:inherit;opacity:.8}.capr em{font-style:normal;font-weight:750;margin-left:auto}
+.capr.full{background:#f1f5f9;color:#334155}.capr.bad{background:#fef2f2;color:#b91c1c;box-shadow:inset 0 0 0 1.5px #fecaca;cursor:pointer}
+.btn.paid{background:#16a34a;color:#fff;width:100%}
+
 /* v11: lista de cambios para avisar */
 #chg{position:fixed;z-index:60;font-size:14px}
 #chg.closed{left:0;right:0;bottom:calc(14px + var(--sb,0px));display:flex;justify-content:center;pointer-events:none}
@@ -764,7 +784,8 @@ const TM={
  "CABALLOS":{e:"🐎",es:"Cabalgata",s:"Cabalgata",he:"הרכיבה על סוסים",en:"horseback ride"},
  "PAINTBALL":{e:"🎯",es:"Paintball",s:"Paintball",he:"הפיינטבול",en:"paintball"}
 };
-const tm=k=>TM[k]||{e:"📍",es:k,s:k,he:"הפעילות",en:"activity"};
+const TM0=k=>TM[k]||{e:"📍",es:k,s:k,he:"הפעילות",en:"activity"};
+const tm=k=>{const b=TM0(k);try{if(k==="SNAPLING M. 3"&&S.d&&S.d.view&&/patiperros|sol y nieve/i.test(S.d.view.name))return Object.assign({},b,{s:"Canyoning correntoso",es:"Canyoning correntoso"})}catch(e){}return b};
 const GC=["#7c3aed","#ea580c","#0891b2","#16a34a","#db2777","#ca8a04","#2563eb","#0d9488","#9333ea","#dc2626","#65a30d","#c2410c"];
 
 /* ================= estado + datos ================= */
@@ -923,7 +944,7 @@ function renderMain(){
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
  ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
  h+=apBanner();
- if(v.admin)h+=naBanner(k);
+ if(v.admin)h+=naBanner(k)+capBanner(k);
  if(sk.length<2&&keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
  {const nk=(S.tf?[S.tf]:[...new Set(rows.map(r=>r.key))]).filter(x=>x!=="SKYDIVE");if(nk.length)h+=daySum(k,rows.filter(r=>r.key!=="SKYDIVE"),nk)}
  if(rows.length)h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
@@ -947,6 +968,30 @@ const tLab=(t,ps)=>t||(ps&&ps.length&&DEFT[ps[0].key])||"Salida";
 function hostMap(ps){const hs={},lab={};ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"Sin dirección";(hs[h]=hs[h]||[]).push(p)});return Object.keys(hs).sort((a,b)=>a==="~"?1:b==="~"?-1:lab[a].localeCompare(lab[b])).map(h=>({h,lab:lab[h],ps:hs[h]}))}
 function szTxt(ps){const sh={},tt={};ps.forEach(p=>{if(p.shoe)sh[p.shoe]=(sh[p.shoe]||0)+1;if(p.shirt)tt[p.shirt]=(tt[p.shirt]||0)+1});const ks=Object.keys(sh).sort((a,b)=>parseFloat(a)-parseFloat(b)),kt=Object.keys(tt).sort((a,b)=>SORD.indexOf(a)-SORD.indexOf(b));return{z:ks.map(x=>x+" ×"+sh[x]).join(", "),r:kt.map(x=>x+" ×"+tt[x]).join(", ")}}
 /* resumen del día: quién va, tallas totales y dónde buscarlos, listo para mandar a los guías */
+/* ---------- cupos: la agencia avisa cuántos lugares tiene; Eitan lo ve ---------- */
+function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
+function capPill(key,d,t,used,mini){const c=capOf(key,d,t),id=esc(key+"|"+d+"|"+t);
+ if(!c)return`<button class="cap q" data-cap="${id}">🎟 ¿Cuántos cupos tienes?</button>`;
+ const left=c.n-used,bad=left<0,full=c.n===0;
+ return`<button class="cap${bad?" bad":full?" full":left<=2?" low":""}" data-cap="${id}"><span>🎟 ${full?"Sin cupo":mini?c.n+" cupos":"Quedan "+Math.max(0,left)+" de "+c.n}${c.set?"":" · normal"}</span>${bad?`<em>⚠ ${used} reservados</em>`:""}<u>Cambiar</u></button>`}
+function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capDef||{})[key],used=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t).length;let n=c?c.n:(df!=null?df:6);
+ const el=openSheet(`<div class="sh-h"><h3>¿Cuántos cupos tienes?</h3><p>${tm(key).e} ${esc(tm(key).s)} · ${esc(relDm(d))} · ${esc(t)}</p></div>
+ <div class="sh-sc"><div class="capst"><button data-cs="-1" aria-label="Menos">−</button><b id="capn">${n}</b><button data-cs="1" aria-label="Más">+</button></div>
+ <p class="fh" style="text-align:center">Lugares que tienes para los pasajeros de Eitan.${used?` Ya hay <b>${pl(used,"reservado","reservados")}</b>.`:""}</p>
+ <div class="capq"><button data-cq="0">🚫 No me queda espacio</button>${df!=null?`<button data-cq="def">↺ Normal (${df})</button>`:""}</div>
+ <p class="fh">Eitan lo ve al instante. Si vende más de lo que tienes, le aparece un aviso en rojo.</p></div>
+ <div class="sh-f"><div class="row"><button class="btn soft" id="capx">Cancelar</button><button class="btn" id="capok">Guardar</button></div></div>`);
+ const show=()=>{$("#capn",el).textContent=n};
+ el.addEventListener("click",e=>{const s=e.target.closest("[data-cs]");if(s){n=Math.max(0,Math.min(999,n+ +s.dataset.cs));show();buzz();return}const q=e.target.closest("[data-cq]");if(q){if(q.dataset.cq==="def")saveCap(key,d,t,"");else saveCap(key,d,t,0);closeSheet();return}});
+ $("#capx",el).onclick=()=>closeSheet();$("#capok",el).onclick=()=>{saveCap(key,d,t,n);closeSheet()};
+}
+function saveCap(key,d,t,n){api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n}).then(r=>{if(!r.ok){handleErr(r);return}S.d.caps=r.caps;saveCache();render();toast(n===""?"Listo: cupos normales":n===0?"Listo: Eitan ve que no te queda espacio":"Listo: "+pl(n,"cupo","cupos"))}).catch(()=>toast(ERR.net))}
+/* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
+function capBanner(k){const C=(S.d.caps||[]);if(!C.length)return"";
+ const used=c=>S.rv.filter(r=>r.key===c.key&&r.date===c.date&&tLab(r.time,[r])===(c.time||tLab("",[r]))&&fold(r.ow||"").includes(fold(cleanName(c.ag)))).length;
+ const today=C.filter(c=>c.date===k).map(c=>Object.assign({u:used(c)},c)),over=C.filter(c=>c.date!==k&&c.date>=TD()&&used(c)>c.n).map(c=>Object.assign({u:used(c)},c));
+ if(!today.length&&!over.length)return"";
+ return`<div class="capb"><div class="capb-h">🎟 Cupos de las agencias</div>${today.map(c=>`<div class="capr${c.u>c.n?" bad":c.n===0?" full":""}"><b>${esc(cleanName(c.ag))}</b><span>${tm(c.key).e} ${esc(tm(c.key).s)}${c.time?" · "+esc(c.time):""}</span><em>${c.n===0?"Sin cupo":c.n+" cupos"} · tienes ${c.u}${c.u>c.n?" ⚠ te pasaste por "+(c.u-c.n):" · quedan "+(c.n-c.u)}</em></div>`).join("")}${over.map(c=>`<button class="capr bad" data-d="${c.date}"><b>${esc(cleanName(c.ag))}</b><span>${esc(relDm(c.date))} · ${tm(c.key).e} ${esc(tm(c.key).s)}${c.time?" · "+esc(c.time):""}</span><em>⚠ tiene ${c.n}, vendiste ${c.u} · ver</em></button>`).join("")}</div>`}
 function daySum(k,rows,keys){
  const adm=S.d.view.admin,G=S.d.guides||[];
  ensureGeo(rows.map(r=>r.hostel));
@@ -956,9 +1001,10 @@ function daySum(k,rows,keys){
   [...set].sort().forEach(t=>cards.push({key,T,t,ps:R0.filter(r=>tLab(r.time,[r])===t)}))});
  if(!cards.length)return"";
  return`<div class="sl2${cards.length===1?" one":""}">`+cards.map(c=>{const ps=sortPs(c.ps),n=ps.length,id=esc(c.key+"|"+c.t);
-  if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span></div><p class="sc2-e">Libre</p></div>`;
+  if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span></div>${adm?`<p class="sc2-e">Libre</p>`:capPill(c.key,k,c.t,0,1)}</div>`;
   const z=szTxt(ps),R=routeOrder(hostMap(ps)),u=routeURL(R),txt=guideText(k,ps),wa=ps.filter(p=>p.phone).length;
   return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${n===1?"persona":"personas"}</small></span></div>
+  ${adm?"":capPill(c.key,k,c.t,n)}
   ${c.T.sz&&(z.z||z.r)?`<div class="sc2-z">${z.z?`<span>👟 ${esc(z.z)}</span>`:""}${z.r?`<span>👕 ${esc(z.r)}</span>`:""}</div>`:""}
   <ol class="sc2-p">${R.map(x=>`<li><i class="${x.g?"":"q"}">${x.n||"·"}</i><span><b>${esc(x.lab)}</b><em>${esc(x.ps.map(p=>firstName(p.name)).join(", "))}</em></span>${x.h!=="~"?`<a href="${maps(x.lab)}" target="_blank" rel="noopener" aria-label="Mapa">${I.pin}</a>`:""}</li>`).join("")}</ol>
   <div class="sc2-a">${wa?`<button class="b w" data-wab2="${id}">${waI}<span>Avisar a ${n===1?firstName(ps[0].name):"los "+n}</span></button>`:""}${u?`<a class="b" href="${u}" target="_blank" rel="noopener">${I.route}<span>Ruta</span></a>`:""}</div>
@@ -1060,7 +1106,7 @@ function openAcc(){
   ags.forEach((x,i)=>{const a=x.a,keys=Object.keys(x.per);
    h+=`<button class="acr" data-ac="${D.ags.indexOf(a)}"><span><b>${esc(cleanName(a.name))}</b><small>${x.hasRate?(keys.length?keys.map(k=>tm(k).e+" "+x.per[k].n+" × "+$$m(x.per[k].r)).join(" · "):"Sin tours hechos todavía")+(x.paid?" · pagado "+$$m(x.paid):""):`⚠️ Falta la tarifa${x.done||Object.keys(x.nr).length?" · "+pl(Object.values(x.nr).reduce((s,n)=>s+n,0),"pasajero hecho","pasajeros hechos"):""}`}${x.upN?" · "+x.upN+" por venir":""}</small></span>${x.hasRate?head(x):""}</button>`});
   if(D.na.filter(i=>i[0]<=D.today).length)h+=`<p class="fh">⚠️ ${D.na.filter(i=>i[0]<=D.today).length} pasajeros de tours ya hechos no tienen agencia asignada y no se cuentan. Escribe el nombre de la agencia en su celda.</p>`;
-  h+=`<p class="fh">Las tarifas están en la planilla, pestaña AGENCIAS, columna TARIFA. Los pagos, en la pestaña PAGOS. Avísale a Claude cuando pagues y lo anota.</p>`;
+  h+=`<p class="fh">Las tarifas están en la planilla, pestaña AGENCIAS, columna TARIFA. Cuando pagues, entra a la agencia y toca <b>Le pagué todo</b>: queda anotado en la pestaña PAGOS.</p>`;
   box.innerHTML=h;foot.innerHTML=`<div class="row"><a class="btn soft" href="${esc(D.sheet)}" target="_blank" rel="noopener">${I.sheet}Ver pagos</a><button class="btn soft" id="acc-cp">${I.copy}Copiar</button></div>`;
   $("#acc-cp",el).onclick=()=>copyText("*Cuentas con agencias · "+longD(D.today)+"*\n"+ags.filter(x=>x.hasRate).map(x=>"• "+cleanName(x.a.name)+": "+(x.bal===0?"al día":x.bal<0?"pagado de más "+$$m(-x.bal):(x.sg>0?"le debo ":"me debe ")+$$m(x.bal))).join("\n"),"Resumen copiado");
  }
@@ -1077,7 +1123,11 @@ function openAcc(){
   if(x.dir.length)h+=`<div class="hday">Pagaron directo a la agencia · no se suman</div>`+x.dir.map(t=>`<div class="acx"><b>${esc(title(t[2]))}</b><small>${esc(relDm(t[0]))} · ${esc(tm(t[3]).s)} · ${esc(t[4])}</small></div>`).join("");
   h+=`<div class="hday">Detalle de tours hechos</div>`+Object.keys(by).map(k=>{const L=by[k],t=L[0];return`<div class="acx"><b>${esc(relDm(t[0]))} · ${esc(tm(t[3]).e+" "+tm(t[3]).s)} · ${L.length}</b><small>${esc(L.map(z=>title(z[2])).join(", "))}</small></div>`}).join("")||`<p class="fh">Todavía no hay tours hechos.</p>`;
   box.innerHTML=h;box.scrollTop=0;
-  foot.innerHTML=`<div class="row"><button class="btn soft" id="acc-cp">${I.copy}Copiar para ${esc(a.contact||cleanName(a.name))}</button></div>`;
+  foot.innerHTML=(x.hasRate&&x.bal>0?`<button class="btn paid" id="acc-pay">✓ ${x.sg>0?"Le pagué todo":"Me pagó todo"} · ${$$m(x.bal)}</button>`:"")+`<div class="row"><button class="btn soft" id="acc-cp">${I.copy}Copiar para ${esc(a.contact||cleanName(a.name))}</button></div>`;
+  const pb=$("#acc-pay",el);if(pb)pb.onclick=()=>{if(pb.dataset.c!=="1"){pb.dataset.c="1";pb.innerHTML="¿Seguro? Toca otra vez para anotar "+$$m(x.bal);setTimeout(()=>{if(pb.isConnected&&pb.dataset.c==="1"){pb.dataset.c="";pb.innerHTML=`✓ ${x.sg>0?"Le pagué todo":"Me pagó todo"} · ${$$m(x.bal)}`}},4000);return}
+   pb.disabled=true;pb.innerHTML='<span class="spin"></span>Anotando…';const amt=x.bal,row=a.row;
+   api({action:"pay",token:tok(),row,amt}).then(r=>{if(!r.ok){handleErr(r);pb.disabled=false;return}D=r;detail(D.ags.findIndex(z=>z.row===row));toast("✓ Anotado en PAGOS: "+$$m(amt));
+    const u=document.createElement("button");u.className="btn soft";u.textContent="Deshacer el pago";u.onclick=()=>{u.disabled=true;api({action:"pay",token:tok(),row,amt:-amt,note:"Anulado · desde el portal"}).then(r2=>{if(r2.ok){D=r2;detail(D.ags.findIndex(z=>z.row===row));toast("Pago anulado")}})};foot.prepend(u)}).catch(()=>{pb.disabled=false;toast(ERR.net)})};
   $("#acc-cp",el).onclick=()=>{let t=`*Cuenta Eitan Pucón · ${cleanName(a.name)}*\nHasta ${longD(D.today)}\n\n`;Object.keys(x.per).forEach(k=>t+=`${tm(k).es}: ${x.per[k].n} × ${$$m(x.per[k].r)} = ${$$m(x.per[k].n*x.per[k].r)}\n`);a.pays.forEach(p=>t+=`Pago ${pdate(p[0])}: − ${$$m(p[1])}\n`);t+=`\n*${x.bal<=0?"Al día":(x.sg>0?"Saldo a tu favor: ":"Saldo a favor de Eitan: ")+$$m(x.bal)}*\n\n`;Object.keys(by).forEach(k=>{const L=by[k];t+=`${relDm(L[0][0])} · ${tm(L[0][3]).s} · ${L.length}: ${L.map(z=>title(z[2])).join(", ")}\n`});copyText(t.trim(),"Cuenta copiada")};
  }
  box.addEventListener("click",e=>{const r=e.target.closest("[data-ac]");if(r){detail(+r.dataset.ac);return}if(e.target.closest("[data-acb]"))list()});
@@ -1713,6 +1763,7 @@ document.addEventListener("click",e=>{
  const nsb=t.closest("[data-ns]");if(nsb){const p=byIdV(nsb.dataset.ns);if(p){const on=att(p)!=="no";setAtt(p,on?"no":"");if(on)toast("Marcado: "+firstName(p.name)+" no se presentó");if(SH&&nsb.closest(".atr"))closeSheet()}return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
+ const cpb=t.closest("[data-cap]");if(cpb){openCap(cpb.dataset.cap);return}
  const wb2=t.closest("[data-wab2]");if(wb2){const [kk,tt]=wb2.dataset.wab2.split("|");openNotifyPeople(S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt),"rem");return}
  const gcp=t.closest("[data-gcp]");if(gcp){const [kk,tt]=gcp.dataset.gcp.split("|");copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt)),"Copiado. Pégalo en el WhatsApp de tu guía.");return}
  const wb=t.closest("[data-wab]");if(wb){const tt=wb.dataset.wab;openNotifyPeople(S.rv.filter(r=>r.date===S.day&&(r.time||"")===tt&&(!S.tf||r.key===S.tf)),"rem");return}
