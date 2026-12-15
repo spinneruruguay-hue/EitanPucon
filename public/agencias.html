@@ -575,6 +575,33 @@ html.lock,html.lock body{overflow:hidden}
 .atr button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;min-height:40px;padding:6px 8px;border-radius:12px;font-weight:800;font-size:13.5px;background:var(--fill);color:var(--ink2)}
 .atr button.on{background:var(--wa);color:#fff}.atr button.no.on{background:var(--bad);color:#fff}
 
+/* v12: aún más compacto */
+.pc{gap:5px;padding:5px 7px 5px 5px;border-radius:10px}
+.pc-n{font-size:13px;font-weight:700;gap:2px 5px}
+.pc-n .tag{font-size:9px;padding:1px 4px}
+.pc-l{margin-top:2px}
+.wnum{height:22px;padding:0 7px 0 6px;gap:4px;font-size:11.5px;font-weight:700}
+.wnum svg{width:13px;height:13px}
+.pc-s{font-size:11px;margin-top:2px;line-height:1.3}
+.pc-z span{font-size:11px;padding:1px 6px}.pc-z span small{font-size:9.5px}
+.pc-nt{font-size:11px;padding:3px 6px}
+.pc-in,.pc-ok,.pc-am,.pc-rj{font-size:10.5px;margin-top:3px}
+.pc-x{margin-top:-2px}
+.apr{margin-top:4px;gap:5px}
+.apr .apb,.apr .apb.no{min-height:26px;padding:3px 7px;font-size:11px;border-radius:8px;box-shadow:none}
+.ck{width:26px;height:26px}.ck svg{width:13px;height:13px}.ck.ns{width:22px;height:22px}
+.pc .grip{transform:scale(.75);width:14px}
+.pc.mv .pc-x{padding-left:20px}
+.gb-c{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px}
+.gb-h{font-size:10.5px}
+.tm{padding-top:7px;padding-bottom:7px}
+.tm b{font-size:14px}
+.tm small{font-size:10.5px}
+.tm .wab{width:26px;height:26px;margin-top:4px}
+.slot{min-height:34px}
+.slot.free .tm b{font-size:13px}
+@media (max-width:480px){.pc-n{font-size:13px}.slot .tm b{font-size:13.5px}.gb-c{grid-template-columns:1fr}}
+
 /* v11: lista de cambios para avisar */
 #chg{position:fixed;z-index:60;font-size:14px}
 #chg.closed{left:0;right:0;bottom:calc(14px + var(--sb,0px));display:flex;justify-content:center;pointer-events:none}
