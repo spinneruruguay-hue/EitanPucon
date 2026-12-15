@@ -723,6 +723,26 @@ html.lock,html.lock body{overflow:hidden}
 body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
 @media print{#chg{display:none}}
 .kk{display:grid;gap:8px;margin-top:10px}.kk input{text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+/* v20 cupos como asientos + tarjetas sin centrar */
+.sl2{justify-content:flex-start!important}
+.sl2 .sc2{flex:1 1 340px!important;max-width:none}
+.sl2.one .sc2{flex:1 1 100%!important}
+.sc2.empty{flex-direction:column!important;align-items:stretch!important}
+.sc2.empty .sc2-h{justify-content:flex-start}.sc2.empty .sc2-e{margin-left:auto}
+.seats{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:14px;background:#ecfdf5;color:#065f46}
+.seats .st-w{font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;opacity:.8}
+.st-h{display:flex;align-items:baseline;gap:8px}.st-h b{font-size:14px;font-weight:850}.st-h span{margin-left:auto;font-size:12.5px;font-weight:800}
+.st-d{display:flex;flex-wrap:wrap;gap:4px}.st-d i{width:14px;height:14px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1.5px #a7f3d0}.st-d i.f{background:#10b981;box-shadow:none}.st-d i.x{background:#ef4444;box-shadow:none}
+.st-bar{height:8px;border-radius:99px;background:#fff;overflow:hidden}.st-bar i{display:block;height:100%;background:#10b981;border-radius:99px}
+.st-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st-ctl button{all:unset;box-sizing:border-box;cursor:pointer;height:32px;border-radius:10px;background:#fff;color:inherit;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.st-ctl .pm{width:34px;padding:0;font-size:18px}.st-ctl em{font-style:normal;font-weight:800;font-size:13px;min-width:64px;text-align:center}
+.st-ctl .lk{margin-left:auto;color:#475569}.st-ctl .lk.on{margin-left:0;color:#065f46}
+.seats.low{background:#fffbeb;color:#92400e}.seats.low .st-d i{box-shadow:inset 0 0 0 1.5px #fde68a}.seats.low .st-d i.f{background:#f59e0b}
+.seats.full{background:#f1f5f9;color:#334155}.seats.full .st-d i.f{background:#64748b}
+.seats.lock{background:repeating-linear-gradient(135deg,#f1f5f9 0 8px,#e2e8f0 8px 16px);color:#334155}
+.seats.bad{background:#fef2f2;color:#b91c1c;box-shadow:inset 0 0 0 1.5px #fecaca}.seats.bad .st-d i.f{background:#f87171}
+.seats.q{background:var(--fill);color:var(--ink2)}.seats.q .st-set{background:#10b981;color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
@@ -988,7 +1008,7 @@ function renderMain(){
  h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
  <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
 ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
- if(!v.admin)h+=`<div class="agbar"><button class="addc" data-act="own">${I.plus}<span>Agregar cliente mío</span></button><button data-act="blk"><b>🔒</b><span>Bloquear horarios</span></button></div>`;
+ if(!v.admin&&myKeys().includes("SKYDIVE"))h+=`<div class="agbar"><button class="addc" data-act="own">${I.plus}<span>Agregar cliente mío</span></button><button data-act="blk"><b>🔒</b><span>Bloquear horarios</span></button></div>`;
  h+=payBanner(rows);
  h+=apBanner();
  if(v.admin)h+=naBanner(k)+capBanner(k);
@@ -1021,6 +1041,21 @@ function capPill(key,d,t,used,mini){const c=capOf(key,d,t),id=esc(key+"|"+d+"|"+
  if(!c)return`<button class="cap q" data-cap="${id}">🎟 ¿Cuántos cupos tienes?</button>`;
  const left=c.n-used,bad=left<0,full=c.n===0;
  return`<button class="cap${bad?" bad":full?" full":left<=2?" low":""}" data-cap="${id}"><span>🎟 ${full?"Sin cupo":mini?c.n+" cupos":"Quedan "+Math.max(0,left)+" de "+c.n}${c.set?"":" · normal"}</span>${bad?`<em>⚠ ${used} reservados</em>`:""}<u>Cambiar</u></button>`}
+/* v20: cupos como asientos: la agencia marca cuántos le quedan (− / +) o cierra el horario; Eitan lo ve y si se pasa, rojo + mail */
+function seatBox(n,u,who,id,def){
+ if(n==null)return id?`<div class="seats q"><div class="st-h"><b>🎟 ¿Cuántos cupos te quedan?</b></div><div class="st-ctl"><button class="st-set" data-cap="${id}">Marcar cupos</button><button class="lk" data-cz="${id}">🔒 Cerrar horario</button></div></div>`:"";
+ const lock=n===0,over=u>n,left=n-u,tot=Math.max(n,u);
+ const dots=lock?"":tot<=30?`<div class="st-d">${Array.from({length:tot},(_,i)=>`<i class="${i<u?(i>=n?"x":"f"):""}"></i>`).join("")}</div>`:`<div class="st-bar"><i style="width:${Math.min(100,Math.round(u/n*100))}%"></i></div>`;
+ const head=lock?(u?`🔒 Cerrado · hay ${u}`:"🔒 Horario cerrado"):`${u} de ${n===1?"1 cupo":n+" cupos"}`;
+ const sub=lock?(id?"Eitan no puede poner gente":"La agencia lo cerró"):over?`⚠ ${u-n} de más`:left===0?"Lleno":`Quedan ${left}`;
+ return`<div class="seats${over||lock&&u?" bad":lock?" lock":left===0?" full":left<=2?" low":""}">${who?`<small class="st-w">${esc(who)}</small>`:""}<div class="st-h"><b>${head}</b><span>${sub}</span></div>${dots}${id?`<div class="st-ctl">${lock?`<button class="lk on" data-cz="${id}" data-open="1">🔓 Abrir horario</button>`:`<button class="pm" data-cn="-1" data-id="${id}" aria-label="Menos cupos">−</button><em>${n===1?"1 cupo":n+" cupos"}${def?" · normal":""}</em><button class="pm" data-cn="1" data-id="${id}" aria-label="Más cupos">+</button><button class="lk" data-cz="${id}">🔒 Cerrar</button>`}</div>`:""}</div>`}
+function seats(key,d,t,ps){
+ if(S.d.view.admin){const C=(S.d.caps||[]).filter(c=>c.key===key&&c.date===d&&(c.time||"")===t);return C.map(c=>seatBox(c.n,ps.filter(r=>fold(r.ow||"").includes(fold(cleanName(c.ag)))).length,C.length>1||ps.some(r=>r.ow&&!fold(r.ow).includes(fold(cleanName(c.ag))))?cleanName(c.ag):"",null)).join("")}
+ const c=capOf(key,d,t);return seatBox(c?c.n:null,ps.filter(p=>!p.own).length,"",esc(key+"|"+d+"|"+t),c&&!c.set)}
+const capT={};
+function capBump(id,dl){const [key,d,t]=id.split("|"),c=capOf(key,d,t);const n=Math.max(0,Math.min(999,(c?c.n:6)+dl));
+ const C=S.d.caps=S.d.caps||[];let x=C.find(z=>z.key===key&&z.date===d&&(z.time||"")===t);if(!x){x={ag:S.d.view.name,key,date:d,time:t,n};C.push(x)}x.n=n;buzz();render();
+ clearTimeout(capT[id]);capT[id]=setTimeout(()=>saveCap(key,d,t,n),700)}
 function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capDef||{})[key],used=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t).length;let n=c?c.n:(df!=null?df:6);
  const el=openSheet(`<div class="sh-h"><h3>¿Cuántos cupos tienes?</h3><p>${tm(key).e} ${esc(tm(key).s)} · ${esc(relDm(d))} · ${esc(t)}</p></div>
  <div class="sh-sc"><div class="capst"><button data-cs="-1" aria-label="Menos">−</button><b id="capn">${n}</b><button data-cs="1" aria-label="Más">+</button></div>
@@ -1097,10 +1132,10 @@ function daySum(k,rows,keys){
   [...set].sort().forEach(t=>cards.push({key,T,t,ps:R0.filter(r=>tLab(r.time,[r])===t)}))});
  if(!cards.length)return"";
  return`<div class="sl2${cards.length===1?" one":""}">`+cards.map(c=>{const ps=sortPs(c.ps),n=ps.length,id=esc(c.key+"|"+c.t);
-  if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span></div>${adm?`<p class="sc2-e">Libre</p>`:capPill(c.key,k,c.t,0,1)}</div>`;
+  if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span>${adm?`<p class="sc2-e">Libre</p>`:""}</div>${seats(c.key,k,c.t,[])}</div>`;
   const z=szTxt(ps),R=routeOrder(hostMap(ps)),u=routeURL(R),txt=guideText(k,ps),wa=ps.filter(p=>p.phone).length;
   return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${n===1?"persona":"personas"}</small></span></div>
-  ${adm?"":capPill(c.key,k,c.t,n)}
+  ${seats(c.key,k,c.t,ps)}
   ${ps.some(x=>x.pay==="no")?`<div class="sc2-np">⚠ No ${ps.filter(x=>x.pay==="no").length===1?"pagó":"pagaron"} todavía: ${esc(ps.filter(x=>x.pay==="no").map(x=>firstName(x.name)).join(", "))}</div>`:""}
   ${c.T.sz&&(z.z||z.r)?`<div class="sc2-z">${z.z?`<span>👟 ${esc(z.z)}</span>`:""}${z.r?`<span>👕 ${esc(z.r)}</span>`:""}</div>`:""}
   <ol class="sc2-p">${R.map(x=>`<li><i class="${x.g?"":"q"}">${x.n||"·"}</i><span><b>${esc(x.lab)}</b><em>${esc(x.ps.map(p=>firstName(p.name)).join(", "))}</em></span>${x.h!=="~"?`<a href="${maps(x.lab)}" target="_blank" rel="noopener" aria-label="Mapa">${I.pin}</a>`:""}</li>`).join("")}</ol>
@@ -1865,6 +1900,8 @@ document.addEventListener("click",e=>{
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const cpb=t.closest("[data-cap]");if(cpb){openCap(cpb.dataset.cap);return}
+ const cnb=t.closest("[data-cn]");if(cnb){capBump(cnb.dataset.id,+cnb.dataset.cn);return}
+ const czb=t.closest("[data-cz]");if(czb){const [key,d,tt]=czb.dataset.cz.split("|");buzz();saveCap(key,d,tt,czb.dataset.open?"":0);return}
  const wb2=t.closest("[data-wab2]");if(wb2){const [kk,tt]=wb2.dataset.wab2.split("|");openNotifyPeople(S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt),"rem");return}
  const gcp=t.closest("[data-gcp]");if(gcp){const [kk,tt]=gcp.dataset.gcp.split("|");copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt)),"Copiado. Pégalo en el WhatsApp de tu guía.");return}
  const wb=t.closest("[data-wab]");if(wb){const tt=wb.dataset.wab;openNotifyPeople(S.rv.filter(r=>r.date===S.day&&(r.time||"")===tt&&(!S.tf||r.key===S.tf)),"rem");return}
