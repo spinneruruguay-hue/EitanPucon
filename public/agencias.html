@@ -574,6 +574,29 @@ html.lock,html.lock body{overflow:hidden}
 .atr{display:flex;gap:6px;margin:2px 0 8px}
 .atr button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;min-height:40px;padding:6px 8px;border-radius:12px;font-weight:800;font-size:13.5px;background:var(--fill);color:var(--ink2)}
 .atr button.on{background:var(--wa);color:#fff}.atr button.no.on{background:var(--bad);color:#fff}
+
+/* v11: lista de cambios para avisar */
+#chg{position:fixed;z-index:60;font-size:14px}
+#chg.closed{left:0;right:0;bottom:calc(14px + var(--sb,0px));display:flex;justify-content:center;pointer-events:none}
+.chg-pill{all:unset;pointer-events:auto;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 18px;border-radius:999px;background:#0f172a;color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 14px 34px -12px rgba(15,23,42,.6),0 0 0 3px rgba(37,211,102,.5);animation:chgP 2s ease-in-out infinite}
+@keyframes chgP{0%,100%{box-shadow:0 14px 34px -12px rgba(15,23,42,.6),0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 14px 34px -12px rgba(15,23,42,.6),0 0 0 7px rgba(37,211,102,0)}}
+@media (prefers-color-scheme:dark){.chg-pill{background:#f1f5f9;color:#0f172a}}
+#chg.open{left:8px;right:8px;bottom:calc(8px + var(--sb,0px));max-height:72vh;display:flex;flex-direction:column;background:var(--card);border-radius:22px;box-shadow:0 24px 60px -18px rgba(15,23,42,.55),inset 0 0 0 1px var(--line);overflow:hidden}
+@media (min-width:1100px){body.chg-on{padding-right:356px}#chg.open{left:auto;right:16px;top:16px;bottom:16px;width:330px;max-height:none}}
+.chg-h{display:flex;align-items:center;gap:10px;padding:14px 14px 8px 16px}.chg-h>div{flex:1}.chg-h b{display:block;font-size:16.5px}.chg-h small{color:var(--muted);font-weight:700;font-size:12.5px}
+.chg-x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill2);color:var(--muted)}.chg-x .ic{width:15px;height:15px}
+.chg-lg{margin:0 12px 6px}.chg-lg button{font-size:12.5px}
+.chg-b{flex:1;min-height:0;overflow-y:auto;padding:0 12px 8px;overscroll-behavior:contain}
+.chg-r{display:flex;align-items:center;gap:8px;padding:9px 2px}.chg-r+.chg-r{box-shadow:inset 0 1px 0 var(--line2)}
+.chg-m{flex:1;min-width:0}.chg-m b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chg-m small{display:block;font-size:12px;color:var(--muted);font-weight:650;line-height:1.35}.chg-m i{font-style:normal;margin:0 2px}.chg-m em{font-style:normal;color:var(--acc-t);font-weight:800}
+.chg-w{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;font-size:13px;text-decoration:none}.chg-w svg{width:15px;height:15px}
+.chg-u{all:unset;cursor:pointer;flex:none;font-size:12px;font-weight:800;color:var(--wa-t);background:var(--wa-bg);border-radius:999px;padding:6px 10px}
+.chg-r.ok .chg-m b{color:var(--muted)}
+.chg-dh{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 2px;font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.chg-dh button{all:unset;cursor:pointer;color:var(--acc-t);text-transform:none;letter-spacing:0;font-size:12px}
+.chg-f{display:flex;gap:8px;padding:10px 12px calc(10px + var(--sb,0px));box-shadow:0 -1px 0 var(--line2)}.chg-f .btn{flex:1}
+body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
+@media print{#chg{display:none}}
 </style>
 </head>
 <body>
@@ -795,7 +818,7 @@ function render(){
  const nm=cleanName(v.name),hi=v.contact||v.approver;
  const logo=v.admin?`<span class="lgo ep">${MARK}</span>`:`<span class="lgo" style="--lc:${lcol(nm)}"><i>${esc(ini(nm))}</i>${logoOf(v)?`<img class="${v.logo?"":"full"}" src="${esc(logoOf(v))}" alt="${esc(nm)}" onerror="this.remove()">`:""}</span>`;
  $("#who").innerHTML=logo+`<div class="who-t"><b>${esc(v.admin?"Eitan Pucón":nm)}</b><small>${v.admin?"Admin · todas las agencias":hi?"Hola, "+esc(hi)+" 👋":"Partner de Eitan Pucón"}</small>${adm?`<button data-act="as">${v.admin?"Ver como una agencia":"Viendo como esta agencia"} ▾</button>`:""}</div>`;
- syncUI();bellUI();renderDays();renderMain();
+ syncUI();bellUI();renderDays();renderMain();chgUI();
 }
 function dayCounts(){const c={};S.rv.forEach(r=>{if(!S.tf||r.key===S.tf)c[r.date]=(c[r.date]||0)+1});return c}
 function renderDays(){
@@ -1165,11 +1188,55 @@ function doMove0(rows,d,t,opt){
  buzz();showSnack(job);
  S.q=S.q.then(()=>sendMove(job));
 }
+/* ---------- cambios para avisar: lista al costado con el mensaje listo por WhatsApp ---------- */
+const chgK=()=>"ep_ag_chg_"+(S.d&&S.d.view?(S.d.view.admin?"adm":S.d.view.row):"");
+function chgGet(){try{return JSON.parse(LS.g(chgK())||"[]")}catch(e){return[]}}
+function chgSet(L){const cut=Date.now()-2*864e5;LS.s(chgK(),JSON.stringify(L.filter(x=>x.at>cut).slice(-200)))}
+function chgAdd(job){
+ const L=chgGet(),now=Date.now();
+ (job.rows0||[]).forEach(p0=>{const cur=S.d.rows.find(r=>r.id===p0.id)||S.d.rows.find(r=>r.r===p0.r&&r.key===p0.key&&r.date===job.d&&(r.time||"")===(job.t||""));
+  const ex=L.find(x=>!x.sent&&x.r===p0.r&&x.key===p0.key&&x.td===p0.date&&(x.tt||"")===(p0.time||""));
+  if(ex){ex.td=job.d;ex.tt=job.t||"";ex.id=cur?cur.id:ex.id;ex.at=now}
+  else L.push({id:cur?cur.id:p0.id,r:p0.r,key:p0.key,name:p0.name,phone:p0.phone,fd:p0.date,ft:p0.time||"",td:job.d,tt:job.t||"",at:now,sent:0});
+ });
+ chgSet(L);S.chgOpen=true;
+}
+function chgList(){
+ const L=chgGet();let ch=false;
+ L.forEach(x=>{if(x.sent)return;const cur=S.d.rows.find(r=>r.id===x.id)||S.d.rows.find(r=>r.r===x.r&&r.key===x.key&&r.date===x.td);if(cur&&(cur.date!==x.td||(cur.time||"")!==x.tt)){x.td=cur.date;x.tt=cur.time||"";x.id=cur.id;ch=true}if(x.td===x.fd&&x.tt===x.ft){x.drop=1;ch=true}});
+ const out=L.filter(x=>!x.drop);if(ch)chgSet(out);return out;
+}
+function chgMsg(x,lang){const p=S.d.rows.find(r=>r.id===x.id)||{key:x.key,name:x.name,phone:x.phone,date:x.td,time:x.tt,hostel:""};return tpl("change",lang,Object.assign({},p,{date:x.td,time:x.tt}))}
+function chgUI(){
+ let el=$("#chg");const L=S.d?chgList():[],pend=L.filter(x=>!x.sent),done=L.filter(x=>x.sent);
+ if(!S.d||!L.length){if(el)el.remove();document.body.classList.remove("chg-on");return}
+ if(!el){el=document.createElement("aside");el.id="chg";el.setAttribute("aria-label","Cambios para avisar");document.body.appendChild(el);
+  el.addEventListener("click",e=>{const t=e.target;
+   if(t.closest("[data-chx]")){S.chgOpen=false;chgUI();return}
+   if(t.closest(".chg-pill")){S.chgOpen=true;chgUI();return}
+   const lg=t.closest("[data-chl]");if(lg){LS.s(K.lang,lg.dataset.chl);chgUI();return}
+   const a=t.closest("a[data-chs]");if(a){const L2=chgGet(),x=L2.find(z=>String(z.at)+z.r===a.dataset.chs);if(x){x.sent=Date.now();chgSet(L2);setTimeout(chgUI,500)}return}
+   const ns=t.closest("[data-chn]");if(ns){const L2=chgGet(),x=L2.find(z=>String(z.at)+z.r===ns.dataset.chn);if(x){x.sent=x.sent?0:Date.now();chgSet(L2);chgUI()}return}
+   if(t.closest("[data-chc]")){const lang=LS.g(K.lang)||"he+en";copyText(pend.map(x=>"— "+title(x.name)+(x.phone?" · +"+x.phone:"")+"\n"+chgMsg(x,lang)).join("\n\n"),"Mensajes copiados");return}
+   if(t.closest("[data-che]")){const ps=pend.map(x=>S.d.rows.find(r=>r.id===x.id)).filter(Boolean);if(ps.length)openNotifyPeople(ps,"change");return}
+   if(t.closest("[data-chd]")){chgSet(chgGet().filter(z=>!z.sent));chgUI();return}
+  });}
+ const lang=LS.g(K.lang)||"he+en",wide=innerWidth>=1100,open=wide||S.chgOpen;
+ document.body.classList.toggle("chg-on",wide);
+ const row=x=>{const T=tm(x.key);return`<div class="chg-r${x.sent?" ok":""}"><div class="chg-m"><b>${esc(title(x.name))}</b><small>${T.e} ${esc(relDm(x.fd))} ${esc(tLab(x.ft,[{key:x.key}]))} <i>→</i> <em>${esc(relDm(x.td))} ${esc(tLab(x.tt,[{key:x.key}]))}</em></small></div>${x.sent?`<button class="chg-u" data-chn="${x.at}${x.r}" title="Marcar como no avisado">✓ Avisado</button>`:x.phone?`<a class="chg-w" data-chs="${x.at}${x.r}" href="${waURL(x.phone,chgMsg(x,lang))}" target="${WT}" rel="noopener">${waI}Avisar</a>`:`<button class="chg-u" data-chn="${x.at}${x.r}">Sin WhatsApp · listo</button>`}</div>`};
+ el.className=open?"open":"closed";
+ el.innerHTML=open?`<div class="chg-h"><div><b>📣 Avisar cambios</b><small>${pend.length?pl(pend.length,"persona por avisar","personas por avisar"):"Todos avisados ✓"}</small></div>${wide?"":`<button class="chg-x" data-chx aria-label="Cerrar">${I.x}</button>`}</div>
+ <div class="seg chg-lg">${[["he+en","עברית + EN"],["en","English"],["es","Español"]].map(a=>`<button class="${lang===a[0]?"on":""}" data-chl="${a[0]}">${a[1]}</button>`).join("")}</div>
+ <div class="chg-b">${pend.map(row).join("")}${done.length?`<div class="chg-dh"><span>Avisados</span><button data-chd>Limpiar</button></div>`+done.map(row).join(""):""}</div>
+ ${pend.length?`<div class="chg-f"><button class="btn soft sm" data-che>${I.note}<span>Editar mensaje</span></button><button class="btn soft sm" data-chc>${I.copy}<span>Copiar todos</span></button></div>`:""}`
+ :(pend.length?`<button class="chg-pill">📣 Avisar el cambio a ${pl(pend.length,"persona","personas")}</button>`:"");
+}
+window.addEventListener("resize",()=>{clearTimeout(S.chgT);S.chgT=setTimeout(()=>{if(S.d)chgUI()},150)});
 function sendMove(job){
  const items=[];for(const id of job.ids){const r=S.d.rows.find(x=>x.id===id);if(!r){return failMove(job,"changed")}items.push({r:r.r,c:r.c,e:r.e,h:r.h})}
  return api({action:"move",token:tok(),as:S.as||undefined,date:job.d,time:job.t,items,force:job.force||undefined}).then(r=>{
   if(!r.ok)return failMove(job,r.error,r);
-  S.gen++;job.undo=r.undo;job.st="ok";job.ids.forEach(id=>delete S.ov[id]);
+  S.gen++;job.undo=r.undo;job.st="ok";job.ids.forEach(id=>delete S.ov[id]);chgAdd(job);
   S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();updSnack(job);
  }).catch(()=>failMove(job,"net"));
 }
