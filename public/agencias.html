@@ -525,6 +525,18 @@ html.lock,html.lock body{overflow:hidden}
 .acl>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px}.acl>div+div{box-shadow:inset 0 1px 0 var(--line)}
 .acl b{font-variant-numeric:tabular-nums;white-space:nowrap}.acl .tt{font-weight:800}
 .acx{padding:9px 0}.acx+.acx{box-shadow:inset 0 1px 0 var(--line2)}.acx b{display:block;font-size:14px}.acx small{color:var(--muted);font-size:13px;line-height:1.4}
+
+/* v8: logo propio, confirmar cambio, rechazar */
+.lgo img.full{padding:0;background:none;object-fit:cover}
+.cfm{display:flex;align-items:center;gap:10px;background:var(--fill);border-radius:16px;padding:14px;margin:4px 0 6px}
+.cfm>div{flex:1;min-width:0}.cfm small{display:block;font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cfm b{font-size:16px;line-height:1.3}.cfm i{font-style:normal;font-weight:800;color:var(--muted);font-size:20px}.cfm .to b{color:var(--acc-t)}
+.btn.danger{background:var(--bad);color:#fff}
+.apr{display:flex;flex-direction:column;gap:6px;margin-top:9px}.apr .apb{margin-top:0}.apr .apb.no{min-height:36px;background:var(--card);color:var(--bad);box-shadow:inset 0 0 0 1.5px #fca5a5;font-size:13.5px}.apr .apb.big.no{min-height:42px;margin:0 0 10px}.apr .apb.big{margin-bottom:0}
+.pc-rj{margin-top:8px;font-size:12.5px;font-weight:800;color:var(--bad);background:var(--bad-bg);border-radius:9px;padding:6px 9px}
+.pc-x .lnk,.sh-sc .lnk{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--acc-t);text-decoration:underline}
+.nab.rjb{background:var(--bad-bg);box-shadow:inset 0 0 0 1px #fecaca}.nab.rjb .nab-i{color:var(--bad);font-weight:900}
+.k-rj .hi-b p b:first-child{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -655,7 +667,7 @@ function logout(){LS.s(K.tok,null);LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.nam
 const canMove=()=>!!(S.d&&S.d.view&&S.d.view.move);
 const att=p=>S.d&&S.d.att?S.d.att[p.id+"@"+p.date]||"":"";
 /* filas con los cambios que todavía se están guardando */
-function viewRows(){return S.d.rows.map(r=>{let x=S.ov[r.id]?Object.assign({},r,S.ov[r.id],{pend:1}):r;if(S.apP[r.id]&&!x.ap)x=Object.assign({},x,{ap:S.apP[r.id],apAt:S.apAt});return x})}
+function viewRows(){return S.d.rows.map(r=>{let x=S.ov[r.id]?Object.assign({},r,S.ov[r.id],{pend:1}):r;if(S.apP[r.id]&&(!x.ap||/^RECHAZADO/.test(x.ap)))x=Object.assign({},x,{ap:S.apP[r.id],apAt:S.apAt});return x})}
 const byIdV=id=>S.rv.find(r=>r.id===id);
 const myKeys=()=>{const v=S.d.view;if(v.admin)return[...new Set(S.rv.map(r=>r.key))];return String(v.cols||"").split(",").map(x=>x.trim().toUpperCase()).filter(x=>TM[x])};
 const sortPs=ps=>ps.slice().sort((a,b)=>((a.group?0:1)-(b.group?0:1))||String(a.group).localeCompare(String(b.group))||a.name.localeCompare(b.name));
@@ -672,6 +684,8 @@ const who0=()=>{const v=S.d.view;return v.contact||v.approver||cleanName(v.name)
 function eitanMsg(people,d,t){const v=S.d.view,skip=new Set(people.map(p=>p.id));const L=people.map(p=>{const c=cfOf(p,d,t,skip).filter(x=>x.lv===2);return"• "+title(p.name)+": "+tm(p.key).s+" → "+relDm(d)+" "+(tLab(t))+(c.length?" ⚠ choca con "+c.map(x=>tm(x.x.key).s+" "+spanTxt(x.x)).join(", "):"")}).join("\n");return"Hola Eitan! 👋 Soy "+who0()+" ("+cleanName(v.name)+").\n"+L+"\nTiene otro tour a esa hora. ¿Cómo le reorganizamos el día?"}
 function groupColors(rows){const m={};let i=0;rows.slice().sort((a,b)=>(a.time||"").localeCompare(b.time||"")).forEach(r=>{if(r.group&&!(r.group in m))m[r.group]=GC[i++%GC.length]});return m}
 const ini=s=>String(s||"").replace(/\(.*?\)/g,"").split(/[\s·]+/).filter(w=>/[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"·";
+const LOGOS={"air sky dive pucon":"data:image/webp;base64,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"};
+const logoOf=v=>v.logo||LOGOS[fold(cleanName(v.name)).replace(/[^a-z0-9 ]/g,"")]||"";
 const lcol=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return GC[h%GC.length]};
 /* grupos numerados 1, 2, 3… por día (a las agencias no les importa el número de la planilla) */
 function gnum(day){if(S.gnc[day])return S.gnc[day];const f={};S.rv.forEach(r=>{if(r.date!==day||!r.group)return;const t=r.time||DEFT[r.key]||"99:99";if(!(r.group in f)||t<f[r.group])f[r.group]=t});const m={};Object.keys(f).sort((a,b)=>f[a].localeCompare(f[b])||(parseFloat(a)||0)-(parseFloat(b)||0)||a.localeCompare(b)).forEach((g,i)=>m[g]=i+1);return S.gnc[day]=m}
@@ -742,7 +756,7 @@ function render(){
  if(S.tfInit!==vid){S.tfInit=vid;S.tf=sk.length>1?(sk.find(k=>S.rv.some(r=>r.key===k&&r.date===S.day))||sk.map(k=>[k,S.rv.filter(r=>r.key===k&&r.date>=TD()).map(r=>r.date).sort()[0]||"9"]).sort((a,b)=>a[1].localeCompare(b[1]))[0][0]):""}
  if(sk.length<2){const dk=new Set(S.rv.filter(r=>r.date===S.day).map(r=>r.key));if(S.tf&&dk.size&&!dk.has(S.tf))S.tf=""}
  const nm=cleanName(v.name),hi=v.contact||v.approver;
- const logo=v.admin?`<span class="lgo ep">${MARK}</span>`:`<span class="lgo" style="--lc:${lcol(nm)}"><i>${esc(ini(nm))}</i>${v.logo?`<img src="${esc(v.logo)}" alt="" onerror="this.remove()">`:""}</span>`;
+ const logo=v.admin?`<span class="lgo ep">${MARK}</span>`:`<span class="lgo" style="--lc:${lcol(nm)}"><i>${esc(ini(nm))}</i>${logoOf(v)?`<img class="${v.logo?"":"full"}" src="${esc(logoOf(v))}" alt="${esc(nm)}" onerror="this.remove()">`:""}</span>`;
  $("#who").innerHTML=logo+`<div class="who-t"><b>${esc(v.admin?"Eitan Pucón":nm)}</b><small>${v.admin?"Admin · todas las agencias":hi?"Hola, "+esc(hi)+" 👋":"Partner de Eitan Pucón"}</small>${adm?`<button data-act="as">${v.admin?"Ver como una agencia":"Viendo como esta agencia"} ▾</button>`:""}</div>`;
  syncUI();bellUI();renderDays();renderMain();
 }
@@ -791,11 +805,13 @@ function renderMain(){
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)window.scrollTo(0,Math.max(0,window.scrollY+r.top-hb-62))})}
 }
 function apBanner(){
- const v=S.d.view,t=TD(),pend=S.rv.filter(r=>r.apn&&!r.ap&&r.date>=t);if(!pend.length)return"";
+ const v=S.d.view,t=TD(),pend=S.rv.filter(r=>r.apn&&!r.ap&&r.date>=t),rj=S.rv.filter(r=>isRej(r)&&r.date>=t);
+ let rh="";if(rj.length){const ds=[...new Set(rj.map(r=>r.date))].sort();rh=`<div class="nab rjb"><div class="nab-i">✗</div><div><b>${rj.length===1?"1 reserva rechazada":rj.length+" reservas rechazadas"} por ${esc(rejBy(rj[0]))}</b><small>${esc(rj.map(r=>title(r.name)+" · "+relDm(r.date)).join(", "))}</small></div>${rj.some(r=>r.date===S.day)?"":`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`}
+ if(!pend.length)return rh;
  const name=pend[0].apn,byD={};pend.forEach(r=>byD[r.date]=(byD[r.date]||0)+1);
  const ds=Object.keys(byD).sort(),here=pend.filter(r=>r.date===S.day&&(!S.tf||r.key===S.tf)),list=`<small>${ds.map(d=>esc(relDm(d))+" ("+byD[d]+")").join(" · ")}</small>`;
- if(v.admin)return`<div class="apn"><div class="apn-i">🕓</div><div><b>${pend.length===1?"1 reserva espera":pend.length+" reservas esperan"} la aprobación de ${esc(name)}</b>${list}</div>${here.length?"":`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
- return`<div class="apn"><div class="apn-i">✨</div><div><b>${esc(name)}, ${pend.length===1?"tienes 1 reserva nueva":"tienes "+pend.length+" reservas nuevas"} de Eitan</b>${list}</div>${here.length?`<button class="btn sm apall" data-apall="${esc(here.map(r=>r.id).join(","))}">✓ Aprobar ${here.length===1?"":"las "+here.length}</button>`:`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
+ if(v.admin)return rh+`<div class="apn"><div class="apn-i">🕓</div><div><b>${pend.length===1?"1 reserva espera":pend.length+" reservas esperan"} la aprobación de ${esc(name)}</b>${list}</div>${here.length?"":`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
+ return rh+`<div class="apn"><div class="apn-i">✨</div><div><b>${esc(name)}, ${pend.length===1?"tienes 1 reserva nueva":"tienes "+pend.length+" reservas nuevas"} de Eitan</b>${list}</div>${here.length?`<button class="btn sm apall" data-apall="${esc(here.map(r=>r.id).join(","))}">✓ Aprobar ${here.length===1?"":"las "+here.length}</button>`:`<button class="btn sm soft" data-d="${ds[0]}">Ver</button>`}</div>`;
 }
 /* hora a mostrar: nunca "sin hora" (volcán = 06:00; si no hay hora, "Salida") */
 const tLab=(t,ps)=>t||(ps&&ps.length&&DEFT[ps[0].key])||"Salida";
@@ -850,7 +866,7 @@ function routeOrder(H){
 }
 function routeURL(R){const g=R.filter(x=>x.g).map(x=>x.g[0].toFixed(5)+","+x.g[1].toFixed(5));if(!g.length)return"";const st=g.slice(0,10),dest=st.pop();return"https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+CENTER.join(",")+"&destination="+dest+(st.length?"&waypoints="+encodeURIComponent(st.join("|")):"")}
 /* ---------- guías ---------- */
-function normPhone(raw,cl){let d=String(raw||"").replace(/\D/g,"");if(cl){d=d.replace(/^0+/,"");if(d.length===8)d="569"+d;else if(d.length===9&&d[0]==="9")d="56"+d}return d}
+function normPhone(raw,cl){let d=String(raw||"").replace(/\D/g,"");if(!cl){if(/^00\d/.test(d))d=d.slice(2);if(/^9720\d{9}$/.test(d))d="972"+d.slice(4);else if(/^05\d{8}$/.test(d))d="972"+d.slice(1);else if(/^9\d\d5\d{8}$/.test(d)&&d.slice(0,3)!=="972"&&(d[1]==="7"||d[2]==="2"))d="972"+d.slice(3)}if(cl){d=d.replace(/^0+/,"");if(d.length===8)d="569"+d;else if(d.length===9&&d[0]==="9")d="56"+d}return d}
 function openGuideAdd(){
  const el=openSheet(`<div class="sh-h"><h3>Agregar guía</h3><p>Le vas a poder mandar el resumen del día con un toque.</p></div><div class="sh-sc">
  <label class="fl"><span>Nombre</span><input id="gnm" maxlength="40" autocomplete="off" placeholder="Ej. Juan"></label>
@@ -969,7 +985,7 @@ function boardHTML(k,rows,all,mv){
 }
 function card(p,o){
  const T=tm(p.key),a=att(p),mv=canMove(),adm=S.d.view.admin,sd=sameDay(p,p.date,p.time),red=sd.filter(c=>c.lv===2),amb=sd.filter(c=>c.lv===1),inf=sd.filter(c=>!c.lv);
- const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
+ const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&!isRej(p)&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
  const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
  const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
@@ -978,9 +994,10 @@ function card(p,o){
  if(red.length)ex+=`<div class="pc-cf"><b>⚠ Choca con ${esc(red.map(cfShort).join(" y "))}</b><span>${adm?"Avísale a "+fn+" y reorganiza su día.":"Hay que avisarle a Eitan y a "+fn+": tiene otro tour a esa hora."}</span><div class="cf-a">${adm?"":`<a class="cfb" href="${waURL(EITAN_WA,eitanMsg([p],p.date,p.time))}" target="${WT}" rel="noopener">${waI}Avisar a Eitan</a>`}${p.phone?`<a class="cfb" href="${waURL(p.phone,tpl("change",lang,p))}" target="${WT}" rel="noopener">${waI}Avisar a ${fn}</a>`:""}</div></div>`;
  else if(amb.length)ex+=`<div class="pc-am">Ojo: ese día también tiene ${esc(amb.map(cfShort).join(" y "))}</div>`;
  if(inf.length)ex+=`<div class="pc-in">Ese día también: ${esc(inf.map(cfShort).join(" · "))}</div>`;
- if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button>`;
+ if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb no" data-rj="${esc(p.id)}">✗ Rechazar</button></div>`;
+ else if(isRej(p))ex+=`<div class="pc-rj">✗ Rechazado por ${esc(rejBy(p))}${adm&&!S.as?" · reorganízalo y avísale":" · Eitan lo va a reorganizar"}</div>${adm&&!S.as?"":`<button class="lnk" data-ap="${esc(p.id)}">Me equivoqué: aprobarlo</button>`}`;
  else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}</div>`;
- return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${red.length?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
+ return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
  <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}</div>
  ${sub?`<div class="pc-s">${sub}</div>`:""}${sz}${p.note?`<div class="pc-nt">${esc(p.note)}</div>`:""}</div>
@@ -1088,6 +1105,19 @@ function endDrag(drop){
 
 /* ================= mover (guardado en orden, con deshacer) ================= */
 function doMove(rows,d,t,opt){
+ opt=opt||{};if(!opt.ok){confirmMove(rows,d,t,opt);return}
+ doMove0(rows,d,t,opt);
+}
+function confirmMove(rows,d,t,opt){
+ const p0=rows[0],one=rows.length===1,same=rows.every(r=>r.date===p0.date&&(r.time||"")===(p0.time||""));
+ const el=openSheet(`<div class="sh-h"><h3>¿Seguro que quieres hacer este cambio?</h3><p>${one?esc(title(p0.name)):rows.length+" personas"} · ${esc(tm(p0.key).e+" "+tm(p0.key).es)}</p></div>
+ <div class="sh-sc"><div class="cfm"><div><small>Ahora</small><b>${same?esc(relDm(p0.date))+" · "+esc(tLab(p0.time,[p0])):"varios horarios"}</b></div><i>→</i><div class="to"><small>Nuevo</small><b>${esc(relDm(d))} · ${esc(tLab(t,[p0]))}</b></div></div>
+ ${one?"":`<p class="fh">${esc(rows.map(r=>title(r.name)).join(", "))}</p>`}<p class="fh">Queda anotado en el historial con tu nombre. Si te equivocas, después puedes tocar <b>Deshacer</b>.</p></div>
+ <div class="sh-f"><div class="row"><button class="btn soft" id="cfno">Cancelar</button><button class="btn" id="cfok">Sí, cambiar</button></div></div>`,{onclose:()=>{if(!el._ok){S.dirty=false;render()}}});
+ $("#cfno",el).onclick=()=>closeSheet();
+ $("#cfok",el).onclick=()=>{el._ok=1;closeSheet(true);if(d!==S.day){S.day=d;S.scrollDays=true}doMove0(rows,d,t,Object.assign({},opt,{ok:1}))};
+}
+function doMove0(rows,d,t,opt){
  opt=opt||{};const ids=rows.map(r=>r.id),from={d:rows[0].date,t:rows[0].time||""},skip=new Set(ids);
  const cfp=rows.map(p=>({p:Object.assign({},p,{date:d,time:t,pend:0}),c:cfOf(p,d,t,skip).filter(c=>c.lv===2)})).filter(x=>x.c.length);
  ids.forEach(id=>S.ov[id]={date:d,time:t});
@@ -1190,7 +1220,7 @@ function openPax(id){
  const szT=[p.shoe&&"Zapato "+p.shoe,p.shirt&&"Ropa "+p.shirt].filter(Boolean).join(" · "),pend=!!(p.apn&&!p.ap&&p.date>=TD()),adm=S.d.view.admin&&!S.as;
  const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${tLab(p.time)}</p></div>
  <div class="sh-sc">
- ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button>`):""}
+ ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb big no" data-rj="${esc(p.id)}">✗ Rechazar</button></div>`):isRej(p)?`<div class="pc-rj" style="margin:2px 0 10px">✗ Rechazado por ${esc(rejBy(p))}</div>`:""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
@@ -1222,11 +1252,24 @@ function openClash(rows,d,t,srv){
  <div class="sh-sc">${items.map(x=>`<div class="clx"><b>${esc(title(x.p.name))}</b>${x.c.map(c=>`<div class="clr ${c.lv===2?"r":"a"}">${esc(c.line)}<em>${c.lv===2?"Se cruza con la nueva hora":"Ese mismo día (hora sin definir)"}</em></div>`).join("")}</div>`).join("")}
  <div class="help" style="margin-top:12px"><p>${red?"Si lo mueves igual, se le cruzan los tours.":"Revisa que no se le cruce."} Hay que avisarle a <b>Eitan</b> y a <b>${one?nm:"cada pasajero"}</b> para reorganizar su día.</p></div></div>
  <div class="sh-f"><div class="row"><button class="btn soft" data-act="close">No, dejarlo como está</button><button class="btn danger" id="cfgo">Mover igual</button></div></div>`);
- $("#cfgo",el).onclick=()=>{closeSheet();doMove(rows,d,t,{force:true})};
+ $("#cfgo",el).onclick=()=>{closeSheet();doMove(rows,d,t,{force:true,ok:1})};
 }
 /* aprobar reservas nuevas */
+const isRej=p=>/^RECHAZADO/.test(String(p&&p.ap||""));
+const rejBy=p=>String(p.ap||"").replace(/^RECHAZADO[^·]*·\s*/,"");
+function reject(ids){
+ const rows=ids.map(byIdV).filter(Boolean);if(!rows.length)return;const p0=rows[0],one=rows.length===1,v=S.d.view;
+ const el=openSheet(`<div class="sh-h"><h3>¿Rechazar ${one?"a "+esc(firstName(p0.name)):rows.length+" reservas"}?</h3><p>${esc(tm(p0.key).e+" "+tm(p0.key).es)} · ${esc(relDm(p0.date))} · ${esc(tLab(p0.time,[p0]))}</p></div>
+ <div class="sh-sc"><div class="help"><p><b>Si fue un cambio de horario</b>, vuelve a como estaba antes.</p><p><b>Si es una reserva nueva</b>, queda marcada en rojo y le avisamos a Eitan por mail para que la reorganice.</p></div></div>
+ <div class="sh-f"><div class="row"><button class="btn soft" data-act="close">Cancelar</button><button class="btn danger" id="rjok">✗ Sí, rechazar</button></div></div>`);
+ $("#rjok",el).onclick=()=>{const b=$("#rjok",el);b.disabled=true;b.textContent="Rechazando…";S.loading=true;syncUI();
+  api({action:"reject",token:tok(),as:S.as||undefined,ids}).then(r=>{S.loading=false;closeSheet();if(!r.ok){syncUI();handleErr(r);return}
+   S.gen++;S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();
+   const c=r.ch||[],bk=c.filter(x=>x.back);toast(bk.length?"Rechazado: "+(c.length===1?title(c[0].name)+" vuelve a "+fmtLab(c[0].back):c.length+" reservas"):"Rechazado. Le avisamos a Eitan.");
+  }).catch(()=>{S.loading=false;syncUI();closeSheet();toast(ERR.net)})};
+}
 function approve(ids){
- ids=ids.filter(id=>{const r=S.d.rows.find(x=>x.id===id);return r&&!r.ap&&!S.apP[id]});if(!ids.length)return;
+ ids=ids.filter(id=>{const r=S.d.rows.find(x=>x.id===id);return r&&(!r.ap||isRej(r))&&!S.apP[id]});if(!ids.length)return;
  const v=S.d.view,name=S.d.me.admin&&!v.approver?cleanName(S.d.me.name):(v.approver||cleanName(v.name));
  const now=nowCL();S.apAt=now.d+" "+now.hm;ids.forEach(id=>S.apP[id]=name);S.gen++;render();buzz();
  toast(ids.length===1?"¡Listo"+(v.approver?", "+v.approver:"")+"! Aprobado ✓":"¡Listo! "+ids.length+" reservas aprobadas ✓");
@@ -1269,8 +1312,8 @@ function sig(){const v=S.d.view;return v.admin?"Eitan Pucón":[v.contact,cleanNa
 const TPL={
  rem:{he:"שלום {nombre} 👋\nרק מזכירים: {tour_he} {cuando_he} 🙌\n{recogida_he}\nנתראה!",en:"Hi {nombre} 👋\nJust a reminder: your {tour_en} is {cuando_en} 🙌\n{recogida_en}\nSee you!",es:"¡Hola {nombre}! 👋\nTe recordamos tu salida de {tour_es} {cuando_es} 🙌\n{recogida_es}\n¡Nos vemos!"},
  change:{he:"שלום {nombre} 👋\nבגלל מזג האוויר ושיקולי ארגון, שינינו את המועד של {tour_he}.\n📅 המועד החדש: {nueva_he}\nתודה על ההבנה, נתראה! 🙏",en:"Hi {nombre} 👋\nDue to the weather and organizational reasons, we've rescheduled your {tour_en}.\n📅 New time: {nueva_en}\nThanks for understanding, see you there! 🙏",es:"¡Hola {nombre}! 👋\nPor el clima y temas de organización, cambiamos el horario de tu salida de {tour_es}.\n📅 Nuevo horario: {nueva_es}\n¡Gracias por la comprensión, nos vemos! 🙏"},
- free:{he:"שלום {nombre} 👋\n",en:"Hi {nombre} 👋\n",es:"¡Hola {nombre}! 👋\n"}};
-function baseTpl(kind,lang){const sv=S.d&&S.d.tpl&&S.d.tpl[kind+"|"+lang];if(sv)return sv;const T=TPL[kind]||TPL.rem;return(lang==="he+en"?T.he+"\n\n"+T.en:T[lang]||T.en)+"\n\n— "+sig()}
+ free:{he:"",en:"",es:""}};
+function baseTpl(kind,lang){const sv=S.d&&S.d.tpl&&S.d.tpl[kind+"|"+lang];if(sv)return sv;if(kind==="free")return"";const T=TPL[kind]||TPL.rem;return(lang==="he+en"?T.he+"\n\n"+T.en:T[lang]||T.en)+"\n\n— "+sig()}
 function tokv(p,pk){
  const T=tm(p.key),d=p.date,t=p.time||"",t0=TD(),isT=d===t0,isM=d===addD(t0,1),h=String(p.hostel||"").trim();
  return{nombre:firstName(p.name),tour_he:T.he,tour_en:T.en,tour_es:T.es,
@@ -1303,8 +1346,8 @@ function openNotifyPeople(people,kind){
   let h=`<div class="seg" data-c="kind" style="margin:4px 0 10px">${[["rem","Recordatorio"],["change","Cambio de hora"],["free","Libre"]].map(a=>`<button class="${C.kind===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
   if(C.kind==="rem")h+=`<div class="pkf"><label for="pk">Hora de recogida en el hostel</label><input id="pk" type="time" step="300" value="${esc(C.pk)}"></div>`;
   if(C.kind!=="free")h+=`<div class="seg" data-c="lang" style="margin-bottom:12px">${[["he+en","עברית + EN"],["en","English"],["es","Español"]].map(a=>`<button class="${C.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
-  h+=`<textarea class="bub bubt" id="ta" dir="auto" spellcheck="false" aria-label="Mensaje de WhatsApp">${esc(txt(p0))}</textarea>`;
-  h+=`<div class="edh"><span>✏️</span><p>Toca el mensaje y escribe lo que quieras. ${people.length>1?"El nombre y el hostel se cambian solos para cada persona.":"Así le llega a "+esc(firstName(p0.name))+"."}${saved()&&!C.dirty?" <b>Es tu mensaje guardado.</b>":""}</p></div><div class="tpx" id="tpx"></div>`;
+  h+=`<textarea class="bub bubt" id="ta" dir="auto" spellcheck="false" aria-label="Mensaje de WhatsApp"${C.kind==="free"?` placeholder="Escribe aquí tu mensaje…"`:""}>${esc(txt(p0))}</textarea>`;
+  h+=`<div class="edh"><span>✏️</span><p>${C.kind==="free"?"Mensaje libre: escribe lo que quieras y toca <b>Enviar</b> en cada persona.":"Toca el mensaje y escribe lo que quieras. "+(people.length>1?"El nombre y el hostel se cambian solos para cada persona.":"Así le llega a "+esc(firstName(p0.name))+".")}${saved()&&!C.dirty?" <b>Es tu mensaje guardado.</b>":""}</p></div><div class="tpx" id="tpx"></div>`;
   h+=`<div class="h4" style="display:flex;justify-content:space-between;gap:10px"><span>${withPh.length===people.length?pl(people.length,"persona","personas"):withPh.length+" de "+people.length+" con WhatsApp"}</span><span>${sent?sent+" de "+withPh.length+" enviados":"toca Enviar en cada una"}</span></div>`;
   h+=people.map(p=>{const ok=SENT[sk(p)];return`<div class="rc"><div><b>${esc(title(p.name))}</b><small>${p.phone?esc(phf(p.phone)):"Sin teléfono en la planilla"}</small></div>${p.phone?`<a class="snd${ok?" ok":""}" href="#" target="${WT}" rel="noopener" data-id="${esc(p.id)}">${ok?I.okS+"Enviado":waI+"Enviar"}</a>`:""}</div>`}).join("");
   box.innerHTML=h;links();tools();const ta=$("#ta",box);if(ta)grow(ta);
@@ -1408,8 +1451,9 @@ function openHist(){
  const tn=g=>{const T=TM[g.key];return T?T.e+" "+T.es:g.tour};
  function line(g){
   if(g.k==="ap")return`<p><b>${esc(g.who)}</b> aprobó a <b>${esc(nm(g.names))}</b></p><div class="hi-t">${esc(tn(g))} · ${esc(fmtLab(g.to))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
+  if(g.k==="rj")return`<p><b>${esc(g.who)}</b> rechazó a <b>${esc(nm(g.names))}</b>${g.from?` · ${g.names.length>1?"vuelven":"vuelve"} a <b>${esc(fmtLab(g.to))}</b>`:""}</p><div class="hi-t">${esc(tn(g))} · ${esc(fmtLab(g.from||g.to))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
   if(g.k==="un")return`<p><b>${esc(g.who)}</b> deshizo un cambio: <b>${esc(nm(g.names))}</b> ${g.names.length>1?"vuelven":"vuelve"} a <b>${esc(fmtLab(g.to))}</b></p><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>`;
-  return`<p><b>${esc(g.who)}</b> movió a <b>${esc(nm(g.names))}</b></p><div class="hi-ch"><span>${esc(fmtLab(g.from))}</span><i>→</i><span class="to">${esc(fmtLab(g.to))}</span></div><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>${g.cf?`<div class="hi-cf">⚠ ${esc(g.cf)}</div>`:""}${g.st?`<div class="hi-un">↩ Se deshizo después</div>`:""}`;
+  return`<p><b>${esc(g.who)}</b> movió a <b>${esc(nm(g.names))}</b></p><div class="hi-ch"><span>${esc(fmtLab(g.from))}</span><i>→</i><span class="to">${esc(fmtLab(g.to))}</span></div><div class="hi-t">${esc(tn(g))}${adm&&g.ag?" · "+esc(g.ag):""}</div>${g.cf?`<div class="hi-cf">⚠ ${esc(g.cf)}</div>`:""}${g.st?`<div class="hi-un">${/^RECHAZ/.test(g.st)?"✗ Rechazado después"+(g.st.split("·")[1]?" por "+esc(g.st.split("·")[1].trim()):""):"↩ Se deshizo después"}</div>`:""}`;
  }
  function draw(){
   if(!H.items)return;
@@ -1423,7 +1467,7 @@ function openHist(){
  }
  box.addEventListener("click",e=>{const f=e.target.closest("[data-hf]");if(f){H.f=f.dataset.hf;draw();return}const a=e.target.closest("[data-hag]");if(a){H.ag=a.dataset.hag;draw()}});
  api({action:"history",token:tok(),as:S.as||undefined}).then(r=>{if(!r.ok){if(r.error==="auth"){handleErr(r);return}box.innerHTML=errBox(ERR[r.error]||ERR.server);return}H.items=r.items||[];draw()}).catch(()=>{box.innerHTML=errBox(ERR.net)});
- const txt=()=>{let t=`*Historial de cambios · ${who}*\n`,day="";grp(filt()).forEach(g=>{const d=g.at.slice(0,10);if(d!==day){day=d;t+=`\n*${rel(d)} · ${longD(d)}*\n`}t+=`${g.at.slice(11,16)} · ${g.who}: `+(g.k==="ap"?`aprobó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.to)})`:g.k==="un"?`deshizo un cambio; ${nm(g.names)} vuelve a ${fmtLab(g.to)} (${g.tour})`:`movió a ${nm(g.names)} (${g.tour}) de ${fmtLab(g.from)} a ${fmtLab(g.to)}${g.cf?" ⚠ "+g.cf:""}${g.st?" (se deshizo después)":""}`)+"\n"});return t};
+ const txt=()=>{let t=`*Historial de cambios · ${who}*\n`,day="";grp(filt()).forEach(g=>{const d=g.at.slice(0,10);if(d!==day){day=d;t+=`\n*${rel(d)} · ${longD(d)}*\n`}t+=`${g.at.slice(11,16)} · ${g.who}: `+(g.k==="ap"?`aprobó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.to)})`:g.k==="rj"?`rechazó a ${nm(g.names)} (${g.tour}, ${fmtLab(g.from||g.to)})${g.from?" · vuelve a "+fmtLab(g.to):""}`:g.k==="un"?`deshizo un cambio; ${nm(g.names)} vuelve a ${fmtLab(g.to)} (${g.tour})`:`movió a ${nm(g.names)} (${g.tour}) de ${fmtLab(g.from)} a ${fmtLab(g.to)}${g.cf?" ⚠ "+g.cf:""}${g.st?" (se deshizo después)":""}`)+"\n"});return t};
  $("#hcp",el).onclick=()=>{if(H.items)copyText(txt(),"Historial copiado")};
  $("#hpr",el).onclick=()=>{if(!H.items)return;let pr=$("#prt");if(!pr){pr=document.createElement("div");pr.id="prt";document.body.appendChild(pr)}pr.innerHTML=`<h2>Historial de cambios · ${esc(who)}</h2>`+box.innerHTML;document.body.classList.add("ph");const done=()=>{document.body.classList.remove("ph");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)};
 }
@@ -1456,6 +1500,7 @@ document.addEventListener("click",e=>{
  const cal=t.closest(".dp.cal");if(cal){const i=$("input",cal);try{i.showPicker&&i.showPicker()}catch(x){}return}
  const asr=t.closest("[data-asrow]");if(asr){setAs(asr.dataset.asrow);return}
  const apb=t.closest("[data-ap]");if(apb){approve([apb.dataset.ap]);if(SH)closeSheet();return}
+ const rjb=t.closest("[data-rj]");if(rjb){reject([rjb.dataset.rj]);return}
  const apa=t.closest("[data-apall]");if(apa){approve(String(apa.dataset.apall).split(","));return}
  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode==="pick"?"pick":"grp";LS.s(K.mode,S.mode);S.scrollBoard=true;renderMain();return}
  const px=t.closest("[data-pax]");if(px){openPax(px.dataset.pax);return}
