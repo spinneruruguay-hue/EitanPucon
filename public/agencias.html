@@ -602,6 +602,15 @@ html.lock,html.lock body{overflow:hidden}
 .slot.free .tm b{font-size:13px}
 @media (max-width:480px){.pc-n{font-size:13px}.slot .tm b{font-size:13.5px}.gb-c{grid-template-columns:1fr}}
 
+/* v13: eliminar + duplicados */
+.tag.dup{background:#fef3c7;color:#92400e}
+.pc.dupc{box-shadow:inset 0 0 0 2px #f59e0b,var(--sh)}
+.dupb{margin:2px 0 10px;padding:9px 11px;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;font-weight:600;line-height:1.4}
+.dupb .lnk{display:inline;margin:0 0 0 4px;color:#b45309;font-weight:800}
+.sh-f .btn.del{margin-top:0;height:44px;font-size:14.5px;width:100%;background:none;color:var(--bad);box-shadow:inset 0 0 0 1.5px #fecaca;font-weight:750}
+.sh-f .btn.del:hover{background:var(--bad-bg)}
+.btn.bad{background:var(--bad);color:#fff}
+
 /* v11: lista de cambios para avisar */
 #chg{position:fixed;z-index:60;font-size:14px}
 #chg.closed{left:0;right:0;bottom:calc(14px + var(--sb,0px));display:flex;justify-content:center;pointer-events:none}
@@ -746,7 +755,10 @@ function load(first){
   if(S.as&&r.view&&r.view.admin&&r.me.admin){S.as="";LS.s(K.as,null)}
   if(g!==S.gen&&S.d){syncUI();setTimeout(()=>load(),300);return}
   r.att=Object.assign({},r.att||{});Object.keys(S.pend).forEach(k=>{if(S.pend[k])r.att[k]=S.pend[k];else delete r.att[k]});
+  const sig=x=>x.r+"|"+x.key+"|"+x.date+"|"+(x.time||""),old=S.d&&!first&&(S.d._as||"")===(S.as||"")&&S.d.rows?new Set(S.d.rows.map(sig)):null;
   S.off=false;S.d=r;S.last=Date.now();saveCache();render();
+  if(old){const nw=new Set(r.rows.map(sig));const add=r.rows.filter(x=>!old.has(sig(x))),gone=[...old].filter(k=>!nw.has(k)).length;
+   if(add.length||gone){toast("🔄 La planilla cambió"+(add.length?" · "+pl(add.length,"reserva nueva o cambiada","reservas nuevas o cambiadas"):"")+(gone&&!add.length?" · "+pl(gone,"reserva quitada","reservas quitadas"):""));const ids=add.filter(x=>x.date===S.day).map(x=>x.id);if(ids.length)setTimeout(()=>flash(ids),30)}}
  }).catch(()=>{S.loading=false;if(S.d){S.off=true;syncUI()}else{const m=$("#main");if(m)m.innerHTML=errBox(ERR.net)}});
 }
 const errBox=m=>`<div class="empty"><div class="em">📡</div><b>No pudimos cargar tus pasajeros</b><p>${esc(m)}</p><button class="btn sm" data-act="refresh">Reintentar</button></div>`;
@@ -1073,7 +1085,7 @@ function boardHTML(k,rows,all,mv){
 function card(p,o){
  const T=tm(p.key),a=att(p),mv=canMove(),adm=S.d.view.admin,sd=sameDay(p,p.date,p.time),red=sd.filter(c=>c.lv===2),amb=sd.filter(c=>c.lv===1),inf=sd.filter(c=>!c.lv);
  const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&!isRej(p)&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
- const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':a==="no"?'<span class="tag nsh">✗ No se presentó</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
+ const tags=(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(p.alla?'<span class="tag al">Paga allá</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':a==="no"?'<span class="tag nsh">✗ No se presentó</span>':"")+(p.dup?'<span class="tag dup">⚠ Duplicado</span>':p.dupN?'<span class="tag dup">⚠ Repetido '+(p.dupN+1)+'×</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
  const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
@@ -1084,7 +1096,7 @@ function card(p,o){
  if(pend)ex+=adm&&!S.as?`<div class="pc-wait">🕓 Esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`;
  else if(isRej(p))ex+=`<div class="pc-rj">✗ Rechazado por ${esc(rejBy(p))}${adm&&!S.as?" · reorganízalo y avísale":" · Eitan lo va a reorganizar"}</div>${adm&&!S.as?"":`<button class="lnk" data-ap="${esc(p.id)}">Me equivoqué: aprobarlo</button>`}`;
  else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}${adm&&!S.as?"":` <button class="lnk" data-unap="${esc(p.id)}">Deshacer</button>`}</div>`;
- return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${a==="no"?" nos":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
+ return`<div class="pc${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${a==="no"?" nos":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}${p.dup?" dupc":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
  <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}</div>
  ${sub?`<div class="pc-s">${sub}</div>`:""}${sz}${p.note?`<div class="pc-nt">${esc(p.note)}</div>`:""}</div>
@@ -1259,6 +1271,24 @@ function chgUI(){
  :(pend.length?`<button class="chg-pill">📣 Avisar el cambio a ${pl(pend.length,"persona","personas")}</button>`:"");
 }
 window.addEventListener("resize",()=>{clearTimeout(S.chgT);S.chgT=setTimeout(()=>{if(S.d)chgUI()},150)});
+/* ---------- eliminar pasajeros (solo esa fecha del tour; queda en CAMBIOS y se puede deshacer) ---------- */
+function confirmDel(ids){
+ const rows=ids.map(byIdV).filter(Boolean);if(!rows.length)return;const p0=rows[0],one=rows.length===1;
+ const el=openSheet(`<div class="sh-h"><h3>¿Eliminar ${one?"a "+esc(firstName(p0.name)):rows.length+" personas"} de este tour?</h3><p>${one?esc(title(p0.name))+" · ":""}${esc(tm(p0.key).e+" "+tm(p0.key).es)} · ${esc(relDm(p0.date))} · ${esc(tLab(p0.time,[p0]))}</p></div>
+ <div class="sh-sc"><p class="fh">Se borra <b>solo esta reserva</b> de la planilla. Sus datos y sus otros tours quedan igual.</p><p class="fh">Queda guardado en el historial (pestaña CAMBIOS) con tu nombre, y lo puedes <b>deshacer</b> durante 6 horas.</p></div>
+ <div class="sh-f"><div class="row"><button class="btn soft" id="dlno">Cancelar</button><button class="btn bad" id="dlok">Sí, eliminar</button></div></div>`);
+ $("#dlno",el).onclick=()=>closeSheet();
+ $("#dlok",el).onclick=()=>{closeSheet(true);doDel(rows)};
+}
+function doDel(rows){
+ const job={kind:"del",ids:rows.map(r=>r.id),names:rows.map(r=>r.name),people:rows,rows0:rows,cfp:[],st:"saving",d:rows[0].date,t:rows[0].time||"",from:{d:rows[0].date,t:rows[0].time||""}};
+ rows.forEach(r=>S.ov[r.id]={gone:1});render();showSnack(job);buzz();
+ S.q=S.q.then(()=>api({action:"del",token:tok(),as:S.as||undefined,items:rows.map(r=>({r:r.r,c:r.c,e:r.e,h:r.h}))}).then(r=>{
+  rows.forEach(x=>delete S.ov[x.id]);
+  if(!r.ok){job.st="err";render();updSnack(job);handleErr(r);return}
+  S.gen++;job.undo=r.undo;job.st="ok";S.d.rows=r.rows;if(r.others)S.d.others=r.others;if(r.log)S.d.log=r.log;S.last=Date.now();saveCache();render();updSnack(job);
+ }).catch(()=>{rows.forEach(x=>delete S.ov[x.id]);job.st="err";render();updSnack(job);toast(ERR.net)}));
+}
 function sendMove(job){
  const items=[];for(const id of job.ids){const r=S.d.rows.find(x=>x.id===id);if(!r){return failMove(job,"changed")}items.push({r:r.r,c:r.c,e:r.e,h:r.h})}
  return api({action:"move",token:tok(),as:S.as||undefined,date:job.d,time:job.t,items,force:job.force||undefined}).then(r=>{
@@ -1275,7 +1305,7 @@ function failMove(job,err,r){
 }
 function undoJob(job){
  if(!job||!job.undo||job.st!=="ok")return;
- job.st="undoing";job.ids.forEach(id=>S.ov[id]={date:job.from.d,time:job.from.t});render();updSnack(job);
+ job.st="undoing";if(job.kind!=="del")job.ids.forEach(id=>S.ov[id]={date:job.from.d,time:job.from.t});render();updSnack(job);
  S.q=S.q.then(()=>api({action:"undo",token:tok(),as:S.as||undefined,id:job.undo}).then(r=>{
   job.ids.forEach(id=>delete S.ov[id]);
   if(!r.ok){job.st="ok";render();updSnack(job);handleErr(r);return}
@@ -1298,6 +1328,9 @@ function showSnack(job){
 }
 function updSnack(job){
  if(S.snackJob!==job)return;const el=$("#snack");if(!el)return;
+ if(job.kind==="del"){const n=job.ids.length,who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
+  const st=job.st==="saving"?'<span class="spin"></span>Eliminando…':job.st==="ok"?"✓ Eliminado de la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Vuelve a estar en la planilla":"No se pudo eliminar";
+  el.classList.remove("bad");el.innerHTML=`<div class="t">🗑 ${esc(who)} · ${esc(tm(job.people[0].key).es)}<small>${st}</small></div>`+(job.st==="ok"&&job.undo?`<button class="sb u" data-sn="undo">Deshacer</button>`:"")+`<button class="sb x" data-sn="x" aria-label="Cerrar">${I.xs}</button>`;return}
  const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(tLab(job.t)),who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
  const st=job.st==="saving"?'<span class="spin"></span>Guardando…':job.st==="ok"?"✓ Guardado en la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Cambio deshecho":"No se pudo guardar";
  const live=job.st==="saving"||job.st==="ok",p0=job.people[0],lang=LS.g(K.lang)||"he+en";
@@ -1352,6 +1385,7 @@ function openPax(id){
  const el=openSheet(`<div class="sh-h"><h3>${esc(title(p.name))}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p.date))} · ${tLab(p.time)}</p></div>
  <div class="sh-sc">
  ${pend?(adm?`<div class="pc-wait" style="margin:2px 0 10px">🕓 Reserva nueva · esperando a ${esc(p.apn)}</div>`:`<div class="apr"><button class="apb big" data-ap="${esc(p.id)}">✓ Aprobado por ${esc(p.apn)}</button><button class="apb big no" data-rj="${esc(p.id)}">✗ Rechazado por ${esc(p.apn)}</button></div>`):isRej(p)?`<div class="pc-rj" style="margin:2px 0 10px">✗ Rechazado por ${esc(rejBy(p))}</div>`:""}
+ ${p.dup||p.dupN?`<div class="dupb">⚠ <b>${p.dup?"Está repetido":"Aparece "+(p.dupN+1)+" veces"}</b> en la planilla para este tour y día.${canMove()&&p.dup?` <button class="lnk" data-del="${esc(p.id)}">Eliminar este duplicado</button>`:""}</div>`:""}
  ${p.date<=TD()?`<div class="atr"><button class="${att(p)==="in"?"on":""}" data-ck="${esc(p.id)}">✓ Retirado del hostel</button><button class="no${att(p)==="no"?" on":""}" data-ns="${esc(p.id)}">✗ No se presentó</button></div>`:""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
  <ul class="inf">
@@ -1369,7 +1403,7 @@ function openPax(id){
  <ul class="agd">${agd.map(x=>{const me=x.id&&x.id===p.id,lv=me?-1:x.date===p.date?lvOf(x):-1;return`<li class="${me?"me":""}${lv===2?" r":lv===1?" a":""}"><span>${esc(relDm(x.date))}</span><b>${tm(x.key).e} ${esc(tm(x.key).es)}</b><em>${esc(spanTxt(x))}${me?" · esta reserva":lv===2?" · ⚠ choca":lv===1?" · mismo día":""}</em></li>`}).join("")}</ul>
  <p class="agd-n">Horarios aproximados según la duración de cada tour.</p>
  </div>
- ${canMove()?`<div class="sh-f"><div class="row"><button class="btn soft" data-act="mv" data-ids="${esc(p.id)}">${I.move}Cambiar hora</button>${mates.length>1?`<button class="btn soft" data-act="mv" data-ids="${esc(mates.map(r=>r.id).join(","))}">${I.users}Mover grupo (${mates.length})</button>`:""}</div></div>`:""}`);
+ ${canMove()?`<div class="sh-f"><div class="row"><button class="btn soft" data-act="mv" data-ids="${esc(p.id)}">${I.move}Cambiar hora</button>${mates.length>1?`<button class="btn soft" data-act="mv" data-ids="${esc(mates.map(r=>r.id).join(","))}">${I.users}Mover grupo (${mates.length})</button>`:""}</div><button class="btn del" data-del="${esc(p.id)}">🗑 Eliminar de este tour</button></div>`:""}`);
  el.addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;setAtt(p,b.dataset.at);buzz();openPax(id)});
 }
 /* aviso antes de mover a alguien que tiene otro tour */
@@ -1550,7 +1584,7 @@ function openMenu(){
  <div class="h4">Cómo se usa</div>
  <div class="help">${mv?`<p><b>Cambiar un horario:</b> ${MOB?"mantén apretada a la persona y arrástrala":"arrastra a la persona"} a otra hora. Para mover a todo un grupo, arrastra el título del grupo. Para pasarla a otro día, suéltala sobre el día, arriba.</p><p><b>Deshacer:</b> después de cada cambio aparece <b>Deshacer</b>${MOB?"":" (o Ctrl+Z)"}. Todo queda en el <b>Historial de cambios</b>.</p>`:`<p>Aquí ves a tus pasajeros por hora. Toca el número para abrir WhatsApp.</p>`}
  <p><b>Recogida:</b> arriba de la lista elige <b>Recogida</b> para ver a la gente por hostel. Toca el círculo cuando la retires: queda en verde, <b>Retirado del hostel</b>.</p>
- <p><b>Choques de horario:</b> si una persona tiene otro tour ese día, su tarjeta se pone <b style="color:var(--bad)">roja</b> y antes de moverla te avisamos.</p>${v.approver?`<p><b>Reservas nuevas:</b> lo que agrega Eitan aparece en <b style="color:#2563eb">azul</b> hasta que toques “Aprobado por ${esc(v.approver)}”.</p>`:""}</div>
+ ${(v.keys||[]).length&&(v.keys||[]).every(k=>k==="VOLCAN")?"":`<p><b>Choques de horario:</b> si una persona tiene otro tour ese día, su tarjeta se pone <b style="color:var(--bad)">roja</b> y antes de moverla te avisamos.</p>`}${v.approver?`<p><b>Reservas nuevas:</b> lo que agrega Eitan aparece en <b style="color:#2563eb">azul</b> hasta que toques “Aprobado por ${esc(v.approver)}”.</p>`:""}</div>
  </div>`);
  return el;
 }
@@ -1643,6 +1677,7 @@ document.addEventListener("click",e=>{
  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode==="pick"?"pick":"grp";LS.s(K.mode,S.mode);S.scrollBoard=true;renderMain();return}
  const px=t.closest("[data-pax]");if(px){openPax(px.dataset.pax);return}
  const ck=t.closest("[data-ck]");if(ck){const p=byIdV(ck.dataset.ck);if(p){setAtt(p,att(p)==="in"?"":"in");if(SH&&ck.closest(".atr"))closeSheet()}return}
+ const dlb=t.closest("[data-del]");if(dlb){confirmDel([dlb.dataset.del]);return}
  const nsb=t.closest("[data-ns]");if(nsb){const p=byIdV(nsb.dataset.ns);if(p){const on=att(p)!=="no";setAtt(p,on?"no":"");if(on)toast("Marcado: "+firstName(p.name)+" no se presentó");if(SH&&nsb.closest(".atr"))closeSheet()}return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
@@ -1666,9 +1701,9 @@ function boot(){
  if(!S.day)S.day=TD();
  if(S.d)render();
  load(true);
- clearInterval(S.timer);S.timer=setInterval(()=>{if(document.hidden||DR.st||S.jobs.some(j=>j.st==="saving"||j.st==="undoing"))return;if(Date.now()-S.last>90000)load()},20000);
+ clearInterval(S.timer);S.timer=setInterval(()=>{if(document.hidden||DR.st||S.jobs.some(j=>j.st==="saving"||j.st==="undoing"))return;if(SH||Date.now()-S.last<30000)return;load()},10000);
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>30000)load()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>8000)load()});
 dragInit();
 boot();
 })();
