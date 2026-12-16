@@ -893,6 +893,7 @@ input,select,textarea{font-size:16px!important}
 .lnr.f.gr.x{background:#fef2f2!important}
 .lgh{display:flex;align-items:center;gap:8px;padding:7px 12px 6px 14px;font-size:11.5px;letter-spacing:.4px;color:var(--gc);background:color-mix(in srgb,var(--gc) 18%,var(--card,#fff));box-shadow:inset 5px 0 0 var(--gc);border-top:1px solid color-mix(in srgb,var(--gc) 30%,transparent)}
 .lgh b{font-weight:800;text-transform:uppercase}.lgh span{font-weight:700;opacity:.8}
+.cupc{position:relative;overflow:hidden;width:70px;min-width:70px;padding:0 4px}.cupsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;border:0;cursor:pointer}.cupc small::after{content:" ▾";font-size:.9em;opacity:.8}
 </style>
 </head>
 <body>
@@ -1235,7 +1236,8 @@ const capT={};
 function cupId(d,t,keys,past,lk){if(noCap()||past||lk||!/^\d\d:\d\d$/.test(t||""))return"";const ck=S.tf||(keys.length===1?keys[0]:"");return ck?esc(ck+"|"+d+"|"+t):""}
 function cupChip(d,t,keys,past,lk,ps){const id=cupId(d,t,keys,past,lk);if(!id)return"";const ck=id.split("|")[0],c=capOf(ck,d,t),u=(ps||[]).filter(p=>!p.own&&p.key===ck).length;
  const lf=c&&c.set?c.n-u:0,lab=c&&c.set?(lf<0?`<b>+${-lf}</b><small>de más</small>`:lf===0?`<b>0</b><small>lleno</small>`:`<b>${lf}</b><small>${lf===1?"libre":"libres"}${u?" de "+c.n:""}</small>`):`<b>+</b><small>cupos</small>`,st=!c||!c.set?" q":u>c.n?" bad":c.n-u<=0?" full":"";
- return`<button class="cupc${st}" data-cap="${id}" aria-label="Cupos a las ${t}">${lab}</button>`}
+ const df=(S.d.capDef||{})[ck],cur=c&&c.set?c.n:null,mx=Math.max(11,cur||0);let o=`<option value="" disabled${cur==null?" selected":""}>¿Cuántos cupos tienes a las ${t}?</option>`;for(let i=1;i<=mx;i++)o+=`<option value="${i}"${cur===i?" selected":""}>${i===cur?"✓ ":""}${pl(i,"cupo","cupos")}${u?" · quedan "+Math.max(0,i-u):""}</option>`;o+=`<option value="more">Más de ${mx}…</option>`;if(df!=null&&cur!=null)o+=`<option value="def">↺ Normal (${df})</option>`;
+ return`<label class="cupc${st}" aria-label="Cupos a las ${t}">${lab}<select class="cupsel" data-capsel="${id}">${o}</select></label>`}
 function capLines(cp,D,u){if(cp&&cp.ln)return new Set(cp.ln);const n=cp?cp.n:D,tot=Math.max(D,n,u),lk=Math.max(0,tot-Math.max(n,u)),s=new Set();for(let q=tot-lk+1;q<=tot;q++)s.add(q);return s}
 function capLine(id,pos,lock){const [key,d,t]=id.split("|"),D=capDefOf(key),c=capOf(key,d,t),u=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length;
  const n0=c?c.n:D,T=c&&c.ln?n0+c.ln.length:Math.max(D,n0,u),set=capLines(c,D,u);if(lock)set.add(pos);else set.delete(pos);
@@ -2157,7 +2159,7 @@ document.addEventListener("keydown",e=>{
  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&String(e.key).toLowerCase()==="z"){const tg=e.target,ty=tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));if(!ty&&!SH&&S.d&&canMove()&&!DR.st){e.preventDefault();undoLast();return}}
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("pc")){e.preventDefault();openPax(e.target.dataset.id)}
 });
-document.addEventListener("change",e=>{if(e.target.id==="dpick"&&/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))goDay(e.target.value)});
+document.addEventListener("change",e=>{const cs=e.target.closest&&e.target.closest("[data-capsel]");if(cs){const id=cs.dataset.capsel,[key,d,t]=id.split("|"),v=cs.value;if(noCap()){toast("Los cupos los manejan solo las agencias");render();return}if(v==="more"){render();openCap(id);return}if(v==="def"){saveCap(key,d,t,"");return}if(+v>0)saveCap(key,d,t,+v);return}if(e.target.id==="dpick"&&/^\d{4}-\d{2}-\d{2}$/.test(e.target.value))goDay(e.target.value)});
 
 /* ================= arranque ================= */
 function boot(){
