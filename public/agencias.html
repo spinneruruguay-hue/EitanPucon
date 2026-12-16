@@ -878,6 +878,8 @@ input,select,textarea{font-size:16px!important}
 @media (prefers-color-scheme:dark){.ownb{background:rgba(14,165,233,.15);color:#bae6fd;box-shadow:inset 0 0 0 1px rgba(56,189,248,.5)}.pc.ownc{background:rgba(14,165,233,.14)!important}.lnr.o,.lnr.f.o{background:rgba(14,165,233,.14)!important}}
 #ok_cc{font-size:16px;padding:0 10px;height:48px;border-radius:14px}
 .sown{flex:none;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#0ea5e9;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.nv.cpn b{font-weight:700}.nv.cpn.dec b,.nv.cpn.lock b{color:#b91c1c}.nv.cpn.inc b,.nv.cpn.unlock b{color:#15803d}
+@media (prefers-color-scheme:dark){.nv.cpn.dec b,.nv.cpn.lock b{color:#fca5a5}.nv.cpn.inc b,.nv.cpn.unlock b{color:#86efac}}
 </style>
 </head>
 <body>
@@ -1009,6 +1011,7 @@ function load(first){
   if(g!==S.gen&&S.d){syncUI();setTimeout(()=>load(),300);return}
   r.att=Object.assign({},r.att||{});Object.keys(S.pend).forEach(k=>{if(S.pend[k])r.att[k]=S.pend[k];else delete r.att[k]});
   const sig=x=>x.r+"|"+x.key+"|"+x.date+"|"+(x.time||""),old=S.d&&!first&&(S.d._as||"")===(S.as||"")&&S.d.rows?new Set(S.d.rows.map(sig)):null;
+  if(S.capPend&&S.d&&S.d.caps){r.caps=S.d.caps}
   S.off=false;S.d=r;S.last=Date.now();saveCache();if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}render();
   if(old){const nw=new Set(r.rows.map(sig));const add=r.rows.filter(x=>!old.has(sig(x))),gone=[...old].filter(k=>!nw.has(k)).length;
    if(add.length||gone){toast("🔄 La planilla cambió"+(add.length?" · "+pl(add.length,"reserva nueva o cambiada","reservas nuevas o cambiadas"):"")+(gone&&!add.length?" · "+pl(gone,"reserva quitada","reservas quitadas"):""));const ids=add.filter(x=>x.date===S.day).map(x=>x.id);if(ids.length)setTimeout(()=>flash(ids),30)}}
@@ -1191,16 +1194,19 @@ const whoS=w=>String(w||"").split(" · ")[0].replace(/\s*\(como .*\)\s*$/,"").tr
 const atS=a=>{const m=String(a||"").match(/^(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/);if(!m)return"";const d=m[1]+"-"+m[2]+"-"+m[3];return(d===TD()?"hoy":d===addD(TD(),-1)?"ayer":(+m[3])+"."+(+m[2]))+" "+m[4]};
 function lockWho(keys,d,t){const c=(S.d.caps||[]).find(x=>keys.includes(x.key)&&x.date===d&&(x.time||"")===t&&x.n===0);if(!c)return"";return`<div class="lkw">🔒 Bloqueado${c.who?` por <b>${esc(whoS(c.who))}</b>`:""}${c.at?` · ${esc(atS(c.at))}`:""}</div>`}
 function lockLogBanner(){const L=(S.d.capLog||[]).filter(e=>nowMsCL()-stampMs(e.at)<2*864e5).slice(0,8);if(!L.length)return"";
- return`<div class="lkl"><div class="lkl-h">🔒 Bloqueos de horarios</div>${L.map(e=>`<button class="lkl-r ${e.ev}" data-d="${e.date}"><i>${e.ev==="lock"?"🔒":"🔓"}</i><span><b>${esc(whoS(e.who))}</b> ${e.ev==="lock"?"bloqueó":"desbloqueó"} ${tm(e.key).e} ${esc(e.time||DEFT[e.key]||"")} · ${esc(relDm(e.date))}<small>${esc(cleanName(e.ag))} · ${esc(atS(e.at))}</small></span></button>`).join("")}</div>`}
+ return`<div class="lkl"><div class="lkl-h">🔒 Bloqueos de horarios</div>${L.map(e=>`<button class="lkl-r ${e.ev}" data-d="${e.date}"><i>${e.ev==="lock"||e.ev==="dec"?"🔒":"🔓"}</i><span><b>${esc(whoS(e.who))}</b> ${esc(capTxt(e).what)} · ${esc(capTxt(e).where)}<small>${esc(cleanName(e.ag))} · ${esc(atS(e.at))}</small></span></button>`).join("")}</div>`}
+const reopenN=(key,d,t)=>{const e=(S.d.capLog||[]).find(e=>e.ev==="lock"&&e.key===key&&e.date===d&&(e.time||"")===(t||""));return e&&e.p>0&&e.p!==capDefOf(key)?e.p:""};
+const noCap=()=>!!(S.d&&S.d.me&&S.d.me.admin);
+const capOk=r=>{if(!r.ok){handleErr(r);return 0}S.d.caps=r.caps;if(r.capLog)S.d.capLog=r.capLog;saveCache();return 1};
 const foldOn=()=>S.tf==="SKYDIVE"||(!S.d.view.admin&&myKeys().length===1&&myKeys()[0]==="SKYDIVE");
-function slotTools(d,t,keys,past,lk,ps){if(S.d.view.admin||!t||past||!/^\d\d:\d\d$/.test(t))return lk?`<small class="lk">🔒 Bloqueado</small>`:"";const id=esc(d+"|"+t),ck=S.tf||(keys.length===1?keys[0]:"");
+function slotTools(d,t,keys,past,lk,ps){if(S.d.view.admin||noCap()||!t||past||!/^\d\d:\d\d$/.test(t))return lk?`<small class="lk">🔒 Bloqueado</small>`:"";const id=esc(d+"|"+t),ck=S.tf||(keys.length===1?keys[0]:"");
  let cap="";if(ck){const c=capOf(ck,d,t),u=(ps||[]).filter(p=>!p.own&&p.key===ck).length,cid=esc(ck+"|"+d+"|"+t);
   const st=lk?" off":!c?" q":u>c.n?" bad":c.n-u<=0?" full":c.n-u<=2?" low":"";
   cap=`<button class="tcp${st}" data-cap="${cid}" aria-label="Cupos a las ${t}" title="Cupos que tienes a las ${t}">${lk||!c?`<small>${lk?"Cerrado":"Cupos"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></small>`:`<b>${u}/${c.n}</b><small>${c.n===1?"cupo":"cupos"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></small>`}</button>`}
  return`<span class="stl">${canOwn()?`<button class="tpl" data-ownadd="${esc((S.tf||keys[0]||"SKYDIVE")+"|"+d+"|"+t)}"${lk?" disabled":""} aria-label="Agregar cliente a las ${t}" title="Agregar cliente">${I.plus}</button>`:""}<button class="tlk${lk?" on":""}" data-tlk="${id}" aria-pressed="${lk}" aria-label="${lk?"Desbloquear":"Bloquear"} ${t}" title="${lk?"Desbloquear":"Bloquear"} esta hora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="${lk?"M8 11V8a4 4 0 0 1 8 0v3":"M8 11V8a4 4 0 0 1 7.5-1.9"}"/></svg></button>${cap}</span>`}
-function slotLock(id){const [d,t]=id.split("|"),keys=S.tf?[S.tf]:myKeys(),on=!keys.some(k=>isLock(k,d,t));
- const C=S.d.caps=(S.d.caps||[]).filter(c=>!(keys.includes(c.key)&&c.date===d&&(c.time||"")===t));if(on)keys.forEach(k=>C.push({ag:S.d.view.name,key:k,date:d,time:t,n:0}));buzz();render();toast(on?"🔒 "+t+" bloqueado":"🔓 "+t+" desbloqueado");
- keys.reduce((q,k)=>q.then(()=>api({action:"cap",token:tok(),as:S.as||undefined,key:k,date:d,time:t,n:on?0:""}).then(r=>{if(r.ok){S.d.caps=r.caps;saveCache()}else handleErr(r)})),Promise.resolve()).then(()=>render()).catch(()=>toast(ERR.net))}
+function slotLock(id){if(noCap()){toast("Los cupos los manejan solo las agencias");return}const [d,t]=id.split("|"),keys=S.tf?[S.tf]:myKeys(),on=!keys.some(k=>isLock(k,d,t));
+ const C=S.d.caps=(S.d.caps||[]).filter(c=>!(keys.includes(c.key)&&c.date===d&&(c.time||"")===t));if(on)keys.forEach(k=>C.push({ag:S.d.view.name,key:k,date:d,time:t,n:0}));else keys.forEach(k=>{const r=reopenN(k,d,t);if(r!=="")C.push({ag:S.d.view.name,key:k,date:d,time:t,n:r})});buzz();render();toast(on?"🔒 "+t+" bloqueado":"🔓 "+t+" desbloqueado");
+ S.capPend=(S.capPend||0)+1;const rn={};if(!on)keys.forEach(k=>rn[k]=reopenN(k,d,t));keys.reduce((q,k)=>q.then(()=>api({action:"cap",token:tok(),as:S.as||undefined,key:k,date:d,time:t,n:on?0:rn[k]}).then(r=>{capOk(r)})),Promise.resolve()).then(()=>{S.capPend=Math.max(0,S.capPend-1);render()}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net)})}
 function ownPlus(key,d,t){return canOwn()&&!isLock(key,d,t)?`<button class="sc2-add" data-ownadd="${esc(key+"|"+d+"|"+t)}" aria-label="Agregar cliente a las ${esc(t)}" title="Agregar cliente a las ${esc(t)}">${I.plus}</button>`:""}
 function seatBox(n,u,who,id,def){
  if(n==null)return id?`<div class="seats q"><div class="st-h"><b>🎟 ¿Cuántos cupos te quedan?</b></div><div class="st-ctl"><button class="st-set" data-cap="${id}">Marcar cupos</button><button class="lk" data-cz="${id}">🔒 Cerrar horario</button></div></div>`:"";
@@ -1211,11 +1217,14 @@ function seatBox(n,u,who,id,def){
  return`<div class="seats${over||lock&&u?" bad":lock?" lock":left===0?" full":left<=2?" low":""}">${who?`<small class="st-w">${esc(who)}</small>`:""}<div class="st-h"><b>${head}</b><span>${sub}</span></div>${dots}${id?`<div class="st-ctl">${lock?`<button class="lk on" data-cz="${id}" data-open="1">🔓 Abrir horario</button>`:`<button class="pm" data-cn="-1" data-id="${id}" aria-label="Menos cupos">−</button><em>${n===1?"1 cupo":n+" cupos"}${def?" · normal":""}</em><button class="pm" data-cn="1" data-id="${id}" aria-label="Más cupos">+</button><button class="lk" data-cz="${id}">🔒 Cerrar</button>`}</div>`:""}</div>`}
 function seats(key,d,t,ps){
  if(S.d.view.admin){const C=(S.d.caps||[]).filter(c=>c.key===key&&c.date===d&&(c.time||"")===t);return C.map(c=>seatBox(c.n,ps.filter(r=>fold(r.ow||"").includes(fold(cleanName(c.ag)))).length,C.length>1||ps.some(r=>r.ow&&!fold(r.ow).includes(fold(cleanName(c.ag))))?cleanName(c.ag):"",null)).join("")}
- const c=capOf(key,d,t);return seatBox(c?c.n:null,ps.filter(p=>!p.own).length,"",esc(key+"|"+d+"|"+t),c&&!c.set)}
+ const c=capOf(key,d,t);return seatBox(c?c.n:null,ps.filter(p=>!p.own).length,"",noCap()?"":esc(key+"|"+d+"|"+t),c&&!c.set)}
 const capT={};
-function capBump(id,dl){const [key,d,t]=id.split("|"),c=capOf(key,d,t);const n=Math.max(0,Math.min(999,(c?c.n:capDefOf(key))+dl));
+const capQ={};
+function capBump(id,dl,ln){const [key,d,t]=id.split("|"),c=capOf(key,d,t),D=capDefOf(key);const n=Math.max(0,Math.min(999,(c?c.n:D)+dl));
  const C=S.d.caps=S.d.caps||[];let x=C.find(z=>z.key===key&&z.date===d&&(z.time||"")===t);if(!x){x={ag:S.d.view.name,key,date:d,time:t,n};C.push(x)}x.n=n;buzz();render();
- clearTimeout(capT[id]);capT[id]=setTimeout(()=>saveCap(key,d,t,n),700)}
+ const q=capQ[id]=capQ[id]||{d:0,ln:[]};q.d+=dl;if(ln)q.ln.push(ln);S.capPend=(S.capPend||0)+1;
+ clearTimeout(capT[id]);capT[id]=setTimeout(()=>{const z=capQ[id];delete capQ[id];if(!z||!z.d){S.capPend=Math.max(0,(S.capPend||1)-1);return}
+  api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,d:z.d,def:D,line:z.ln.join(",")}).then(r=>{S.capPend=0;if(capOk(r)){render();toast(z.d<0?"🔒 "+(z.ln.length===1?"Espacio "+z.ln[0]+" bloqueado":pl(-z.d,"espacio bloqueado","espacios bloqueados")):"🔓 "+(z.ln.length===1?"Espacio "+z.ln[0]+" desbloqueado":pl(z.d,"espacio desbloqueado","espacios desbloqueados")))}else load()}).catch(()=>{S.capPend=0;toast(ERR.net);load()})},600)}
 function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capDef||{})[key],used=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t).length;let n=c?c.n:(df!=null?df:6);
  const el=openSheet(`<div class="sh-h"><h3>¿Cuántos cupos tienes?</h3><p>${tm(key).e} ${esc(tm(key).s)} · ${esc(relDm(d))} · ${esc(t)}</p></div>
  <div class="sh-sc"><div class="capst"><button data-cs="-1" aria-label="Menos">−</button><b id="capn">${n}</b><button data-cs="1" aria-label="Más">+</button></div>
@@ -1227,7 +1236,7 @@ function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capD
  el.addEventListener("click",e=>{const s=e.target.closest("[data-cs]");if(s){n=Math.max(0,Math.min(999,n+ +s.dataset.cs));show();buzz();return}const q=e.target.closest("[data-cq]");if(q){if(q.dataset.cq==="def")saveCap(key,d,t,"");else saveCap(key,d,t,0);closeSheet();return}});
  $("#capx",el).onclick=()=>closeSheet();$("#capok",el).onclick=()=>{saveCap(key,d,t,n);closeSheet()};
 }
-function saveCap(key,d,t,n){api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n}).then(r=>{if(!r.ok){handleErr(r);return}S.d.caps=r.caps;saveCache();render();toast(n===""?"Listo: cupos normales":n===0?"Listo: Eitan ve que no te queda espacio":"Listo: "+pl(n,"cupo","cupos"))}).catch(()=>toast(ERR.net))}
+function saveCap(key,d,t,n){S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!capOk(r)){load();return}render();toast(n===""?"Listo: cupos normales":n===0?"Listo: Eitan ve que no te queda espacio":"Listo: "+pl(n,"cupo","cupos"))}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net)})}
 /* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
 function capBanner(k){const C=(S.d.caps||[]);if(!C.length)return"";
  const used=c=>S.rv.filter(r=>r.key===c.key&&r.date===c.date&&tLab(r.time,[r])===(c.time||tLab("",[r]))&&fold(r.ow||"").includes(fold(cleanName(c.ag)))).length;
@@ -1280,7 +1289,7 @@ function openBlk(){const ks=ownKeys();if(!ks.length)return;let key=S.tf&&ks.incl
   <div class="bk-q"><button data-ba="1">🔒 Bloquear todo el día</button>${L?`<button data-ba="0">🔓 Desbloquear todo</button>`:""}</div>
   <p class="fh">Lo bloqueado se ve gris en tu lista y a Eitan le aparece “Bloqueado”. Para desbloquear, toca la hora otra vez.</p>`;
   $("#bk_d",el).onchange=e=>{d=e.target.value||d;draw()}};
- const set=(t,on)=>api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n:on?0:""}).then(r=>{if(r.ok){S.d.caps=r.caps;saveCache()}else handleErr(r)});
+ const set=(t,on)=>api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n:on?0:""}).then(r=>{capOk(r)});
  el.addEventListener("click",e=>{const b=e.target.closest("[data-bt]");if(b){const t=b.dataset.bt,on=!isLock(key,d,t);b.classList.toggle("on",on);b.querySelector("small").textContent=on?"🔒 Bloqueado":"…";buzz();set(t,on).then(()=>{draw();render()});return}
   const k=e.target.closest("[data-bk]");if(k){key=k.dataset.bk;draw();return}
   const a=e.target.closest("[data-ba]");if(a){const on=a.dataset.ba==="1",ts=slotTimes([],[key]).filter(t=>isLock(key,d,t)!==on);a.disabled=true;a.textContent="Guardando…";ts.reduce((q,t)=>q.then(()=>set(t,on)),Promise.resolve()).then(()=>{draw();render();toast(on?"🔒 Día bloqueado":"🔓 Día desbloqueado")});return}});
@@ -1289,13 +1298,13 @@ function openBlk(){const ks=ownKeys();if(!ks.length)return;let key=S.tf&&ks.incl
 /* v26: tarjeta de la agencia = planilla: una línea por cupo (cliente / libre / 🔒) */
 const LKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',ULI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-1.9"/></svg>';
 const capDefOf=key=>{const d=(S.d.capDef||{})[key];return d!=null?d:15};
-function agCard(c,k,ps,id,G){const key=c.key,t=c.t,cid=esc(key+"|"+k+"|"+t),D=capDefOf(key),cp=capOf(key,k,t),n=cp?cp.n:D,mine=ps.filter(p=>!p.own),own=ps.filter(p=>p.own),u=mine.length,tot=Math.max(D,n,u),past=k<TD()||(k===TD()&&/^\d\d:\d\d$/.test(t)&&tmin(t)<=nowCL().m);
+function agCard(c,k,ps,id,G){const key=c.key,t=c.t,cid=esc(key+"|"+k+"|"+t),D=capDefOf(key),cp=capOf(key,k,t),n=cp?cp.n:D,mine=ps.filter(p=>!p.own),own=ps.filter(p=>p.own),u=mine.length,tot=Math.max(D,n,u),past=noCap()||k<TD()||(k===TD()&&/^\d\d:\d\d$/.test(t)&&tmin(t)<=nowCL().m);
  const free=Math.max(0,n-u),lk=Math.max(0,tot-Math.max(n,u)),wa=ps.filter(p=>p.phone).length,txt=guideText(k,ps);let i=0,L="";
  const row=(p,num,cls)=>`<div class="lnr f${cls}" data-id="${esc(p.id)}"><i>${num}</i><div class="lnm"><b>${esc(title(p.name))}${p.pay==="no"?'<em class="np">No pagó</em>':""}${p.own?'<em class="ow">Cliente propio · sin comisión</em>':""}${p.rv===1?'<em class="lrv2 y">✓ Rachval</em>':p.rv===0?'<em class="lrv2 n">Sin Rachval</em>':""}</b>${p.hostel?`<a class="lad" href="${maps(p.hostel)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${I.pin}<span>${esc(p.hostel)}</span></a>`:""}</div><div class="lrt">${p.shoe||p.shirt?`<span class="lsz">${p.shoe?`<span><small>👟</small>${esc(p.shoe)}</span>`:""}${p.shirt?`<span><small>👕</small>${esc(p.shirt)}</span>`:""}</span>`:p.sizes&&/[0-9a-z]/i.test(p.sizes)?`<span class="lsz"><span>${esc(/verif|\?/i.test(p.sizes)?"Talla ?":p.sizes)}</span></span>`:""}${p.rv===1?'<span class="lrv y">✓ Rachval</span>':p.rv===0?'<span class="lrv n">Sin Rachval</span>':""}${p.phone?`<a class="lwa" href="${waURL(p.phone)}" target="${WT}" rel="noopener">${waI}<span>${esc(phf(p.phone))}</span></a>`:'<span class="lwa lno">Sin número</span>'}</div></div>`;
  mine.forEach(p=>{i++;L+=row(p,i,i>n?" x":"")});
  own.forEach(p=>{L+=row(p,"+"," o")});
- for(let j=0;j<free;j++){i++;L+=`<div class="lnr e"><i>${i}</i><span>Libre</span>${past?"":`<button class="lb" data-cn="-1" data-id="${cid}" aria-label="Bloquear un cupo" title="Bloquear este cupo">${ULI}</button>`}</div>`}
- for(let j=0;j<lk;j++){i++;L+=`<div class="lnr l"><i>${i}</i><span>${LKI}Bloqueado</span>${past?"":`<button class="lb on" data-cn="1" data-id="${cid}" aria-label="Desbloquear un cupo" title="Desbloquear este cupo">${LKI}</button>`}</div>`}
+ for(let j=0;j<free;j++){i++;L+=`<div class="lnr e"><i>${i}</i><span>Libre</span>${past?"":`<button class="lb" data-cn="-1" data-ln="${i}" data-id="${cid}" aria-label="Bloquear un cupo" title="Bloquear este cupo">${ULI}</button>`}</div>`}
+ for(let j=0;j<lk;j++){i++;L+=`<div class="lnr l"><i>${i}</i><span>${LKI}Bloqueado</span>${past?"":`<button class="lb on" data-cn="1" data-ln="${i}" data-id="${cid}" aria-label="Desbloquear un cupo" title="Desbloquear este cupo">${LKI}</button>`}</div>`}
  const st=u>n?"bad":free===0?"full":free<=2?"low":"";
  return`<div class="sc2 agc"><div class="sc2-h"><b class="sc2-t">${esc(t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span>${/^\d\d:\d\d$/.test(t)&&(S.d.times&&S.d.times[key]||[]).length&&!(S.d.times[key]||[]).some(x=>String(x).trim()===t)?`<span class="spx">⭐ Horario especial${k===TD()?" de hoy":k===addD(TD(),1)?" de mañana":""}</span>`:""}<span class="agq ${st}">${u>n?"⚠ "+(u-n)+" de más":n===0?"🔒 Cerrado":free+" libres"}<small>${u} de ${n} cupos</small></span>${ownPlus(key,k,t)}</div>
  <div class="ln">${L}</div>
@@ -1380,19 +1389,28 @@ function openGuides(){
 /* ---------- campanita: reservas nuevas ---------- */
 const novKey=()=>K.nov+"_"+(S.d.view.admin?"adm":String(S.d.view.row||""));
 const novList=()=>(S.d&&S.d.nov)||[];
+const capKeyLS=()=>K.nov+"_cap_"+(S.d.view.admin?"adm":String(S.d.view.row||""));
+const capList=()=>(S.d&&S.d.capLog)||[];
+function capUnread(){if(!S.d.me.admin)return[];const lr=LS.g(capKeyLS())||"";return capList().filter(x=>x.at>lr)}
+const dmS=d=>String(d).slice(8,10)+"."+String(d).slice(5,7);
+function capTxt(e){const T=tm(e.key),ln=String(e.line||"").split(",").filter(Boolean),k=Math.abs((e.p||0)-(e.n||0)),one=ln.length===1&&k===1;
+ const what=e.ev==="dec"?(one?"bloqueó el espacio "+ln[0]:"bloqueó "+pl(k,"espacio","espacios")):e.ev==="lock"?(one?"bloqueó el espacio "+ln[0]+" (horario cerrado)":"cerró todo el horario"):e.ev==="inc"?(one?"desbloqueó el espacio "+ln[0]:"desbloqueó "+pl(k,"espacio","espacios")):e.ev==="unlock"?(one?"desbloqueó el espacio "+ln[0]:"abrió el horario"):"volvió a los cupos normales";
+ return{who:whoS(e.who),what,where:T.e+" "+T.s+" del día "+dmS(e.date)+(e.time?" a las "+e.time:""),left:e.n}}
 function novUnread(){const lr=LS.g(novKey())||"";return novList().filter(x=>x.at>lr)}
 function isNew(p){const cut=(()=>{const n=nowCL();return addD(n.d,-2)+" "+n.hm})();const f=fold(p.name);return novList().some(x=>x.at>=cut&&x.key===p.key&&fold(x.name)===f&&String(x.when).slice(0,10)===p.date)}
-function bellUI(){const b=$("#bell");if(!b||!S.d)return;const n=novUnread().length;b.classList.toggle("has",n>0);$("i",b).textContent=n>99?"99+":n||"";b.setAttribute("aria-label",n?n+" reservas nuevas":"Reservas nuevas");
- const prev=S.novSeen;S.novSeen=n;if(prev!=null&&n>prev)toast("🔔 "+(n-prev===1?"1 reserva nueva":(n-prev)+" reservas nuevas"))}
+function bellUI(){const b=$("#bell");if(!b||!S.d)return;const nc=capUnread().length,n=novUnread().length+nc;b.classList.toggle("has",n>0);$("i",b).textContent=n>99?"99+":n||"";b.setAttribute("aria-label",n?n+" notificaciones":"Notificaciones");
+ const prev=S.novSeen;S.novSeen=n;if(prev!=null&&n>prev){const cu=capUnread()[0];toast(cu&&nc>(S.capSeenN||0)?"🔒 "+capTxt(cu).who+" "+capTxt(cu).what:"🔔 "+(n-prev===1?"1 reserva nueva":(n-prev)+" reservas nuevas"))}S.capSeenN=nc}
 function openBell(){
  const L=novList(),adm=S.d.view.admin,lr=LS.g(novKey())||"";
- let h="";if(!L.length)h=`<div class="empty"><div class="em">🔔</div><b>No hay reservas nuevas</b><p>Cuando Eitan te agregue pasajeros, aparecen aquí${S.d.view.admin?"":" y en tu lista con la etiqueta <b>Nuevo</b>"}.</p></div>`;
+ const CL=capList().slice(0,40),clr=LS.g(capKeyLS())||"";let h="";
+ if(CL.length){h+=`<div class="hday">🔒 Bloqueos de cupos</div>`+CL.map((e,i)=>{const x=capTxt(e),un=S.d.me.admin&&e.at>clr;return`<button class="nv cpn ${e.ev}${un?" un":""}" data-cpn="${i}"><time>${esc(e.at.slice(11,16))}</time><span><b>${esc(x.who)} ${esc(x.what)}</b><small>${esc(x.where)}${e.ev!=="reset"&&e.ev!=="lock"?" · quedan "+pl(e.n,"espacio","espacios"):""} · ${esc(cleanName(e.ag))} · ${esc(rel(e.at.slice(0,10)).toLowerCase())}</small></span>${un?"<i></i>":""}</button>`}).join("")+`<div class="hday">Reservas nuevas</div>`}
+ if(!L.length)h+=`<div class="empty"><div class="em">🔔</div><b>No hay reservas nuevas</b><p>Cuando Eitan te agregue pasajeros, aparecen aquí${S.d.view.admin?"":" y en tu lista con la etiqueta <b>Nuevo</b>"}.</p></div>`;
  let day="";L.forEach((x,i)=>{const d=x.at.slice(0,10);if(d!==day){day=d;h+=`<div class="hday">Agregados ${esc(rel(d).toLowerCase())} · ${esc(longD(d))}</div>`}
   const w=String(x.when||""),wd0=w.slice(0,10),wt=w.slice(11,16),T=tm(x.key);
   h+=`<button class="nv${x.at>lr?" un":""}" data-nv="${i}"><time>${esc(x.at.slice(11,16))}</time><span><b>${esc(title(x.name))}</b><small>${esc(T.e+" "+T.s)} · ${/^\d{4}-/.test(wd0)?esc(relDm(wd0))+(wt?" · "+esc(wt):""):esc(w)}${adm?" · "+esc(x.ag):""}${adm&&x.mail?" · ✉️":""}</small></span>${x.at>lr?"<i></i>":""}</button>`});
- const el=openSheet(`<div class="sh-h"><h3>Reservas nuevas</h3><p>${adm?"Lo que se les avisó a las agencias (últimos 14 días)":"Pasajeros que te agregó Eitan (últimos 14 días)"}</p></div><div class="sh-sc">${h}</div>`);
- if(L.length)LS.s(novKey(),L[0].at>lr?L[0].at:lr);S.novSeen=0;bellUI();
- el.addEventListener("click",e=>{const b=e.target.closest("[data-nv]");if(!b)return;const x=L[+b.dataset.nv],d=String(x.when).slice(0,10),f=fold(x.name);closeSheet();
+ const el=openSheet(`<div class="sh-h"><h3>Notificaciones</h3><p>${adm?"Bloqueos de cupos y reservas avisadas a las agencias":"Bloqueos de tu agencia y pasajeros que te agregó Eitan"}</p></div><div class="sh-sc">${h}</div>`);
+ if(L.length)LS.s(novKey(),L[0].at>lr?L[0].at:lr);if(CL.length&&CL[0].at>clr)LS.s(capKeyLS(),CL[0].at);S.novSeen=0;S.capSeenN=0;bellUI();
+ el.addEventListener("click",e=>{const cb=e.target.closest("[data-cpn]");if(cb){const x=CL[+cb.dataset.cpn];closeSheet();if(secKeys().length>1&&x.key)S.tf=x.key;goDay(x.date);return}const b=e.target.closest("[data-nv]");if(!b)return;const x=L[+b.dataset.nv],d=String(x.when).slice(0,10),f=fold(x.name);closeSheet();
   const p=S.rv.find(r=>r.key===x.key&&fold(r.name)===f&&r.date===d)||S.rv.find(r=>r.key===x.key&&fold(r.name)===f);if(secKeys().length>1&&x.key)S.tf=x.key;
   if(p)goDay(p.date,[p.id]);else if(/^\d{4}-/.test(d))goDay(d)});
 }
@@ -2084,13 +2102,13 @@ document.addEventListener("click",e=>{
  const nsb=t.closest("[data-ns]");if(nsb){const p=byIdV(nsb.dataset.ns);if(p){const on=att(p)!=="no";setAtt(p,on?"no":"");if(on)toast("Marcado: "+firstName(p.name)+" no se presentó");if(SH&&nsb.closest(".atr"))closeSheet()}return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
- const cpb=t.closest("[data-cap]");if(cpb){openCap(cpb.dataset.cap);return}
+ const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCap(cpb.dataset.cap);return}
  const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),h=(bar?bar.getBoundingClientRect().bottom:0)+8,y=sl.getBoundingClientRect().top+window.scrollY-h;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})},40);return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
- const cnb=t.closest("[data-cn]");if(cnb){capBump(cnb.dataset.id,+cnb.dataset.cn);return}
- const cqb=t.closest("[data-cq2]");if(cqb){const [key,d,tt]=cqb.dataset.cq2.split("|");buzz();saveCap(key,d,tt,"");return}
- const czb=t.closest("[data-cz]");if(czb){const [key,d,tt]=czb.dataset.cz.split("|");buzz();saveCap(key,d,tt,czb.dataset.open?"":0);return}
+ const cnb=t.closest("[data-cn]");if(cnb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capBump(cnb.dataset.id,+cnb.dataset.cn,cnb.dataset.ln);return}
+ const cqb=t.closest("[data-cq2]");if(cqb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}const [key,d,tt]=cqb.dataset.cq2.split("|");buzz();saveCap(key,d,tt,"");return}
+ const czb=t.closest("[data-cz]");if(czb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}const [key,d,tt]=czb.dataset.cz.split("|");buzz();saveCap(key,d,tt,czb.dataset.open?reopenN(key,d,tt):0);return}
  const wb2=t.closest("[data-wab2]");if(wb2){const [kk,tt]=wb2.dataset.wab2.split("|");openNotifyPeople(S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt),"rem");return}
  const gcp=t.closest("[data-gcp]");if(gcp){const [kk,tt]=gcp.dataset.gcp.split("|");copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key===kk&&tLab(r.time,[r])===tt)),"Copiado. Pégalo en el WhatsApp de tu guía.");return}
  const wb=t.closest("[data-wab]");if(wb){const tt=wb.dataset.wab;openNotifyPeople(S.rv.filter(r=>r.date===S.day&&(r.time||"")===tt&&(!S.tf||r.key===S.tf)),"rem");return}
@@ -2113,7 +2131,7 @@ function boot(){
  if(!S.day||!S.dayUser)S.day=autoDay();
  if(S.d)render();
  load(true);
- clearInterval(S.timer);S.timer=setInterval(()=>{if(document.hidden||DR.st||S.jobs.some(j=>j.st==="saving"||j.st==="undoing"))return;if(SH||Date.now()-S.last<30000)return;load()},10000);
+ clearInterval(S.timer);S.timer=setInterval(()=>{if(document.hidden||DR.st||S.jobs.some(j=>j.st==="saving"||j.st==="undoing"))return;if(SH||Date.now()-S.last<15000)return;load()},10000);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>8000)load()});
 dragInit();
