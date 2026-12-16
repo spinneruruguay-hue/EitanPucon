@@ -942,6 +942,7 @@ html:has(#app>.bar),html:has(#app>.bar) body{height:100%;overflow:hidden}
 .cp-n b.bump{animation:cpb .18s ease}@keyframes cpb{40%{transform:scale(1.12)}}
 .cp-ok{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:46px;border-radius:13px;text-align:center;line-height:46px;background:var(--acc2);color:#fff;font-weight:800;font-size:15.5px}.cp-ok:active{transform:scale(.98)}
 @media (prefers-color-scheme:dark){.cp-st button{background:rgba(255,255,255,.09)}}
+.cp-g button.z{color:var(--muted)!important;font-size:18px!important}
 </style>
 </head>
 <body>
@@ -1323,19 +1324,19 @@ function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capD
 }
 function closeCapPop(){const p=$(".cpop"),k=$(".cpbk");if(k)k.remove();if(p){p.classList.remove("on");setTimeout(()=>p.remove(),180)}if(S.cpScroll){SC().removeEventListener("scroll",S.cpScroll);S.cpScroll=null}if(window.scrollY)window.scrollTo(0,0)}
 function openCapPop(btn,id){closeCapPop();const [key,d,t]=id.split("|"),u=usedOf(key,d,t),c=capOf(key,d,t),cur=c&&c.set?Math.max(0,c.n-u):null,df=(S.d.capDef||{})[key];
- const cell=v=>`<button data-cpv="${v}" class="${v===cur?"on":""}${v===0?" z":""}">${v===0?"Lleno":v}</button>`;
+ const cell=v=>`<button data-cpv="${v}" class="${v===cur&&v>0?"on":""}${v===0?" z":""}">${v}</button>`;
  const p=document.createElement("div");p.className="cpop";p.setAttribute("role","dialog");
  p.innerHTML=`<div class="cp-h"><b>Lugares libres</b><span>${esc(t)}${u?` · ya hay ${u}`:""}</span></div><div class="cp-g">${[1,2,3,4,5,6,7,8,9,10,11,0].map(cell).join("")}</div><div class="cp-f"><button data-cpv="more">✎ Otro número</button>${cur!=null?`<button data-cpv="def" class="cp-x">Quitar cupos</button>`:""}</div>`;
  const bk=document.createElement("div");bk.className="cpbk";document.body.append(bk,p);
  const r=btn.getBoundingClientRect(),W=Math.min(260,innerWidth-24),H=p.offsetHeight;let x=Math.min(Math.max(12,r.right-W),innerWidth-W-12),y=r.bottom+8,below=true;if(y+H>innerHeight-12){y=r.top-H-8;below=false}if(y<12)y=12;
  p.style.cssText=`left:${x}px;top:${y}px;width:${W}px;transform-origin:${Math.round(r.left+r.width/2-x)}px ${below?"0":"100%"}`;requestAnimationFrame(()=>p.classList.add("on"));buzz();
  bk.addEventListener("click",closeCapPop);const sc=SC(),sy=sc.scrollTop;S.cpScroll=()=>{if(p.classList.contains("inp"))return;if(Math.abs(sc.scrollTop-sy)>40)closeCapPop()};sc.addEventListener("scroll",S.cpScroll,{passive:true});
- const save=L=>{closeCapPop();if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})};
+ const save=L=>{closeCapPop();if(L===0){saveCap(key,d,t,"");return}saveCap(key,d,t,L+u,{lib:L,used:u})};
  p.addEventListener("submit",e=>{e.preventDefault();const i=$("#cpin",p),L=Math.round(+i.value);if(!(L>=0&&L<=999)||i.value===""){i.focus();return}save(L)});
  p.addEventListener("click",e=>{const b=e.target.closest("[data-cpv]");if(!b)return;const v=b.dataset.cpv;if(v==="more"){let n=Math.max(12,cur||0);p.querySelector(".cp-g").outerHTML=`<div class="cp-st"><button type="button" data-st="-1" aria-label="Menos">−</button><div class="cp-n"><b id="cpn">${n}</b><small>libres</small></div><button type="button" data-st="1" aria-label="Más">+</button></div><button type="button" class="cp-ok">Listo</button>`;p.querySelector(".cp-f").remove();
   const out=$("#cpn",p),set=x=>{n=Math.max(0,Math.min(999,x));out.textContent=n;out.classList.remove("bump");void out.offsetWidth;out.classList.add("bump")};let rt=null,rd=null;const stop=()=>{clearTimeout(rd);clearInterval(rt);rd=rt=null};
   p.querySelectorAll("[data-st]").forEach(b=>{const d=+b.dataset.st;b.addEventListener("pointerdown",e=>{e.preventDefault();set(n+d);buzz();stop();rd=setTimeout(()=>{rt=setInterval(()=>set(n+d),70)},380)});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,stop))});
-  p.querySelector(".cp-ok").addEventListener("click",()=>{stop();save(n)});return}closeCapPop();if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
+  p.querySelector(".cp-ok").addEventListener("click",()=>{stop();save(n)});return}closeCapPop();if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0){saveCap(key,d,t,"");return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
 function saveCap(key,d,t,n,ex){ex=ex||{};const C=S.d.caps=(S.d.caps||[]).filter(z=>!(z.key===key&&z.date===d&&(z.time||"")===(t||"")));if(n!=="")C.push({ag:S.d.view.name,key,date:d,time:t,n,ln:null});buzz();render();toast(n===""?"Listo: sin cupos marcados":n===0?"🔒 Horario cerrado":ex.lib!=null?(ex.lib?"Listo: "+pl(ex.lib,"libre","libres"):"Listo: lleno"):"Listo: "+pl(n,"cupo","cupos"));
  S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n,def:capDefOf(key),used:ex.used!=null?ex.used:usedOf(key,d,t)}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){capOk(r);render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})}
 /* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
