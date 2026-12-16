@@ -943,6 +943,20 @@ html:has(#app>.bar),html:has(#app>.bar) body{height:100%;overflow:hidden}
 .cp-ok{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:46px;border-radius:13px;text-align:center;line-height:46px;background:var(--acc2);color:#fff;font-weight:800;font-size:15.5px}.cp-ok:active{transform:scale(.98)}
 @media (prefers-color-scheme:dark){.cp-st button{background:rgba(255,255,255,.09)}}
 .cp-g button.z{color:var(--muted)!important;font-size:18px!important}
+.dp.past{min-width:66px;background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--line)!important;border-style:dashed}.dp.past b{font-size:22px;color:var(--acc-t)}.dp.past i{color:var(--muted)!important}
+.ps-k,.st-k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:2px 0 14px}.st-k{grid-template-columns:repeat(3,1fr)}
+.ps-k>div,.st-k>div{padding:12px;border-radius:16px;background:var(--fill);display:flex;flex-direction:column;gap:2px}.ps-k b,.st-k b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ps-k small,.st-k small{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.st-k>div:first-child{background:linear-gradient(135deg,var(--acc2),#4f46e5);color:#fff}.st-k>div:first-child small{color:rgba(255,255,255,.8)}
+.ps-m{margin:14px 2px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ps-d{border-radius:14px;background:var(--fill);margin-bottom:6px;overflow:hidden}.ps-d summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}.ps-d summary::-webkit-details-marker{display:none}
+.ps-dt{width:40px;display:flex;flex-direction:column;align-items:center;line-height:1.05}.ps-dt small{font-size:11px;font-weight:700;color:var(--muted);text-transform:capitalize}.ps-dt b{font-size:19px;font-weight:800}
+.ps-bar{flex:1;height:10px;border-radius:99px;background:rgba(120,120,128,.14);overflow:hidden}.ps-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),#818cf8)}
+.ps-n{min-width:86px;text-align:right}.ps-n b{font-size:16px;font-weight:800}.ps-n small{font-size:12px;color:var(--muted);font-weight:700}
+.ps-l{padding:0 12px 10px 64px;display:flex;flex-direction:column;gap:6px}.ps-t{display:flex;gap:8px;font-size:13px}.ps-t b{flex:none;width:44px;color:var(--acc-t)}.ps-t span{color:var(--ink2)}
+.st-ch{display:flex;align-items:flex-end;gap:4px;height:150px;padding:8px 4px 0;margin-bottom:12px;border-radius:16px;background:var(--fill)}
+.st-c{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.st-c i{width:70%;max-width:22px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#818cf8,var(--acc2))}.st-c.now i{background:linear-gradient(180deg,#fbbf24,#f97316)}.st-c.fut i{background:linear-gradient(180deg,#5eead4,#14b8a6)}
+.st-c em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink2);min-height:12px}.st-c small{font-size:9.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.1;padding-bottom:6px;text-transform:capitalize}
+.st-rows{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.st-r{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 2.5em;align-items:center;gap:10px;font-size:13.5px}.st-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;text-transform:capitalize}.st-r i{height:10px;border-radius:99px;background:rgba(120,120,128,.14);overflow:hidden}.st-r u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),#818cf8)}.st-r b{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1186,11 +1200,11 @@ function render(){
 }
 function dayCounts(){const c={};S.rv.forEach(r=>{if(!S.tf||r.key===S.tf)c[r.date]=(c[r.date]||0)+1});return c}
 function renderDays(){
- const t=TD(),cnt=dayCounts(),ks=[],pd=new Set(S.rv.filter(r=>r.apn&&!r.ap&&r.date>=t).map(r=>r.date));for(let i=-1;i<=13;i++)ks.push(addD(t,i));
+ const t=TD(),cnt=dayCounts(),ks=[],pd=new Set(S.rv.filter(r=>r.apn&&!r.ap&&r.date>=t).map(r=>r.date));for(let i=0;i<=13;i++)ks.push(addD(t,i));
  Object.keys(cnt).filter(k=>k>addD(t,13)).sort().slice(0,12).forEach(k=>ks.push(k));
  if(ks.indexOf(S.day)<0){ks.push(S.day);ks.sort()}
  const el=$("#days"),sx=el.scrollLeft;
- el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}${isStorm(k)?" wx":""}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${isStorm(k)?"⛈️ clima":cnt[k]?cnt[k]+" "+(skyOnly()?(cnt[k]===1?"tándem":"tándems"):(cnt[k]===1?"persona":"personas")):"—"}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
+ el.innerHTML=`<button class="dp past" data-act="past" aria-label="Ver días anteriores"><small>Días</small><b>‹</b><i>anteriores</i></button>`+ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}${isStorm(k)?" wx":""}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${isStorm(k)?"⛈️ clima":cnt[k]?cnt[k]+" "+(skyOnly()?(cnt[k]===1?"tándem":"tándems"):(cnt[k]===1?"persona":"personas")):"—"}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
  if(S.scrollDays){S.scrollDays=false;const on=el.querySelector(".dp.on");if(on)el.scrollLeft=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2)}else el.scrollLeft=sx;
 }
 function goDay(k,flashIds){
@@ -1255,6 +1269,35 @@ function stormDay(on){const k=S.day,ks=stormKeys();S.d.caps=S.d.caps||[];
   S.capPend=(S.capPend||0)+1;api({action:"capday",token:tok(),as:S.as||undefined,key,date:k,times,on}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){if(r.caps)S.d.caps=r.caps;render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})});
  buzz();render();toast(on?"⛈️ Día bloqueado por clima":"☀️ Día desbloqueado")}
 function safeRender(){if(Date.now()-(S.touchT||0)<700||S.tapping){clearTimeout(S.rdT);S.rdT=setTimeout(safeRender,300);return}render()}
+
+function getStats(){if(S.stats&&Date.now()-S.statsT<60000)return Promise.resolve(S.stats);return api({action:"stats",token:tok(),as:S.as||undefined}).then(r=>{if(!r.ok)throw r;S.stats=r;S.statsT=Date.now();return r})}
+const unitW=n=>skyOnly()?(n===1?"tándem":"tándems"):(n===1?"persona":"personas");
+const dLab=k=>{const d=dt(k);return{wd:new Intl.DateTimeFormat("es",{weekday:"short"}).format(d).replace(".",""),dm:d.getDate()+" "+new Intl.DateTimeFormat("es",{month:"short"}).format(d).replace(".","")}};
+function openPast(){const el=openSheet(`<div class="sh-h"><h3>Días anteriores</h3><p>Lo que ya pasó</p></div><div class="sh-sc" id="pastb"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`);
+ getStats().then(st=>{const box=$("#pastb",el);if(!box)return;const t=st.today,ds=Object.keys(st.day).filter(k=>k<t).sort().reverse(),mx=Math.max(1,...ds.map(k=>st.day[k].n));
+  if(!ds.length){box.innerHTML=`<div class="empty"><div class="em">🗓️</div><b>Todavía no hay días anteriores</b></div>`;return}
+  let lastM="",h="";const tot30=ds.filter(k=>k>=addD(t,-30)).reduce((a,k)=>a+st.day[k].n,0);
+  h+=`<div class="ps-k"><div><b>${tot30}</b><small>${unitW(tot30)} · últimos 30 días</small></div><div><b>${ds.length}</b><small>días con salidas</small></div></div>`;
+  ds.forEach(k=>{const m=new Intl.DateTimeFormat("es",{month:"long",year:"numeric"}).format(dt(k));if(m!==lastM){h+=`<div class="ps-m">${esc(m)}</div>`;lastM=m}const x=st.day[k],L=dLab(k);
+   h+=`<details class="ps-d"><summary><span class="ps-dt"><small>${esc(L.wd)}</small><b>${dt(k).getDate()}</b></span><span class="ps-bar"><i style="width:${Math.max(6,x.n/mx*100)}%"></i></span><span class="ps-n"><b>${x.n}</b> <small>${unitW(x.n)}</small></span></summary><div class="ps-l">${(()=>{const by={};x.p.forEach(q=>{(by[q[0]]=by[q[0]]||[]).push(q)});return Object.keys(by).sort().map(tm=>`<div class="ps-t"><b>${esc(tm||"—")}</b><span>${by[tm].map(q=>esc(title(q[1]))).join(", ")}</span></div>`).join("")})()}</div></details>`});
+  box.innerHTML=h}).catch(()=>{const box=$("#pastb",el);if(box)box.innerHTML=errBox(ERR.net)})}
+function openStats(){const el=openSheet(`<div class="sh-h"><h3>Estadísticas</h3><p>${esc(cleanName(S.d.view.name||""))}</p></div><div class="sh-sc" id="stb"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`);
+ getStats().then(st=>{const box=$("#stb",el);if(!box)return;const t=st.today,D=k=>(st.day[k]||{n:0}).n,sum=(a,b)=>{let s=0;for(let k=a;k<=b;k=addD(k,1))s+=D(k);return s};
+  const m0=t.slice(0,8)+"01",pm=addD(m0,-1).slice(0,8)+"01",pmEnd=addD(m0,-1),act=Object.keys(st.day).filter(k=>k<=t&&k>=addD(t,-29)&&st.day[k].n).length,l30=sum(addD(t,-29),t);
+  const kp=[["Hoy",D(t)],["Últimos 7 días",sum(addD(t,-6),t)],["Este mes",sum(m0,t)],["Mes pasado",sum(pm,pmEnd)],["Próximos 7 días",sum(addD(t,1),addD(t,7))],["Promedio por día",act?Math.round(l30/act*10)/10:0]];
+  let h=`<div class="st-k">${kp.map(x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`).join("")}</div>`;
+  const bars=(ks,hl)=>{const mx=Math.max(1,...ks.map(D));return`<div class="st-ch">${ks.map(k=>`<div class="st-c${k===t?" now":""}${hl&&k>t?" fut":""}"><em>${D(k)||""}</em><i style="height:${D(k)?Math.max(6,D(k)/mx*100):2}%"></i><small>${dLab(k).wd.slice(0,2)}<br>${dt(k).getDate()}</small></div>`).join("")}</div>`};
+  const l14=[];for(let i=-13;i<=0;i++)l14.push(addD(t,i));const n7=[];for(let i=1;i<=7;i++)n7.push(addD(t,i));
+  h+=`<div class="h4">Últimos 14 días</div>`+bars(l14);
+  h+=`<div class="h4">Próximos 7 días</div>`+bars(n7,1);
+  const mons={};Object.keys(st.day).filter(k=>k<=t).forEach(k=>{const m=k.slice(0,7);mons[m]=(mons[m]||0)+st.day[k].n});const mk=Object.keys(mons).sort().slice(-4),mmx=Math.max(1,...mk.map(m=>mons[m]));
+  if(mk.length)h+=`<div class="h4">Por mes</div><div class="st-rows">${mk.map(m=>`<div class="st-r"><span>${esc(new Intl.DateTimeFormat("es",{month:"long"}).format(dt(m+"-15")))}</span><i><u style="width:${mons[m]/mmx*100}%"></u></i><b>${mons[m]}</b></div>`).join("")}</div>`;
+  const hk=Object.keys(st.hour).sort(),hmx=Math.max(1,...hk.map(x=>st.hour[x]));
+  if(hk.length)h+=`<div class="h4">Horarios más usados</div><div class="st-rows">${hk.map(x=>`<div class="st-r"><span>${esc(x)}</span><i><u style="width:${st.hour[x]/hmx*100}%"></u></i><b>${st.hour[x]}</b></div>`).join("")}</div>`;
+  const kk=Object.keys(st.key);if(kk.length>1)h+=`<div class="h4">Por tour</div><div class="st-rows">${kk.sort((a,b)=>st.key[b]-st.key[a]).map(x=>`<div class="st-r"><span>${tm(x).e} ${esc(tm(x).s)}</span><i><u style="width:${st.key[x]/Math.max(...kk.map(y=>st.key[y]))*100}%"></u></i><b>${st.key[x]}</b></div>`).join("")}</div>`;
+  if(st.host.length)h+=`<div class="h4">Hostels de donde más vienen</div><div class="st-rows">${st.host.map(x=>`<div class="st-r"><span>${esc(x[0])}</span><i><u style="width:${x[1]/st.host[0][1]*100}%"></u></i><b>${x[1]}</b></div>`).join("")}</div>`;
+  h+=`<p class="fh">Cuenta solo los pasajeros que manda Eitan, de los últimos 4 meses.</p>`;
+  box.innerHTML=h}).catch(()=>{const box=$("#stb",el);if(box)box.innerHTML=errBox(ERR.net)})}
 function SC(){return document.getElementById("main")||document.scrollingElement}
 function usedOf(key,d,t){return(S.rv||[]).filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length}
 function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1,ln:C.ln||null};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
@@ -2105,6 +2148,7 @@ function openMenu(){
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
  ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>Contabilidad privada</span><small>solo vos · se abre la planilla</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
  ${!v.admin&&!canOwn()?`<button class="mi" data-act="gman">${I.users}<span>Mis guías</span><small>${(d.guides||[]).length||"agregar"}</small></button>`:""}
+ <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>tándems por día, mes y más</small></button>
  <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
  <button class="mi" data-act="print">${I.print}<span>Imprimir el día</span></button>
@@ -2184,6 +2228,8 @@ document.addEventListener("click",e=>{
   case "search":openSearch();break;
   case "storm":if(a.dataset.sure){stormDay(true)}else{a.dataset.sure="1";a.classList.add("sure");a.lastChild.textContent="Toca de nuevo para bloquear todo el día";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.classList.remove("sure");a.lastChild.textContent="Bloquear el día por clima"}},3500)}break;
   case "unstorm":stormDay(false);break;
+  case "past":openPast();break;
+  case "stats":closeSheet(true);openStats();break;
   case "refresh":closeSheet();S.loading=false;load();break;
   case "copy":copyText(dayText(),"Lista copiada. Pégala en WhatsApp.");closeSheet();break;
   case "gcopy":copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key!=="SKYDIVE"&&(!S.tf||r.key===S.tf))),"Copiado. Pégalo en el WhatsApp de tus guías.");break;
@@ -2219,7 +2265,7 @@ document.addEventListener("click",e=>{
  const cpo=t.closest("[data-cpop]");if(cpo){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCapPop(cpo,cpo.dataset.cpop);return}
  const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCapPop(cpb,cpb.dataset.cap);return}
  const tmh=t.closest(".slot .tm");if(tmh&&!t.closest("button,select,label,a,input")){const tg=tmh.closest(".slot").querySelector("[data-tg]");if(tg){tg.click();return}}
- const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];const fsl=x=>{const b=[...document.querySelectorAll("[data-tg]")].find(e=>e.dataset.tg===x);return b&&b.closest(".slot")},s0=fsl(fk),y0=s0?s0.getBoundingClientRect().top:null,M=SC(),PB=1500;render();if(!op){clearTimeout(S.pbT);const sp=document.createElement("div");sp.className="pbsp";sp.style.height=PB+"px";M.append(sp);if(y0!=null){const s1=fsl(fk);if(s1){const d=s1.getBoundingClientRect().top-y0;if(Math.abs(d)>1)M.scrollTop+=d}}const mx=Math.max(0,M.scrollHeight-PB-M.clientHeight);if(M.scrollTop>mx){M.scrollTo({top:mx,behavior:"smooth"});S.pbT=setTimeout(()=>{sp.remove()},520)}else sp.remove()}if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),sg=$(".seg.md"),h=Math.max(bar?bar.getBoundingClientRect().bottom:0,sg?sg.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-90;if(r.top>=h&&r.bottom<=vh&&r.top-h<(vh-h)*.35)return;const dy=r.top-h;if(Math.abs(dy)>2)SC().scrollBy({top:dy,behavior:"smooth"})},40);return}
+ const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];const fsl=x=>{const b=[...document.querySelectorAll("[data-tg]")].find(e=>e.dataset.tg===x);return b&&b.closest(".slot")},s0=fsl(fk),y0=s0?s0.getBoundingClientRect().top:null,M=SC(),PB=1500;render();if(!op){clearTimeout(S.pbT);const sp=document.createElement("div");sp.className="pbsp";sp.style.height=PB+"px";M.append(sp);if(y0!=null){const s1=fsl(fk);if(s1){const d=s1.getBoundingClientRect().top-y0;if(Math.abs(d)>1)M.scrollTop+=d}}const mx=Math.max(0,M.scrollHeight-PB-M.clientHeight);if(M.scrollTop>mx){M.scrollTo({top:mx,behavior:"smooth"});S.pbT=setTimeout(()=>{sp.remove()},520)}else sp.remove()}if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),sg=$(".seg.md"),h=Math.max(bar?bar.getBoundingClientRect().bottom:0,sg?sg.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-90;const dy=r.top-h;if(Math.abs(dy)>2)SC().scrollBy({top:dy,behavior:"smooth"})},40);return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
  const lkb=t.closest("[data-lk]");if(lkb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capLine(lkb.dataset.id,+lkb.dataset.ln,lkb.dataset.lk==="1");return}
