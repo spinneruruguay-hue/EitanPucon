@@ -1501,7 +1501,7 @@ function card(p,o){
  const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
- let ex="";const fn=esc(firstName(p.name)),lang=LS.g(K.lang)||"he+en";
+ let ex="";const fn=esc(firstName(p.name)),lang=curLang();
  if(red.length)ex+=`<div class="pc-cf"><b>⚠ ${adm?"Choca con "+esc(red.map(cfShort).join(" y ")):"Tiene otra actividad a esa hora"}</b><span>${adm?"Avísale a "+fn+" y reorganiza su día.":"Hay que avisarle a Eitan y a "+fn+": tiene otro tour a esa hora."}</span><div class="cf-a">${adm?"":`<a class="cfb" href="${waURL(EITAN_WA,eitanMsg([p],p.date,p.time))}" target="${WT}" rel="noopener">${waI}Avisar a Eitan</a>`}${p.phone?`<a class="cfb" href="${waURL(p.phone,tpl("change",lang,p))}" target="${WT}" rel="noopener">${waI}Avisar a ${fn}</a>`:""}</div></div>`;
  else if(amb.length&&adm)ex+=`<div class="pc-am">Ojo: ese día también tiene ${esc(amb.map(cfShort).join(" y "))}</div>`;
  if(inf.length&&adm)ex+=`<div class="pc-in">${esc(inf.map(c=>"Ocupado "+spanTxt(c.x)+" · "+tm(c.x.key).s).join(" · "))}</div>`;
@@ -1669,16 +1669,16 @@ function chgUI(){
    const lg=t.closest("[data-chl]");if(lg){LS.s(K.lang,lg.dataset.chl);chgUI();return}
    const a=t.closest("a[data-chs]");if(a){const L2=chgGet(),x=L2.find(z=>String(z.at)+z.r===a.dataset.chs);if(x){x.sent=Date.now();chgSet(L2);setTimeout(chgUI,500)}return}
    const ns=t.closest("[data-chn]");if(ns){const L2=chgGet(),x=L2.find(z=>String(z.at)+z.r===ns.dataset.chn);if(x){x.sent=x.sent?0:Date.now();chgSet(L2);chgUI()}return}
-   if(t.closest("[data-chc]")){const lang=LS.g(K.lang)||"he+en";copyText(pend.map(x=>"— "+title(x.name)+(x.phone?" · +"+x.phone:"")+"\n"+chgMsg(x,lang)).join("\n\n"),"Mensajes copiados");return}
+   if(t.closest("[data-chc]")){const lang=curLang();copyText(pend.map(x=>"— "+title(x.name)+(x.phone?" · +"+x.phone:"")+"\n"+chgMsg(x,lang)).join("\n\n"),"Mensajes copiados");return}
    if(t.closest("[data-che]")){const ps=pend.map(x=>S.d.rows.find(r=>r.id===x.id)).filter(Boolean);if(ps.length)openNotifyPeople(ps,"change");return}
    if(t.closest("[data-chd]")){chgSet(chgGet().filter(z=>!z.sent));chgUI();return}
   });}
- const lang=LS.g(K.lang)||"he+en",wide=innerWidth>=1100,open=wide||S.chgOpen;
+ const lang=curLang(),wide=innerWidth>=1100,open=wide||S.chgOpen;
  document.body.classList.toggle("chg-on",wide);
  const row=x=>{const T=tm(x.key);return`<div class="chg-r${x.sent?" ok":""}"><div class="chg-m"><b>${esc(title(x.name))}</b><small>${T.e} ${esc(relDm(x.fd))} ${esc(tLab(x.ft,[{key:x.key}]))} <i>→</i> <em>${esc(relDm(x.td))} ${esc(tLab(x.tt,[{key:x.key}]))}</em></small></div>${x.sent?`<button class="chg-u" data-chn="${x.at}${x.r}" title="Marcar como no avisado">✓ Avisado</button>`:x.phone?`<a class="chg-w" data-chs="${x.at}${x.r}" href="${waURL(x.phone,chgMsg(x,lang))}" target="${WT}" rel="noopener">${waI}Avisar</a>`:`<button class="chg-u" data-chn="${x.at}${x.r}">Sin WhatsApp · listo</button>`}</div>`};
  el.className=open?"open":"closed";
  el.innerHTML=open?`<div class="chg-h"><div><b>📣 Avisar cambios</b><small>${pend.length?pl(pend.length,"persona por avisar","personas por avisar"):"Todos avisados ✓"}</small></div>${wide?"":`<button class="chg-x" data-chx aria-label="Cerrar">${I.x}</button>`}</div>
- <div class="seg chg-lg">${[["he+en","עברית + EN"],["en","English"],["es","Español"]].map(a=>`<button class="${lang===a[0]?"on":""}" data-chl="${a[0]}">${a[1]}</button>`).join("")}</div>
+ <div class="seg chg-lg">${[["he","עברית"],["en","English"],["es","Español"]].map(a=>`<button class="${lang===a[0]?"on":""}" data-chl="${a[0]}">${a[1]}</button>`).join("")}</div>
  <div class="chg-b">${pend.map(row).join("")}${done.length?`<div class="chg-dh"><span>Avisados</span><button data-chd>Limpiar</button></div>`+done.map(row).join(""):""}</div>
  ${pend.length?`<div class="chg-f"><button class="btn soft sm" data-che>${I.note}<span>Editar mensaje</span></button><button class="btn soft sm" data-chc>${I.copy}<span>Copiar todos</span></button></div>`:""}`
  :(pend.length?`<button class="chg-pill">📣 Avisar el cambio a ${pl(pend.length,"persona","personas")}</button>`:"");
@@ -1747,7 +1747,7 @@ function updSnack(job){
   el.classList.remove("bad");el.innerHTML=`<div class="t">🗑 ${esc(who)} · ${esc(tm(job.people[0].key).es)}<small>${st}</small></div>`+(job.st==="ok"&&job.undo?`<button class="sb u" data-sn="undo">Deshacer</button>`:"")+`<button class="sb x" data-sn="x" aria-label="Cerrar">${I.xs}</button>`;return}
  const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(tLab(job.t)),who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
  const st=job.st==="saving"?'<span class="spin"></span>Guardando…':job.st==="ok"?"✓ Guardado en la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Cambio deshecho":"No se pudo guardar";
- const live=job.st==="saving"||job.st==="ok",p0=job.people[0],lang=LS.g(K.lang)||"he+en";
+ const live=job.st==="saving"||job.st==="ok",p0=job.people[0],lang=curLang();
  const cf=live&&job.cfp.length,cfl=cf?`<small class="cfs">⚠ Choca con ${esc(cfShort(job.cfp[0].c[0]))}${job.cfp.length>1?" (+"+(job.cfp.length-1)+")":""} · avisa a Eitan</small>`:"";
  el.classList.toggle("bad",!!cf);
  el.innerHTML=`<div class="t">${esc(who)} → ${esc(to)}<small>${st}</small>${cfl}</div>`+
@@ -1896,14 +1896,21 @@ function openMove(ids){
 
 /* mensajes de WhatsApp: plantillas con {nombre}, {tour_xx}, {cuando_xx}, {nueva_xx}, {recogida_xx}; cada agencia puede guardar la suya */
 function sig(){const v=S.d.view;return v.admin?"Eitan Pucón":[v.contact,cleanName(v.name)].filter(Boolean).join(" · ")+" · Eitan Pucón"}
+const LUZ={"VOLCAN": {"e": "🌋", "t": "הר געש וויאריקה", "i": ["תיק גב", "גרזן", "חותלות", "חליפה נגד מים ורוח", "כפפות", "מסכת גז", "סקי טוסיק", "דוקרנים", "נעלי הרים לשלג", "מקלות הליכה (לפי בקשה)"], "b": ["⚠️ משקפי שמש – חובה! בלי משקפי שמש לא עולים", "מים – מינימום 2 ליטר", "2-3 סנדוויצ'ים", "קרם הגנה", "מכנסי טיולים או טייץ", "לבוש חם בשכבות", "חם צוואר"], "x": ""}, "SKYDIVE": {"e": "🪂", "t": "צניחה חופשית", "i": ["הסעה הלוך וחזור לשדה התעופה (15 דק' מהמרכז)", "תדרוך מלא וכל הציוד", "מקום לשמור את הדברים", "תמונות וסרטון"], "b": ["מכנס ארוך ונוח ומיקרופליז", "נעליים סגורות (סניקרס, לא נעלי הרים)", "כרטיס זיכרון או דיסק און קי (באייפון: איירדרופ)"], "x": ""}, "SNAPLING M. 3": {"e": "💦", "t": "סנפלינג 3 מפלים קטנים", "i": ["הסעה הלוך וחזור", "חליפה מלאה ונעלי גומי", "כל ציוד הסנפלינג"], "b": ["בגד ים, מגבת ובקבוק מים", "סנדוויץ׳", "נעליים: הכי נוח שורש. אפשר גם נעלי הרים (הן יירטבו), ואם אין, מקבלים נעלי גומי במקום", "בגדים חמים ליציאה", "GoPro לקסדה (לא חובה)"], "x": "🚐 *הציוד שלכם שמור:* תיקים, בגדים וטלפונים נשארים בוואן, והנהג נשאר עם הרכב לאורך כל הפעילות."}, "CLARO 82": {"e": "🧗", "t": "סנפלינג מפל Salto El Claro", "i": ["הסעה הלוך וחזור", "חליפה מלאה ונעלי גומי", "כל ציוד הסנפלינג", "תמונות"], "b": ["בגד ים ומגבת", "סנדוויץ׳", "בגדים חמים ליציאה", "שורש (מומלץ מאוד)", "GoPro לקסדה (לא חובה)"], "x": "🚐 *הציוד שלכם שמור:* תיקים, בגדים וטלפונים נשארים בוואן, והנהג נשאר עם הרכב לאורך כל הפעילות."}, "RAFTING ALTO": {"e": "🚣", "t": "רפטינג", "i": ["הסעה הלוך וחזור מההוסטל", "מדריך ותדריך בטיחות", "כל הציוד: קסדה, אפוד הצלה, חליפת ניאופרן, נעליים ומשוט"], "b": ["בגד ים (לובשים אותו מתחת לחליפה)", "מגבת", "בגדים יבשים להחלפה"], "x": "🚐 *הציוד שלכם שמור:* תיקים, בגדים וטלפונים נשארים בוואן, והנהג נשאר עם הרכב לאורך כל הפעילות."}, "HYDROSPEED": {"e": "🌊", "t": "באדי רפטינג (הידרוספיד)", "i": ["הסעה מההוסטל", "כל הציוד"], "b": ["בגד ים ומגבת", "בגדים חמים ליציאה", "GoPro לקסדה (לא חובה)"], "x": "🚐 *הציוד שלכם שמור:* תיקים, בגדים וטלפונים נשארים בוואן, והנהג נשאר עם הרכב לאורך כל הפעילות."}, "GEOMETRICAS": {"e": "♨️", "t": "מעיינות חמים Geométricas", "i": ["הסעה וכניסה", "לוקר"], "b": ["בגד ים ומגבת", "בגדים חמים ליציאה", "כסף לבית הקפה במקום"], "x": "🚫 אסור להכניס אוכל ואלכוהול ואסור לעשן בתוך המתחם."}, "OMEGOT": {"e": "🌲", "t": "אומגות", "i": [], "b": ["בגדים נוחים", "נעליים סגורות או שורש, לא סנדלים"], "x": ""}};
+const curLang=()=>{const l=LS.g(K.lang);return!l||l==="he+en"?"he":l};
 const TPL={
- rem:{he:"שלום {nombre} 👋\nרק מזכירים: {tour_he} {cuando_he} 🙌\n{recogida_he}\nנתראה!",en:"Hi {nombre} 👋\nJust a reminder: your {tour_en} is {cuando_en} 🙌\n{recogida_en}\nSee you!",es:"¡Hola {nombre}! 👋\nTe recordamos tu salida de {tour_es} {cuando_es} 🙌\n{recogida_es}\n¡Nos vemos!"},
+ rem:{he:"*🗓️ תזכורת ל{dia_he}*\n\nשלום {nombre} 👋\n\n*{titulo_he}*\n{lugar_he}\n{pick_he}\n\n{incluye_he}\n\n{traer_he}\n\n{extra_he}\n\nנתראה! 🙌",en:"Hi {nombre} 👋\nJust a reminder: your {tour_en} is {cuando_en} 🙌\n{recogida_en}\nSee you!",es:"¡Hola {nombre}! 👋\nTe recordamos tu salida de {tour_es} {cuando_es} 🙌\n{recogida_es}\n¡Nos vemos!"},
  change:{he:"שלום {nombre} 👋\nבגלל מזג האוויר ושיקולי ארגון, שינינו את המועד של {tour_he}.\n📅 המועד החדש: {nueva_he}\nתודה על ההבנה, נתראה! 🙏",en:"Hi {nombre} 👋\nDue to the weather and organizational reasons, we've rescheduled your {tour_en}.\n📅 New time: {nueva_en}\nThanks for understanding, see you there! 🙏",es:"¡Hola {nombre}! 👋\nPor el clima y temas de organización, cambiamos el horario de tu salida de {tour_es}.\n📅 Nuevo horario: {nueva_es}\n¡Gracias por la comprensión, nos vemos! 🙏"},
  free:{he:"",en:"",es:""}};
 function baseTpl(kind,lang){const sv=S.d&&S.d.tpl&&S.d.tpl[kind+"|"+lang];if(sv)return sv;if(kind==="free")return"";const T=TPL[kind]||TPL.rem;return(lang==="he+en"?T.he+"\n\n"+T.en:T[lang]||T.en)+"\n\n— "+sig()}
 function tokv(p,pk){
  const T=tm(p.key),d=p.date,t=p.time||"",t0=TD(),isT=d===t0,isM=d===addD(t0,1),h=String(p.hostel||"").trim();
- return{nombre:firstName(p.name),tour_he:T.he,tour_en:T.en,tour_es:T.es,
+ const Z=LUZ[p.key],li=a=>a.map(x=>"• "+x).join("\n"),rt=p.key==="RAFTING ALTO"&&p.lvl?" רמה "+p.lvl:"";
+ return{dia_he:(isT?"היום – ":isM?"מחר – ":"")+HEW.format(dt(d))+" "+dm(d),
+  titulo_he:(Z?Z.e+" "+Z.t+rt:T.e+" "+T.he)+((t||DEFT[p.key])?" · 🕘 "+(t||DEFT[p.key]):""),
+  lugar_he:h?"📍 איסוף: "+h:"",pick_he:pk?"🚐 שעת איסוף מההוסטל: "+pk:p.key==="VOLCAN"?"🚐 איסוף מההוסטל בין 06:00 ל-06:30":"",
+  incluye_he:Z&&Z.i.length?"🎁 *מה מקבלים:*\n"+li(Z.i):"",traer_he:Z&&Z.b.length?"🎒 *מה להביא:*\n"+li(Z.b):"",extra_he:Z?Z.x:"",
+  nombre:firstName(p.name),tour_he:T.he,tour_en:T.en,tour_es:T.es,
   cuando_he:(isT?"היום":isM?"מחר":"ב"+HEW.format(dt(d))+" "+dm(d))+(t?" בשעה "+t:""),
   cuando_en:(isT?"today":isM?"tomorrow":"on "+ENW.format(dt(d))+" "+dm(d))+(t?" at "+t:""),
   cuando_es:(isT?"hoy":isM?"mañana":"el "+FWL.format(dt(d))+" "+dm(d))+(t?" a las "+t:""),
@@ -1914,14 +1921,14 @@ function tokv(p,pk){
   recogida_en:h||pk?"🚐 Pickup: "+[h,pk].filter(Boolean).join(", "):"",
   recogida_es:h||pk?"🚐 Te buscamos"+(h?" en "+h:"")+(pk?" a las "+pk:""):""};
 }
-function fill(tp,v){return String(tp).split("\n").filter(l=>{const m=l.trim().match(/^\{(\w+)\}$/);return!(m&&(m[1] in v)&&!v[m[1]])}).join("\n").replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m)}
+function fill(tp,v){return String(tp).split("\n").filter(l=>{const m=l.trim().match(/^\{(\w+)\}$/);return!(m&&(m[1] in v)&&!v[m[1]])}).join("\n").replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).replace(/\n{3,}/g,"\n\n")}
 function repW(s,val,tk){const q=val.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");let re;try{re=new RegExp("(^|[^\\p{L}\\p{N}])("+q+")(?=$|[^\\p{L}\\p{N}])","gu")}catch(e){return s.split(val).join(tk)}return s.replace(re,(m,a)=>a+tk)}
 /* lo que la agencia escribió encima del mensaje de la primera persona vuelve a ser plantilla: su nombre, hostel, día y hora se cambian solos */
 function unfill(txt,v){return Object.keys(v).filter(k=>String(v[k]||"").length>=2).map(k=>[String(v[k]),"{"+k+"}"]).sort((a,b)=>b[0].length-a[0].length).reduce((o,x)=>repW(o,x[0],x[1]),txt)}
 function tpl(kind,lang,p,pk){return fill(baseTpl(kind,lang),tokv(p,pk))}
 function openNotifyPeople(people,kind){
  people=sortPs(people);if(!people.length)return;
- const withPh=people.filter(p=>p.phone),p0=withPh[0]||people[0],T=tm(p0.key),C={kind:kind||"rem",lang:LS.g(K.lang)||"he+en",pk:"",tp:null,dirty:false},sk0="n"+p0.date+(p0.time||"")+":";
+ const withPh=people.filter(p=>p.phone),p0=withPh[0]||people[0],T=tm(p0.key),C={kind:kind||"rem",lang:curLang(),pk:"",tp:null,dirty:false},sk0="n"+p0.date+(p0.time||"")+":";
  const el=openSheet(`<div class="sh-h"><h3>Avisar a ${people.length===1?esc(firstName(p0.name)):people.length+" personas"}</h3><p>${T.e} ${esc(T.es)} · ${esc(relDm(p0.date))} · ${tLab(p0.time,[p0])}</p></div><div class="sh-sc" id="cmp"></div>`);
  const box=$("#cmp",el),sk=p=>sk0+C.kind+":"+p.id,cur=()=>C.tp!=null?C.tp:baseTpl(C.kind,C.lang),txt=p=>fill(cur(),tokv(p,C.pk));
  const saved=()=>!!(S.d.tpl&&S.d.tpl[C.kind+"|"+C.lang]);
@@ -1932,7 +1939,7 @@ function openNotifyPeople(people,kind){
   const sent=withPh.filter(p=>SENT[sk(p)]).length;
   let h=`<div class="seg" data-c="kind" style="margin:4px 0 10px">${[["rem","Recordatorio"],["change","Cambio de hora"],["free","Libre"]].map(a=>`<button class="${C.kind===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
   if(C.kind==="rem")h+=`<div class="pkf"><label for="pk">Hora de recogida en el hostel</label><input id="pk" type="time" step="300" value="${esc(C.pk)}"></div>`;
-  if(C.kind!=="free")h+=`<div class="seg" data-c="lang" style="margin-bottom:12px">${[["he+en","עברית + EN"],["en","English"],["es","Español"]].map(a=>`<button class="${C.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
+  if(C.kind!=="free")h+=`<div class="seg" data-c="lang" style="margin-bottom:12px">${[["he","עברית"],["en","English"],["es","Español"]].map(a=>`<button class="${C.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
   h+=`<textarea class="bub bubt" id="ta" dir="auto" spellcheck="false" aria-label="Mensaje de WhatsApp"${C.kind==="free"?` placeholder="Escribe aquí tu mensaje…"`:""}>${esc(txt(p0))}</textarea>`;
   h+=`<div class="edh"><span>✏️</span><p>${C.kind==="free"?"Mensaje libre: escribe lo que quieras y toca <b>Enviar</b> en cada persona.":"Toca el mensaje y escribe lo que quieras. "+(people.length>1?"El nombre y el hostel se cambian solos para cada persona.":"Así le llega a "+esc(firstName(p0.name))+".")}${saved()&&!C.dirty?" <b>Es tu mensaje guardado.</b>":""}</p></div><div class="tpx" id="tpx"></div>`;
   h+=`<div class="h4" style="display:flex;justify-content:space-between;gap:10px"><span>${withPh.length===people.length?pl(people.length,"persona","personas"):withPh.length+" de "+people.length+" con WhatsApp"}</span><span>${sent?sent+" de "+withPh.length+" enviados":"toca Enviar en cada una"}</span></div>`;
