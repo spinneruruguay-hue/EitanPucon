@@ -1233,7 +1233,7 @@ function seats(key,d,t,ps){
 const capT={};
 function cupId(d,t,keys,past,lk){if(noCap()||past||lk||!/^\d\d:\d\d$/.test(t||""))return"";const ck=S.tf||(keys.length===1?keys[0]:"");return ck?esc(ck+"|"+d+"|"+t):""}
 function cupChip(d,t,keys,past,lk,ps){const id=cupId(d,t,keys,past,lk);if(!id)return"";const ck=id.split("|")[0],c=capOf(ck,d,t),u=(ps||[]).filter(p=>!p.own&&p.key===ck).length;
- const lab=c&&c.set?(u?`<b>${u}/${c.n}</b>`:`<b>${c.n}</b>`)+`<small>${c.n===1?"cupo":"cupos"}</small>`:`<b>+</b><small>cupos</small>`,st=!c||!c.set?" q":u>c.n?" bad":c.n-u<=0?" full":"";
+ const lf=c&&c.set?c.n-u:0,lab=c&&c.set?(lf<0?`<b>+${-lf}</b><small>de más</small>`:lf===0?`<b>0</b><small>lleno</small>`:`<b>${lf}</b><small>${lf===1?"libre":"libres"}${u?" de "+c.n:""}</small>`):`<b>+</b><small>cupos</small>`,st=!c||!c.set?" q":u>c.n?" bad":c.n-u<=0?" full":"";
  return`<button class="cupc${st}" data-cap="${id}" aria-label="Cupos a las ${t}">${lab}</button>`}
 function capLines(cp,D,u){if(cp&&cp.ln)return new Set(cp.ln);const n=cp?cp.n:D,tot=Math.max(D,n,u),lk=Math.max(0,tot-Math.max(n,u)),s=new Set();for(let q=tot-lk+1;q<=tot;q++)s.add(q);return s}
 function capLine(id,pos,lock){const [key,d,t]=id.split("|"),D=capDefOf(key),c=capOf(key,d,t),u=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length;
@@ -1252,14 +1252,15 @@ function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capD
  <div class="sh-sc"><div class="capst"><button data-cs="-1" aria-label="Menos">−</button><b id="capn">${n}</b><button data-cs="1" aria-label="Más">+</button></div>
  <div class="capqk">${[1,2,3,4,5,6,8,10].map(v=>`<button data-cv="${v}"${v===n?' class="on"':""}>${v}</button>`).join("")}</div>
  <p class="fh" style="text-align:center">Lugares que tienes para los pasajeros de Eitan.${used?` Ya hay <b>${pl(used,"reservado","reservados")}</b>.`:""}</p>
- <div class="capq"><button data-cq="0">🚫 No me queda espacio</button>${df!=null?`<button data-cq="def">↺ Normal (${df})</button>`:""}</div>
+ ${df!=null?`<div class="capq"><button data-cq="def">↺ Normal (${df})</button></div>`:""}
  <p class="fh">Eitan lo ve al instante. Si vende más de lo que tienes, le aparece un aviso en rojo.</p></div>
  <div class="sh-f"><div class="row"><button class="btn soft" id="capx">Cancelar</button><button class="btn" id="capok">Guardar</button></div></div>`);
- const show=()=>{$("#capn",el).textContent=n};
- el.addEventListener("click",e=>{const cv=e.target.closest("[data-cv]");if(cv){n=+cv.dataset.cv;show();$$("[data-cv]",el).forEach(b=>b.classList.toggle("on",b===cv));buzz();return}const s=e.target.closest("[data-cs]");if(s){n=Math.max(0,Math.min(999,n+ +s.dataset.cs));show();buzz();return}const q=e.target.closest("[data-cq]");if(q){if(q.dataset.cq==="def")saveCap(key,d,t,"");else saveCap(key,d,t,0);closeSheet();return}});
+ const show=()=>{$("#capn",el).textContent=n;$$("[data-cv]",el).forEach(b=>b.classList.toggle("on",+b.dataset.cv===n))};
+ el.addEventListener("click",e=>{const cv=e.target.closest("[data-cv]");if(cv){n=+cv.dataset.cv;show();buzz();return}const s=e.target.closest("[data-cs]");if(s){n=Math.max(0,Math.min(999,n+ +s.dataset.cs));show();buzz();return}const q=e.target.closest("[data-cq]");if(q){if(q.dataset.cq==="def")saveCap(key,d,t,"");else saveCap(key,d,t,0);closeSheet();return}});
  $("#capx",el).onclick=()=>closeSheet();$("#capok",el).onclick=()=>{saveCap(key,d,t,n);closeSheet()};
 }
-function saveCap(key,d,t,n){S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!capOk(r)){load();return}render();toast(n===""?"Listo: cupos normales":n===0?"Listo: Eitan ve que no te queda espacio":"Listo: "+pl(n,"cupo","cupos"))}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net)})}
+function saveCap(key,d,t,n){const C=S.d.caps=(S.d.caps||[]).filter(z=>!(z.key===key&&z.date===d&&(z.time||"")===(t||"")));if(n!=="")C.push({ag:S.d.view.name,key,date:d,time:t,n,ln:null});buzz();render();toast(n===""?"Listo: cupos normales":n===0?"🔒 Horario cerrado":"Listo: "+pl(n,"cupo","cupos"));
+ S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n,def:capDefOf(key)}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){capOk(r);render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})}
 /* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
 function capBanner(k){const C=(S.d.caps||[]);if(!C.length)return"";
  const used=c=>S.rv.filter(r=>r.key===c.key&&r.date===c.date&&tLab(r.time,[r])===(c.time||tLab("",[r]))&&fold(r.ow||"").includes(fold(cleanName(c.ag)))).length;
@@ -1420,7 +1421,7 @@ const capList=()=>(S.d&&S.d.capLog)||[];
 function capUnread(){if(!S.d.me.admin)return[];const lr=LS.g(capKeyLS())||"";return capList().filter(x=>x.at>lr)}
 const dmS=d=>String(d).slice(8,10)+"."+String(d).slice(5,7);
 function capTxt(e){const T=tm(e.key),ln=String(e.line||"").split(",").filter(Boolean),k=Math.abs((e.p||0)-(e.n||0)),one=ln.length===1&&k===1;
- const what=e.ev==="dec"?(one?"bloqueó el espacio "+ln[0]:"bloqueó "+pl(k,"espacio","espacios")):e.ev==="lock"?(one?"bloqueó el espacio "+ln[0]+" (horario cerrado)":"cerró todo el horario"):e.ev==="inc"?(one?"desbloqueó el espacio "+ln[0]:"desbloqueó "+pl(k,"espacio","espacios")):e.ev==="unlock"?(one?"desbloqueó el espacio "+ln[0]:"abrió el horario"):"volvió a los cupos normales";
+ const what=e.ev==="dec"?(one?"bloqueó el espacio "+ln[0]:ln.length?"bloqueó "+pl(k,"espacio","espacios"):"quitó "+pl(k,"cupo","cupos")+" (ahora "+e.n+")"):e.ev==="lock"?(one?"bloqueó el espacio "+ln[0]+" (horario cerrado)":"cerró todo el horario"):e.ev==="inc"?(one?"desbloqueó el espacio "+ln[0]:ln.length?"desbloqueó "+pl(k,"espacio","espacios"):"liberó "+pl(k,"cupo","cupos")+" (ahora "+e.n+")"):e.ev==="unlock"?(one?"desbloqueó el espacio "+ln[0]:"abrió el horario con "+pl(e.n,"cupo","cupos")):"volvió a los cupos normales";
  return{who:whoS(e.who),what,where:T.e+" "+T.s+" del día "+dmS(e.date)+(e.time?" a las "+e.time:""),left:e.n}}
 function novUnread(){const lr=LS.g(novKey())||"";return novList().filter(x=>x.at>lr)}
 function isNew(p){const cut=(()=>{const n=nowCL();return addD(n.d,-2)+" "+n.hm})();const f=fold(p.name);return novList().some(x=>x.at>=cut&&x.key===p.key&&fold(x.name)===f&&String(x.when).slice(0,10)===p.date)}
