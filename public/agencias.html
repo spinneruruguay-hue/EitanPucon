@@ -972,6 +972,12 @@ button.ps-d{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:fl
 .lsz>span.z1{width:62px}.lsz>span.z2{width:54px}
 .lsz>span small{font-size:11px!important;opacity:.75;line-height:1}.lsz>span b{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1}
 .lsz>span.no{opacity:.45}
+.lz-in{width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:0;background:var(--fill);color:var(--ink);padding:0 12px;font-weight:700;margin-bottom:12px}
+.lz-t{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.lz-r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--fill)}.lz-r>span{font-weight:700;font-size:14px}.lz-r>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lz-r button{all:unset;cursor:pointer;padding:7px 10px;border-radius:10px;font-weight:800;font-size:13px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-variant-numeric:tabular-nums}.lz-r button.on{background:var(--acc2);color:#fff;box-shadow:none}
+.lz-p{display:flex;align-items:center;gap:14px;margin-bottom:12px}.lz-p button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--fill)}.lz-p b{font-size:22px;min-width:28px;text-align:center}
+.lz-sum{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.lz-sum>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--acc-bg)}.lz-sum b{font-size:13px;color:var(--acc-t);white-space:nowrap}.lz-sum span{flex:1;font-weight:700;font-size:13.5px}.lz-sum button{all:unset;cursor:pointer;font-size:20px;color:var(--muted);padding:0 4px}
+.lz-url{font-size:11.5px;color:var(--muted);word-break:break-all;padding:8px 10px;border-radius:10px;background:var(--fill)}
 </style>
 </head>
 <body>
@@ -1314,6 +1320,25 @@ function openStats(){const el=openSheet(`<div class="sh-h"><h3>Estadísticas</h3
   if(st.host.length)h+=`<div class="h4">Hostels de donde más vienen</div><div class="st-rows">${st.host.map(x=>`<div class="st-r"><span>${esc(x[0])}</span><i><u style="width:${x[1]/st.host[0][1]*100}%"></u></i><b>${x[1]}</b></div>`).join("")}</div>`;
   h+=`<p class="fh">Cuenta solo los pasajeros que manda Eitan, de los últimos 4 meses.</p>`;
   box.innerHTML=h}).catch(()=>{const box=$("#stb",el);if(box)box.innerHTML=errBox(ERR.net)})}
+
+const LZA=[["vol","הר הגעש","Volcán",["06:00"]],["sky","צניחה חופשית","Paracaidismo",["09:00","12:00","15:00","17:00"]],["big","סנפלינג מפל גדול","Canyoning cascada grande",["09:00","15:00"]],["long","סנפלינג 3 מפלים קטנים","Canyoning 3 cascadas",["09:00","15:00"]],["zip","אומגות","Canopy",["09:00","15:50"]],["body","באדי רפטינג","Hidrospeed",["10:00","15:00"]],["raft3","רפטינג רמה 3","Rafting nivel 3",["10:00","14:00"]],["raft","רפטינג רמה 4","Rafting nivel 4",["11:00","16:00"]],["hot","מעיינות Geométricas","Termas Geométricas",["12:15"]],["bar","ואן לברילוצ׳ה","Van a Bariloche",["15:00"]]];
+function openLuz(){const L={items:[],p:1};const by=id=>LZA.find(a=>a[0]===id);
+ const el=openSheet(`<div class="sh-h"><h3>Crear לו״ז para un cliente</h3><p>Elegí los tours y mandale el link para que se inscriba</p></div><div class="sh-sc" id="lzb"></div><div class="sh-f"><div class="row"><button class="btn soft" id="lzc">Copiar link</button><button class="btn" id="lzw">${waI}<span>Enviar por WhatsApp</span></button></div></div>`);
+ const box=$("#lzb",el),url=()=>{const by2={};L.items.forEach(x=>{(by2[x.d]=by2[x.d]||[]).push(x)});const ds=Object.keys(by2).sort();return"https://www.eitanpucon.com/#lz=w_"+ds.map(d=>[d.replace(/-/g,"")].concat(by2[d].sort((a,b)=>a.t.localeCompare(b.t)).map(x=>x.id+"-"+x.t.replace(":",""))).join("~")).join("_")+(L.p>1?"&p="+L.p:"")};
+ const heD=d=>new Intl.DateTimeFormat("he-IL",{weekday:"long",day:"numeric",month:"numeric"}).format(dt(d));
+ const txt=()=>{const by2={};L.items.forEach(x=>{(by2[x.d]=by2[x.d]||[]).push(x)});const ls=Object.keys(by2).sort().map(d=>heD(d)+": "+by2[d].sort((a,b)=>a.t.localeCompare(b.t)).map(x=>by(x.id)[1]+" ("+x.t+")").join(", "));return"היי! 🙌 זה הלו״ז שלכם בפוקון:\n"+(L.p>1?"אנחנו "+L.p+" אנשים\n":"")+"\n"+ls.join("\n")+"\n\nלהרשמה לכל הלו״ז בלחיצה אחת:\n"+url()};
+ let d0=addD(TD(),1);
+ const draw=()=>{box.innerHTML=`<label class="fl">Día</label><input type="date" id="lzd" value="${d0}" min="${TD()}" class="lz-in">
+  <label class="fl">Tours (tocá para agregar)</label><div class="lz-t">${LZA.map(a=>`<div class="lz-r"><span>${esc(a[2])}</span><div>${a[3].map(t=>`<button data-lz="${a[0]}|${t}" class="${L.items.some(x=>x.id===a[0]&&x.t===t&&x.d===d0)?"on":""}">${t}</button>`).join("")}</div></div>`).join("")}</div>
+  <label class="fl">Personas</label><div class="lz-p"><button data-lzp="-1">−</button><b>${L.p}</b><button data-lzp="1">+</button></div>
+  ${L.items.length?`<div class="lz-sum">${[...L.items].sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).map((x,i)=>`<div><b>${esc(relDm(x.d))} · ${x.t}</b><span>${esc(by(x.id)[2])}</span><button data-lzx="${L.items.indexOf(x)}" aria-label="Quitar">×</button></div>`).join("")}</div><div class="lz-url">${esc(url())}</div>`:`<p class="fh">Todavía no elegiste tours.</p>`}`};
+ draw();
+ box.addEventListener("change",e=>{if(e.target.id==="lzd"&&e.target.value){d0=e.target.value;draw()}});
+ box.addEventListener("click",e=>{const b=e.target.closest("[data-lz]");if(b){const[id,t]=b.dataset.lz.split("|"),i=L.items.findIndex(x=>x.id===id&&x.t===t&&x.d===d0);if(i>=0)L.items.splice(i,1);else{L.items=L.items.filter(x=>!(x.id===id&&x.d===d0));L.items.push({id,t,d:d0})}buzz();draw();return}
+  const pb=e.target.closest("[data-lzp]");if(pb){L.p=Math.max(1,Math.min(40,L.p+ +pb.dataset.lzp));draw();return}
+  const xb=e.target.closest("[data-lzx]");if(xb){L.items.splice(+xb.dataset.lzx,1);draw()}});
+ $("#lzc",el).onclick=()=>{if(!L.items.length){toast("Elegí al menos un tour");return}const u=url();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Link copiado ✓")).catch(()=>{prompt("Copiá el link:",u)})};
+ $("#lzw",el).onclick=()=>{if(!L.items.length){toast("Elegí al menos un tour");return}window.open("https://wa.me/?text="+encodeURIComponent(txt()),"_blank")}}
 function SC(){return document.getElementById("main")||document.scrollingElement}
 function usedOf(key,d,t){return(S.rv||[]).filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length}
 function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1,ln:C.ln||null};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
@@ -2164,6 +2189,7 @@ function openMenu(){
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
  ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>Contabilidad privada</span><small>solo vos · se abre la planilla</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
  ${!v.admin&&!canOwn()?`<button class="mi" data-act="gman">${I.users}<span>Mis guías</span><small>${(d.guides||[]).length||"agregar"}</small></button>`:""}
+ ${me.admin?`<button class="mi" data-act="luz">${I.cal}<span>Crear לו״ז para un cliente</span><small>link para inscribirse</small></button>`:""}
  <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>tándems por día, mes y más</small></button>
  <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
@@ -2245,6 +2271,7 @@ document.addEventListener("click",e=>{
   case "storm":if(a.dataset.sure){stormDay(true)}else{a.dataset.sure="1";a.classList.add("sure");a.lastChild.textContent="Toca de nuevo para bloquear todo el día";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.classList.remove("sure");a.lastChild.textContent="Bloquear el día por clima"}},3500)}break;
   case "unstorm":stormDay(false);break;
   case "past":openPast();break;
+  case "luz":closeSheet(true);openLuz();break;
   case "stats":closeSheet(true);openStats();break;
   case "refresh":closeSheet();S.loading=false;load();break;
   case "copy":copyText(dayText(),"Lista copiada. Pégala en WhatsApp.");closeSheet();break;
