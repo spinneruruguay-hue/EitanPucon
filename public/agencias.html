@@ -1260,7 +1260,7 @@ function renderMain(){
  if(rows.length&&(v.admin||foldOn()))h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
  if(!pick&&mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
  if(!rows.length&&!canOwn()){if(!agS)h+=emptyDay(k);m.innerHTML=h;return}
- h+=stormHTML(k);h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);if(!pick&&S.op&&Object.keys(S.op).some(x=>S.op[x]&&x.startsWith(k+"|")))h+=`<div class="opsp" aria-hidden="true"></div>`;
+ h+=stormHTML(k);h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
  {const M=SC(),y=M.scrollTop,dk=k+"|"+(S.tf||"")+"|"+(pick?1:0);m.innerHTML=h;if(S.lastDK===dk&&y>0){if(M.scrollTop!==y)M.scrollTop=y;requestAnimationFrame(()=>{if(S.lastDK===dk&&M.scrollTop<4&&y>40)M.scrollTop=y})}S.lastDK=dk}
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)SC().scrollTo(0,Math.max(0,SC().scrollTop+r.top-hb-62))})}
 }
