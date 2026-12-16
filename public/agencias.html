@@ -923,6 +923,17 @@ html:has(#app>.bar),html:has(#app>.bar) body{height:100%;overflow:hidden}
 .slot.pks .tm .pk-n{margin-top:4px;padding:3px 8px;border-radius:99px;background:rgba(34,197,94,.14);color:#15803d;font-size:12px}
 @media (prefers-color-scheme:dark){.slot.pks .tm .pk-n{color:#86efac}}
 .slsum{-webkit-tap-highlight-color:transparent;transition:transform .12s ease}.slsum:active{transform:scale(.985)}
+#main{scrollbar-width:none}#main::-webkit-scrollbar{display:none;width:0;height:0}
+.ds-n{width:auto!important;height:22px!important;padding:0 9px;border-radius:99px!important;background:linear-gradient(135deg,#fb923c,#f97316)!important;color:#fff!important;font-size:11.5px!important;font-weight:800;letter-spacing:.01em;margin-right:8px!important;box-shadow:0 4px 10px -4px rgba(249,115,22,.7)}
+.pr.gcl{box-shadow:inset 4px 0 0 var(--gc);background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 13%,transparent),transparent 55%)}
+.pr .gch{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--gc) 20%,transparent);color:var(--gc);font-weight:800;font-size:12px}
+.storm{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#1e3a8a 0%,#312e81 55%,#0f172a 100%);box-shadow:0 18px 40px -20px rgba(49,46,129,.9)}
+.storm::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px);animation:rain 1.2s linear infinite}@keyframes rain{to{background-position:0 28px}}
+.st-ic{position:relative;font-size:34px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}.st-t{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.st-t b{font-size:17px;font-weight:800}.st-t small{font-size:13px;opacity:.85;font-weight:600}
+.st-b{all:unset;position:relative;cursor:pointer;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.16);font-weight:800;font-size:13.5px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.st-b:active{transform:scale(.96)}
+.storm-q{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;padding:11px;border-radius:14px;border:1.5px dashed var(--line);color:var(--muted);font-weight:700;font-size:14px}.storm-q:active{transform:scale(.98)}.storm-q.sure{border:1.5px solid #6366f1;background:rgba(99,102,241,.14);color:#a5b4fc}
+.dp.wx{background:linear-gradient(160deg,#1e3a8a,#312e81)!important;box-shadow:none!important;opacity:1}.dp.wx small,.dp.wx b{color:#fff!important}.dp.wx i{color:#c7d2fe!important}.dp.wx.on{outline:2.5px solid #a5b4fc;outline-offset:2px}
+.hb-h span{white-space:normal!important;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}.storm .st-b{flex:none}@media (max-width:480px){.storm{flex-wrap:wrap}.storm .st-b{width:100%;text-align:center;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -1170,7 +1181,7 @@ function renderDays(){
  Object.keys(cnt).filter(k=>k>addD(t,13)).sort().slice(0,12).forEach(k=>ks.push(k));
  if(ks.indexOf(S.day)<0){ks.push(S.day);ks.sort()}
  const el=$("#days"),sx=el.scrollLeft;
- el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${cnt[k]?cnt[k]+" "+(skyOnly()?(cnt[k]===1?"tándem":"tándems"):(cnt[k]===1?"persona":"personas")):"—"}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
+ el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}${isStorm(k)?" wx":""}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${isStorm(k)?"⛈️ clima":cnt[k]?cnt[k]+" "+(skyOnly()?(cnt[k]===1?"tándem":"tándems"):(cnt[k]===1?"persona":"personas")):"—"}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
  if(S.scrollDays){S.scrollDays=false;const on=el.querySelector(".dp.on");if(on)el.scrollLeft=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2)}else el.scrollLeft=sx;
 }
 function goDay(k,flashIds){
@@ -1203,7 +1214,7 @@ function renderMain(){
  if(rows.length&&(v.admin||foldOn()))h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
  if(!pick&&mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
  if(!rows.length&&!canOwn()){if(!agS)h+=emptyDay(k);m.innerHTML=h;return}
- h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
+ h+=stormHTML(k);h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
  m.innerHTML=h;
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)SC().scrollTo(0,Math.max(0,SC().scrollTop+r.top-hb-62))})}
 }
@@ -1224,6 +1235,16 @@ function szTxt(ps){const sh={},tt={};ps.forEach(p=>{if(p.shoe)sh[p.shoe]=(sh[p.s
 /* ---------- cupos: la agencia avisa cuántos lugares tiene; Eitan lo ve ---------- */
 function skyOnly(){const v=S.d&&S.d.view,ks=(v&&v.keys)||[];return S.tf==="SKYDIVE"||(ks.length===1&&ks[0]==="SKYDIVE")}
 const ppl=n=>skyOnly()?pl(n,"tándem","tándems"):pl(n,"persona","personas");
+function stormKeys(){return S.tf?[S.tf]:S.d.view.admin?[...new Set((S.d.caps||[]).map(c=>c.key))]:myKeys()}
+function isStorm(k){const ks=stormKeys();return(S.d.caps||[]).some(c=>c.date===k&&c.w&&c.n===0&&ks.includes(c.key))}
+function stormHTML(k){const st=isStorm(k),ag=!noCap()&&!S.d.view.admin;
+ if(st)return`<div class="storm"><div class="st-ic">⛈️</div><div class="st-t"><b>Día bloqueado por clima</b><small>${ag?"No hay salidas este día. Eitan ya fue avisado.":"La agencia cerró este día por mal clima."}</small></div>${ag?`<button class="st-b" data-act="unstorm">Desbloquear</button>`:""}</div>`;
+ if(!ag||k<TD())return"";return`<button class="storm-q" data-act="storm"><span>⛈️</span><span>Bloquear el día por clima</span></button>`}
+function stormDay(on){const k=S.day,ks=stormKeys();S.d.caps=S.d.caps||[];
+ ks.forEach(key=>{const times=slotTimes(S.rv.filter(r=>r.date===k&&r.key===key),[key]).filter(Boolean);
+  S.d.caps=S.d.caps.filter(c=>!(c.key===key&&c.date===k&&times.includes(c.time||"")));if(on)times.forEach(t=>S.d.caps.push({ag:S.d.view.name,key,date:k,time:t,n:0,w:true,ln:null}));
+  S.capPend=(S.capPend||0)+1;api({action:"capday",token:tok(),as:S.as||undefined,key,date:k,times,on}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){if(r.caps)S.d.caps=r.caps;render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})});
+ buzz();render();toast(on?"⛈️ Día bloqueado por clima":"☀️ Día desbloqueado")}
 function SC(){return document.getElementById("main")||document.scrollingElement}
 function usedOf(key,d,t){return(S.rv||[]).filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length}
 function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1,ln:C.ln||null};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
@@ -1464,7 +1485,7 @@ const capKeyLS=()=>K.nov+"_cap_"+(S.d.view.admin?"adm":String(S.d.view.row||""))
 const capList=()=>(S.d&&S.d.capLog)||[];
 function capUnread(){if(!S.d.me.admin)return[];const lr=LS.g(capKeyLS())||"";return capList().filter(x=>x.at>lr)}
 const dmS=d=>String(d).slice(8,10)+"."+String(d).slice(5,7);
-function capTxt(e){const T=tm(e.key),ln=String(e.line||"").split(",").filter(Boolean),k=Math.abs((e.p||0)-(e.n||0)),one=ln.length===1&&k===1;
+function capTxt(e){if(e.w&&e.ev==="lock"){const T=tm(e.key);return{what:"bloqueó el día por clima ⛈️",where:T.s+" · "+relDm(e.date)}}const T=tm(e.key),ln=String(e.line||"").split(",").filter(Boolean),k=Math.abs((e.p||0)-(e.n||0)),one=ln.length===1&&k===1;
  const what=e.ev==="dec"?(one?"bloqueó el espacio "+ln[0]:ln.length?"bloqueó "+pl(k,"espacio","espacios"):"quitó "+pl(k,"cupo","cupos")+" (ahora "+e.n+")"):e.ev==="lock"?(one?"bloqueó el espacio "+ln[0]+" (horario cerrado)":"cerró todo el horario"):e.ev==="inc"?(one?"desbloqueó el espacio "+ln[0]:ln.length?"desbloqueó "+pl(k,"espacio","espacios"):"liberó "+pl(k,"cupo","cupos")+" (ahora "+e.n+")"):e.ev==="unlock"?(one?"desbloqueó el espacio "+ln[0]:"abrió el horario con "+pl(e.n,"cupo","cupos")):"volvió a los cupos normales";
  return{who:whoS(e.who),what,where:T.e+" "+T.s+" del día "+dmS(e.date)+(e.time?" a las "+e.time:""),left:e.n}}
 function novUnread(){const lr=LS.g(novKey())||"";return novList().filter(x=>x.at>lr)}
@@ -1586,17 +1607,17 @@ function card(p,o){
  ${!p.own&&(o.isT||p.date<TD())?`<div class="cks">${o.isT?`<button class="ck${a==="in"?" in":""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}" title="${a==="in"?"Retirado del hostel":"Marcar: retirado del hostel"}">${CKI}</button>`:""}<button class="ck ns${a==="no"?" on":""}" data-ns="${esc(p.id)}" aria-label="${a==="no"?"No se presentó (toca para desmarcar)":"Marcar: no se presentó"}" title="No se presentó"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
 }
 /* recogida: por hostel, con mapa y tick de "retirado del hostel" (sin tallas) */
-function pickHTML(k,rows){
+function pickHTML(k,rows){S.pkgc=groupColors(S.rv.filter(r=>r.date===k));
  const isT=k===TD(),by={},multi=new Set(rows.map(r=>r.key)).size>1;rows.forEach(r=>{(by[r.time||""]=by[r.time||""]||[]).push(r)});
  return`<div class="board pk" id="board">`+Object.keys(by).sort().map(t=>{
   const ps=by[t],done=ps.filter(p=>att(p)==="in").length,hs={},lab={},wa=ps.filter(p=>p.phone).length;
   ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"Sin hostel";(hs[h]=hs[h]||[]).push(p)});
   ensureGeo(ps.map(p=>p.hostel));const ks=routeOrder(hostMap(ps)).map(x=>x.h);
-  return`<div class="slot has pks${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${ppl(ps.length)}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
+  return`<div class="slot has pks${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${ppl(ps.length)}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">Parada ${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
 }
 function pkRow(p,isT,multi){
  const st=att(p),a=st==="in",nsh=st==="no",sub=[gl(p),multi?tm(p.key).e+" "+tm(p.key).s:""].filter(Boolean).join(" · ");
- return`<div class="pr${a?" in":""}${nsh?" nos":""}"><button class="pr-m" data-pax="${esc(p.id)}"><b>${esc(title(p.name))}${isNew(p)?' <span class="tag nw">Nuevo</span>':""}</b>${a?`<span class="rtl">${CKI}Retirado del hostel</span>`:nsh?`<span class="rtl no">✗ No se presentó</span>`:sub?`<small>${esc(sub)}</small>`:""}</button>${p.phone?`<a class="wab2" href="${waURL(p.phone)}" target="${WT}" rel="noopener" aria-label="WhatsApp a ${esc(title(p.name))}">${waI}</a>`:""}${isT?`<button class="ck ns${nsh?" on":""}" data-ns="${esc(p.id)}" aria-label="${nsh?"No se presentó (toca para desmarcar)":"Marcar: no se presentó"}"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button><button class="ck${a?" in":""}" data-ck="${esc(p.id)}" aria-label="${a?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}">${CKI}</button>`:""}</div>`;
+ const gc=p.group&&S.pkgc?S.pkgc[p.group]:"";return`<div class="pr${a?" in":""}${nsh?" nos":""}${gc?" gcl":""}"${gc?` style="--gc:${gc}"`:""}><button class="pr-m" data-pax="${esc(p.id)}"><b>${esc(title(p.name))}${isNew(p)?' <span class="tag nw">Nuevo</span>':""}</b>${a?`<span class="rtl">${CKI}Retirado del hostel</span>`:nsh?`<span class="rtl no">✗ No se presentó</span>`:sub?`<small${gc?` class="gch"`:""}>${esc(sub)}</small>`:""}</button>${p.phone?`<a class="wab2" href="${waURL(p.phone)}" target="${WT}" rel="noopener" aria-label="WhatsApp a ${esc(title(p.name))}">${waI}</a>`:""}${isT?`<button class="ck ns${nsh?" on":""}" data-ns="${esc(p.id)}" aria-label="${nsh?"No se presentó (toca para desmarcar)":"Marcar: no se presentó"}"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button><button class="ck${a?" in":""}" data-ck="${esc(p.id)}" aria-label="${a?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}">${CKI}</button>`:""}</div>`;
 }
 function flash(ids,scroll){
  let first=null;ids.forEach(id=>{const e=$(`.pc[data-id="${CSS.escape(id)}"]`);if(e){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");first=first||e}});
@@ -2148,6 +2169,8 @@ document.addEventListener("click",e=>{
   case "close":closeSheet();break;
   case "menu":openMenu();break;
   case "search":openSearch();break;
+  case "storm":if(a.dataset.sure){stormDay(true)}else{a.dataset.sure="1";a.classList.add("sure");a.lastChild.textContent="Toca de nuevo para bloquear todo el día";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.classList.remove("sure");a.lastChild.textContent="Bloquear el día por clima"}},3500)}break;
+  case "unstorm":stormDay(false);break;
   case "refresh":closeSheet();S.loading=false;load();break;
   case "copy":copyText(dayText(),"Lista copiada. Pégala en WhatsApp.");closeSheet();break;
   case "gcopy":copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key!=="SKYDIVE"&&(!S.tf||r.key===S.tf))),"Copiado. Pégalo en el WhatsApp de tus guías.");break;
