@@ -912,11 +912,11 @@ html:has(#app>.bar),html:has(#app>.bar) body{height:100%;overflow:hidden}
 #app:has(>.bar){height:100vh;height:100dvh;display:flex;flex-direction:column}
 #app>.bar{position:relative;flex:none}
 #app>#main.wrap{flex:1;min-height:0;width:100%;max-width:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-left:max(16px,calc((100% - 1088px)/2));padding-right:max(16px,calc((100% - 1088px)/2))}
-.seg.md{top:0!important;box-shadow:0 0 0 6px var(--bg),0 -26px 0 6px var(--bg),0 10px 16px -12px rgba(0,0,0,.5)!important}
-.ptr{position:fixed;left:50%;z-index:0;width:28px;height:28px;margin-left:-14px;opacity:0;pointer-events:none;color:var(--muted);transition:opacity .15s}
+.seg.md{top:0!important;box-shadow:0 10px 16px -12px rgba(0,0,0,.5)!important}#app>#main.wrap{padding-top:0}#app>#main.wrap>:first-child{margin-top:14px}
+.ptr{position:fixed;left:50%;z-index:0;width:26px;height:26px;margin-left:-13px;opacity:0;pointer-events:none;color:#94a3b8;transition:opacity .15s}.ptr svg{transition:transform .08s linear}
 .ptr svg{width:100%;height:100%;fill:currentColor;display:block}.ptr.ready{color:var(--ink)}
-.ptr.spin svg{animation:ptrs .8s steps(8) infinite}@keyframes ptrs{to{transform:rotate(360deg)}}
-#app>#main.wrap{position:relative;z-index:1;transition:padding-top .3s cubic-bezier(.2,.9,.3,1)}#app>#main.wrap.ptr-on{padding-top:58px}
+.ptr.spin svg{transition:none;animation:ptrs .8s steps(8) infinite}@keyframes ptrs{to{transform:rotate(360deg)}}
+#app>#main.wrap{position:relative;z-index:1;transition:padding-top .3s cubic-bezier(.2,.9,.3,1)}#app>#main.wrap.ptr-on{padding-top:52px}
 .cp-in{display:flex;gap:8px}.cp-in input{all:unset;box-sizing:border-box;flex:1;min-width:0;height:54px;border-radius:14px;background:rgba(120,120,128,.12);text-align:center;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);-moz-appearance:textfield}.cp-in input::-webkit-outer-spin-button,.cp-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.cp-in button{all:unset;box-sizing:border-box;cursor:pointer;height:54px;padding:0 18px;border-radius:14px;background:var(--acc2);color:#fff;font-size:16px;font-weight:800}
 @media (prefers-color-scheme:dark){.cp-in input{background:rgba(255,255,255,.08)}}
 .slot.pks .tm{justify-content:center;align-items:center;text-align:center;gap:4px;padding:12px 6px}
@@ -935,6 +935,7 @@ html:has(#app>.bar),html:has(#app>.bar) body{height:100%;overflow:hidden}
 .storm-q{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 12px;padding:11px;border-radius:14px;border:1.5px dashed var(--line);color:var(--muted);font-weight:700;font-size:14px}.storm-q:active{transform:scale(.98)}.storm-q.sure{border:1.5px solid #6366f1;background:rgba(99,102,241,.14);color:#a5b4fc}
 .dp.wx{background:linear-gradient(160deg,#1e3a8a,#312e81)!important;box-shadow:none!important;opacity:1}.dp.wx small,.dp.wx b{color:#fff!important}.dp.wx i{color:#c7d2fe!important}.dp.wx.on{outline:2.5px solid #a5b4fc;outline-offset:2px}
 .hb-h span{white-space:normal!important;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;row-gap:4px}.storm .st-b{flex:none}@media (max-width:480px){.storm{flex-wrap:wrap}.storm .st-b{width:100%;text-align:center;box-sizing:border-box}}
+.cp-f .cp-x{color:#ef4444}.cpop.inp{transition:top .25s cubic-bezier(.2,.9,.3,1),opacity .18s,transform .26s}
 </style>
 </head>
 <body>
@@ -1314,19 +1315,19 @@ function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capD
  el.addEventListener("click",e=>{const cv=e.target.closest("[data-cv]");if(cv){n=+cv.dataset.cv;show();buzz();return}const s=e.target.closest("[data-cs]");if(s){n=Math.max(0,Math.min(999,n+ +s.dataset.cs));show();buzz();return}const q=e.target.closest("[data-cq]");if(q){if(q.dataset.cq==="def")saveCap(key,d,t,"");else saveCap(key,d,t,0);closeSheet();return}});
  $("#capx",el).onclick=()=>closeSheet();$("#capok",el).onclick=()=>{if(n===0&&!used)saveCap(key,d,t,0);else saveCap(key,d,t,n+used,{lib:n,used});closeSheet()};
 }
-function closeCapPop(){const p=$(".cpop"),k=$(".cpbk");if(k)k.remove();if(p){p.classList.remove("on");setTimeout(()=>p.remove(),180)}window.removeEventListener("scroll",closeCapPop,true)}
+function closeCapPop(){const p=$(".cpop"),k=$(".cpbk");if(k)k.remove();if(p){p.classList.remove("on");setTimeout(()=>p.remove(),180)}if(S.cpScroll){SC().removeEventListener("scroll",S.cpScroll);S.cpScroll=null}}
 function openCapPop(btn,id){closeCapPop();const [key,d,t]=id.split("|"),u=usedOf(key,d,t),c=capOf(key,d,t),cur=c&&c.set?Math.max(0,c.n-u):null,df=(S.d.capDef||{})[key];
  const cell=v=>`<button data-cpv="${v}" class="${v===cur?"on":""}${v===0?" z":""}">${v===0?"Lleno":v}</button>`;
  const p=document.createElement("div");p.className="cpop";p.setAttribute("role","dialog");
- p.innerHTML=`<div class="cp-h"><b>Lugares libres</b><span>${esc(t)}${u?` · ya hay ${u}`:""}</span></div><div class="cp-g">${[1,2,3,4,5,6,7,8,9,10,11,0].map(cell).join("")}</div><div class="cp-f"><button data-cpv="more">Otro número</button>${df!=null&&cur!=null?`<button data-cpv="def">↺ Normal</button>`:""}</div>`;
+ p.innerHTML=`<div class="cp-h"><b>Lugares libres</b><span>${esc(t)}${u?` · ya hay ${u}`:""}</span></div><div class="cp-g">${[1,2,3,4,5,6,7,8,9,10,11,0].map(cell).join("")}</div><div class="cp-f"><button data-cpv="more">✎ Otro número</button>${cur!=null?`<button data-cpv="def" class="cp-x">Quitar cupos</button>`:""}</div>`;
  const bk=document.createElement("div");bk.className="cpbk";document.body.append(bk,p);
  const r=btn.getBoundingClientRect(),W=Math.min(260,innerWidth-24),H=p.offsetHeight;let x=Math.min(Math.max(12,r.right-W),innerWidth-W-12),y=r.bottom+8,below=true;if(y+H>innerHeight-12){y=r.top-H-8;below=false}if(y<12)y=12;
  p.style.cssText=`left:${x}px;top:${y}px;width:${W}px;transform-origin:${Math.round(r.left+r.width/2-x)}px ${below?"0":"100%"}`;requestAnimationFrame(()=>p.classList.add("on"));buzz();
- bk.addEventListener("click",closeCapPop);setTimeout(()=>window.addEventListener("scroll",closeCapPop,true),300);
+ bk.addEventListener("click",closeCapPop);const sc=SC(),sy=sc.scrollTop;S.cpScroll=()=>{if(p.classList.contains("inp"))return;if(Math.abs(sc.scrollTop-sy)>40)closeCapPop()};sc.addEventListener("scroll",S.cpScroll,{passive:true});
  const save=L=>{closeCapPop();if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})};
  p.addEventListener("submit",e=>{e.preventDefault();const i=$("#cpin",p),L=Math.round(+i.value);if(!(L>=0&&L<=999)||i.value===""){i.focus();return}save(L)});
- p.addEventListener("click",e=>{const b=e.target.closest("[data-cpv]");if(!b)return;const v=b.dataset.cpv;if(v==="more"){p.querySelector(".cp-g").outerHTML=`<form class="cp-in"><input id="cpin" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="999" placeholder="0" value="${cur!=null&&cur>11?cur:""}" aria-label="Lugares libres"><button type="submit">Listo</button></form>`;p.querySelector(".cp-f").remove();const i=$("#cpin",p);i.focus();return}closeCapPop();if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
-function saveCap(key,d,t,n,ex){ex=ex||{};const C=S.d.caps=(S.d.caps||[]).filter(z=>!(z.key===key&&z.date===d&&(z.time||"")===(t||"")));if(n!=="")C.push({ag:S.d.view.name,key,date:d,time:t,n,ln:null});buzz();render();toast(n===""?"Listo: cupos normales":n===0?"🔒 Horario cerrado":ex.lib!=null?(ex.lib?"Listo: "+pl(ex.lib,"libre","libres"):"Listo: lleno"):"Listo: "+pl(n,"cupo","cupos"));
+ p.addEventListener("click",e=>{const b=e.target.closest("[data-cpv]");if(!b)return;const v=b.dataset.cpv;if(v==="more"){p.querySelector(".cp-g").outerHTML=`<form class="cp-in"><input id="cpin" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="999" placeholder="0" value="${cur!=null&&cur>11?cur:""}" aria-label="Lugares libres"><button type="submit">Listo</button></form>`;p.querySelector(".cp-f").remove();p.classList.add("inp");const bb=$("#bar");p.style.top=((bb?bb.getBoundingClientRect().bottom:60)+12)+"px";p.style.transformOrigin="50% 0";const i=$("#cpin",p);i.focus();setTimeout(()=>i.focus(),60);return}closeCapPop();if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
+function saveCap(key,d,t,n,ex){ex=ex||{};const C=S.d.caps=(S.d.caps||[]).filter(z=>!(z.key===key&&z.date===d&&(z.time||"")===(t||"")));if(n!=="")C.push({ag:S.d.view.name,key,date:d,time:t,n,ln:null});buzz();render();toast(n===""?"Listo: sin cupos marcados":n===0?"🔒 Horario cerrado":ex.lib!=null?(ex.lib?"Listo: "+pl(ex.lib,"libre","libres"):"Listo: lleno"):"Listo: "+pl(n,"cupo","cupos"));
  S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n,def:capDefOf(key),used:ex.used!=null?ex.used:usedOf(key,d,t)}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){capOk(r);render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})}
 /* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
 function capBanner(k){const C=(S.d.caps||[]);if(!C.length)return"";
@@ -2206,7 +2207,7 @@ document.addEventListener("click",e=>{
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const cpo=t.closest("[data-cpop]");if(cpo){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCapPop(cpo,cpo.dataset.cpop);return}
- const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCap(cpb.dataset.cap);return}
+ const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCapPop(cpb,cpb.dataset.cap);return}
  const tmh=t.closest(".slot .tm");if(tmh&&!t.closest("button,select,label,a,input")){const tg=tmh.closest(".slot").querySelector("[data-tg]");if(tg){tg.click();return}}
  const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];const fsl=x=>{const b=[...document.querySelectorAll("[data-tg]")].find(e=>e.dataset.tg===x);return b&&b.closest(".slot")},s0=fsl(fk),y0=s0?s0.getBoundingClientRect().top:null;render();if(!op&&y0!=null){const s1=fsl(fk);if(s1){const d=s1.getBoundingClientRect().top-y0;if(Math.abs(d)>1)SC().scrollTop+=d}}if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),sg=$(".seg.md"),h=Math.max(bar?bar.getBoundingClientRect().bottom:0,sg?sg.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-90;if(r.top>=h&&r.bottom<=vh&&r.top-h<(vh-h)*.35)return;const dy=r.top-h;if(Math.abs(dy)>2)SC().scrollBy({top:dy,behavior:"smooth"})},40);return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
@@ -2255,10 +2256,10 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
  document.addEventListener("touchcancel",()=>{t0=null;S.tapping=false},{passive:true});
 })();
 ;(()=>{let el=null,armed=false,busy=false,y0=null,pull=0;
- const SPK='<svg viewBox="0 0 24 24">'+[...Array(8)].map((_,i)=>`<rect x="11" y="2.5" width="2" height="5.5" rx="1" transform="rotate(${i*45} 12 12)" opacity="${(.25+.75*(8-i)/8).toFixed(2)}"/>`).join("")+'</svg>';
+ const SPK='<svg viewBox="0 0 24 24">'+[...Array(8)].map((_,i)=>`<rect x="10.9" y="2" width="2.2" height="6.2" rx="1.1" transform="rotate(${i*45} 12 12)" opacity="${(1-i*0.11).toFixed(2)}"/>`).join("")+'</svg>';
  const ui=()=>{if(!el){el=document.createElement("div");el.className="ptr";el.innerHTML=SPK;document.body.append(el)}return el};
  const place=()=>{const e=ui(),b=document.getElementById("bar");e.style.top=((b?b.getBoundingClientRect().bottom:0)+14)+"px"};
- const show=v=>{const e=ui();place();const k=Math.min(1,v/72);e.style.opacity=busy?1:k;const n=Math.round(k*8);e.firstChild.querySelectorAll("rect").forEach((r,i)=>r.style.visibility=busy||i<n?"visible":"hidden");e.classList.toggle("ready",k>=1)};
+ const show=v=>{const e=ui();place();const k=Math.min(1,v/72);e.style.opacity=busy?1:Math.max(0,(k-.15)/.85);if(!busy)e.firstChild.style.transform=`rotate(${Math.round(v*3)}deg) scale(${.7+.3*k})`;else e.firstChild.style.transform="";e.classList.toggle("ready",k>=1)};
  const m=()=>document.getElementById("main");
  const go=()=>{if(busy)return;busy=true;buzz();const e=ui(),M=m();e.classList.add("spin");show(72);if(M)M.classList.add("ptr-on");S.loading=false;load();const t0=Date.now();const w=()=>{if(S.loading||Date.now()-t0<700){setTimeout(w,120);return}busy=false;e.classList.remove("spin","ready");e.style.opacity=0;if(M)M.classList.remove("ptr-on")};setTimeout(w,200)};
  document.addEventListener("scroll",e=>{const M=m();if(e.target!==M||busy)return;const v=-M.scrollTop;if(v>0&&y0!=null){show(v);if(v>72)armed=true}else if(y0==null)ui().style.opacity=0},true);
