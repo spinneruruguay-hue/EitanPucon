@@ -707,6 +707,7 @@ html.lock,html.lock body{overflow:hidden}
 .chg-pill{all:unset;pointer-events:auto;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 18px;border-radius:999px;background:#0f172a;color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 14px 34px -12px rgba(15,23,42,.6),0 0 0 3px rgba(37,211,102,.5);animation:chgP 2s ease-in-out infinite}
 @keyframes chgP{0%,100%{box-shadow:0 14px 34px -12px rgba(15,23,42,.6),0 0 0 0 rgba(37,211,102,.55)}50%{box-shadow:0 14px 34px -12px rgba(15,23,42,.6),0 0 0 7px rgba(37,211,102,0)}}
 @media (prefers-color-scheme:dark){.chg-pill{background:#f1f5f9;color:#0f172a}}
+.chg-pw{position:relative;display:inline-flex;pointer-events:auto}.chg-hx{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#334155;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}.chg-hx svg{width:11px;height:11px}.chg-hx::before{content:"";position:absolute;inset:-10px}@media (prefers-color-scheme:dark){.chg-hx{background:#475569}}
 #chg.open{left:8px;right:8px;bottom:calc(8px + var(--sb,0px));max-height:72vh;display:flex;flex-direction:column;background:var(--card);border-radius:22px;box-shadow:0 24px 60px -18px rgba(15,23,42,.55),inset 0 0 0 1px var(--line);overflow:hidden}
 @media (min-width:1100px){body.chg-on{padding-right:356px}#chg.open{left:auto;right:16px;top:16px;bottom:16px;width:330px;max-height:none}}
 .chg-h{display:flex;align-items:center;gap:10px;padding:14px 14px 8px 16px}.chg-h>div{flex:1}.chg-h b{display:block;font-size:16.5px}.chg-h small{color:var(--muted);font-weight:700;font-size:12.5px}
@@ -1853,12 +1854,15 @@ function chgList(){
  const out=L.filter(x=>!x.drop);if(ch)chgSet(out);return out;
 }
 function chgMsg(x,lang){const p=S.d.rows.find(r=>r.id===x.id)||{key:x.key,name:x.name,phone:x.phone,date:x.td,time:x.tt,hostel:""};return tpl("change",lang,Object.assign({},p,{date:x.td,time:x.tt}))}
+function chgSig(){return S.d?chgList().filter(x=>!x.sent).map(x=>String(x.at)+x.r).join(","):""}
+function chgHidden(){let h=S.chgHideS;if(h==null){try{h=localStorage.getItem("ep_chgHide")||""}catch(e){h=""}S.chgHideS=h}return!!h&&h===chgSig()}
 function chgUI(){
  let el=$("#chg");const L=S.d?chgList():[],pend=L.filter(x=>!x.sent),done=L.filter(x=>x.sent);
  if(!S.d||!L.length){if(el)el.remove();document.body.classList.remove("chg-on");return}
  if(!el){el=document.createElement("aside");el.id="chg";el.setAttribute("aria-label","Cambios para avisar");document.body.appendChild(el);
   el.addEventListener("click",e=>{const t=e.target;
    if(t.closest("[data-chx]")){S.chgOpen=false;chgUI();return}
+   if(t.closest("[data-chhide]")){try{localStorage.setItem("ep_chgHide",chgSig())}catch(e){}S.chgHideS=chgSig();chgUI();return}
    if(t.closest(".chg-pill")){S.chgOpen=true;chgUI();return}
    const lg=t.closest("[data-chl]");if(lg){LS.s(K.lang,lg.dataset.chl);chgUI();return}
    const a=t.closest("a[data-chs]");if(a){const L2=chgGet(),x=L2.find(z=>String(z.at)+z.r===a.dataset.chs);if(x){x.sent=Date.now();chgSet(L2);setTimeout(chgUI,500)}return}
@@ -1875,7 +1879,7 @@ function chgUI(){
  <div class="seg chg-lg">${[["he","עברית"],["en","English"],["es","Español"]].map(a=>`<button class="${lang===a[0]?"on":""}" data-chl="${a[0]}">${a[1]}</button>`).join("")}</div>
  <div class="chg-b">${pend.map(row).join("")}${done.length?`<div class="chg-dh"><span>Avisados</span><button data-chd>Limpiar</button></div>`+done.map(row).join(""):""}</div>
  ${pend.length?`<div class="chg-f"><button class="btn soft sm" data-che>${I.note}<span>Editar mensaje</span></button><button class="btn soft sm" data-chc>${I.copy}<span>Copiar todos</span></button></div>`:""}`
- :(pend.length?`<button class="chg-pill">📣 Avisar el cambio a ${ppl(pend.length)}</button>`:"");
+ :(pend.length&&!chgHidden()?`<span class="chg-pw"><button class="chg-pill">📣 Avisar el cambio a ${ppl(pend.length)}</button><button class="chg-hx" data-chhide aria-label="Ocultar aviso">${I.xs}</button></span>`:"");
 }
 window.addEventListener("resize",()=>{clearTimeout(S.chgT);S.chgT=setTimeout(()=>{if(S.d)chgUI()},150)});
 /* ---------- eliminar pasajeros (solo esa fecha del tour; queda en CAMBIOS y se puede deshacer) ---------- */
