@@ -830,7 +830,7 @@ input,select,textarea{font-size:16px!important}
 .slot.fd .sl-b{padding:6px 10px 6px 4px!important}
 .slot.fd:not(.cl){align-items:start}.slot.fd:not(.cl) .tm{padding-top:10px!important}
 .slot.fd .slsum{min-height:38px;border-radius:12px}
-.slot.fd:not(.cl) .slsum{background:#ede9fe;padding:6px 12px;min-height:34px}
+.slot.fd:not(.cl) .slsum{background:var(--hasbg,#ede9fe);padding:6px 12px;min-height:34px}
 @media(max-width:600px){.slot.fd{grid-template-columns:1fr!important}.slot.fd .tm{padding:8px 12px 0!important}.slot.fd .tm>b{width:auto;margin-right:auto;font-size:16px}.slot.fd .sl-b{padding:6px 12px 10px!important}}
 .slot.fd.cl{display:grid!important;grid-template-columns:50px minmax(0,1fr) auto!important;align-items:center!important;column-gap:8px;padding:7px 10px 7px 14px}
 .slot.fd.cl .tm{display:contents!important}
@@ -839,8 +839,13 @@ input,select,textarea{font-size:16px!important}
 .slot.fd.cl .sl-b{grid-column:2;grid-row:1;padding:0!important;min-width:0}
 .slot.fd.cl .slsum{min-height:36px;padding:0 12px;white-space:nowrap;overflow:hidden}
 .slot.fd.cl .slsum *{overflow:hidden;text-overflow:ellipsis}
-.slot.fd.cl .slsum:not(.has){color:#94a3b8;font-weight:600;background:#f6f8fb}
+.slot.fd.cl .slsum:not(.has){color:var(--muted);font-weight:700;background:var(--fill)}
 .outrow{display:grid;gap:6px;margin:2px 0 10px}.mi.mout{color:#dc2626;background:#fef2f2;border-radius:14px}.mi.mout svg{color:#dc2626}.mi.mout small{color:#b91c1c;opacity:.8}
+*{touch-action:manipulation}
+.slsum.has{background:var(--hasbg,#ede9fe)}.slsum b{color:var(--ink)}
+.slot.fd.cl .slsum{font-size:15px}.slot.fd.cl .slsum b{font-size:15px}.slot.fd.cl .slsum span{font-size:14px;color:var(--ink2)}.slot.fd.cl .tm>b{font-size:16px}
+@media (prefers-color-scheme:dark){:root{--hasbg:rgba(139,92,246,.22)}.slsum i{color:#c4b5fd}.slsum.has b{color:#fff}}
+.slsum:not(.has) b{color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
@@ -2067,7 +2072,7 @@ function boot(){
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>8000)load()});
 dragInit();
-document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("gesturestart",e=>e.preventDefault());let _lt=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_lt<300&&!e.target.closest("input,textarea,select"))e.preventDefault();_lt=n},{passive:false});document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 /* v19: acceso directo con clave: /partners#k=CLAVE */
 function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r);return}LS.s(K.tok,r.token);LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.name,r.name||"");S.as="";S.d=null;S.day=null;boot()}).catch(()=>done&&done({error:"net"}))}
 (()=>{const m=(location.hash+"&"+location.search).match(/[#&?]k=([A-Za-z0-9-]{6,})/);if(!m){boot();return}
