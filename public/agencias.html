@@ -908,7 +908,7 @@ input,select,textarea{font-size:16px!important}
 @media (prefers-color-scheme:dark){.dp.on i{color:#6d28d9}}
 .cp-h b,.cp-h span{white-space:nowrap}
 @media (max-width:520px){.slsum.has:not([aria-expanded="true"]) span{display:none}}
-html,body{overscroll-behavior:none}
+.bar{position:fixed;left:0;right:0;top:0}#app:has(>.bar){padding-top:var(--barh,0px)}
 </style>
 </head>
 <body>
@@ -2207,7 +2207,7 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
  $("#app").innerHTML='<div class="lg"><div class="lg-b"><span class="mk">'+MARK+'</span><b>Eitan Pucón</b><small>Entrando…</small></div><div class="lc" style="text-align:center"><span class="spin"></span></div></div>';
  keyIn(m[1],r=>{loginView(1);const g=$("#msg");if(g){g.className="msg err";g.textContent=r.error==="net"?LERR.net:"Ese código de acceso no funciona. Pídele uno nuevo a Eitan."}})})();
 })();
-;(()=>{let be=null;const ro=new ResizeObserver(()=>sb());function sb(){const b=document.getElementById("bar");if(b!==be){if(be)ro.unobserve(be);be=b;if(b)ro.observe(b)}if(b)document.documentElement.style.setProperty("--barh",b.offsetHeight+"px")}const ap=document.getElementById("app");if(ap)new MutationObserver(sb).observe(ap,{childList:true});sb()})();
+;(()=>{let be=null;const ro=new ResizeObserver(()=>sb());function sb(){const b=document.getElementById("bar");if(b!==be){if(be)ro.unobserve(be);be=b;if(b)ro.observe(b)}document.documentElement.style.setProperty("--barh",(b?b.offsetHeight:0)+"px")}const ap=document.getElementById("app");if(ap)new MutationObserver(sb).observe(ap,{childList:true});sb()})();
 </script>
 </body>
 </html>
