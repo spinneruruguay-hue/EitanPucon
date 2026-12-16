@@ -894,6 +894,7 @@ input,select,textarea{font-size:16px!important}
 .lgh{display:flex;align-items:center;gap:8px;padding:7px 12px 6px 14px;font-size:11.5px;letter-spacing:.4px;color:var(--gc);background:color-mix(in srgb,var(--gc) 18%,var(--card,#fff));box-shadow:inset 5px 0 0 var(--gc);border-top:1px solid color-mix(in srgb,var(--gc) 30%,transparent)}
 .lgh b{font-weight:800;text-transform:uppercase}.lgh span{font-weight:700;opacity:.8}
 .cupc{position:relative;overflow:hidden;width:70px;min-width:70px;padding:0 4px}.cupsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;border:0;cursor:pointer}.cupc small::after{content:" ▾";font-size:.9em;opacity:.8}
+.seg.md{position:sticky;top:calc(var(--barh,0px) + 6px);z-index:30;background:linear-gradient(var(--fill),var(--fill)),var(--bg);box-shadow:0 0 0 6px var(--bg),0 10px 16px -12px rgba(0,0,0,.5)}.slot .tm{cursor:pointer}
 </style>
 </head>
 <body>
@@ -2141,7 +2142,8 @@ document.addEventListener("click",e=>{
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCap(cpb.dataset.cap);return}
- const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),h=(bar?bar.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-12;if(r.top>=h&&r.bottom<=vh)return;const dy=r.top<h?r.top-h:Math.min(r.bottom-vh,r.top-h);if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:"smooth"})},40);return}
+ const tmh=t.closest(".slot .tm");if(tmh&&!t.closest("button,select,label,a,input")){const tg=tmh.closest(".slot").querySelector("[data-tg]");if(tg){tg.click();return}}
+ const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),sg=$(".seg.md"),h=Math.max(bar?bar.getBoundingClientRect().bottom:0,sg?sg.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-12;if(r.top>=h&&r.bottom<=vh)return;const dy=r.top<h?r.top-h:Math.min(r.bottom-vh,r.top-h);if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:"smooth"})},40);return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
  const lkb=t.closest("[data-lk]");if(lkb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capLine(lkb.dataset.id,+lkb.dataset.ln,lkb.dataset.lk==="1");return}
@@ -2182,6 +2184,7 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
  $("#app").innerHTML='<div class="lg"><div class="lg-b"><span class="mk">'+MARK+'</span><b>Eitan Pucón</b><small>Entrando…</small></div><div class="lc" style="text-align:center"><span class="spin"></span></div></div>';
  keyIn(m[1],r=>{loginView(1);const g=$("#msg");if(g){g.className="msg err";g.textContent=r.error==="net"?LERR.net:"Ese código de acceso no funciona. Pídele uno nuevo a Eitan."}})})();
 })();
+;(()=>{let be=null;const ro=new ResizeObserver(()=>sb());function sb(){const b=document.getElementById("bar");if(b!==be){if(be)ro.unobserve(be);be=b;if(b)ro.observe(b)}if(b)document.documentElement.style.setProperty("--barh",b.offsetHeight+"px")}const ap=document.getElementById("app");if(ap)new MutationObserver(sb).observe(ap,{childList:true});sb()})();
 </script>
 </body>
 </html>
