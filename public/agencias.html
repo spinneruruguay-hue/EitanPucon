@@ -2225,7 +2225,6 @@ function openMenu(){
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
  ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>Contabilidad privada</span><small>solo vos · se abre la planilla</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
  ${!v.admin&&!canOwn()?`<button class="mi" data-act="gman">${I.users}<span>Mis guías</span><small>${(d.guides||[]).length||"agregar"}</small></button>`:""}
- ${me.admin?`<button class="mi" data-act="luz">${I.cal}<span>Crear לו״ז para un cliente</span><small>link para inscribirse</small></button>`:""}
  <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>tándems por día, mes y más</small></button>
  <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
