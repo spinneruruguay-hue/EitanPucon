@@ -840,6 +840,7 @@ input,select,textarea{font-size:16px!important}
 .slot.fd.cl .slsum{min-height:36px;padding:0 12px;white-space:nowrap;overflow:hidden}
 .slot.fd.cl .slsum *{overflow:hidden;text-overflow:ellipsis}
 .slot.fd.cl .slsum:not(.has){color:#94a3b8;font-weight:600;background:#f6f8fb}
+.outrow{display:grid;gap:6px;margin:2px 0 10px}.mi.mout{color:#dc2626;background:#fef2f2;border-radius:14px}.mi.mout svg{color:#dc2626}.mi.mout small{color:#b91c1c;opacity:.8}
 </style>
 </head>
 <body>
@@ -1920,6 +1921,7 @@ function copyText(t,m){const ok=()=>toast(m||"Copiado");if(navigator.clipboard&&
 function openMenu(){
  const d=S.d,v=d.view,me=d.me,mv=canMove();
  const el=openSheet(`<div class="sh-h"><h3>${esc(cleanName(me.name))}</h3><p>${esc(me.email)}</p></div><div class="sh-sc">
+ <div class="outrow"><button class="mi mout" data-act="logout">${I.out}<span>Cerrar sesión</span></button>${me.admin?`<button class="mi mout" data-act="logoutall">${I.out}<span>Cerrar en todos los dispositivos</span></button>`:""}</div>
  <div class="h4">Opciones</div>
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
  ${me.admin&&!S.as?`<button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
@@ -1929,7 +1931,6 @@ function openMenu(){
  <button class="mi" data-act="print">${I.print}<span>Imprimir el día</span></button>
  <button class="mi" data-act="refresh">${I.ref}<span>Actualizar ahora</span><small>${esc(d.at)}</small></button>
  ${me.admin?`<button class="mi" data-act="as">${I.eye}<span>Ver como una agencia</span></button><a class="mi" href="${SHEET}" target="_blank" rel="noopener">${I.sheet}<span>Abrir la planilla</span></a>`:""}
- <button class="mi" data-act="logout">${I.out}<span>Cerrar sesión</span></button>
  <div class="h4">Cómo se usa</div>
  <div class="help">${mv?`<p><b>Cambiar un horario:</b> ${MOB?"mantén apretada a la persona y arrástrala":"arrastra a la persona"} a otra hora. Para mover a todo un grupo, arrastra el título del grupo. Para pasarla a otro día, suéltala sobre el día, arriba.</p><p><b>Deshacer:</b> después de cada cambio aparece <b>Deshacer</b>${MOB?"":" (o Ctrl+Z)"}. Todo queda en el <b>Historial de cambios</b>.</p>`:`<p>Aquí ves a tus pasajeros por hora. Toca el número para abrir WhatsApp.</p>`}
  <p><b>Recogida:</b> arriba de la lista elige <b>Recogida</b> para ver a la gente por hostel. Toca el círculo cuando la retires: queda en verde, <b>Retirado del hostel</b>.</p>
@@ -2017,7 +2018,8 @@ document.addEventListener("click",e=>{
   case "blk":openBlk();break;
   case "gman":if((S.d.guides||[]).length)openGuides();else openGuideAdd();break;
   case "mv":openMove(String(a.dataset.ids).split(","));break;
-  case "logout":if(a.dataset.sure){logout()}else{a.dataset.sure="1";a.querySelector("span").textContent="Toca de nuevo para salir";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.querySelector("span").textContent="Cerrar sesión"}},3500)}break;
+  case "logoutall":if(a.dataset.sure){a.disabled=true;api({action:"logoutAll",token:LS.g(K.tok)}).then(r=>{logout();toast(r.ok?"Listo: tu cuenta quedó cerrada en todos los dispositivos.":"Sesión cerrada en este dispositivo.")}).catch(()=>{logout()})}else{a.dataset.sure="1";a.querySelector("span").textContent="Toca de nuevo para confirmar";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.querySelector("span").textContent="Cerrar en todos los dispositivos"}},3500)}break;
+ case "logout":if(a.dataset.sure){logout()}else{a.dataset.sure="1";a.querySelector("span").textContent="Toca de nuevo para salir";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.querySelector("span").textContent="Cerrar sesión"}},3500)}break;
  }return}
  const cal=t.closest(".dp.cal");if(cal){const i=$("input",cal);try{i.showPicker&&i.showPicker()}catch(x){}return}
  const asr=t.closest("[data-asrow]");if(asr){setAs(asr.dataset.asrow);return}
