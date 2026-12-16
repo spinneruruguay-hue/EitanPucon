@@ -893,8 +893,17 @@ input,select,textarea{font-size:16px!important}
 .lnr.f.gr.x{background:#fef2f2!important}
 .lgh{display:flex;align-items:center;gap:8px;padding:7px 12px 6px 14px;font-size:11.5px;letter-spacing:.4px;color:var(--gc);background:color-mix(in srgb,var(--gc) 18%,var(--card,#fff));box-shadow:inset 5px 0 0 var(--gc);border-top:1px solid color-mix(in srgb,var(--gc) 30%,transparent)}
 .lgh b{font-weight:800;text-transform:uppercase}.lgh span{font-weight:700;opacity:.8}
-.cupc{position:relative;overflow:hidden;width:70px;min-width:70px;padding:0 4px}.cupsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;border:0;cursor:pointer}.cupc small::after{content:" ▾";font-size:.9em;opacity:.8}
+.cupc{position:relative;overflow:hidden;width:70px;min-width:70px;padding:0 4px}.cupc small::after{content:" ▾";font-size:.9em;opacity:.8}
 .seg.md{position:sticky;top:calc(var(--barh,0px) + 6px);z-index:30;background:linear-gradient(var(--fill),var(--fill)),var(--bg);box-shadow:0 0 0 6px var(--bg),0 10px 16px -12px rgba(0,0,0,.5)}.slot .tm{cursor:pointer}
+.cpbk{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.18);animation:cpf .2s ease}@keyframes cpf{from{opacity:0}}
+.cpop{position:fixed;z-index:71;padding:14px;border-radius:22px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.8) blur(24px);backdrop-filter:saturate(1.8) blur(24px);box-shadow:0 24px 60px -18px rgba(15,23,42,.45),0 0 0 .5px rgba(15,23,42,.12);opacity:0;transform:scale(.86);transition:opacity .18s ease,transform .26s cubic-bezier(.2,1.2,.4,1)}
+.cpop.on{opacity:1;transform:none}
+.cp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 10px}.cp-h b{font-size:15px;font-weight:800;letter-spacing:-.01em}.cp-h span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.cp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cp-g button{all:unset;box-sizing:border-box;cursor:pointer;height:46px;border-radius:13px;display:grid;place-items:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(120,120,128,.12);color:var(--ink);transition:transform .12s,background .15s}
+.cp-g button:active{transform:scale(.92)}.cp-g button.on{background:var(--acc2);color:#fff;box-shadow:0 6px 14px -6px var(--acc2)}.cp-g button.z{font-size:13px;font-weight:800;color:#b45309}.cp-g button.z.on{background:#d97706;color:#fff}
+.cp-f{display:flex;gap:6px;margin-top:8px}.cp-f button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;height:38px;border-radius:12px;text-align:center;line-height:38px;font-size:13.5px;font-weight:700;color:var(--acc-t)}.cp-f button:active{background:rgba(120,120,128,.12)}
+@media (prefers-color-scheme:dark){.cpop{background:rgba(36,40,52,.88);box-shadow:0 24px 60px -18px rgba(0,0,0,.8),0 0 0 .5px rgba(255,255,255,.1)}.cp-g button{background:rgba(255,255,255,.08)}.cp-g button.z{color:#fcd34d}}
 </style>
 </head>
 <body>
@@ -1238,8 +1247,7 @@ const capT={};
 function cupId(d,t,keys,past,lk){if(noCap()||past||lk||!/^\d\d:\d\d$/.test(t||""))return"";const ck=S.tf||(keys.length===1?keys[0]:"");return ck?esc(ck+"|"+d+"|"+t):""}
 function cupChip(d,t,keys,past,lk,ps){const id=cupId(d,t,keys,past,lk);if(!id)return"";const ck=id.split("|")[0],c=capOf(ck,d,t),u=(ps||[]).filter(p=>!p.own&&p.key===ck).length;
  const lf=c&&c.set?c.n-u:0,lab=c&&c.set?(lf<0?`<b>+${-lf}</b><small>de más</small>`:lf===0?`<b>0</b><small>lleno</small>`:`<b>${lf}</b><small>${lf===1?"libre":"libres"}</small>`):`<b>+</b><small>cupos</small>`,st=!c||!c.set?" q":u>c.n?" bad":c.n-u<=0?" full":"";
- const df=(S.d.capDef||{})[ck],cur=c&&c.set?Math.max(0,c.n-u):null,mx=Math.max(11,cur||0);let o=`<option value="" disabled${cur==null?" selected":""}>¿Cuántos lugares libres te quedan a las ${t}?${u?" (Eitan ya tiene "+pl(u,"persona","personas")+")":""}</option>`;for(let i=1;i<=mx;i++)o+=`<option value="${i}"${cur===i?" selected":""}>${i===cur?"✓ ":""}${pl(i,"libre","libres")}</option>`;o+=`<option value="0"${cur===0?" selected":""}>${cur===0?"✓ ":""}Lleno · 0 libres</option><option value="more">Más de ${mx}…</option>`;if(df!=null&&cur!=null)o+=`<option value="def">↺ Normal (${df})</option>`;
- return`<label class="cupc${st}" aria-label="Cupos a las ${t}">${lab}<select class="cupsel" data-capsel="${id}">${o}</select></label>`}
+ return`<button class="cupc${st}" data-cpop="${id}" aria-label="Lugares libres a las ${t}">${lab}</button>`}
 function capLines(cp,D,u){if(cp&&cp.ln)return new Set(cp.ln);const n=cp?cp.n:D,tot=Math.max(D,n,u),lk=Math.max(0,tot-Math.max(n,u)),s=new Set();for(let q=tot-lk+1;q<=tot;q++)s.add(q);return s}
 function capLine(id,pos,lock){const [key,d,t]=id.split("|"),D=capDefOf(key),c=capOf(key,d,t),u=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length;
  const n0=c?c.n:D,T=c&&c.ln?n0+c.ln.length:Math.max(D,n0,u),set=capLines(c,D,u);if(lock)set.add(pos);else set.delete(pos);
@@ -1264,6 +1272,16 @@ function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capD
  el.addEventListener("click",e=>{const cv=e.target.closest("[data-cv]");if(cv){n=+cv.dataset.cv;show();buzz();return}const s=e.target.closest("[data-cs]");if(s){n=Math.max(0,Math.min(999,n+ +s.dataset.cs));show();buzz();return}const q=e.target.closest("[data-cq]");if(q){if(q.dataset.cq==="def")saveCap(key,d,t,"");else saveCap(key,d,t,0);closeSheet();return}});
  $("#capx",el).onclick=()=>closeSheet();$("#capok",el).onclick=()=>{if(n===0&&!used)saveCap(key,d,t,0);else saveCap(key,d,t,n+used,{lib:n,used});closeSheet()};
 }
+function closeCapPop(){const p=$(".cpop"),k=$(".cpbk");if(k)k.remove();if(p){p.classList.remove("on");setTimeout(()=>p.remove(),180)}window.removeEventListener("scroll",closeCapPop,true)}
+function openCapPop(btn,id){closeCapPop();const [key,d,t]=id.split("|"),u=usedOf(key,d,t),c=capOf(key,d,t),cur=c&&c.set?Math.max(0,c.n-u):null,df=(S.d.capDef||{})[key];
+ const cell=v=>`<button data-cpv="${v}" class="${v===cur?"on":""}${v===0?" z":""}">${v===0?"Lleno":v}</button>`;
+ const p=document.createElement("div");p.className="cpop";p.setAttribute("role","dialog");
+ p.innerHTML=`<div class="cp-h"><b>Lugares libres</b><span>${esc(t)}${u?` · Eitan tiene ${u}`:""}</span></div><div class="cp-g">${[1,2,3,4,5,6,7,8,9,10,11,0].map(cell).join("")}</div><div class="cp-f"><button data-cpv="more">Otro número</button>${df!=null&&cur!=null?`<button data-cpv="def">↺ Normal</button>`:""}</div>`;
+ const bk=document.createElement("div");bk.className="cpbk";document.body.append(bk,p);
+ const r=btn.getBoundingClientRect(),W=Math.min(260,innerWidth-24),H=p.offsetHeight;let x=Math.min(Math.max(12,r.right-W),innerWidth-W-12),y=r.bottom+8,below=true;if(y+H>innerHeight-12){y=r.top-H-8;below=false}if(y<12)y=12;
+ p.style.cssText=`left:${x}px;top:${y}px;width:${W}px;transform-origin:${Math.round(r.left+r.width/2-x)}px ${below?"0":"100%"}`;requestAnimationFrame(()=>p.classList.add("on"));buzz();
+ bk.addEventListener("click",closeCapPop);setTimeout(()=>window.addEventListener("scroll",closeCapPop,true),300);
+ p.addEventListener("click",e=>{const b=e.target.closest("[data-cpv]");if(!b)return;const v=b.dataset.cpv;closeCapPop();if(v==="more"){openCap(id);return}if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
 function saveCap(key,d,t,n,ex){ex=ex||{};const C=S.d.caps=(S.d.caps||[]).filter(z=>!(z.key===key&&z.date===d&&(z.time||"")===(t||"")));if(n!=="")C.push({ag:S.d.view.name,key,date:d,time:t,n,ln:null});buzz();render();toast(n===""?"Listo: cupos normales":n===0?"🔒 Horario cerrado":ex.lib!=null?(ex.lib?"Listo: "+pl(ex.lib,"libre","libres"):"Listo: lleno"):"Listo: "+pl(n,"cupo","cupos"));
  S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n,def:capDefOf(key),used:ex.used!=null?ex.used:usedOf(key,d,t)}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){capOk(r);render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})}
 /* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
@@ -2141,6 +2159,7 @@ document.addEventListener("click",e=>{
  const nsb=t.closest("[data-ns]");if(nsb){const p=byIdV(nsb.dataset.ns);if(p){const on=att(p)!=="no";setAtt(p,on?"no":"");if(on)toast("Marcado: "+firstName(p.name)+" no se presentó");if(SH&&nsb.closest(".atr"))closeSheet()}return}
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
+ const cpo=t.closest("[data-cpop]");if(cpo){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCapPop(cpo,cpo.dataset.cpop);return}
  const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCap(cpb.dataset.cap);return}
  const tmh=t.closest(".slot .tm");if(tmh&&!t.closest("button,select,label,a,input")){const tg=tmh.closest(".slot").querySelector("[data-tg]");if(tg){tg.click();return}}
  const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),sg=$(".seg.md"),h=Math.max(bar?bar.getBoundingClientRect().bottom:0,sg?sg.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-12;if(r.top>=h&&r.bottom<=vh)return;const dy=r.top<h?r.top-h:Math.min(r.bottom-vh,r.top-h);if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:"smooth"})},40);return}
