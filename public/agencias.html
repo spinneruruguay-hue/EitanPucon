@@ -791,6 +791,16 @@ body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
 .lnr.l{background:repeating-linear-gradient(135deg,#f1f5f9 0 8px,#e8edf3 8px 16px)}.lnr.l span{flex:1;display:flex;align-items:center;gap:5px;color:#475569;font-weight:700;font-size:12.5px}.lnr.l span svg{width:13px;height:13px}
 .lb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:28px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--muted);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.lb svg{width:14px;height:14px}.lb.on{background:#334155;color:#fff;box-shadow:none}.lb:active{transform:scale(.92)}
 .agx{display:flex;gap:6px;flex-wrap:wrap}.agx button{all:unset;cursor:pointer;font-size:12px;font-weight:750;color:var(--muted);padding:5px 9px;border-radius:9px;background:var(--fill)}
+/* v27 horarios desplegables (Skydive) */
+.slot.fd .sl-b{display:flex!important;flex-direction:column;gap:8px;padding:8px 10px!important}
+.slot.cl .sl-b>*:not(.slsum){display:none!important}
+.slot.cl .tm>small{display:none}
+.slsum{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 12px;border-radius:12px;background:var(--fill);font-size:13.5px}
+.slsum b{font-weight:800;white-space:nowrap}.slsum span{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.slsum i{font-style:normal;font-size:12px;font-weight:800;color:var(--acc-t,#5b21b6);margin-left:auto;white-space:nowrap}
+.slsum.has{background:#ede9fe}.slot.past .slsum{opacity:.6}
+.slot:not(.cl) .slsum{background:transparent;padding:2px 4px;min-height:0}
+.slot.cl .stl .tcp{display:none}.slot.cl .tm{padding-bottom:6px}.slot.cl .stl{margin-top:4px}.slsum:not(.has) i{display:none}.slot.cl{min-height:0}.slot.fd .slsum{min-height:34px}
 </style>
 </head>
 <body>
@@ -1097,6 +1107,7 @@ const atS=a=>{const m=String(a||"").match(/^(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/);
 function lockWho(keys,d,t){const c=(S.d.caps||[]).find(x=>keys.includes(x.key)&&x.date===d&&(x.time||"")===t&&x.n===0);if(!c)return"";return`<div class="lkw">🔒 Bloqueado${c.who?` por <b>${esc(whoS(c.who))}</b>`:""}${c.at?` · ${esc(atS(c.at))}`:""}</div>`}
 function lockLogBanner(){const L=(S.d.capLog||[]).filter(e=>nowMsCL()-stampMs(e.at)<2*864e5).slice(0,8);if(!L.length)return"";
  return`<div class="lkl"><div class="lkl-h">🔒 Bloqueos de horarios</div>${L.map(e=>`<button class="lkl-r ${e.ev}" data-d="${e.date}"><i>${e.ev==="lock"?"🔒":"🔓"}</i><span><b>${esc(whoS(e.who))}</b> ${e.ev==="lock"?"bloqueó":"desbloqueó"} ${tm(e.key).e} ${esc(e.time||DEFT[e.key]||"")} · ${esc(relDm(e.date))}<small>${esc(cleanName(e.ag))} · ${esc(atS(e.at))}</small></span></button>`).join("")}</div>`}
+const foldOn=()=>S.tf==="SKYDIVE"||(!S.d.view.admin&&myKeys().length===1&&myKeys()[0]==="SKYDIVE");
 function slotTools(d,t,keys,past,lk,ps){if(S.d.view.admin||!t||past||!/^\d\d:\d\d$/.test(t))return lk?`<small class="lk">🔒 Bloqueado</small>`:"";const id=esc(d+"|"+t),ck=S.tf||(keys.length===1?keys[0]:"");
  let cap="";if(ck){const c=capOf(ck,d,t),u=(ps||[]).filter(p=>!p.own&&p.key===ck).length,cid=esc(ck+"|"+d+"|"+t);
   const st=lk?" off":!c?" q":u>c.n?" bad":c.n-u<=0?" full":c.n-u<=2?" low":"";
@@ -1365,7 +1376,7 @@ function boardHTML(k,rows,all,mv){
  const curH=Math.floor(n.m/60);
  return`<div class="board" id="board">`+times.map(t=>{
   const ps=sortPs(by[t]||[]),c=ps.length,past=isPastDay||(isT&&t&&tmin(t)+59<n.m),now=isT&&t&&+t.slice(0,2)===curH;
-  const lk=t&&keys.some(x=>isLock(x,k,t)),cls="slot"+(c?" has":" free")+(t?"":" nt")+(past?" past":"")+(now?" now":"")+(lk?" lock":"");
+  const lk=t&&keys.some(x=>isLock(x,k,t)),fk=k+"|"+t,cl=foldOn()&&!(S.op||{})[fk],cls="slot"+(c?" has":" free")+(t?"":" nt")+(past?" past":"")+(now?" now":"")+(lk?" lock":"")+(foldOn()?" fd":"")+(cl?" cl":"");
   let body=c?szSum(ps):"";
   if(c){
    const grp=new Map();ps.forEach(p=>{const g=p.group||"";if(!grp.has(g))grp.set(g,[]);grp.get(g).push(p)});
@@ -1375,7 +1386,7 @@ function boardHTML(k,rows,all,mv){
    });
   }
   const wa=ps.filter(p=>p.phone).length;
-  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${slotTools(k,t,keys,past,lk,ps)}${c?`<small>${pl(c,"persona","personas")}</small>`:""}</div><div class="sl-b">${lk?lockWho(keys,k,t):""}${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
+  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${slotTools(k,t,keys,past,lk,ps)}${c?`<small>${pl(c,"persona","personas")}</small>`:""}</div><div class="sl-b">${foldOn()?`<button class="slsum${c?" has":""}"${c?` data-tg="${esc(fk)}"`:""} aria-expanded="${!cl}"><b>${c?pl(c,"persona","personas"):lk?"🔒 Bloqueado":"Libre"}</b>${c?`<span>${esc(ps.slice(0,3).map(p=>firstName(p.name)).join(", "))}${c>3?" +"+(c-3):""}</span>`:""}<i>${cl?"Ver ▾":"Cerrar ▴"}</i></button>`:""}${lk?lockWho(keys,k,t):""}${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
  }).join("")+`</div>`;
 }
 function card(p,o){
@@ -1982,6 +1993,7 @@ document.addEventListener("click",e=>{
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const cpb=t.closest("[data-cap]");if(cpb){openCap(cpb.dataset.cap);return}
+ const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};S.op[tgb.dataset.tg]=!S.op[tgb.dataset.tg];render();return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
  const cnb=t.closest("[data-cn]");if(cnb){capBump(cnb.dataset.id,+cnb.dataset.cn);return}
