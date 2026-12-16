@@ -73,6 +73,26 @@ form{display:flex;flex-direction:column;gap:14px}
 .step button:active{transform:scale(.94)}
 .step output{min-width:30px;text-align:center;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
 .ph{display:grid;grid-template-columns:88px 1fr;gap:8px;direction:ltr}
+.px{border-radius:18px;background:#f6f7f9;box-shadow:inset 0 0 0 1px #eceef2;padding:12px;display:flex;flex-direction:column;gap:10px}
+.px.bad{box-shadow:inset 0 0 0 1.5px #e11d48;background:#fff5f6}
+.px-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.px-h b{font-size:15px;font-weight:900;color:#14181f}
+.px-s{font-size:12.5px;font-weight:800;color:#6b7280;display:flex;align-items:center;gap:6px}
+.px-s.ok{color:#16a34a}.px-s.wr{color:#ea580c}.px-s.no{color:#e11d48}
+.px-s.ld::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #c026d3;border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.px-b{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.px-img{width:96px;height:68px;border-radius:12px;background:#e9ebef;display:grid;place-items:center;overflow:hidden;font-size:26px}
+.px-img img{width:100%;height:100%;object-fit:cover}
+.px-btns{display:flex;flex-direction:column;gap:7px}
+.pb{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:12px;font-size:14.5px;font-weight:800;background:linear-gradient(120deg,#6d28d9,#c026d3);color:#fff;user-select:none}
+.pb.pb2{background:#fff;color:#14181f;box-shadow:inset 0 0 0 1px #dfe2e8;height:36px;font-size:13px}
+.pb input{display:none}
+.px-f{display:grid;grid-template-columns:1fr;gap:7px}
+.px-f input{all:unset;box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border-radius:11px;background:#fff;border:1.5px solid #e5e7eb;font:600 15.5px Heebo,system-ui,sans-serif;color:#14181f;direction:ltr;text-align:left;text-transform:uppercase}
+.px-f input:focus{border-color:#c026d3}
+.px-f small{font-size:11.5px;color:#6b7280;font-weight:600}
+.priv{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.45;color:#6b7280;margin:-4px 2px 0}
 .tot{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:15px;background:#14181f;color:#fff}
 .tot span{font-size:14px;font-weight:700;color:rgba(255,255,255,.75)}
 .tot b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
@@ -130,12 +150,14 @@ form{display:flex;flex-direction:column;gap:14px}
         <div class="dleg" id="dleg" hidden><i></i><span id="t-leg">יציאה מאושרת</span></div>
       </div>
 
-      <div class="l"><span id="t-ppl">כמה אנשים?</span>
-        <div class="step"><span id="t-ppl2">נוסעים</span><div><button type="button" id="minus" aria-label="-">−</button><output id="n">1</output><button type="button" id="plus" aria-label="+">+</button></div></div>
+      <div class="l"><span id="t-ppl">כמה מקומות?</span>
+        <div class="step"><span id="t-ppl2">מקומות</span><div><button type="button" id="minus" aria-label="-">−</button><output id="n">1</output><button type="button" id="plus" aria-label="+">+</button></div></div>
       </div>
 
-      <label class="l"><span id="t-name">שם מלא באנגלית, כמו בדרכון</span><input name="name" required autocomplete="name" placeholder="NOA COHEN"></label>
-      <label class="l" id="others" hidden><span id="t-oth">שמות שאר הנוסעים (כמו בדרכון)</span><textarea name="others" placeholder="DANIEL LEVI&#10;MAYA BEN DAVID"></textarea><small id="t-oth2">שם אחד בכל שורה</small></label>
+      <div class="l"><span id="t-pp">דרכונים</span><small id="t-pp2">לכל נוסע: מצלמים את עמוד התמונה בדרכון והמערכת קוראת את הפרטים לבד. בודקים שהשם נכון וזהו.</small>
+        <div id="pax" style="display:flex;flex-direction:column;gap:10px"></div>
+        <p class="priv">🔒 <span id="t-priv">הצילום נשמר רק אצל איתן ומשמש רק לרישום הנסיעה במעבר הגבול.</span></p>
+      </div>
 
       <div class="l"><span id="t-ph">וואטסאפ</span>
         <div class="ph"><input name="cc" required inputmode="tel" value="+972" aria-label="country code"><input name="phone" required inputmode="tel" placeholder="50 123 4567" aria-label="phone"></div>
@@ -172,21 +194,23 @@ var TX={
  he:{dir:"rtl",lng:"English",brand:"איתן פוקון",kick:"פוקון ← ברילוצ׳ה",h1:"ואן לברילוצ׳ה",lead:"ממשיכים לארגנטינה? עולים על הוואן שלנו מפוקון ישר לברילוצ׳ה. נרשמים כאן, ואיתן מאשר לכם את המקום בוואטסאפ.",f1:"פסו לאדם",f2:"יציאה מפוקון",f3:"ישר לברילוצ׳ה",
   next:function(d,w){return "היציאה הבאה: "+w+" "+d+", ב-15:00"},next2:"יש מקומות · נרשמים כאן למטה",
   al1:"חובה: דרכון + הפתק של ה-PDI",al2:"את הפתק קיבלתם בכניסה לצ׳ילה. בלי הפתק לא נותנים לעלות לוואן, אז שמרו עליו.",
-  h2:"הרשמה לוואן",sub:"לא בכל יום יש יציאה. בוחרים תאריך, ואיתן בודק ומאשר לכם בוואטסאפ.",date:"באיזה תאריך?",leg:"יציאה מאושרת",ppl:"כמה אנשים?",ppl2:"נוסעים",name:"שם מלא באנגלית, כמו בדרכון",oth:"שמות שאר הנוסעים (כמו בדרכון)",oth2:"שם אחד בכל שורה",ph:"וואטסאפ",host:"באיזה הוסטל אתם בפוקון?",tot:"סה״כ",go:"שליחת ההרשמה",sending:"שולחים…",fine:"ההרשמה לא מחייבת עד שאיתן מאשר את המקום. משלמים רק אחרי האישור.",
+  h2:"הרשמה לוואן",sub:"לא בכל יום יש יציאה. בוחרים תאריך, ואיתן בודק ומאשר לכם בוואטסאפ.",date:"באיזה תאריך?",leg:"יציאה מאושרת",ppl:"כמה מקומות?",ppl2:"מקומות",pp:"דרכונים",pp2:"לכל נוסע: מצלמים את עמוד התמונה בדרכון והמערכת קוראת את הפרטים לבד. בודקים שהשם נכון וזהו.",priv:"הצילום נשמר רק אצל איתן ומשמש רק לרישום הנסיעה במעבר הגבול.",
+  px:function(i){return "נוסע/ת "+i},scan:"סריקת דרכון",up:"העלאת תמונה",again:"לצלם שוב",reading:"קוראים את הדרכון…",read:"✓ הדרכון נקרא",typeit:"לא הצלחנו לקרוא. צלמו שוב או הקלידו",need:"חסר צילום",pnm:"שם מלא (באנגלית)",pno:"מספר דרכון",chk:"בדקו שהשם כמו בדרכון",expd:function(d){return "⚠️ הדרכון פג תוקף ב-"+d},ph:"וואטסאפ",host:"באיזה הוסטל אתם בפוקון?",tot:"סה״כ",go:"שליחת ההרשמה",sending:"שולחים…",fine:"ההרשמה לא מחייבת עד שאיתן מאשר את המקום. משלמים רק אחרי האישור.",
   ok:"נרשמתם!",s1:"שולחים לאיתן וואטסאפ",s1p:"ההודעה כבר מוכנה עם כל הפרטים. רק לוחצים ושולחים.",wa:"שליחה בוואטסאפ",s2:"איתן מאשר את המקום",s2p:"הוא בודק שיש יציאה בתאריך שלכם ושולח לכם את שעת ונקודת האיסוף ואיך משלמים.",s3:"ביום הנסיעה",s3p:"מגיעים בזמן עם הדרכון והפתק של ה-PDI.",back:"חזרה לאתר",foot:'שאלות? <a href="https://wa.me/972533839795" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>',
   days:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"],wd:["יום ראשון","יום שני","יום שלישי","יום רביעי","יום חמישי","יום שישי","שבת"],tom:"מחר",today:"היום",
-  missDate:"בחרו תאריך",miss:"חסרים פרטים, סמנו באדום למעלה",err:"משהו לא עבד. נסו שוב או כתבו לאיתן בוואטסאפ.",
-  msg:function(o){return "היי איתן! נרשמתי באתר לוואן לברילוצ׳ה 🚐\nתאריך: "+o.d+"\nנוסעים: "+o.n+"\nשם: "+o.name+(o.others?"\nשאר הנוסעים: "+o.others:"")+"\nהוסטל: "+o.hostel+"\nסה״כ: "+o.sum+" פסו"},
-  okSum:function(o){return o.d+" · "+o.n+(o.n===1?" נוסע":" נוסעים")+" · "+o.sum+" פסו"}},
+  missDate:"בחרו תאריך",miss:"חסרים פרטים, סמנו באדום למעלה",missPax:"לכל נוסע צריך צילום דרכון ושם",err:"משהו לא עבד. נסו שוב או כתבו לאיתן בוואטסאפ.",
+  msg:function(o){return "היי איתן! נרשמתי באתר לוואן לברילוצ׳ה 🚐\nתאריך: "+o.d+"\nמקומות: "+o.n+"\nנוסעים: "+o.name+(o.pf?"\nשולח/ת כאן צילומי דרכון 📷":"\nהדרכונים הועלו באתר ✓")+"\nהוסטל: "+o.hostel+"\nסה״כ: "+o.sum+" פסו"},
+  okSum:function(o){return o.d+" · "+(o.n===1?"מקום אחד":o.n+" מקומות")+" · "+o.sum+" פסו"}},
  en:{dir:"ltr",lng:"עברית",brand:"Eitan Pucón",kick:"Pucón → Bariloche",h1:"Van to Bariloche",lead:"Heading on to Argentina? Ride our van from Pucón straight to Bariloche. Sign up here and Eitan confirms your seat on WhatsApp.",f1:"pesos per person",f2:"leaves Pucón",f3:"straight to Bariloche",
   next:function(d,w){return "Next departure: "+w+" "+d+", 15:00"},next2:"Seats available · sign up below",
   al1:"Required: passport + your PDI slip",al2:"You got the slip when you entered Chile. Without it you can’t board the van, so keep it safe.",
-  h2:"Sign up for the van",sub:"The van doesn’t leave every day. Pick a date and Eitan checks and confirms it on WhatsApp.",date:"Which date?",leg:"Confirmed departure",ppl:"How many people?",ppl2:"Passengers",name:"Full name in English, as in the passport",oth:"Other passengers’ names (as in the passport)",oth2:"One name per line",ph:"WhatsApp",host:"Which hostel are you staying at in Pucón?",tot:"Total",go:"Send my sign-up",sending:"Sending…",fine:"Signing up is free and not binding until Eitan confirms your seat. You pay only after it’s confirmed.",
+  h2:"Sign up for the van",sub:"The van doesn’t leave every day. Pick a date and Eitan checks and confirms it on WhatsApp.",date:"Which date?",leg:"Confirmed departure",ppl:"How many seats?",ppl2:"Seats",pp:"Passports",pp2:"For each passenger, take a photo of the passport’s photo page and we read the details for you. Just check the name.",priv:"The photo stays only with Eitan and is used only to register the trip for the border crossing.",
+  px:function(i){return "Passenger "+i},scan:"Scan passport",up:"Upload a photo",again:"Retake",reading:"Reading the passport…",read:"✓ Passport read",typeit:"Couldn’t read it. Retake or type it in",need:"Photo missing",pnm:"Full name (English)",pno:"Passport number",chk:"Check the name matches the passport",expd:function(d){return "⚠️ Passport expired on "+d},ph:"WhatsApp",host:"Which hostel are you staying at in Pucón?",tot:"Total",go:"Send my sign-up",sending:"Sending…",fine:"Signing up is free and not binding until Eitan confirms your seat. You pay only after it’s confirmed.",
   ok:"You’re signed up!",s1:"Send Eitan a WhatsApp",s1p:"The message is ready with all your details. Just tap and send.",wa:"Send on WhatsApp",s2:"Eitan confirms your seat",s2p:"He checks the departure on your date and sends you the pickup time, the meeting point and how to pay.",s3:"On travel day",s3p:"Be on time with your passport and the PDI slip.",back:"Back to the site",foot:'Questions? <a href="https://wa.me/972533839795" target="_blank" rel="noopener">Message Eitan on WhatsApp</a>',
   days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],tom:"Tmrw",today:"Today",
-  missDate:"Pick a date",miss:"Some details are missing, marked in red above",err:"Something went wrong. Try again or message Eitan on WhatsApp.",
-  msg:function(o){return "Hi Eitan! I signed up on the site for the van to Bariloche 🚐\nDate: "+o.d+"\nPassengers: "+o.n+"\nName: "+o.name+(o.others?"\nOther passengers: "+o.others:"")+"\nHostel: "+o.hostel+"\nTotal: "+o.sum+" pesos"},
-  okSum:function(o){return o.d+" · "+o.n+(o.n===1?" passenger":" passengers")+" · "+o.sum+" pesos"}}
+  missDate:"Pick a date",miss:"Some details are missing, marked in red above",missPax:"Each passenger needs a passport photo and a name",err:"Something went wrong. Try again or message Eitan on WhatsApp.",
+  msg:function(o){return "Hi Eitan! I signed up on the site for the van to Bariloche 🚐\nDate: "+o.d+"\nSeats: "+o.n+"\nPassengers: "+o.name+(o.pf?"\nSending the passport photos here 📷":"\nPassports uploaded on the site ✓")+"\nHostel: "+o.hostel+"\nTotal: "+o.sum+" pesos"},
+  okSum:function(o){return o.d+" · "+o.n+(o.n===1?" seat":" seats")+" · "+o.sum+" pesos"}}
 };
 var lang=/[?&]lang=en\b/.test(location.search)?"en":"he";
 var $=function(id){return document.getElementById(id)},f=$("f"),days=$("days"),n=1,sel=null;
@@ -203,22 +227,43 @@ function draw(){var t=T(),base=nowCL();days.innerHTML="";var any=false;
  if(nx){var p=nx.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);$("next").hidden=false;$("t-next").textContent=t.next(dm(d),i18day(d));$("t-next2").textContent=t.next2}else $("next").hidden=true}
 function i18day(d){var t=T(),diff=Math.round((d-nowCL())/864e5),en=lang==="en";return diff===0?(en?"today,":"היום,"):diff===1?(en?"tomorrow,":"מחר,"):t.wd[d.getDay()]}
 function apply(){var t=T();document.documentElement.lang=lang;document.documentElement.dir=t.dir;
- ["brand","kick","h1","lead","f1","f2","f3","al1","al2","h2","sub","date","leg","ppl","ppl2","name","oth","oth2","ph","host","tot","fine","ok","s1","s1p","wa","s2","s2p","s3","s3p","back"].forEach(function(k){var e=$("t-"+k);if(e)e.textContent=t[k]});
+ ["brand","kick","h1","lead","f1","f2","f3","al1","al2","h2","sub","date","leg","ppl","ppl2","pp","pp2","priv","ph","host","tot","fine","ok","s1","s1p","wa","s2","s2p","s3","s3p","back"].forEach(function(k){var e=$("t-"+k);if(e)e.textContent=t[k]});
  $("t-foot").innerHTML=t.foot;$("go").textContent=t.go;$("lng").textContent=t.lng;$("home").href=$("back").href=lang==="en"?"/en.html":"/";
- document.title=lang==="en"?"Van to Bariloche · Eitan Pucón":"ואן לברילוצ׳ה · איתן פוקון";draw();sum()}
-function sum(){$("n").textContent=n;$("sum").textContent="CLP "+fm(PRICE*n);$("others").hidden=n<2}
+ document.title=lang==="en"?"Van to Bariloche · Eitan Pucón":"ואן לברילוצ׳ה · איתן פוקון";draw();sum();[].forEach.call(paxEl.children,pxText)}
+var API="https://script.google.com/macros/s/AKfycbyhOygdosTCG_wkGsjuXeep7zT9XR4-B5TqfDG6n8coXWBx_tPnEfPrI6rt6VGYsZU-/exec",paxEl=$("pax"),P=[];
+function api(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function shrink(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,f=Math.min(1,1400/Math.max(w,h),Math.sqrt(990000/(w*h))),c=document.createElement("canvas");c.width=Math.round(w*f);c.height=Math.round(h*f);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.84))};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})}
+function fdate(x){var p=String(x||"").split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:""}
+function pxText(el){var t=T(),i=+el.dataset.i,p=P[i]||{},st=el.querySelector(".px-s");el.querySelector(".px-h b").textContent=t.px(i+1);
+ el.querySelector(".pb1 span").textContent=p.img?t.again:t.scan;el.querySelector(".pb2 span").textContent=t.up;
+ el.querySelector(".px-n").placeholder=t.pnm;el.querySelector(".px-no").placeholder=t.pno;el.querySelector(".px-f small").textContent=p.exp&&sel&&p.exp<sel?t.expd(fdate(p.exp)):t.chk;
+ st.className="px-s"+(p.st==="ld"?" ld":p.st==="ok"?" ok":p.st==="wr"?" wr":p.st==="no"?" no":"");st.textContent=p.st==="ld"?t.reading:p.st==="ok"?t.read:p.st==="wr"?t.typeit:p.st==="no"?t.need:""}
+function pxMake(i){var el=document.createElement("div");el.className="px";el.dataset.i=i;
+ el.innerHTML='<div class="px-h"><b></b><span class="px-s"></span></div><div class="px-b"><div class="px-img"><span>🛂</span><img alt="" hidden></div><div class="px-btns"><label class="pb pb1">📷 <span></span><input type="file" accept="image/*" capture="environment"></label><label class="pb pb2">⬆️ <span></span><input type="file" accept="image/*"></label></div></div><div class="px-f" hidden><input class="px-n" autocomplete="off" autocapitalize="characters" spellcheck="false"><input class="px-no" autocomplete="off" autocapitalize="characters" spellcheck="false"><small></small></div>';
+ [].forEach.call(el.querySelectorAll("input[type=file]"),function(inp){inp.addEventListener("change",function(){var fl=inp.files&&inp.files[0];inp.value="";if(fl)pxFile(el,fl)})});
+ el.querySelector(".px-n").addEventListener("input",function(e){P[i].name=e.target.value;el.classList.remove("bad")});
+ el.querySelector(".px-no").addEventListener("input",function(e){P[i].num=e.target.value});
+ pxText(el);return el}
+function pxFile(el,fl){var i=+el.dataset.i,p=P[i],tok={};p.tok=tok;p.st="ld";el.classList.remove("bad");pxText(el);
+ shrink(fl).then(function(du){if(p.tok!==tok)return;p.img=du.split(",")[1];var im=el.querySelector(".px-img img");im.src=du;im.hidden=false;el.querySelector(".px-img span").hidden=true;el.querySelector(".px-f").hidden=false;pxText(el);
+  return api({action:"barscan",img:p.img}).then(function(r){if(p.tok!==tok)return;
+   if(r&&r.ok){p.st="ok";if(r.name){p.name=r.name;el.querySelector(".px-n").value=r.name}if(r.number){p.num=r.number;el.querySelector(".px-no").value=r.number}p.nat=r.nat||"";p.dob=r.dob||"";p.exp=r.exp||""}else p.st="wr";pxText(el)})})
+ .catch(function(){if(p.tok!==tok)return;p.st=p.img?"wr":"no";if(p.img)el.querySelector(".px-f").hidden=false;pxText(el)})}
+function sum(){$("n").textContent=n;$("sum").textContent="CLP "+fm(PRICE*n);while(P.length<n)P.push({});while(paxEl.children.length<n)paxEl.appendChild(pxMake(paxEl.children.length));while(paxEl.children.length>n)paxEl.removeChild(paxEl.lastChild)}
 $("plus").onclick=function(){if(n<15){n++;sum()}};$("minus").onclick=function(){if(n>1){n--;sum()}};
 $("lng").onclick=function(){lang=lang==="en"?"he":"en";try{history.replaceState(null,"",lang==="en"?"?lang=en":location.pathname)}catch(e){}apply()};
-days.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sel=b.dataset.k;[].forEach.call(days.children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});days.classList.remove("bad")});
+days.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sel=b.dataset.k;[].forEach.call(days.children,function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});days.classList.remove("bad");[].forEach.call(paxEl.children,pxText)});
 f.addEventListener("input",function(e){e.target.classList&&e.target.classList.remove("bad")});
+function cl(x){return String(x||"").replace(/[\r\n\t]+/g," ").trim()}
 f.addEventListener("submit",function(e){e.preventDefault();var t=T(),bad=false,err=$("err");err.hidden=true;
  [].forEach.call(f.querySelectorAll("[required]"),function(x){var v=(x.value||"").trim(),b=!v||(x.name==="phone"&&v.replace(/\D/g,"").length<6)||(x.name==="cc"&&!/\d/.test(v));x.classList.toggle("bad",b);if(b)bad=true});
  if(!sel){days.classList.add("bad");bad=true}
- if(bad){err.textContent=sel?t.miss:t.missDate;err.hidden=false;var fb=document.querySelector(".bad");if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:"center",behavior:"smooth"});return}
- var bt=days.querySelector('[data-k="'+sel+'"]'),d=bt?bt.dataset.d:sel,nm=f.name.value.trim(),oth=n>1?f.others.value.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean).join(", "):"",ph=f.phone.value.replace(/\D/g,"").replace(/^0+/,""),cc=f.cc.value.replace(/\D/g,"")||"972",ho=f.hostel.value.trim(),o={d:d,n:n,name:nm,others:oth,hostel:ho,sum:fm(PRICE*n)};
- var q=new URLSearchParams();q.append("entry.1316156342",nm.toUpperCase()+(oth?" + "+oth.toUpperCase():""));q.append("entry.1677487569","VAN x"+n);q.append("entry.480112494",ho+" | VAN BARILOCHE "+d+" x"+n+" | WEB");q.append("entry.916015309","wa.me/"+cc+ph);q.append("entry.1261761913",String(Math.floor(10000+Math.random()*90000)));
+ var pbad=false;for(var j=0;j<n;j++){var pj=P[j]||{},ok=pj.img&&cl(pj.name)&&pj.st!=="ld";paxEl.children[j].classList.toggle("bad",!ok);if(!ok){pbad=true;if(!pj.img){pj.st="no";pxText(paxEl.children[j])}}}if(pbad)bad=true
+ if(bad){err.textContent=!sel?t.missDate:pbad?t.missPax:t.miss;err.hidden=false;var fb=document.querySelector(".bad");if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:"center",behavior:"smooth"});return}
+ var bt=days.querySelector('[data-k="'+sel+'"]'),d=bt?bt.dataset.d:sel,names=P.slice(0,n).map(function(p){return cl(p.name).toUpperCase()}),nm=names.join(", "),ph=f.phone.value.replace(/\D/g,"").replace(/^0+/,""),cc=f.cc.value.replace(/\D/g,"")||"972",ho=f.hostel.value.trim(),o={d:d,n:n,name:nm,hostel:ho,sum:fm(PRICE*n)},code=String(Math.floor(10000+Math.random()*90000));
+ var q=new URLSearchParams();q.append("entry.1316156342",names.join(" + "));q.append("entry.1677487569","VAN x"+n);q.append("entry.480112494",ho+" | VAN BARILOCHE "+d+" x"+n+" | WEB");q.append("entry.916015309","wa.me/"+cc+ph);q.append("entry.1261761913",code);
  var go=$("go");go.disabled=true;go.textContent=t.sending;
- fetch(F,{method:"POST",mode:"no-cors",body:q}).then(function(){f.hidden=true;$("ok").hidden=false;$("okSum").textContent=t.okSum(o);$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t.msg(o));document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"start"})})
+ api({action:"barbook",date:sel,code:code,wa:"+"+cc+" "+ph,hostel:ho,pax:P.slice(0,n).map(function(p){return {name:cl(p.name).toUpperCase(),num:cl(p.num).toUpperCase(),nat:p.nat||"",dob:p.dob||"",exp:p.exp||"",img:p.img}})}).then(function(r){if(!r||!r.ok)o.pf=1},function(){o.pf=1}).then(function(){return fetch(F,{method:"POST",mode:"no-cors",body:q}).catch(function(){})}).then(function(){f.hidden=true;$("ok").hidden=false;$("okSum").textContent=t.okSum(o);$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t.msg(o));document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"start"})})
  .catch(function(){err.textContent=t.err;err.hidden=false}).then(function(){go.disabled=false;go.textContent=t.go})});
 apply();
 })();
