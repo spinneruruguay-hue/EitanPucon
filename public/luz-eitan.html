@@ -71,6 +71,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .ph input:focus{border-color:var(--lava)}
 .send{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;text-align:center;padding:16px;border-radius:999px;background:var(--wa);color:#06331a;font-weight:800;font-size:17px}
 .send.off{opacity:.45;pointer-events:none}
+.cps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.cps button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:13px 8px;border-radius:14px;background:#f7f5ef;font-weight:800;font-size:14.5px}.cps button:active{background:#efe9dc}.cps button.ok{background:#dcfce7;color:#166534}.cps button:disabled{opacity:.45}
 .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0;text-align:center}
 .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 2px 4px}
 @media (max-width:640px){
@@ -114,6 +115,7 @@ button,input,textarea,select{font:inherit;color:inherit}
   <textarea class="prev" id="prev" dir="rtl"></textarea>
   <p class="lbl" style="margin-top:12px">לאיזה וואטסאפ לשלוח?</p>
   <div class="ph"><input id="cc" inputmode="tel" aria-label="קידומת מדינה" value="+972"><input id="num" inputmode="tel" autocomplete="off" aria-label="מספר טלפון" placeholder="50 123 4567"></div>
+  <div class="cps"><button type="button" id="cpm">העתקת ההודעה</button><button type="button" id="cpl">העתקת הלינק להרשמה</button></div>
   <a class="send off" id="send" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
   <p class="hint" id="hint">הוואטסאפ ייפתח עם ההודעה מוכנה. נשאר רק ללחוץ על שליחה.</p>
 </div></div>
@@ -177,12 +179,21 @@ days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  if(b.dataset.rm!=null){const it=b.closest('.it');S.days[+it.closest('.day').dataset.i].splice(+it.dataset.j,1);render()}});
 $('pick').innerHTML=A.map(a=>'<button type="button" data-id="'+a.id+'"><i style="background:'+a.c+'"></i>'+a.n+'<small>'+(a.t||'')+'</small></button>').join('')+'<button type="button" class="cus" data-id="">+ משהו אחר (כותבים לבד)</button>';
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=A.find(a=>a.id===b.dataset.id);
- const D=S.days[addTo];D.push(a?{n:a.n,t:a.t,p:a.p}:{n:'',t:'',p:0});sortD(D);close();render();
+ const D=S.days[addTo];D.push(a?{id:a.id,n:a.n,t:a.t,p:a.p}:{n:'',t:'',p:0});sortD(D);close();render();
  if(!a){const el=days.querySelector('.day[data-i="'+addTo+'"] .it input.nm[value=""]');if(el)el.focus()}});
 function open(id){$(id).classList.add('on');document.body.style.overflow='hidden'}
 function close(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));document.body.style.overflow=''}
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))close()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const LZ={vol:1,sky:1,big:1,long:1,zip:1,body:1,raft3:1,raft:1,hot:1,bar:1};
+const idOf=x=>x.id||((A.find(a=>a.n===x.n)||{}).id)||'';
+/* link de inscripción: abre el sitio con este lu״z ya armado y el formulario listo */
+function link(){
+ if(!S.start)return '';const b=new Date(S.start+'T12:00');if(isNaN(b))return '';const out=[];
+ S.days.forEach((D,i)=>{const it=D.map(x=>{const id=idOf(x);return LZ[id]?id+(/^\d\d:\d\d$/.test(x.t||'')?'-'+x.t.replace(':',''):''):''}).filter(Boolean);if(!it.length)return;
+  const d=new Date(b);d.setDate(d.getDate()+i);out.push(d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'~'+it.join('~'))});
+ const p=Math.max(1,+S.ppl||1);return out.length?'https://www.eitanpucon.com/#lz=w_'+out.join('_')+(p>1?'&p='+p:''):'';
+}
 function message(){
  const L=[];L.push('היי'+(S.name.trim()?' '+S.name.trim():'')+'! זה הלו״ז שסגרנו:','');
  let s=0;S.days.forEach((D,i)=>{if(!D.length)return;L.push('*'+(dlabel(i)||'יום '+(i+1))+'*');
@@ -191,6 +202,7 @@ function message(){
  L.push('סה״כ לאדם: CLP '+fm(s));if(p>1)L.push('סה״כ ל-'+p+' אנשים: CLP '+fm(s*p));
  L.push('התשלום במזומן, בפסו צ׳ילאני.');
  if(S.notes.trim())L.push('',S.notes.trim());
+ const u=link();if(u)L.push('','להרשמה לכל הלו״ז בלחיצה אחת (שם, מידות והוסטל):',u);
  L.push('','איתן פוקון');return L.join('\n');
 }
 const phone=()=>{const cc=$('cc').value.replace(/\D/g,''),n=$('num').value.replace(/\D/g,'').replace(/^0+/,'');return n.length>=6&&cc?cc+n:''};
@@ -198,8 +210,13 @@ function upd(){const p=phone();S.cc=$('cc').value;S.num=$('num').value;save();
  $('send').classList.toggle('off',!p);
  if(p)$('send').href='https://wa.me/'+p+'?text='+encodeURIComponent($('prev').value);else $('send').removeAttribute('href');
  $('hint').textContent=p?'נשלח אל +'+p+'. הוואטסאפ ייפתח עם ההודעה מוכנה, נשאר רק ללחוץ על שליחה.':'כתבו את המספר של הלקוח, בלי האפס בהתחלה.'}
-$('ok').onclick=()=>{$('prev').value=message();$('cc').value=S.cc||'+972';$('num').value=S.num||'';upd();open('send-ov');setTimeout(()=>{if(!$('num').value)$('num').focus()},300)};
+$('ok').onclick=()=>{$('prev').value=message();$('cpl').disabled=!link();$('cc').value=S.cc||'+972';$('num').value=S.num||'';upd();open('send-ov');setTimeout(()=>{if(!$('num').value)$('num').focus()},300)};
 ['cc','num','prev'].forEach(id=>$(id).addEventListener('input',upd));
+const copy=(b,t,lab)=>{if(!t)return;const done=()=>{b.classList.add('ok');b.textContent='✓ הועתק';setTimeout(()=>{b.classList.remove('ok');b.textContent=lab},1600)};
+ const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()};
+$('cpm').onclick=e=>copy(e.currentTarget,$('prev').value,'העתקת ההודעה');
+$('cpl').onclick=e=>copy(e.currentTarget,link(),'העתקת הלינק להרשמה');
 let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=1;b.textContent='למחוק הכל?';b.classList.add('arm');setTimeout(()=>{arm=0;b.textContent='לו״ז חדש';b.classList.remove('arm')},3000);return}
  arm=0;b.textContent='לו״ז חדש';b.classList.remove('arm');S=fresh();$('cname').value='';$('start').value=S.start;$('ppl').value=S.ppl;$('notes').value='';render();scrollTo(0,0)};
 render();
