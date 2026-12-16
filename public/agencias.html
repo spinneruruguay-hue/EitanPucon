@@ -909,6 +909,13 @@ input,select,textarea{font-size:16px!important}
 .cp-h b,.cp-h span{white-space:nowrap}
 @media (max-width:520px){.slsum.has:not([aria-expanded="true"]) span{display:none}}
 .bar{position:fixed;left:0;right:0;top:0}#app:has(>.bar){padding-top:var(--barh,0px)}
+.cp-in{display:flex;gap:8px}.cp-in input{all:unset;box-sizing:border-box;flex:1;min-width:0;height:54px;border-radius:14px;background:rgba(120,120,128,.12);text-align:center;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);-moz-appearance:textfield}.cp-in input::-webkit-outer-spin-button,.cp-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.cp-in button{all:unset;box-sizing:border-box;cursor:pointer;height:54px;padding:0 18px;border-radius:14px;background:var(--acc2);color:#fff;font-size:16px;font-weight:800}
+@media (prefers-color-scheme:dark){.cp-in input{background:rgba(255,255,255,.08)}}
+.slot.pks .tm{justify-content:center;align-items:center;text-align:center;gap:4px;padding:12px 6px}
+.slot.pks .tm b{font-size:19px;font-weight:800;letter-spacing:-.01em}.slot.pks .tm small{font-size:12px;font-weight:700;color:var(--muted);line-height:1.2}
+.slot.pks .tm .pk-n{margin-top:4px;padding:3px 8px;border-radius:99px;background:rgba(34,197,94,.14);color:#15803d;font-size:12px}
+@media (prefers-color-scheme:dark){.slot.pks .tm .pk-n{color:#86efac}}
+.slsum{-webkit-tap-highlight-color:transparent;transition:transform .12s ease}.slsum:active{transform:scale(.985)}
 </style>
 </head>
 <body>
@@ -1285,7 +1292,9 @@ function openCapPop(btn,id){closeCapPop();const [key,d,t]=id.split("|"),u=usedOf
  const r=btn.getBoundingClientRect(),W=Math.min(260,innerWidth-24),H=p.offsetHeight;let x=Math.min(Math.max(12,r.right-W),innerWidth-W-12),y=r.bottom+8,below=true;if(y+H>innerHeight-12){y=r.top-H-8;below=false}if(y<12)y=12;
  p.style.cssText=`left:${x}px;top:${y}px;width:${W}px;transform-origin:${Math.round(r.left+r.width/2-x)}px ${below?"0":"100%"}`;requestAnimationFrame(()=>p.classList.add("on"));buzz();
  bk.addEventListener("click",closeCapPop);setTimeout(()=>window.addEventListener("scroll",closeCapPop,true),300);
- p.addEventListener("click",e=>{const b=e.target.closest("[data-cpv]");if(!b)return;const v=b.dataset.cpv;closeCapPop();if(v==="more"){openCap(id);return}if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
+ const save=L=>{closeCapPop();if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})};
+ p.addEventListener("submit",e=>{e.preventDefault();const i=$("#cpin",p),L=Math.round(+i.value);if(!(L>=0&&L<=999)||i.value===""){i.focus();return}save(L)});
+ p.addEventListener("click",e=>{const b=e.target.closest("[data-cpv]");if(!b)return;const v=b.dataset.cpv;if(v==="more"){p.querySelector(".cp-g").outerHTML=`<form class="cp-in"><input id="cpin" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="999" placeholder="0" value="${cur!=null&&cur>11?cur:""}" aria-label="Lugares libres"><button type="submit">Listo</button></form>`;p.querySelector(".cp-f").remove();const i=$("#cpin",p);i.focus();return}closeCapPop();if(v==="def"){saveCap(key,d,t,"");return}const L=+v;if(L===0&&!u){saveCap(key,d,t,0);return}saveCap(key,d,t,L+u,{lib:L,used:u})})}
 function saveCap(key,d,t,n,ex){ex=ex||{};const C=S.d.caps=(S.d.caps||[]).filter(z=>!(z.key===key&&z.date===d&&(z.time||"")===(t||"")));if(n!=="")C.push({ag:S.d.view.name,key,date:d,time:t,n,ln:null});buzz();render();toast(n===""?"Listo: cupos normales":n===0?"🔒 Horario cerrado":ex.lib!=null?(ex.lib?"Listo: "+pl(ex.lib,"libre","libres"):"Listo: lleno"):"Listo: "+pl(n,"cupo","cupos"));
  S.capPend=(S.capPend||0)+1;api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,n,def:capDefOf(key),used:ex.used!=null?ex.used:usedOf(key,d,t)}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){capOk(r);render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})}
 /* admin: cupos que avisaron las agencias (rojo si vendiste de más) */
@@ -1575,7 +1584,7 @@ function pickHTML(k,rows){
   const ps=by[t],done=ps.filter(p=>att(p)==="in").length,hs={},lab={},wa=ps.filter(p=>p.phone).length;
   ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"Sin hostel";(hs[h]=hs[h]||[]).push(p)});
   ensureGeo(ps.map(p=>p.hostel));const ks=routeOrder(hostMap(ps)).map(x=>x.h);
-  return`<div class="slot has${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${ppl(ps.length)}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
+  return`<div class="slot has pks${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${ppl(ps.length)}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
 }
 function pkRow(p,isT,multi){
  const st=att(p),a=st==="in",nsh=st==="no",sub=[gl(p),multi?tm(p.key).e+" "+tm(p.key).s:""].filter(Boolean).join(" · ");
@@ -2199,7 +2208,7 @@ function boot(){
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>8000)load()});
 dragInit();
-document.addEventListener("gesturestart",e=>e.preventDefault());let _lt=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_lt<300&&!e.target.closest("input,textarea,select"))e.preventDefault();_lt=n},{passive:false});document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("gesturestart",e=>e.preventDefault());document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 /* v19: acceso directo con clave: /partners#k=CLAVE */
 function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r);return}LS.s(K.tok,r.token);LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.name,r.name||"");S.as="";S.d=null;S.day=null;boot()}).catch(()=>done&&done({error:"net"}))}
 (()=>{const m=(location.hash+"&"+location.search).match(/[#&?]k=([A-Za-z0-9-]{6,})/);if(!m){boot();return}
