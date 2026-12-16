@@ -1176,7 +1176,7 @@ function renderMain(){
  let h="";
  if(sk.length>1)h+=`<div class="tfs secs">`+sk.map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length]).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
  h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
- <p>${rows.length?`<b>${pl(rows.length,"persona","personas")}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
+ <p>${rows.length?`<b>${ppl(rows.length)}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
 ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
  if(false)h+=`<div class="agbar"><button class="addc" data-act="own">${I.plus}<span>Agregar cliente mío</span></button><button data-act="blk"><b>🔒</b><span>Bloquear horarios</span></button></div>`;
  h+=payBanner(rows);
@@ -1206,6 +1206,8 @@ function hostMap(ps){const hs={},lab={};ps.forEach(p=>{const h=fold(p.hostel)||"
 function szTxt(ps){const sh={},tt={};ps.forEach(p=>{if(p.shoe)sh[p.shoe]=(sh[p.shoe]||0)+1;if(p.shirt)tt[p.shirt]=(tt[p.shirt]||0)+1});const ks=Object.keys(sh).sort((a,b)=>parseFloat(a)-parseFloat(b)),kt=Object.keys(tt).sort((a,b)=>SORD.indexOf(a)-SORD.indexOf(b));return{z:ks.map(x=>x+" ×"+sh[x]).join(", "),r:kt.map(x=>x+" ×"+tt[x]).join(", ")}}
 /* resumen del día: quién va, tallas totales y dónde buscarlos, listo para mandar a los guías */
 /* ---------- cupos: la agencia avisa cuántos lugares tiene; Eitan lo ve ---------- */
+function skyOnly(){const v=S.d&&S.d.view,ks=(v&&v.keys)||[];return S.tf==="SKYDIVE"||(ks.length===1&&ks[0]==="SKYDIVE")}
+const ppl=n=>skyOnly()?pl(n,"tándem","tándems"):pl(n,"persona","personas");
 function usedOf(key,d,t){return(S.rv||[]).filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length}
 function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1,ln:C.ln||null};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
 function capPill(key,d,t,used,mini){const c=capOf(key,d,t),id=esc(key+"|"+d+"|"+t);
@@ -1264,7 +1266,7 @@ function openCap(id){const [key,d,t]=id.split("|"),c=capOf(key,d,t),df=(S.d.capD
  const el=openSheet(`<div class="sh-h"><h3>¿Cuántos lugares libres te quedan?</h3><p>${tm(key).e} ${esc(tm(key).s)} · ${esc(relDm(d))} · ${esc(t)}</p></div>
  <div class="sh-sc"><div class="capst"><button data-cs="-1" aria-label="Menos">−</button><b id="capn">${n}</b><button data-cs="1" aria-label="Más">+</button></div>
  <div class="capqk">${[1,2,3,4,5,6,8,10].map(v=>`<button data-cv="${v}"${v===n?' class="on"':""}>${v}</button>`).join("")}</div>
- <p class="fh" style="text-align:center">Lugares libres para los pasajeros de Eitan.${used?` Eitan ya tiene <b>${pl(used,"persona","personas")}</b> anotadas, no las cuentes.`:""}</p>
+ <p class="fh" style="text-align:center">Lugares libres para los pasajeros de Eitan.${used?` Eitan ya tiene <b>${ppl(used)}</b> anotadas, no las cuentes.`:""}</p>
  ${df!=null?`<div class="capq"><button data-cq="def">↺ Normal (${df})</button></div>`:""}
  <p class="fh">Eitan lo ve al instante. Cuando él anota pasajeros, los libres bajan solos.</p></div>
  <div class="sh-f"><div class="row"><button class="btn soft" id="capx">Cancelar</button><button class="btn" id="capok">Guardar</button></div></div>`);
@@ -1332,7 +1334,7 @@ function openBlk(){const ks=ownKeys();if(!ks.length)return;let key=S.tf&&ks.incl
  const draw=()=>{const ts=slotTimes([],[key]),L=ts.filter(t=>isLock(key,d,t)).length;
   $("#bk_b",el).innerHTML=`${ks.length>1?`<div class="seg bk-k">${ks.map(k=>`<button class="${k===key?"on":""}" data-bk="${k}">${tm(k).e} ${esc(tm(k).s)}</button>`).join("")}</div>`:""}
   <label class="fl"><span>Día</span><input type="date" id="bk_d" value="${d}"></label>
-  <div class="bk-g">${ts.map(t=>{const on=isLock(key,d,t),n=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t).length;return`<button class="bkt${on?" on":""}" data-bt="${t}"><b>${t}</b><small>${on?"🔒 Bloqueado":n?pl(n,"persona","personas"):"Libre"}</small></button>`}).join("")}</div>
+  <div class="bk-g">${ts.map(t=>{const on=isLock(key,d,t),n=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t).length;return`<button class="bkt${on?" on":""}" data-bt="${t}"><b>${t}</b><small>${on?"🔒 Bloqueado":n?ppl(n):"Libre"}</small></button>`}).join("")}</div>
   <div class="bk-q"><button data-ba="1">🔒 Bloquear todo el día</button>${L?`<button data-ba="0">🔓 Desbloquear todo</button>`:""}</div>
   <p class="fh">Lo bloqueado se ve gris en tu lista y a Eitan le aparece “Bloqueado”. Para desbloquear, toca la hora otra vez.</p>`;
   $("#bk_d",el).onchange=e=>{d=e.target.value||d;draw()}};
@@ -1352,7 +1354,7 @@ function agCard(c,k,ps,id,G){const key=c.key,t=c.t,cid=esc(key+"|"+k+"|"+t),D=ca
  const row=(p,num,cls)=>`<div class="lnr f${cls}${p.group&&GCm[p.group]?" gr":""}"${p.group&&GCm[p.group]?` style="--gc:${GCm[p.group]}"`:""} data-id="${esc(p.id)}"><i>${num}</i><div class="lnm"><b>${esc(title(p.name))}${p.pay==="no"?'<em class="np">No pagó</em>':""}${p.own?'<em class="ow">Cliente propio · sin comisión</em>':""}${p.rv===1?'<em class="lrv2 y">✓ Rachval</em>':p.rv===0?'<em class="lrv2 n">Sin Rachval</em>':""}</b>${p.hostel?`<a class="lad" href="${maps(p.hostel)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${I.pin}<span>${esc(p.hostel)}</span></a>`:""}</div><div class="lrt">${p.shoe||p.shirt?`<span class="lsz">${p.shoe?`<span><small>👟</small>${esc(p.shoe)}</span>`:""}${p.shirt?`<span><small>👕</small>${esc(p.shirt)}</span>`:""}</span>`:p.sizes&&/[0-9a-z]/i.test(p.sizes)?`<span class="lsz"><span>${esc(/verif|\?/i.test(p.sizes)?"Talla ?":p.sizes)}</span></span>`:""}${p.rv===1?'<span class="lrv y">✓ Rachval</span>':p.rv===0?'<span class="lrv n">Sin Rachval</span>':""}${p.phone?`<a class="lwa" href="${waURL(p.phone)}" target="${WT}" rel="noopener">${waI}<span>${esc(phf(p.phone))}</span></a>`:'<span class="lwa lno">Sin número</span>'}</div></div>`;
  {const q=[...mine],N=Math.max(T,u+LKS.size);let placed=0;
   for(let pos=1;pos<=N;pos++){if(LKS.has(pos))L+=`<div class="lnr l"><i>${pos}</i><span>${LKI}Bloqueado</span>${past?"":`<button class="lb on" data-lk="0" data-ln="${pos}" data-id="${cid}" aria-label="Desbloquear el espacio ${pos}" title="Desbloquear este espacio">${LKI}</button>`}</div>`;
-   else if(q.length){placed++;const p=q.shift();if(p.group&&p.group!==lastG&&GCm[p.group])L+=`<div class="lgh" style="--gc:${GCm[p.group]}"><b>Grupo ${esc(GN[p.group]||p.group)}</b><span>${pl(gcnt[p.group],"persona","personas")}</span></div>`;lastG=p.group||null;L+=row(p,pos,placed>n?" x":"")}
+   else if(q.length){placed++;const p=q.shift();if(p.group&&p.group!==lastG&&GCm[p.group])L+=`<div class="lgh" style="--gc:${GCm[p.group]}"><b>Grupo ${esc(GN[p.group]||p.group)}</b><span>${ppl(gcnt[p.group])}</span></div>`;lastG=p.group||null;L+=row(p,pos,placed>n?" x":"")}
    else{free++;L+=`<div class="lnr e"><i>${pos}</i><span>Libre</span>${past?"":`<button class="lb" data-lk="1" data-ln="${pos}" data-id="${cid}" aria-label="Bloquear el espacio ${pos}" title="Bloquear este espacio">${ULI}</button>`}</div>`}}
   own.forEach(p=>{L+=row(p,"+"," o")})}
  const st=u>n?"bad":free===0?"full":free<=2?"low":"";
@@ -1373,7 +1375,7 @@ function daySum(k,rows,keys){
   if(!adm)return agCard(c,k,ps,id,G);
   if(!n)return`<div class="sc2 empty"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span>${adm?`<p class="sc2-e">Libre</p>`:""}${ownPlus(c.key,k,c.t)}</div>${seats(c.key,k,c.t,[])}</div>`;
   const z=szTxt(ps),R=routeOrder(hostMap(ps)),u=routeURL(R),txt=guideText(k,ps),wa=ps.filter(p=>p.phone).length;
-  return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${n===1?"persona":"personas"}</small></span>${ownPlus(c.key,k,c.t)}</div>
+  return`<div class="sc2"><div class="sc2-h"><b class="sc2-t">${esc(c.t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span><span class="sc2-n">${n}<small>${skyOnly()?(n===1?"tándem":"tándems"):(n===1?"persona":"personas")}</small></span>${ownPlus(c.key,k,c.t)}</div>
   ${seats(c.key,k,c.t,ps)}
   ${ps.some(x=>x.pay==="no")?`<div class="sc2-np">⚠ No ${ps.filter(x=>x.pay==="no").length===1?"pagó":"pagaron"} todavía: ${esc(ps.filter(x=>x.pay==="no").map(x=>firstName(x.name)).join(", "))}</div>`:""}
   ${c.T.sz&&(z.z||z.r)?`<div class="sc2-z">${z.z?`<span>👟 ${esc(z.z)}</span>`:""}${z.r?`<span>👕 ${esc(z.r)}</span>`:""}</div>`:""}
@@ -1384,7 +1386,7 @@ function daySum(k,rows,keys){
 function guideText(k,rows){
  const by={};rows.forEach(r=>{const t=tLab(r.time,[r]);(by[t]=by[t]||[]).push(r)});
  let t="";Object.keys(by).sort().forEach(h=>{const ps=sortPs(by[h]),T=[...new Set(ps.map(p=>p.key))],z=szTxt(ps),R=routeOrder(hostMap(ps)),u=routeURL(R);
-  t+=`*${T.map(x=>tm(x).es).join(" + ")} · ${longD(k)} · ${h}*\n${pl(ps.length,"persona","personas")}\n`;
+  t+=`*${T.map(x=>tm(x).es).join(" + ")} · ${longD(k)} · ${h}*\n${ppl(ps.length)}\n`;
   if(T.some(x=>tm(x).sz))t+=`\n👟 Zapatos: ${z.z||"—"}\n👕 Ropa: ${z.r||"—"}\n`;
   t+=`\n📍 *Recogida* (en este orden, desde el centro)\n`;R.forEach(x=>{t+=`${x.n?x.n+".":"•"} ${x.lab} (${x.ps.length}): ${x.ps.map(p=>title(p.name)+(p.phone?" "+phf(p.phone):"")).join(", ")}\n`+(x.h!=="~"?`   ${maps(x.lab)}\n`:"")});
   if(u)t+=`\n🗺️ Ruta completa: ${u}\n`;
@@ -1536,12 +1538,12 @@ function boardHTML(k,rows,all,mv){
   if(c){
    const grp=new Map();ps.forEach(p=>{const g=p.group||"";if(!grp.has(g))grp.set(g,[]);grp.get(g).push(p)});
    grp.forEach((list,g)=>{
-    if(g)body+=`<div class="gb" style="--gc:${gc[g]}" data-g="${esc(g)}"><div class="gb-h${mv?" mv":""}" data-gh="${esc(gnum(k)[g]||g)}">${mv?`<span class="grip">${GRIP}</span>`:""}Grupo ${esc(gnum(k)[g]||g)}<em>· ${pl(list.length,"persona","personas")}</em></div><div class="gb-c">${list.map(p=>card(p,{multi,isT,showGroup:false})).join("")}</div></div>`;
+    if(g)body+=`<div class="gb" style="--gc:${gc[g]}" data-g="${esc(g)}"><div class="gb-h${mv?" mv":""}" data-gh="${esc(gnum(k)[g]||g)}">${mv?`<span class="grip">${GRIP}</span>`:""}Grupo ${esc(gnum(k)[g]||g)}<em>· ${ppl(list.length)}</em></div><div class="gb-c">${list.map(p=>card(p,{multi,isT,showGroup:false})).join("")}</div></div>`;
     else body+=list.map(p=>card(p,{multi,isT,showGroup:true})).join("");
    });
   }
   const wa=ps.filter(p=>p.phone).length;
-  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${slotTools(k,t,keys,past,lk,ps)}${c?`<small>${pl(c,"persona","personas")}</small>`:""}</div><div class="sl-b">${foldOn()?`<button class="slsum${c?" has":""}"${c?` data-tg="${esc(fk)}"`:cupId(k,t,keys,past,lk)?` data-cap="${cupId(k,t,keys,past,lk)}"`:""} aria-expanded="${!cl}"><b>${c?pl(c,"persona","personas"):lk?"🔒 Bloqueado":"Libre"}</b>${ps.some(p=>p.own)?`<em class="sown">${ps.filter(p=>p.own).length===c?"cliente propio":ps.filter(p=>p.own).length+" propio"+(ps.filter(p=>p.own).length>1?"s":"")}</em>`:""}${c?`<span>${esc(ps.slice(0,3).map(p=>firstName(p.name)).join(", "))}${c>3?" +"+(c-3):""}</span>`:""}<i>${cl?"Ver ▾":"Cerrar ▴"}</i></button>${cupChip(k,t,keys,past,lk,ps)}`:""}${lk?lockWho(keys,k,t):""}${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
+  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${slotTools(k,t,keys,past,lk,ps)}${c?`<small>${ppl(c)}</small>`:""}</div><div class="sl-b">${foldOn()?`<button class="slsum${c?" has":""}"${c?` data-tg="${esc(fk)}"`:cupId(k,t,keys,past,lk)?` data-cap="${cupId(k,t,keys,past,lk)}"`:""} aria-expanded="${!cl}"><b>${c?ppl(c):lk?"🔒 Bloqueado":"Libre"}</b>${ps.some(p=>p.own)?`<em class="sown">${ps.filter(p=>p.own).length===c?"cliente propio":ps.filter(p=>p.own).length+" propio"+(ps.filter(p=>p.own).length>1?"s":"")}</em>`:""}${c?`<span>${esc(ps.slice(0,3).map(p=>firstName(p.name)).join(", "))}${c>3?" +"+(c-3):""}</span>`:""}<i>${cl?"Ver ▾":"Cerrar ▴"}</i></button>${cupChip(k,t,keys,past,lk,ps)}`:""}${lk?lockWho(keys,k,t):""}${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
  }).join("")+`</div>`;
 }
 function card(p,o){
@@ -1571,7 +1573,7 @@ function pickHTML(k,rows){
   const ps=by[t],done=ps.filter(p=>att(p)==="in").length,hs={},lab={},wa=ps.filter(p=>p.phone).length;
   ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"Sin hostel";(hs[h]=hs[h]||[]).push(p)});
   ensureGeo(ps.map(p=>p.hostel));const ks=routeOrder(hostMap(ps)).map(x=>x.h);
-  return`<div class="slot has${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${pl(ps.length,"persona","personas")}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
+  return`<div class="slot has${t?"":" nt"}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b><small>${ppl(ps.length)}</small>${isT?`<small class="pk-n${done===ps.length?" all":""}">✓ ${done}/${ps.length}</small>`:""}</div><div class="sl-b">${ks.map(h=>`<div class="hb"><div class="hb-h"><span>${h!=="~"?`<i class="ds-n">${ks.indexOf(h)+1}</i>`:"📍 "}${esc(lab[h])}</span><em>${hs[h].length}</em>${h!=="~"?`<a href="${maps(lab[h])}" target="_blank" rel="noopener">${I.pin}Mapa</a>`:""}</div>${sortPs(hs[h]).map(p=>pkRow(p,isT,multi)).join("")}</div>`).join("")}</div></div>`}).join("")+`</div>`;
 }
 function pkRow(p,isT,multi){
  const st=att(p),a=st==="in",nsh=st==="no",sub=[gl(p),multi?tm(p.key).e+" "+tm(p.key).s:""].filter(Boolean).join(" · ");
@@ -1731,7 +1733,7 @@ function chgUI(){
  <div class="seg chg-lg">${[["he","עברית"],["en","English"],["es","Español"]].map(a=>`<button class="${lang===a[0]?"on":""}" data-chl="${a[0]}">${a[1]}</button>`).join("")}</div>
  <div class="chg-b">${pend.map(row).join("")}${done.length?`<div class="chg-dh"><span>Avisados</span><button data-chd>Limpiar</button></div>`+done.map(row).join(""):""}</div>
  ${pend.length?`<div class="chg-f"><button class="btn soft sm" data-che>${I.note}<span>Editar mensaje</span></button><button class="btn soft sm" data-chc>${I.copy}<span>Copiar todos</span></button></div>`:""}`
- :(pend.length?`<button class="chg-pill">📣 Avisar el cambio a ${pl(pend.length,"persona","personas")}</button>`:"");
+ :(pend.length?`<button class="chg-pill">📣 Avisar el cambio a ${ppl(pend.length)}</button>`:"");
 }
 window.addEventListener("resize",()=>{clearTimeout(S.chgT);S.chgT=setTimeout(()=>{if(S.d)chgUI()},150)});
 /* ---------- eliminar pasajeros (solo esa fecha del tour; queda en CAMBIOS y se puede deshacer) ---------- */
@@ -1792,10 +1794,10 @@ function showSnack(job){
 }
 function updSnack(job){
  if(S.snackJob!==job)return;const el=$("#snack");if(!el)return;
- if(job.kind==="del"){const n=job.ids.length,who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
+ if(job.kind==="del"){const n=job.ids.length,who=n===1?firstName(job.names[0]):ppl(n);
   const st=job.st==="saving"?'<span class="spin"></span>Eliminando…':job.st==="ok"?"✓ Eliminado de la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Vuelve a estar en la planilla":"No se pudo eliminar";
   el.classList.remove("bad");el.innerHTML=`<div class="t">🗑 ${esc(who)} · ${esc(tm(job.people[0].key).es)}<small>${st}</small></div>`+(job.st==="ok"&&job.undo?`<button class="sb u" data-sn="undo">Deshacer</button>`:"")+`<button class="sb x" data-sn="x" aria-label="Cerrar">${I.xs}</button>`;return}
- const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(tLab(job.t)),who=n===1?firstName(job.names[0]):pl(n,"persona","personas");
+ const n=job.ids.length,to=(job.d!==job.from.d?rel(job.d)+" ":"")+(tLab(job.t)),who=n===1?firstName(job.names[0]):ppl(n);
  const st=job.st==="saving"?'<span class="spin"></span>Guardando…':job.st==="ok"?"✓ Guardado en la planilla":job.st==="undoing"?'<span class="spin"></span>Deshaciendo…':job.st==="undone"?"Cambio deshecho":"No se pudo guardar";
  const live=job.st==="saving"||job.st==="ok",p0=job.people[0],lang=curLang();
  const cf=live&&job.cfp.length,cfl=cf?`<small class="cfs">⚠ Choca con ${esc(cfShort(job.cfp[0].c[0]))}${job.cfp.length>1?" (+"+(job.cfp.length-1)+")":""} · avisa a Eitan</small>`:"";
@@ -1992,7 +1994,7 @@ function openNotifyPeople(people,kind){
   if(C.kind!=="free")h+=`<div class="seg" data-c="lang" style="margin-bottom:12px">${[["he","עברית"],["en","English"],["es","Español"]].map(a=>`<button class="${C.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
   h+=`<textarea class="bub bubt" id="ta" dir="auto" spellcheck="false" aria-label="Mensaje de WhatsApp"${C.kind==="free"?` placeholder="Escribe aquí tu mensaje…"`:""}>${esc(txt(p0))}</textarea>`;
   h+=`<div class="edh"><span>✏️</span><p>${C.kind==="free"?"Mensaje libre: escribe lo que quieras y toca <b>Enviar</b> en cada persona.":"Toca el mensaje y escribe lo que quieras. "+(people.length>1?"El nombre y el hostel se cambian solos para cada persona.":"Así le llega a "+esc(firstName(p0.name))+".")}${saved()&&!C.dirty?" <b>Es tu mensaje guardado.</b>":""}</p></div><div class="tpx" id="tpx"></div>`;
-  h+=`<div class="h4" style="display:flex;justify-content:space-between;gap:10px"><span>${withPh.length===people.length?pl(people.length,"persona","personas"):withPh.length+" de "+people.length+" con WhatsApp"}</span><span>${sent?sent+" de "+withPh.length+" enviados":"toca Enviar en cada una"}</span></div>`;
+  h+=`<div class="h4" style="display:flex;justify-content:space-between;gap:10px"><span>${withPh.length===people.length?ppl(people.length):withPh.length+" de "+people.length+" con WhatsApp"}</span><span>${sent?sent+" de "+withPh.length+" enviados":"toca Enviar en cada una"}</span></div>`;
   h+=people.map(p=>{const ok=SENT[sk(p)];return`<div class="rc"><div><b>${esc(title(p.name))}</b><small>${p.phone?esc(phf(p.phone)):"Sin teléfono en la planilla"}</small></div>${p.phone?`<a class="snd${ok?" ok":""}" href="#" target="${WT}" rel="noopener" data-id="${esc(p.id)}">${ok?I.okS+"Enviado":waI+"Enviar"}</a>`:""}</div>`}).join("");
   box.innerHTML=h;links();tools();const ta=$("#ta",box);if(ta)grow(ta);
  }
