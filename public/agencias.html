@@ -960,6 +960,11 @@ html:has(#app>.bar),html:has(#app>.bar) body{height:100%;overflow:hidden}
 button.ps-d{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--fill);margin-bottom:6px;-webkit-tap-highlight-color:transparent}button.ps-d:active{transform:scale(.985);background:rgba(120,120,128,.2)}
 .ps-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.ps-mid small{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ps-mid .ps-bar{flex:none;width:100%}
 .ps-go{font-size:22px;color:var(--faint);font-weight:400;margin-left:-4px}
+.days{padding-top:9px!important;padding-bottom:14px!important}
+.dp{transition:transform .28s cubic-bezier(.2,1.2,.4,1),box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}.dp:active{transform:scale(.94)}
+.dp.on{transform:scale(1.08);z-index:1;box-shadow:0 10px 22px -10px rgba(0,0,0,.6),0 0 0 2px var(--acc2)!important}
+.dp.on.pop{animation:dpPop .42s cubic-bezier(.2,1.5,.35,1)}@keyframes dpPop{0%{transform:scale(.9)}60%{transform:scale(1.12)}100%{transform:scale(1.08)}}
+.dp.on b{font-size:21px}
 </style>
 </head>
 <body>
@@ -1208,7 +1213,7 @@ function renderDays(){
  if(ks.indexOf(S.day)<0){ks.push(S.day);ks.sort()}
  const el=$("#days"),sx=el.scrollLeft;
  el.innerHTML=`<button class="dp past" data-act="past" aria-label="Ver días anteriores"><small>Días</small><b>‹</b><i>anteriores</i></button>`+ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}${isStorm(k)?" wx":""}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${isStorm(k)?"⛈️ clima":cnt[k]?cnt[k]+" "+(skyOnly()?(cnt[k]===1?"tándem":"tándems"):(cnt[k]===1?"persona":"personas")):"—"}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
- if(S.scrollDays){S.scrollDays=false;const on=el.querySelector(".dp.on");if(on)el.scrollLeft=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2)}else el.scrollLeft=sx;
+ const on=el.querySelector(".dp.on");if(on&&S.lastDay&&S.lastDay!==S.day)on.classList.add("pop");const first=!S.lastDay;S.lastDay=S.day;el.scrollLeft=sx;if(S.scrollDays){S.scrollDays=false;if(on){const x=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2);if(first)el.scrollLeft=x;else el.scrollTo({left:x,behavior:"smooth"})}}
 }
 function goDay(k,flashIds){
  if(!k)return;S.dayUser=1;S.day=k;S.scrollDays=true;S.scrollBoard=false;SC().scrollTo(0,0);render();
