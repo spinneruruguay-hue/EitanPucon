@@ -904,6 +904,10 @@ input,select,textarea{font-size:16px!important}
 .cp-g button:active{transform:scale(.92)}.cp-g button.on{background:var(--acc2);color:#fff;box-shadow:0 6px 14px -6px var(--acc2)}.cp-g button.z{font-size:13px;font-weight:800;color:#b45309}.cp-g button.z.on{background:#d97706;color:#fff}
 .cp-f{display:flex;gap:6px;margin-top:8px}.cp-f button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;height:38px;border-radius:12px;text-align:center;line-height:38px;font-size:13.5px;font-weight:700;color:var(--acc-t)}.cp-f button:active{background:rgba(120,120,128,.12)}
 @media (prefers-color-scheme:dark){.cpop{background:rgba(36,40,52,.88);box-shadow:0 24px 60px -18px rgba(0,0,0,.8),0 0 0 .5px rgba(255,255,255,.1)}.cp-g button{background:rgba(255,255,255,.08)}.cp-g button.z{color:#fcd34d}}
+.dp{height:68px;min-width:74px}.dp i{position:static;min-width:0;height:auto;padding:0;margin-top:2px;border-radius:0;background:none;box-shadow:none;color:var(--acc-t);font-size:10.5px;font-weight:800;font-style:normal;display:block;line-height:1.1;white-space:nowrap}.dp.zero i{display:block;color:var(--faint)}.dp.on i{color:#c4b5fd}
+@media (prefers-color-scheme:dark){.dp.on i{color:#6d28d9}}
+.cp-h b,.cp-h span{white-space:nowrap}
+@media (max-width:520px){.slsum.has:not([aria-expanded="true"]) span{display:none}}
 </style>
 </head>
 <body>
@@ -1151,7 +1155,7 @@ function renderDays(){
  Object.keys(cnt).filter(k=>k>addD(t,13)).sort().slice(0,12).forEach(k=>ks.push(k));
  if(ks.indexOf(S.day)<0){ks.push(S.day);ks.sort()}
  const el=$("#days"),sx=el.scrollLeft;
- el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${cnt[k]||""}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
+ el.innerHTML=ks.map(k=>`<button class="dp${k===S.day?" on":""}${cnt[k]?"":" zero"}" data-d="${k}" aria-label="${esc(FL.format(dt(k)))}: ${cnt[k]||0} pasajeros"><small>${k===t?"Hoy":k===addD(t,1)?"Mañana":k===addD(t,-1)?"Ayer":esc(wd(k))}</small><b>${dt(k).getDate()}</b><i>${cnt[k]?cnt[k]+" "+(skyOnly()?(cnt[k]===1?"tándem":"tándems"):(cnt[k]===1?"persona":"personas")):"—"}</i>${pd.has(k)?'<s title="Hay reservas nuevas"></s>':""}</button>`).join("")+`<label class="dp cal" title="Elegir otra fecha">${I.cal}<input type="date" id="dpick" value="${S.day}" aria-label="Elegir otra fecha"></label>`;
  if(S.scrollDays){S.scrollDays=false;const on=el.querySelector(".dp.on");if(on)el.scrollLeft=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2)}else el.scrollLeft=sx;
 }
 function goDay(k,flashIds){
@@ -1175,9 +1179,6 @@ function renderMain(){
  const nT=new Set(rows.map(r=>r.time||"")).size,pick=S.mode==="pick"&&(S.d.view.admin||foldOn()),undo=mv&&!!lastUndo();
  let h="";
  if(sk.length>1)h+=`<div class="tfs secs">`+sk.map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length]).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
- h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
- <p>${rows.length?`<b>${ppl(rows.length)}</b> · ${pl(nT,"horario","horarios")}${al?` · <span class="al">${al} paga${al===1?"":"n"} allá</span>`:""}`:"Sin pasajeros"}</p></div>
-${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-act="undo" title="Deshacer el último cambio (Ctrl+Z)">${I.undo}<span>Deshacer cambio</span></button>`:""}${rows.length?`<button class="btn soft sm" data-act="copy" title="Copiar la lista del día">${I.copy}<span>Copiar lista</span></button>`:""}</div>`:""}</div>`;
  if(false)h+=`<div class="agbar"><button class="addc" data-act="own">${I.plus}<span>Agregar cliente mío</span></button><button data-act="blk"><b>🔒</b><span>Bloquear horarios</span></button></div>`;
  h+=payBanner(rows);
  h+=apBanner();
@@ -1278,7 +1279,7 @@ function closeCapPop(){const p=$(".cpop"),k=$(".cpbk");if(k)k.remove();if(p){p.c
 function openCapPop(btn,id){closeCapPop();const [key,d,t]=id.split("|"),u=usedOf(key,d,t),c=capOf(key,d,t),cur=c&&c.set?Math.max(0,c.n-u):null,df=(S.d.capDef||{})[key];
  const cell=v=>`<button data-cpv="${v}" class="${v===cur?"on":""}${v===0?" z":""}">${v===0?"Lleno":v}</button>`;
  const p=document.createElement("div");p.className="cpop";p.setAttribute("role","dialog");
- p.innerHTML=`<div class="cp-h"><b>Lugares libres</b><span>${esc(t)}${u?` · Eitan tiene ${u}`:""}</span></div><div class="cp-g">${[1,2,3,4,5,6,7,8,9,10,11,0].map(cell).join("")}</div><div class="cp-f"><button data-cpv="more">Otro número</button>${df!=null&&cur!=null?`<button data-cpv="def">↺ Normal</button>`:""}</div>`;
+ p.innerHTML=`<div class="cp-h"><b>Lugares libres</b><span>${esc(t)}${u?` · ya hay ${u}`:""}</span></div><div class="cp-g">${[1,2,3,4,5,6,7,8,9,10,11,0].map(cell).join("")}</div><div class="cp-f"><button data-cpv="more">Otro número</button>${df!=null&&cur!=null?`<button data-cpv="def">↺ Normal</button>`:""}</div>`;
  const bk=document.createElement("div");bk.className="cpbk";document.body.append(bk,p);
  const r=btn.getBoundingClientRect(),W=Math.min(260,innerWidth-24),H=p.offsetHeight;let x=Math.min(Math.max(12,r.right-W),innerWidth-W-12),y=r.bottom+8,below=true;if(y+H>innerHeight-12){y=r.top-H-8;below=false}if(y<12)y=12;
  p.style.cssText=`left:${x}px;top:${y}px;width:${W}px;transform-origin:${Math.round(r.left+r.width/2-x)}px ${below?"0":"100%"}`;requestAnimationFrame(()=>p.classList.add("on"));buzz();
@@ -1543,7 +1544,7 @@ function boardHTML(k,rows,all,mv){
    });
   }
   const wa=ps.filter(p=>p.phone).length;
-  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${slotTools(k,t,keys,past,lk,ps)}${c?`<small>${ppl(c)}</small>`:""}</div><div class="sl-b">${foldOn()?`<button class="slsum${c?" has":""}"${c?` data-tg="${esc(fk)}"`:cupId(k,t,keys,past,lk)?` data-cap="${cupId(k,t,keys,past,lk)}"`:""} aria-expanded="${!cl}"><b>${c?ppl(c):lk?"🔒 Bloqueado":"Libre"}</b>${ps.some(p=>p.own)?`<em class="sown">${ps.filter(p=>p.own).length===c?"cliente propio":ps.filter(p=>p.own).length+" propio"+(ps.filter(p=>p.own).length>1?"s":"")}</em>`:""}${c?`<span>${esc(ps.slice(0,3).map(p=>firstName(p.name)).join(", "))}${c>3?" +"+(c-3):""}</span>`:""}<i>${cl?"Ver ▾":"Cerrar ▴"}</i></button>${cupChip(k,t,keys,past,lk,ps)}`:""}${lk?lockWho(keys,k,t):""}${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
+  return`<div class="${cls}" data-t="${t}"><div class="tm"><b>${tLab(t,ps)}</b>${slotTools(k,t,keys,past,lk,ps)}${c?`<small>${ppl(c)}</small>`:""}</div><div class="sl-b">${foldOn()?`<button class="slsum${c?" has":""}"${c?` data-tg="${esc(fk)}"`:cupId(k,t,keys,past,lk)?` data-cap="${cupId(k,t,keys,past,lk)}"`:""} aria-expanded="${!cl}"><b>${c?ppl(c):lk?"🔒 Bloqueado":"Libre"}</b>${ps.some(p=>p.own)?`<em class="sown">${ps.filter(p=>p.own).length===c?"cliente propio":ps.filter(p=>p.own).length+" propio"+(ps.filter(p=>p.own).length>1?"s":"")}</em>`:""}${c?`<span>${esc(ps.slice(0,3).map(p=>firstName(p.name)).join(", "))}${c>3?" +"+(c-3):""}</span>`:""}<i>${cl?"▾":"Cerrar ▴"}</i></button>${cupChip(k,t,keys,past,lk,ps)}`:""}${lk?lockWho(keys,k,t):""}${body}<div class="drop">Soltar aquí · ${tLab(t)}</div></div></div>`;
  }).join("")+`</div>`;
 }
 function card(p,o){
