@@ -1080,10 +1080,10 @@ ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-
  h+=apBanner();
  if(v.admin)h+=naBanner(k)+capBanner(k)+lockLogBanner();
  if(sk.length<2&&keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
- {const nk=(S.tf?[S.tf]:[...new Set(rows.map(r=>r.key))]).filter(x=>x!=="SKYDIVE");if(nk.length)h+=daySum(k,rows.filter(r=>r.key!=="SKYDIVE"),nk)}
+ let agS=false;{const nk=(S.tf?[S.tf]:!v.admin&&k>=TD()?myKeys():[...new Set(rows.map(r=>r.key))]).filter(x=>x!=="SKYDIVE");agS=!v.admin&&nk.length>0;if(nk.length)h+=daySum(k,rows.filter(r=>r.key!=="SKYDIVE"),nk)}
  if(rows.length&&(v.admin||foldOn()))h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
  if(!pick&&mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
- if(!rows.length&&!canOwn()){h+=emptyDay(k);m.innerHTML=h;return}
+ if(!rows.length&&!canOwn()){if(!agS)h+=emptyDay(k);m.innerHTML=h;return}
  h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
  m.innerHTML=h;
  if(S.scrollBoard){S.scrollBoard=false;requestAnimationFrame(()=>{const f=$("#board .slot.has"),bar=$("#bar");if(!f||!bar)return;const r=f.getBoundingClientRect(),hb=bar.getBoundingClientRect().bottom;if(r.top>innerHeight*.55)window.scrollTo(0,Math.max(0,window.scrollY+r.top-hb-62))})}
