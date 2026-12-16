@@ -523,7 +523,7 @@ html.lock,html.lock body{overflow:hidden}
 .acd-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.acd-h b{font-size:19px}
 .acl{background:var(--fill);border-radius:14px;padding:4px 13px;margin-bottom:8px}
 .acl>div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px}.acl>div+div{box-shadow:inset 0 1px 0 var(--line)}
-.acl b{font-variant-numeric:tabular-nums;white-space:nowrap}.acl .tt{font-weight:800}
+.acl b{font-variant-numeric:tabular-nums;white-space:nowrap}.acl .acn{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}.acl .tt{font-weight:800}
 .acx{padding:9px 0}.acx+.acx{box-shadow:inset 0 1px 0 var(--line2)}.acx b{display:block;font-size:14px}.acx small{color:var(--muted);font-size:13px;line-height:1.4}
 
 /* v8: logo propio, confirmar cambio, rechazar */
@@ -1379,11 +1379,12 @@ function lockLogBanner(){const L=(S.d.capLog||[]).filter(e=>nowMsCL()-stampMs(e.
 const reopenN=(key,d,t)=>{const e=(S.d.capLog||[]).find(e=>e.ev==="lock"&&e.key===key&&e.date===d&&(e.time||"")===(t||""));return e&&e.p>0&&e.p!==capDefOf(key)?e.p:""};
 const noCap=()=>!!(S.d&&S.d.me&&S.d.me.admin)&&!(S.as&&S.asEd);
 const roAs=()=>!!(S.d&&S.d.me&&S.d.me.admin&&S.as&&!S.asEd);
-function asAccHTML(){if(!S.as||!S.d||!S.d.me||!S.d.me.admin)return"";if((S.d.view.keys||[]).every(k=>k==="SKYDIVE"))return"";
+function asAccHTML(){if(!S.as||!S.d||!S.d.me||!S.d.me.owner)return"";if((S.d.view.keys||[]).every(k=>k==="SKYDIVE"))return"";
  const D=S.accD;if(!D||Date.now()-S.accT>90000){if(!S.accL){S.accL=1;api({action:"acc",token:tok()}).then(r=>{S.accL=0;if(r.ok){S.accD=r;S.accT=Date.now();render()}}).catch(()=>{S.accL=0})}if(!D)return`<div class="aac"><div class="sk" style="height:54px;margin:0"></div></div>`}
- const a=D.ags.find(z=>String(z.row)===String(S.as));if(!a)return"";const x=accCalc(a,D.today),nm=cleanName(a.name);
- const big=!x.hasRate?"Falta la tarifa":x.bal===0?"✓ Saldado":x.bal>0?"Le debes "+$$m(x.bal):"Te debe "+$$m(-x.bal),cls=!x.hasRate?"w":x.bal===0?"ok":x.bal>0?"d":"g";
+ const a=D.ags.find(z=>String(z.row)===String(S.as));if(!a)return"";const x=accCalc(a,D.today,D.rvc),nm=cleanName(a.name);
+ const nc=Object.keys(x.ncm).length>0,big=!x.hasRate?"Falta la tarifa":x.bal===0?(nc?"Falta la comisión":"✓ Saldado"):x.bal>0?"Le debes "+$$m(x.bal):"Te debe "+$$m(-x.bal),cls=!x.hasRate||(x.bal===0&&nc)?"w":x.bal===0?"ok":x.bal>0?"d":"g";
  const ln=[];Object.keys(x.per).forEach(k=>ln.push(`<div><span>${tm(k).e} ${esc(tm(k).s)} · ${x.per[k].n} × ${$$m(x.per[k].r)}</span><b>${$$m(x.per[k].n*x.per[k].r)}</b></div>`));
+ if(x.rvN)ln.push(`<div><span>🚡 Rachval · ${x.rvN} × ${$$m(x.rvc)}</span><b>${$$m(x.rvT)}</b></div>`);
  Object.keys(x.com).forEach(k=>ln.push(`<div class="cm"><span>Comisión · ${x.com[k].n} le ${x.com[k].n===1?"pagó":"pagaron"} a ${esc(nm)}</span><b>− ${$$m(x.com[k].n*x.com[k].r)}</b></div>`));
  if(x.paid)ln.push(`<div><span>Ya le pagaste</span><b>− ${$$m(x.paid)}</b></div>`);
  const warn=(Object.keys(x.nr).length?`<p>⚠️ Sin tarifa: ${Object.keys(x.nr).map(k=>tm(k).s+" ("+x.nr[k]+")").join(", ")}</p>`:"")+(Object.keys(x.ncm).length?`<p>⚠️ Falta la comisión de ${Object.keys(x.ncm).map(k=>tm(k).s+" ("+x.ncm[k]+")").join(", ")}</p>`:"");
@@ -1649,52 +1650,56 @@ function openBell(){
 /* ---------- cuentas con las agencias (solo Eitan) ---------- */
 const pdate=s=>{const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return(+m[3])+"."+(+m[2]);const m2=String(s||"").match(/^(\d{1,2})[\/.-](\d{1,2})/);return m2?(+m2[1])+"."+(+m2[2]):String(s||"")};
 const $$m=n=>"$"+Math.round(n).toLocaleString("es-CL");
-function accCalc(a,today){
- const R=a.rate||{},CM=a.comm||{},sg=Object.values(R).some(x=>x<0)?-1:1,per={},com={},up={},dir=[],nr={},ncm={};let total=0,upT=0,done=0,upN=0,comT=0;
- a.it.forEach(i=>{const[d,t,n,k,note,di]=i;
+/* rvc = lo que Eitan le pasa a la agencia por cada rachval que el cliente le pagó a él (planilla privada → Precios) */
+function accCalc(a,today,rvc){
+ rvc=Math.max(0,+rvc||0);
+ const R=a.rate||{},CM=a.comm||{},sg=Object.values(R).some(x=>x<0)?-1:1,per={},com={},up={},dir=[],nr={},ncm={};let total=0,upT=0,done=0,upN=0,comT=0,rvN=0,rvT=0;
+ a.it.forEach(i=>{const[d,t,n,k,note,di,rv]=i;
   if(di){dir.push(i);if(d>today)return;const c=CM[k];if(c==null){ncm[k]=(ncm[k]||0)+1;return}(com[k]=com[k]||{n:0,r:Math.abs(c)}).n++;comT+=Math.abs(c);return}
   const r=R[k];if(r==null){if(d<=today)nr[k]=(nr[k]||0)+1;return}
-  if(d<=today){(per[k]=per[k]||{n:0,r:Math.abs(r)}).n++;total+=Math.abs(r);done++}else{upN++;upT+=Math.abs(r)}});
+  const x=rv&&r>0?rvc:0;
+  if(d<=today){(per[k]=per[k]||{n:0,r:Math.abs(r)}).n++;total+=Math.abs(r)+x;done++;if(x){rvN++;rvT+=x}}else{upN++;upT+=Math.abs(r)+x}});
  const paid=a.pays.reduce((s,p)=>s+p[1],0),bal=sg>0?total-comT-paid:total-paid;
- return{sg,per,com,comT,ncm,dir,nr,total,paid,bal,done,upN,upT,hasRate:Object.keys(R).length>0};
+ return{sg,per,com,comT,ncm,dir,nr,total,rvN,rvT,rvc,paid,bal,done,upN,upT,hasRate:Object.keys(R).length>0};
 }
 const accSky=a=>(a.keys||[]).length>0&&(a.keys||[]).every(k=>k==="SKYDIVE");
 function openAcc(row){
  const el=openSheet(`<div class="sh-h"><h3>Cuentas con agencias</h3><p>Cuánto le debes a cada una (tours hechos hasta hoy, menos lo ya pagado)</p></div><div class="sh-sc" id="acs"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sh-f" id="acf"></div>`);
  const box=$("#acs",el),foot=$("#acf",el);let D=null;
- const head=x=>x.bal===0?`<em class="ac0">✓ Saldado</em>`:x.sg>0?(x.bal>0?`<em class="acd">Le debes ${$$m(x.bal)}</em>`:`<em class="acg">Te debe ${$$m(-x.bal)}</em>`):x.bal>0?`<em class="acg">Te debe ${$$m(x.bal)}</em>`:`<em class="acp">Pagado de más ${$$m(-x.bal)}</em>`;
+ const ncmN=x=>Object.values(x.ncm).reduce((s,n)=>s+n,0);
+ const head=x=>x.bal===0?(ncmN(x)?`<em class="acp">⚠️ Falta comisión</em>`:`<em class="ac0">✓ Saldado</em>`):x.sg>0?(x.bal>0?`<em class="acd">Le debes ${$$m(x.bal)}</em>`:`<em class="acg">Te debe ${$$m(-x.bal)}</em>`):x.bal>0?`<em class="acg">Te debe ${$$m(x.bal)}</em>`:`<em class="acp">Pagado de más ${$$m(-x.bal)}</em>`;
  function list(){
-  const ags=D.ags.filter(a=>!/^eitan/i.test(cleanName(a.name))&&!accSky(a)).map(a=>Object.assign({a},accCalc(a,D.today))).filter(x=>x.a.it.length||x.hasRate||x.a.pays.length);
+  const ags=D.ags.filter(a=>!/^eitan/i.test(cleanName(a.name))&&!accSky(a)).map(a=>Object.assign({a},accCalc(a,D.today,D.rvc))).filter(x=>x.a.it.length||x.hasRate||x.a.pays.length);
   const owe=ags.filter(x=>x.sg>0&&x.bal>0).reduce((s,x)=>s+x.bal,0),get=ags.filter(x=>x.sg>0&&x.bal<0).reduce((s,x)=>s-x.bal,0);
   ags.sort((x,y)=>(y.hasRate-x.hasRate)||(y.bal-x.bal));
   let h=`<div class="acsum"><div><small>Les debes en total</small><b>${$$m(owe)}</b></div><div><small>Te deben</small><b class="g">${$$m(get)}</b></div></div>`;
   ags.forEach((x,i)=>{const a=x.a,keys=Object.keys(x.per);
-   h+=`<button class="acr" data-ac="${D.ags.indexOf(a)}"><span><b>${esc(cleanName(a.name))}</b><small>${x.hasRate?(keys.length?keys.map(k=>tm(k).e+" "+x.per[k].n+" × "+$$m(x.per[k].r)).join(" · "):"Sin tours hechos todavía")+(x.paid?" · pagado "+$$m(x.paid):""):`⚠️ Falta la tarifa${x.done||Object.keys(x.nr).length?" · "+pl(Object.values(x.nr).reduce((s,n)=>s+n,0),"pasajero hecho","pasajeros hechos"):""}`}${x.upN?" · "+x.upN+" por venir":""}</small></span>${x.hasRate?head(x):""}</button>`});
+   h+=`<button class="acr" data-ac="${D.ags.indexOf(a)}"><span><b>${esc(cleanName(a.name))}</b><small>${x.hasRate?(keys.length?keys.map(k=>tm(k).e+" "+x.per[k].n+" × "+$$m(x.per[k].r)).join(" · ")+(x.rvN?" · 🚡 "+x.rvN+" rachval":""):"Sin tours hechos todavía")+(x.paid?" · pagado "+$$m(x.paid):""):`⚠️ Falta la tarifa${x.done||Object.keys(x.nr).length?" · "+pl(Object.values(x.nr).reduce((s,n)=>s+n,0),"pasajero hecho","pasajeros hechos"):""}`}${x.upN?" · "+x.upN+" por venir":""}${x.hasRate&&ncmN(x)?" · ⚠️ "+ncmN(x)+(ncmN(x)===1?" le pagó":" le pagaron")+" directo, falta tu comisión":""}</small></span>${x.hasRate?head(x):""}</button>`});
   if(D.na.filter(i=>i[0]<=D.today).length)h+=`<p class="fh">⚠️ ${D.na.filter(i=>i[0]<=D.today).length} pasajeros de tours ya hechos no tienen agencia asignada y no se cuentan. Escribe el nombre de la agencia en su celda.</p>`;
   h+=`<p class="fh">Las tarifas están en la planilla, pestaña AGENCIAS, columna TARIFA. Cuando pagues, entra a la agencia y toca <b>Le pagué todo</b>: queda anotado en la pestaña PAGOS.</p>`;
   box.innerHTML=h;foot.innerHTML=`<div class="row"><a class="btn soft" href="${esc(D.sheet)}" target="_blank" rel="noopener">${I.sheet}Ver pagos</a><button class="btn soft" id="acc-cp">${I.copy}Copiar</button></div>`;
   $("#acc-cp",el).onclick=()=>copyText("*Cuentas con agencias · "+longD(D.today)+"*\n"+ags.filter(x=>x.hasRate).map(x=>"• "+cleanName(x.a.name)+": "+(x.bal===0?"al día":x.bal<0?"pagado de más "+$$m(-x.bal):(x.sg>0?"le debo ":"me debe ")+$$m(x.bal))).join("\n"),"Resumen copiado");
  }
  function detail(i){
-  const a=D.ags[i],x=accCalc(a,D.today),done=a.it.filter(t=>t[0]<=D.today&&!t[5]).sort((p,q)=>q[0].localeCompare(p[0])),by={};
+  const a=D.ags[i],x=accCalc(a,D.today,D.rvc),done=a.it.filter(t=>t[0]<=D.today&&!t[5]).sort((p,q)=>q[0].localeCompare(p[0])),by={};
   done.forEach(t=>{const k=t[0]+"|"+t[3];(by[k]=by[k]||[]).push(t)});
   let h=`<button class="acb" data-acb="1">${I.back}Todas las agencias</button><div class="acd-h"><b>${esc(cleanName(a.name))}</b>${x.hasRate?head(x):""}</div>`;
   if(!x.hasRate)h+=`<p class="fh">⚠️ Todavía no tengo la tarifa de esta agencia. Dile a Claude cuánto le pagas por pasajero y por tour.</p>`;
   h+=`<div class="acl">`+Object.keys(x.per).map(k=>`<div><span>${esc(tm(k).e+" "+tm(k).s)} · ${x.per[k].n} × ${$$m(x.per[k].r)}</span><b>${$$m(x.per[k].n*x.per[k].r)}</b></div>`).join("")+
-   (x.hasRate?`<div class="tt"><span>Total tours hechos</span><b>${$$m(x.total)}</b></div>`:"")+Object.keys(x.com).map(k=>`<div class="cm"><span>Comisión · ${esc(tm(k).s)} · ${x.com[k].n} ${x.com[k].n===1?"cliente le pagó":"clientes le pagaron"} a la agencia × ${$$m(x.com[k].r)}</span><b>− ${$$m(x.com[k].n*x.com[k].r)}</b></div>`).join("")+a.pays.map(p=>`<div><span>${x.sg>0?"Pagaste":"Te pagó"} ${esc(pdate(p[0]))}${p[2]?" · "+esc(p[2]):""}</span><b>− ${$$m(p[1])}</b></div>`).join("")+
-   (x.hasRate?`<div class="tt"><span>${x.bal===0?"Saldado":x.sg>0?(x.bal>0?"Le debes":"Te debe"):"Te debe"}</span><b>${$$m(Math.abs(x.bal))}</b></div>`:"")+`</div>`;
+   (x.rvN?`<div><span>🚡 Rachval · ${x.rvN} × ${$$m(x.rvc)}<small class="acn">te lo pagaron a ti y se lo pasas a la agencia</small></span><b>${$$m(x.rvT)}</b></div>`:"")+(x.hasRate?`<div class="tt"><span>Total tours hechos</span><b>${$$m(x.total)}</b></div>`:"")+Object.keys(x.com).map(k=>`<div class="cm"><span>Comisión · ${esc(tm(k).s)} · ${x.com[k].n} ${x.com[k].n===1?"cliente le pagó":"clientes le pagaron"} a la agencia × ${$$m(x.com[k].r)}</span><b>− ${$$m(x.com[k].n*x.com[k].r)}</b></div>`).join("")+a.pays.map(p=>`<div><span>${x.sg>0?"Pagaste":"Te pagó"} ${esc(pdate(p[0]))}${p[2]?" · "+esc(p[2]):""}</span><b>− ${$$m(p[1])}</b></div>`).join("")+
+   (x.hasRate?`<div class="tt"><span>${x.bal===0?(ncmN(x)?"Saldo (falta sumar tu comisión)":"Saldado"):x.sg>0?(x.bal>0?"Le debes":"Te debe"):"Te debe"}</span><b>${$$m(Math.abs(x.bal))}</b></div>`:"")+`</div>`;
   if(Object.keys(x.ncm).length)h+=`<p class="fh">⚠️ ${Object.keys(x.ncm).map(k=>x.ncm[k]+" de "+tm(k).s).join(", ")} le pagaron a la agencia pero falta la comisión. Escríbela en la planilla AGENCIAS, columna COMISIÓN (ej. ${esc(Object.keys(x.ncm)[0])} 10000).</p>`;
   if(x.upN)h+=`<p class="fh">Por venir: ${x.upN} pasajeros (${$$m(x.upT)}). Se suman cuando pasa el día del tour.</p>`;
   if(Object.keys(x.nr).length)h+=`<p class="fh">⚠️ Sin tarifa: ${Object.keys(x.nr).map(k=>tm(k).s+" ("+x.nr[k]+")").join(", ")}. No se suman.</p>`;
   if(x.dir.length)h+=`<div class="hday">Le pagan / pagaron directo a la agencia · se descuenta tu comisión</div>`+x.dir.map(t=>`<div class="acx"><b>${esc(title(t[2]))}</b><small>${esc(relDm(t[0]))} · ${esc(tm(t[3]).s)} · ${esc(t[4])}</small></div>`).join("");
-  h+=`<div class="hday">Detalle de tours hechos</div>`+Object.keys(by).map(k=>{const L=by[k],t=L[0];return`<div class="acx"><b>${esc(relDm(t[0]))} · ${esc(tm(t[3]).e+" "+tm(t[3]).s)} · ${L.length}</b><small>${esc(L.map(z=>title(z[2])).join(", "))}</small></div>`}).join("")||`<p class="fh">Todavía no hay tours hechos.</p>`;
+  h+=`<div class="hday">Detalle de tours hechos</div>`+Object.keys(by).map(k=>{const L=by[k],t=L[0];const rn=x.rvc?L.filter(z=>z[6]).length:0;return`<div class="acx"><b>${esc(relDm(t[0]))} · ${esc(tm(t[3]).e+" "+tm(t[3]).s)} · ${L.length}${rn?" · "+rn+" con rachval":""}</b><small>${esc(L.map(z=>title(z[2])+(rn&&z[6]?" (R)":"")).join(", "))}</small></div>`}).join("")||`<p class="fh">Todavía no hay tours hechos.</p>`;
   box.innerHTML=h;box.scrollTop=0;
   foot.innerHTML=(x.hasRate&&x.bal!==0?`<button class="btn paid" id="acc-pay">✓ ${x.sg>0&&x.bal>0?"Le pagué todo":"Me pagó todo"} · ${$$m(Math.abs(x.bal))}</button>`:"")+`<div class="row"><button class="btn soft" id="acc-cp">${I.copy}Copiar para ${esc(a.contact||cleanName(a.name))}</button></div>`;
   const pb=$("#acc-pay",el);if(pb)pb.onclick=()=>{if(pb.dataset.c!=="1"){pb.dataset.c="1";pb.innerHTML="¿Seguro? Toca otra vez para anotar "+$$m(Math.abs(x.bal));setTimeout(()=>{if(pb.isConnected&&pb.dataset.c==="1"){pb.dataset.c="";pb.innerHTML=`✓ ${x.sg>0&&x.bal>0?"Le pagué todo":"Me pagó todo"} · ${$$m(Math.abs(x.bal))}`}},4000);return}
    pb.disabled=true;pb.innerHTML='<span class="spin"></span>Anotando…';const amt=x.bal,row=a.row;
    S.accD=null;api({action:"pay",token:tok(),row,amt,note:(x.sg>0&&amt<0?"Me pagó todo":"Saldado")+" · desde el portal"}).then(r=>{if(!r.ok){handleErr(r);pb.disabled=false;return}D=r;detail(D.ags.findIndex(z=>z.row===row));toast("✓ Saldado · anotado en PAGOS: "+$$m(Math.abs(amt)));
     const u=document.createElement("button");u.className="btn soft";u.textContent="Deshacer el pago";u.onclick=()=>{u.disabled=true;api({action:"pay",token:tok(),row,amt:-amt,note:"Anulado · desde el portal"}).then(r2=>{if(r2.ok){D=r2;detail(D.ags.findIndex(z=>z.row===row));toast("Pago anulado")}})};foot.prepend(u)}).catch(()=>{pb.disabled=false;toast(ERR.net)})};
-  $("#acc-cp",el).onclick=()=>{let t=`*Cuenta Eitan Pucón · ${cleanName(a.name)}*\nHasta ${longD(D.today)}\n\n`;Object.keys(x.per).forEach(k=>t+=`${tm(k).es}: ${x.per[k].n} × ${$$m(x.per[k].r)} = ${$$m(x.per[k].n*x.per[k].r)}\n`);Object.keys(x.com).forEach(k=>t+=`Comisión ${tm(k).es} (${x.com[k].n} te ${x.com[k].n===1?"pagó":"pagaron"} a ti): − ${$$m(x.com[k].n*x.com[k].r)}\n`);a.pays.forEach(p=>t+=`Pago ${pdate(p[0])}: − ${$$m(p[1])}\n`);t+=`\n*${x.bal===0?"Al día":(x.sg>0?(x.bal>0?"Saldo a tu favor: ":"Saldo a favor de Eitan: "):(x.bal>0?"Saldo a favor de Eitan: ":"Saldo a tu favor: "))+$$m(Math.abs(x.bal))}*\n\n`;Object.keys(by).forEach(k=>{const L=by[k];t+=`${relDm(L[0][0])} · ${tm(L[0][3]).s} · ${L.length}: ${L.map(z=>title(z[2])).join(", ")}\n`});copyText(t.trim(),"Cuenta copiada")};
+  $("#acc-cp",el).onclick=()=>{let t=`*Cuenta Eitan Pucón · ${cleanName(a.name)}*\nHasta ${longD(D.today)}\n\n`;Object.keys(x.per).forEach(k=>t+=`${tm(k).es}: ${x.per[k].n} × ${$$m(x.per[k].r)} = ${$$m(x.per[k].n*x.per[k].r)}\n`);if(x.rvN)t+=`Rachval: ${x.rvN} × ${$$m(x.rvc)} = ${$$m(x.rvT)}\n`;Object.keys(x.com).forEach(k=>t+=`Comisión ${tm(k).es} (${x.com[k].n} te ${x.com[k].n===1?"pagó":"pagaron"} a ti): − ${$$m(x.com[k].n*x.com[k].r)}\n`);a.pays.forEach(p=>t+=`Pago ${pdate(p[0])}: − ${$$m(p[1])}\n`);t+=`\n*${x.bal===0?"Al día":(x.sg>0?(x.bal>0?"Saldo a tu favor: ":"Saldo a favor de Eitan: "):(x.bal>0?"Saldo a favor de Eitan: ":"Saldo a tu favor: "))+$$m(Math.abs(x.bal))}*\n\n`;Object.keys(by).forEach(k=>{const L=by[k],rn=x.rvc?L.filter(z=>z[6]).length:0;t+=`${relDm(L[0][0])} · ${tm(L[0][3]).s} · ${L.length}${rn?" ("+rn+" con rachval)":""}: ${L.map(z=>title(z[2])+(rn&&z[6]?" (R)":"")).join(", ")}\n`});copyText(t.trim(),"Cuenta copiada")};
  }
  box.addEventListener("click",e=>{const r=e.target.closest("[data-ac]");if(r){detail(+r.dataset.ac);return}if(e.target.closest("[data-acb]"))list()});
  api({action:"acc",token:tok()}).then(r=>{if(!r.ok){if(r.error==="auth"){handleErr(r);return}box.innerHTML=errBox(ERR[r.error]||ERR.server);return}D=r;list();if(row!=null){const ix=D.ags.findIndex(z=>String(z.row)===String(row));if(ix>=0)detail(ix)}}).catch(()=>{box.innerHTML=errBox(ERR.net)});
@@ -2240,7 +2245,7 @@ function openMenu(){
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
  ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>Contabilidad privada</span><small>solo vos · se abre la planilla</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
  ${!v.admin&&!canOwn()?`<button class="mi" data-act="gman">${I.users}<span>Mis guías</span><small>${(d.guides||[]).length||"agregar"}</small></button>`:""}
- <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>tándems por día, mes y más</small></button>
+ <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>${skyOnly()?"tándems":"pasajeros"} por día, mes y más</small></button>
  <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
  <button class="mi" data-act="print">${I.print}<span>Imprimir el día</span></button>
