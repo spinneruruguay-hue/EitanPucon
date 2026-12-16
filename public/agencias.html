@@ -916,7 +916,7 @@ const tm=k=>{const b=TM0(k);try{if(k==="SNAPLING M. 3"&&S.d&&S.d.view&&/patiperr
 const GC=["#7c3aed","#ea580c","#0891b2","#16a34a","#db2777","#ca8a04","#2563eb","#0d9488","#9333ea","#dc2626","#65a30d","#c2410c"];
 
 /* ================= estado + datos ================= */
-const S={mode:LS.g(K.mode)==="pick"?"pick":"grp",tfInit:"",gnc:{},apP:{},apAt:"",byR:{},scrollBoard:true,d:null,day:null,tf:"",as:LS.g(K.as)||"",last:0,off:false,loading:false,timer:0,ov:{},q:Promise.resolve(),gen:0,jobs:[],pend:{},rv:[],dirty:false,snackJob:null,scrollDays:true};
+const S={mode:LS.g(K.mode)==="pick"?"pick":"grp",tfInit:"",gnc:{},apP:{},apAt:"",byR:{},scrollBoard:false,d:null,day:null,tf:"",as:LS.g(K.as)||"",last:0,off:false,loading:false,timer:0,ov:{},q:Promise.resolve(),gen:0,jobs:[],pend:{},rv:[],dirty:false,snackJob:null,scrollDays:true};
 let SENT={};try{SENT=JSON.parse(LS.g(K.sent)||"{}")}catch(e){}
 function markSent(k){SENT[k]=Date.now();const cut=Date.now()-6*864e5;Object.keys(SENT).forEach(x=>{if(SENT[x]<cut)delete SENT[x]});LS.s(K.sent,JSON.stringify(SENT))}
 const tok=()=>LS.g(K.tok);
@@ -1052,7 +1052,7 @@ function renderDays(){
  if(S.scrollDays){S.scrollDays=false;const on=el.querySelector(".dp.on");if(on)el.scrollLeft=Math.max(0,on.offsetLeft-el.clientWidth/2+on.offsetWidth/2)}else el.scrollLeft=sx;
 }
 function goDay(k,flashIds){
- if(!k)return;S.day=k;S.scrollDays=true;S.scrollBoard=!flashIds;window.scrollTo(0,0);render();
+ if(!k)return;S.day=k;S.scrollDays=true;S.scrollBoard=false;window.scrollTo(0,0);render();
  if(flashIds)setTimeout(()=>flash(flashIds,true),60);
 }
 
@@ -1069,7 +1069,7 @@ function renderMain(){
  const m=$("#main"),k=S.day,t=TD(),v=S.d.view,mv=canMove(),sk=secKeys();
  const all=S.rv.filter(r=>r.date===k),keys=[...new Set(all.map(r=>r.key))];
  const rows=S.tf?all.filter(r=>r.key===S.tf):all,al=rows.filter(r=>r.alla).length;
- const nT=new Set(rows.map(r=>r.time||"")).size,pick=S.mode==="pick",undo=mv&&!!lastUndo();
+ const nT=new Set(rows.map(r=>r.time||"")).size,pick=S.mode==="pick"&&(S.d.view.admin||foldOn()),undo=mv&&!!lastUndo();
  let h="";
  if(sk.length>1)h+=`<div class="tfs secs">`+sk.map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length]).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
  h+=`<div class="dh"><div><h1>${esc(k===t?"Hoy, ":k===addD(t,1)?"Mañana, ":"")}${esc(k===t||k===addD(t,1)?FL.format(dt(k)).replace(/^[^,]*,\s*/,""):longD(k))}</h1>
@@ -1081,7 +1081,7 @@ ${rows.length||undo?`<div class="dh-a">${undo?`<button class="btn soft sm" data-
  if(v.admin)h+=naBanner(k)+capBanner(k)+lockLogBanner();
  if(sk.length<2&&keys.length>1)h+=`<div class="tfs">`+[["","Todas",all.length]].concat(keys.sort((a,b)=>tm(a).es.localeCompare(tm(b).es)).map(x=>[x,tm(x).e+" "+tm(x).s,all.filter(r=>r.key===x).length])).map(a=>`<button class="tf${S.tf===a[0]?" on":""}" data-tf="${esc(a[0])}">${esc(a[1])}<u>${a[2]}</u></button>`).join("")+`</div>`;
  {const nk=(S.tf?[S.tf]:[...new Set(rows.map(r=>r.key))]).filter(x=>x!=="SKYDIVE");if(nk.length)h+=daySum(k,rows.filter(r=>r.key!=="SKYDIVE"),nk)}
- if(rows.length)h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
+ if(rows.length&&(v.admin||foldOn()))h+=`<div class="seg md" role="tablist"><button class="${pick?"":"on"}" data-mode="grp">${I.users}Grupos</button><button class="${pick?"on":""}" data-mode="pick">${I.pin}Recogida</button></div>`;
  if(!pick&&mv&&rows.length&&!LS.g(K.hint))h+=`<div class="hint">${I.hand}<span>${MOB?"Mantén apretado y arrastra para cambiar la hora":"Arrastra a una persona o a un grupo para cambiar la hora"}</span><button data-act="hint" aria-label="Ocultar">${I.xs}</button></div>`;
  if(!rows.length&&!canOwn()){h+=emptyDay(k);m.innerHTML=h;return}
  h+=pick?pickHTML(k,rows):boardHTML(k,rows,all,mv);
