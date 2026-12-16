@@ -1182,7 +1182,7 @@ function hostMap(ps){const hs={},lab={};ps.forEach(p=>{const h=fold(p.hostel)||"
 function szTxt(ps){const sh={},tt={};ps.forEach(p=>{if(p.shoe)sh[p.shoe]=(sh[p.shoe]||0)+1;if(p.shirt)tt[p.shirt]=(tt[p.shirt]||0)+1});const ks=Object.keys(sh).sort((a,b)=>parseFloat(a)-parseFloat(b)),kt=Object.keys(tt).sort((a,b)=>SORD.indexOf(a)-SORD.indexOf(b));return{z:ks.map(x=>x+" ×"+sh[x]).join(", "),r:kt.map(x=>x+" ×"+tt[x]).join(", ")}}
 /* resumen del día: quién va, tallas totales y dónde buscarlos, listo para mandar a los guías */
 /* ---------- cupos: la agencia avisa cuántos lugares tiene; Eitan lo ve ---------- */
-function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
+function capOf(key,d,t){const C=(S.d.caps||[]).find(c=>c.key===key&&c.date===d&&(c.time||"")===(t||""));if(C)return{n:C.n,set:1,ln:C.ln||null};const df=(S.d.capDef||{})[key];return df!=null?{n:df,set:0}:null}
 function capPill(key,d,t,used,mini){const c=capOf(key,d,t),id=esc(key+"|"+d+"|"+t);
  if(!c)return`<button class="cap q" data-cap="${id}">🎟 ¿Cuántos cupos tienes?</button>`;
  const left=c.n-used,bad=left<0,full=c.n===0;
@@ -1219,6 +1219,12 @@ function seats(key,d,t,ps){
  if(S.d.view.admin){const C=(S.d.caps||[]).filter(c=>c.key===key&&c.date===d&&(c.time||"")===t);return C.map(c=>seatBox(c.n,ps.filter(r=>fold(r.ow||"").includes(fold(cleanName(c.ag)))).length,C.length>1||ps.some(r=>r.ow&&!fold(r.ow).includes(fold(cleanName(c.ag))))?cleanName(c.ag):"",null)).join("")}
  const c=capOf(key,d,t);return seatBox(c?c.n:null,ps.filter(p=>!p.own).length,"",noCap()?"":esc(key+"|"+d+"|"+t),c&&!c.set)}
 const capT={};
+function capLines(cp,D,u){if(cp&&cp.ln)return new Set(cp.ln);const n=cp?cp.n:D,tot=Math.max(D,n,u),lk=Math.max(0,tot-Math.max(n,u)),s=new Set();for(let q=tot-lk+1;q<=tot;q++)s.add(q);return s}
+function capLine(id,pos,lock){const [key,d,t]=id.split("|"),D=capDefOf(key),c=capOf(key,d,t),u=S.rv.filter(r=>r.key===key&&r.date===d&&tLab(r.time,[r])===t&&!r.own).length;
+ const n0=c?c.n:D,T=c&&c.ln?n0+c.ln.length:Math.max(D,n0,u),set=capLines(c,D,u);if(lock)set.add(pos);else set.delete(pos);
+ const C=S.d.caps=S.d.caps||[];let x=C.find(z=>z.key===key&&z.date===d&&(z.time||"")===t);if(!x){x={ag:S.d.view.name,key,date:d,time:t};C.push(x)}x.n=Math.max(0,T-set.size);x.ln=[...set].sort((a,b)=>a-b);buzz();render();
+ S.capPend=(S.capPend||0)+1;
+ api({action:"cap",token:tok(),as:S.as||undefined,key,date:d,time:t,ln:pos,lock:lock?1:0,tot:T,def:D,used:u}).then(r=>{S.capPend=Math.max(0,S.capPend-1);if(!r.ok){handleErr(r);if(!S.capPend)load();return}if(r.capLog)S.d.capLog=r.capLog;if(!S.capPend){capOk(r);render()}}).catch(()=>{S.capPend=Math.max(0,S.capPend-1);toast(ERR.net);if(!S.capPend)load()})}
 const capQ={};
 function capBump(id,dl,ln){const [key,d,t]=id.split("|"),c=capOf(key,d,t),D=capDefOf(key);const n=Math.max(0,Math.min(999,(c?c.n:D)+dl));
  const C=S.d.caps=S.d.caps||[];let x=C.find(z=>z.key===key&&z.date===d&&(z.time||"")===t);if(!x){x={ag:S.d.view.name,key,date:d,time:t,n};C.push(x)}x.n=n;buzz();render();
@@ -1299,12 +1305,14 @@ function openBlk(){const ks=ownKeys();if(!ks.length)return;let key=S.tf&&ks.incl
 const LKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',ULI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-1.9"/></svg>';
 const capDefOf=key=>{const d=(S.d.capDef||{})[key];return d!=null?d:15};
 function agCard(c,k,ps,id,G){const key=c.key,t=c.t,cid=esc(key+"|"+k+"|"+t),D=capDefOf(key),cp=capOf(key,k,t),n=cp?cp.n:D,mine=ps.filter(p=>!p.own),own=ps.filter(p=>p.own),u=mine.length,tot=Math.max(D,n,u),past=noCap()||k<TD()||(k===TD()&&/^\d\d:\d\d$/.test(t)&&tmin(t)<=nowCL().m);
- const free=Math.max(0,n-u),lk=Math.max(0,tot-Math.max(n,u)),wa=ps.filter(p=>p.phone).length,txt=guideText(k,ps);let i=0,L="";
+ const lk0=Math.max(0,tot-Math.max(n,u)),wa=ps.filter(p=>p.phone).length,txt=guideText(k,ps);let L="",free=0;
+ const LKS=capLines(cp,D,u),T=cp&&cp.ln?n+cp.ln.length:tot;
  const row=(p,num,cls)=>`<div class="lnr f${cls}" data-id="${esc(p.id)}"><i>${num}</i><div class="lnm"><b>${esc(title(p.name))}${p.pay==="no"?'<em class="np">No pagó</em>':""}${p.own?'<em class="ow">Cliente propio · sin comisión</em>':""}${p.rv===1?'<em class="lrv2 y">✓ Rachval</em>':p.rv===0?'<em class="lrv2 n">Sin Rachval</em>':""}</b>${p.hostel?`<a class="lad" href="${maps(p.hostel)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${I.pin}<span>${esc(p.hostel)}</span></a>`:""}</div><div class="lrt">${p.shoe||p.shirt?`<span class="lsz">${p.shoe?`<span><small>👟</small>${esc(p.shoe)}</span>`:""}${p.shirt?`<span><small>👕</small>${esc(p.shirt)}</span>`:""}</span>`:p.sizes&&/[0-9a-z]/i.test(p.sizes)?`<span class="lsz"><span>${esc(/verif|\?/i.test(p.sizes)?"Talla ?":p.sizes)}</span></span>`:""}${p.rv===1?'<span class="lrv y">✓ Rachval</span>':p.rv===0?'<span class="lrv n">Sin Rachval</span>':""}${p.phone?`<a class="lwa" href="${waURL(p.phone)}" target="${WT}" rel="noopener">${waI}<span>${esc(phf(p.phone))}</span></a>`:'<span class="lwa lno">Sin número</span>'}</div></div>`;
- mine.forEach(p=>{i++;L+=row(p,i,i>n?" x":"")});
- own.forEach(p=>{L+=row(p,"+"," o")});
- for(let j=0;j<free;j++){i++;L+=`<div class="lnr e"><i>${i}</i><span>Libre</span>${past?"":`<button class="lb" data-cn="-1" data-ln="${i}" data-id="${cid}" aria-label="Bloquear un cupo" title="Bloquear este cupo">${ULI}</button>`}</div>`}
- for(let j=0;j<lk;j++){i++;L+=`<div class="lnr l"><i>${i}</i><span>${LKI}Bloqueado</span>${past?"":`<button class="lb on" data-cn="1" data-ln="${i}" data-id="${cid}" aria-label="Desbloquear un cupo" title="Desbloquear este cupo">${LKI}</button>`}</div>`}
+ {const q=[...mine],N=Math.max(T,u+LKS.size);let placed=0;
+  for(let pos=1;pos<=N;pos++){if(LKS.has(pos))L+=`<div class="lnr l"><i>${pos}</i><span>${LKI}Bloqueado</span>${past?"":`<button class="lb on" data-lk="0" data-ln="${pos}" data-id="${cid}" aria-label="Desbloquear el espacio ${pos}" title="Desbloquear este espacio">${LKI}</button>`}</div>`;
+   else if(q.length){placed++;L+=row(q.shift(),pos,placed>n?" x":"")}
+   else{free++;L+=`<div class="lnr e"><i>${pos}</i><span>Libre</span>${past?"":`<button class="lb" data-lk="1" data-ln="${pos}" data-id="${cid}" aria-label="Bloquear el espacio ${pos}" title="Bloquear este espacio">${ULI}</button>`}</div>`}}
+  own.forEach(p=>{L+=row(p,"+"," o")})}
  const st=u>n?"bad":free===0?"full":free<=2?"low":"";
  return`<div class="sc2 agc"><div class="sc2-h"><b class="sc2-t">${esc(t)}</b><span class="sc2-k">${c.T.e} ${esc(c.T.s)}</span>${/^\d\d:\d\d$/.test(t)&&(S.d.times&&S.d.times[key]||[]).length&&!(S.d.times[key]||[]).some(x=>String(x).trim()===t)?`<span class="spx">⭐ Horario especial${k===TD()?" de hoy":k===addD(TD(),1)?" de mañana":""}</span>`:""}<span class="agq ${st}">${u>n?"⚠ "+(u-n)+" de más":n===0?"🔒 Cerrado":free+" libres"}<small>${u} de ${n} cupos</small></span>${ownPlus(key,k,t)}</div>
  <div class="ln">${L}</div>
@@ -2113,6 +2121,7 @@ document.addEventListener("click",e=>{
  const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),h=(bar?bar.getBoundingClientRect().bottom:0)+8,y=sl.getBoundingClientRect().top+window.scrollY-h;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})},40);return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
+ const lkb=t.closest("[data-lk]");if(lkb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capLine(lkb.dataset.id,+lkb.dataset.ln,lkb.dataset.lk==="1");return}
  const cnb=t.closest("[data-cn]");if(cnb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capBump(cnb.dataset.id,+cnb.dataset.cn,cnb.dataset.ln);return}
  const cqb=t.closest("[data-cq2]");if(cqb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}const [key,d,tt]=cqb.dataset.cq2.split("|");buzz();saveCap(key,d,tt,"");return}
  const czb=t.closest("[data-cz]");if(czb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}const [key,d,tt]=czb.dataset.cz.split("|");buzz();saveCap(key,d,tt,czb.dataset.open?reopenN(key,d,tt):0);return}
