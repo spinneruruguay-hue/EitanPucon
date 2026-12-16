@@ -2140,7 +2140,7 @@ document.addEventListener("click",e=>{
  const dp=t.closest("[data-d]");if(dp&&!dp.classList.contains("cal")){goDay(dp.dataset.d);return}
  const tf=t.closest("[data-tf]");if(tf){S.tf=tf.dataset.tf;render();return}
  const cpb=t.closest("[data-cap]");if(cpb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}openCap(cpb.dataset.cap);return}
- const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),h=(bar?bar.getBoundingClientRect().bottom:0)+8,y=sl.getBoundingClientRect().top+window.scrollY-h;window.scrollTo({top:Math.max(0,y),behavior:"smooth"})},40);return}
+ const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];render();if(op)setTimeout(()=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const bar=$("#bar"),h=(bar?bar.getBoundingClientRect().bottom:0)+8,r=sl.getBoundingClientRect(),vh=window.innerHeight-12;if(r.top>=h&&r.bottom<=vh)return;const dy=r.top<h?r.top-h:Math.min(r.bottom-vh,r.top-h);if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:"smooth"})},40);return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
  const lkb=t.closest("[data-lk]");if(lkb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capLine(lkb.dataset.id,+lkb.dataset.ln,lkb.dataset.lk==="1");return}
