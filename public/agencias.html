@@ -810,6 +810,14 @@ body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
 .lsz{display:inline-flex;gap:4px;flex:none}.lsz span{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:800;background:#fff;border-radius:7px;padding:2px 6px;box-shadow:inset 0 0 0 1px var(--line)}.lsz small{font-size:10px}
 .lwa{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:999px;background:var(--wa-bg);color:var(--wa-t);font-size:12px;font-weight:750;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}.lwa svg{width:14px;height:14px}
 @media(max-width:600px){.lnr.f{grid-template-columns:20px minmax(0,1fr) auto}.lnr.f>i{grid-row:1/3;align-self:start;padding-top:2px}.lnr.f .lnm{grid-column:2/4}.lnr.f .lsz{grid-column:2;grid-row:2}.lnr.f .lwa{grid-column:3;grid-row:2}}
+/* v31 dirección prolija: siempre debajo del nombre, gris, sin subrayado */
+.lnm{flex-direction:column;align-items:flex-start!important;gap:1px!important}
+.lnm>b{display:flex;align-items:center;gap:6px}
+.lad{color:var(--muted)!important;font-weight:500!important;font-size:11.5px!important}
+.lad span{text-decoration:none!important}
+.lad svg{opacity:.7}
+.lad:hover span{text-decoration:underline!important}
+.lnr.f{align-items:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -1215,7 +1223,7 @@ const LKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const capDefOf=key=>{const d=(S.d.capDef||{})[key];return d!=null?d:15};
 function agCard(c,k,ps,id,G){const key=c.key,t=c.t,cid=esc(key+"|"+k+"|"+t),D=capDefOf(key),cp=capOf(key,k,t),n=cp?cp.n:D,mine=ps.filter(p=>!p.own),own=ps.filter(p=>p.own),u=mine.length,tot=Math.max(D,n,u),past=k<TD()||(k===TD()&&/^\d\d:\d\d$/.test(t)&&tmin(t)<=nowCL().m);
  const free=Math.max(0,n-u),lk=Math.max(0,tot-Math.max(n,u)),wa=ps.filter(p=>p.phone).length,txt=guideText(k,ps);let i=0,L="";
- const row=(p,num,cls)=>`<div class="lnr f${cls}" data-id="${esc(p.id)}"><i>${num}</i><div class="lnm"><b>${esc(title(p.name))}</b>${p.pay==="no"?'<em class="np">No pagó</em>':""}${p.own?'<em class="ow">Tu cliente</em>':""}${p.hostel?`<a class="lad" href="${maps(p.hostel)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${I.pin}<span>${esc(p.hostel)}</span></a>`:""}</div>${p.shoe||p.shirt?`<span class="lsz">${p.shoe?`<span><small>👟</small>${esc(p.shoe)}</span>`:""}${p.shirt?`<span><small>👕</small>${esc(p.shirt)}</span>`:""}</span>`:p.sizes&&/[0-9a-z]/i.test(p.sizes)?`<span class="lsz"><span>${esc(p.sizes)}</span></span>`:""}${p.phone?`<a class="lwa" href="${waURL(p.phone)}" target="${WT}" rel="noopener">${waI}<span>${esc(phf(p.phone))}</span></a>`:""}</div>`;
+ const row=(p,num,cls)=>`<div class="lnr f${cls}" data-id="${esc(p.id)}"><i>${num}</i><div class="lnm"><b>${esc(title(p.name))}${p.pay==="no"?'<em class="np">No pagó</em>':""}${p.own?'<em class="ow">Tu cliente</em>':""}</b>${p.hostel?`<a class="lad" href="${maps(p.hostel)}" target="_blank" rel="noopener" title="Abrir en Google Maps">${I.pin}<span>${esc(p.hostel)}</span></a>`:""}</div>${p.shoe||p.shirt?`<span class="lsz">${p.shoe?`<span><small>👟</small>${esc(p.shoe)}</span>`:""}${p.shirt?`<span><small>👕</small>${esc(p.shirt)}</span>`:""}</span>`:p.sizes&&/[0-9a-z]/i.test(p.sizes)?`<span class="lsz"><span>${esc(p.sizes)}</span></span>`:""}${p.phone?`<a class="lwa" href="${waURL(p.phone)}" target="${WT}" rel="noopener">${waI}<span>${esc(phf(p.phone))}</span></a>`:""}</div>`;
  mine.forEach(p=>{i++;L+=row(p,i,i>n?" x":"")});
  own.forEach(p=>{L+=row(p,"+"," o")});
  for(let j=0;j<free;j++){i++;L+=`<div class="lnr e"><i>${i}</i><span>Libre</span>${past?"":`<button class="lb" data-cn="-1" data-id="${cid}" aria-label="Bloquear un cupo" title="Bloquear este cupo">${ULI}</button>`}</div>`}
