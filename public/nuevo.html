@@ -1189,7 +1189,258 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <style>/*p290 numeros alineados*/#tours .sky-hl,#tours-tr .sky-hl,.sky-hl{align-items:stretch!important}#tours .sky-hl span,#tours-tr .sky-hl span,#volcan .sky-hl span,.sky-hl span{justify-content:flex-start!important;padding-top:11px!important;gap:3px!important}#tours .sky-hl b,#tours-tr .sky-hl b,.sky-hl b{display:block;line-height:1.15!important}</style>
 <style>/*p295 inscripción súper simple + clima "מגיע בקרוב"*/.bk.is-simple .bk-plan{background:none!important;box-shadow:none!important;padding:0!important;border:0!important}#bk .bk-plan>b.ss-h{display:flex!important;font-size:16px!important;color:#111827!important;margin:4px 0 10px!important}.ss-g button:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 4px);justify-self:center}.ss-h{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 10px;font-size:16px;font-weight:800;color:#111827;text-align:center}.ss-h i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#111827;color:#fff;font-size:12.5px}.ss-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.ss-g button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;padding:8px 6px;border-radius:16px;background:#f4f5f7;text-align:center;position:relative;transition:background .15s,box-shadow .15s}.ss-g button span{font-size:22px;line-height:1}.ss-g button b{font-size:13.5px;line-height:1.2;color:#111827}.ss-g button small{font-size:11.5px;color:#6b7280}.ss-g button.on{background:#f5f3ff;box-shadow:inset 0 0 0 2px #7c3aed}.ss-g button.on::after{content:"✓";position:absolute;top:6px;inset-inline-end:8px;width:20px;height:20px;border-radius:50%;background:#7c3aed;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}.ss-c{margin:0 0 10px;padding:12px;border-radius:16px;background:#faf9ff;box-shadow:inset 0 0 0 1.5px #ede9fe}.ss-ch{display:flex;align-items:center;justify-content:center;gap:6px;position:relative;margin-bottom:8px;font-weight:800;font-size:14.5px;color:#3b0764}.ss-ch button{all:unset;cursor:pointer;position:absolute;inset-inline-end:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ede9fe;color:#5b21b6;font-size:12px}.ss-d{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ss-d::-webkit-scrollbar{display:none}.ss-d button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:58px;height:54px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1.5px #e5e7eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.ss-d button small{font-size:11px;color:#6b7280}.ss-d button b{font-size:14px;color:#111827}.ss-d button.on{background:linear-gradient(135deg,#6d28d9,#c026d3);box-shadow:none}.ss-d button.on small,.ss-d button.on b{color:#fff}.ss-t{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.ss-t button{all:unset;box-sizing:border-box;cursor:pointer;height:36px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #e5e7eb;font-weight:800;font-size:14px;color:#111827;direction:ltr}.ss-t button.on{background:#111827;color:#fff;box-shadow:none}.ss-hint{display:block;text-align:center;font-size:13px;color:#6b7280;margin:-4px 0 8px}.ss-c.bad{box-shadow:inset 0 0 0 2px #e11d48}#st-auto{cursor:default!important;position:relative}#st-auto>i{font-size:0!important}#st-auto>i::after{content:"מגיע בקרוב ✨";font-size:14px;font-style:normal;font-weight:900}html[lang=en] #st-auto>i::after{content:"Coming soon ✨"}#pl-ai{display:none!important}</style>
 <style>/*p299 sin cruces + gráfica*/.ss-d button.off,.ss-t button.off{opacity:.3;text-decoration:line-through;cursor:not-allowed}.ss-tl{margin:0 0 14px;padding:12px 12px 8px;border-radius:16px;background:#0f172a;color:#fff}.tl-r{display:flex;align-items:center;gap:8px;margin-bottom:8px}.tl-d{flex:none;width:54px;font-size:11.5px;font-weight:800;color:#cbd5e1;text-align:center}.tl-t{position:relative;flex:1;height:40px;border-radius:10px;background:rgba(255,255,255,.07);overflow:hidden}.tl-t>i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}.tl-b{position:absolute;top:3px;bottom:3px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05;overflow:hidden;box-shadow:0 2px 8px -2px rgba(0,0,0,.5)}.tl-b em{font-style:normal;font-size:13px}.tl-b small{font-size:9.5px;letter-spacing:-.2px;font-weight:800;color:#fff;white-space:nowrap}.tl-axr{margin-bottom:2px}.tl-ax{position:relative;flex:1;height:14px}.tl-ax span{position:absolute;transform:translateX(-50%);font-size:10px;color:#94a3b8}.tl-ax span:first-child{transform:none}.tl-ax span:last-child{transform:translateX(-100%)}.tl-ok{margin:6px 0 2px;font-size:11.5px;color:#86efac;text-align:center}</style>
-<style>/*p301 copiar el código*/.bk-why2{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .2s}.bk-why2:active{transform:scale(.99)}.bk-why2 .cpk{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#6d28d9;margin:-2px 0 6px}.bk-why2.cp{background:#dcfce7!important}.bk-why2.cp .cpk{color:#15803d}</style><style>/*p307*/#bk .ss-g button em.ss-mc,#bk .ss-g button em.ss-nt{all:unset;display:block;font-style:normal;font-size:11px;font-weight:800;line-height:1.3;margin-top:4px;text-align:center}#bk .ss-mc{color:#7c3aed}#bk .ss-nt{color:#b45309}#bk .ss-nt.in{text-align:center;margin:8px 0 0;font-size:12px}#bk .ss-off{display:block;text-align:center;margin:8px 4px 0;font-size:12px;line-height:1.45;color:#be123c;font-weight:600}#bk .ss-off b{font-weight:800}#bk .ss-g button em.ss-mc{color:#7c3aed}#bk .ss-g button em.ss-nt{color:#b45309}</style></head>
+<style>/*p301 copiar el código*/.bk-why2{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .2s}.bk-why2:active{transform:scale(.99)}.bk-why2 .cpk{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#6d28d9;margin:-2px 0 6px}.bk-why2.cp{background:#dcfce7!important}.bk-why2.cp .cpk{color:#15803d}</style><style>/*p307*/#bk .ss-g button em.ss-mc,#bk .ss-g button em.ss-nt{all:unset;display:block;font-style:normal;font-size:11px;font-weight:800;line-height:1.3;margin-top:4px;text-align:center}#bk .ss-mc{color:#7c3aed}#bk .ss-nt{color:#b45309}#bk .ss-nt.in{text-align:center;margin:8px 0 0;font-size:12px}#bk .ss-off{display:block;text-align:center;margin:8px 4px 0;font-size:12px;line-height:1.45;color:#be123c;font-weight:600}#bk .ss-off b{font-weight:800}#bk .ss-g button em.ss-mc{color:#7c3aed}#bk .ss-g button em.ss-nt{color:#b45309}</style><style>/*p309 sección hostel (diseño de Eitan/Natalia)*/
+/* ===== Sección Hostal · usa los mismos tokens y componentes del sitio ===== */
+#hostel{background:var(--ink);color:#fff;scroll-margin-top:78px}
+#hostel{padding-top:0}
+#hostel .hs-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-height:clamp(480px,74vh,720px);display:grid;align-items:end;margin-bottom:40px}
+#hostel .hs-hero-bg{position:absolute;inset:0;z-index:-2;background:#2a3b44 url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/J25_041_Volc%C3%A1n_Villarrica.jpg/1920px-J25_041_Volc%C3%A1n_Villarrica.jpg') center/cover no-repeat}
+#hostel .hs-hero-bg svg,#hostel .hs-hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* mismo degradado que el inicio de la página: la foto baja al negro de la sección */
+#hostel .hs-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(14,20,18,.55) 0%,rgba(14,20,18,.22) 26%,rgba(14,20,18,.62) 50%,rgba(14,20,18,.9) 82%,#0e1412 100%),radial-gradient(80% 50% at 85% 75%,rgba(255,90,31,.22),transparent 60%)}
+#hostel .hs-hero-in{width:min(1180px,92vw);margin-inline:auto;padding-top:130px;padding-bottom:64px}
+#hostel .hs-hero .kicker{color:#ffb38a}
+#hostel .hs-hero h2{font-size:clamp(50px,7.4vw,104px);line-height:1;margin:10px 0 16px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45),0 6px 34px rgba(0,0,0,.55)}
+#hostel .hs-hero p{max-width:44ch;margin:0 0 28px;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.55;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 18px rgba(0,0,0,.6)}
+#hostel .hs-ctas{display:flex;flex-wrap:wrap;gap:12px}
+#hostel .hs-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font:700 16px "Heebo",system-ui,sans-serif;text-decoration:none;transition:transform .2s,background .2s}
+#hostel .hs-btn:hover{transform:translateY(-2px)}
+#hostel .hs-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#hostel .hs-btn.lava{background:var(--lava);color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,31,.8)}
+#hostel .hs-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#hostel #hs-rooms,#hostel #hs-book{scroll-margin-top:96px}
+
+/* Habitaciones */
+#hostel .hs-rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#hostel .hs-room{background:#18201d;border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -32px rgba(0,0,0,.9);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+#hostel .hs-room:hover{transform:translateY(-6px);box-shadow:0 34px 70px -30px rgba(0,0,0,.95)}
+#hostel .hs-img{all:unset;box-sizing:border-box;cursor:zoom-in;width:100%;position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#22302b,#141b18);display:grid;place-items:center}
+#hostel .hs-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+#hostel .hs-room:hover .hs-img img{transform:scale(1.06)}
+#hostel .hs-ph{width:64px;height:64px;color:rgba(255,255,255,.16)}
+#hostel .hs-img .tag{z-index:1}
+#hostel .hs-img .price{z-index:1}
+#hostel .hs-img:focus-visible{outline:2px solid var(--lava);outline-offset:-2px}
+#hostel .hs-count{position:absolute;z-index:1;bottom:14px;inset-inline-start:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(14,20,18,.72);color:#fff;font-size:12.5px;font-weight:700;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#hostel .hs-count svg{width:14px;height:14px}
+#hostel .hs-more{all:unset;cursor:pointer;align-self:flex-start;margin:auto 0 12px;font-weight:700;font-size:14.5px;color:#ffb38a;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#hostel .hs-more:hover{color:#fff}
+#hostel .hs-more:focus-visible{outline:2px solid var(--lava);outline-offset:3px;border-radius:4px}
+#hostel .hs-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+#hostel .hs-body h3{margin:0 0 4px;font-size:21px;line-height:1.2;color:#fff}
+#hostel .hs-body .sub{color:rgba(255,255,255,.68);font-size:15px;margin:0 0 14px}
+#hostel .hs-muchi{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;background:rgba(255,90,31,.15);color:#ffb38a;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,138,61,.4)}
+#hostel .hs-pick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-align:center;transition:transform .2s,background .2s}
+#hostel .hs-pick:hover{transform:translateY(-2px);background:#f1eee8}
+#hostel .hs-pick:focus-visible{outline:2px solid var(--lava);outline-offset:3px}
+
+/* Ubicaciones */
+#hostel .hs-where{margin-top:30px;display:grid;grid-template-columns:1.3fr 1fr;background:#fff;color:var(--ink);border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);overflow:hidden}
+#hostel .hs-map{background:#efe9df;display:flex;align-items:center}
+#hostel .hs-map svg{display:block;width:100%;height:auto;direction:ltr}
+#hostel .hs-st0{stroke:#e0d7c7;fill:none;stroke-linecap:round}
+#hostel .hs-st1{stroke:#fff;fill:none;stroke-linecap:round}
+#hostel .hs-stl{fill:#a39b8d;font:700 24px "Heebo",system-ui,sans-serif;letter-spacing:.02em}
+#hostel .hs-dist line{stroke:rgba(14,20,18,.35);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+#hostel .hs-dist text{fill:var(--muted);font:600 26px "Heebo",system-ui,sans-serif}
+#hostel .hs-pin{cursor:pointer;outline:none}
+#hostel .hs-pin .halo{fill:var(--lava);opacity:.16;transition:opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center}
+#hostel .hs-pin .dot{fill:var(--lava);stroke:#fff;stroke-width:6}
+#hostel .hs-pin .lbl{fill:var(--ink);font:800 34px "Heebo",system-ui,sans-serif;paint-order:stroke;stroke:#efe9df;stroke-width:10px;stroke-linejoin:round}
+#hostel .hs-pin.on .halo,#hostel .hs-pin:focus-visible .halo{opacity:.34;transform:scale(1.3)}
+#hostel .hs-locs{padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:center}
+#hostel .hs-locs h3{font-size:28px;margin:6px 0 6px;line-height:1.15}
+#hostel .hs-locs>p{margin:0 0 16px;color:var(--muted)}
+#hostel .hs-locgrid{grid-template-columns:repeat(2,1fr);margin-top:22px}
+#hostel .hs-lcard.on{box-shadow:0 0 0 2px var(--lava),0 30px 60px -32px rgba(0,0,0,.9)}
+#hostel .hs-lcard .hs-img{aspect-ratio:16/10}
+#hostel .hs-loc{all:unset;box-sizing:border-box;cursor:pointer;width:calc(100% + 20px);display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:14px;padding:10px;margin:0 -10px;border-radius:18px;color:var(--ink);text-align:start;transition:background .2s}
+#hostel .hs-loc+.hs-loc{margin-top:4px}
+#hostel .hs-loc img{width:62px;height:78px;border-radius:14px;object-fit:cover;background:#e9e3d8}
+#hostel .hs-loc b{display:block;font-size:18px;line-height:1.25}
+#hostel .hs-loc small{display:block;font-size:13.5px;color:var(--muted)}
+#hostel .hs-loc .go{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--lava);white-space:nowrap}
+#hostel .hs-loc .go svg{width:14px;height:14px}
+#hostel .hs-loc.on,#hostel .hs-loc:focus-visible{background:#f6f4ef;outline:none}
+#hostel .hs-loc:focus-visible{box-shadow:inset 0 0 0 2px var(--lava)}
+
+/* Pasos */
+#hostel .hs-steps{margin-top:70px}
+#hostel .hs-steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:hs;margin:0;padding:0;list-style:none}
+#hostel .hs-steps .sec-head h2{color:#fff}
+#hostel .hs-step{background:#18201d;border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:26px 24px;position:relative;box-shadow:0 30px 60px -32px rgba(0,0,0,.9)}
+#hostel .hs-step::before{counter-increment:hs;content:counter(hs);display:block;font-family:"Secular One";font-size:56px;line-height:1;color:var(--lava);opacity:.9}
+#hostel .hs-step h3{margin:10px 0 6px;font-size:20px;color:#fff}
+#hostel .hs-step p{margin:0;color:rgba(255,255,255,.68);font-size:15.5px}
+#hostel .hs-steps .alert{margin:18px 0 0;background:rgba(255,90,31,.12);border-color:rgba(255,138,61,.45)}
+#hostel .hs-steps .alert p{color:#ffd9c4}
+#hostel .hs-steps .alert svg{color:#ff8a3d}
+#hostel .hs-steps .alert a{color:#ffb38a;font-weight:700}
+
+/* Formulario (mismo estilo que el formulario de inscripción del sitio) */
+#hostel .hs-book{margin-top:70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:#fff;border:1px solid rgba(255,255,255,.08);border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);overflow:hidden;background-image:linear-gradient(90deg,#6d28d9,#c026d3,#f97316);background-size:100% 5px;background-repeat:no-repeat}
+#hostel .hs-sum{background:#18201d;color:#fff;padding:34px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#hostel .hs-sum::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.22),transparent 62%);top:-260px;inset-inline-start:-220px;pointer-events:none}
+#hostel .hs-sum-in{position:sticky;top:96px;display:flex;flex-direction:column}
+#hostel .hs-sum h3{font-family:"Secular One";font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 4px}
+#hostel .hs-sum>p{margin:0 0 20px;color:rgba(255,255,255,.7);font-size:15px}
+#hostel .hs-sum dl{margin:0;display:grid;gap:0}
+#hostel .hs-sum dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+#hostel .hs-sum dt{color:rgba(255,255,255,.62);font-size:14.5px}
+#hostel .hs-sum dd{margin:0;font-weight:700;text-align:end;font-size:15.5px}
+#hostel .hs-total{margin:18px 0 4px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#hostel .hs-total small{flex-basis:100%;color:rgba(255,255,255,.62);font-size:13.5px;font-weight:600}
+#hostel .hs-total b{font-family:"Secular One";font-weight:400;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums}
+#hostel .hs-total .cur{font-size:.5em;color:rgba(255,255,255,.6);margin-inline-end:6px}
+#hostel .hs-total i{font-style:normal;color:#ffb38a;font-weight:700;font-size:16px}
+#hostel .hs-split{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 22px}
+#hostel .hs-split div{border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+#hostel .hs-split div.dep{background:linear-gradient(135deg,rgba(255,90,31,.28),rgba(255,138,61,.08));border-color:rgba(255,138,61,.55)}
+#hostel .hs-split small{display:block;font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.35}
+#hostel .hs-split b{display:block;font-size:19px;margin-top:2px;white-space:nowrap}
+#hostel .hs-empty{margin:18px 0 22px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.72);font-size:14.5px;text-align:center}
+#hostel .hs-go{all:unset;box-sizing:border-box;cursor:pointer;margin-top:4px;width:100%;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(120deg,#6d28d9,#c026d3 50%,#f97316);color:#fff;font:800 17px "Heebo",system-ui,sans-serif;box-shadow:0 12px 26px -12px rgba(192,38,211,.8);transition:transform .2s}
+#hostel .hs-go:hover{transform:translateY(-2px)}
+#hostel .hs-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#hostel .hs-go svg{width:22px;height:22px}
+#hostel .hs-err{margin:12px 0 0;color:#ff9b9b;font-weight:700;font-size:14px;text-align:center;min-height:1.2em}
+#hostel .hs-fine{margin:10px 0 0;color:rgba(255,255,255,.55);font-size:12.5px;text-align:center}
+
+#hostel .hs-f{padding:34px 30px 30px;display:flex;flex-direction:column;gap:18px;color:#14181f}
+#hostel .hs-f h3{font-size:24px;margin:0;line-height:1.2}
+#hostel .hs-f .hs-lead{margin:-12px 0 0;color:#6b7280;font-size:14.5px}
+#hostel .hs-lbl{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700;color:#374151}
+#hostel .hs-lbl small{font-weight:500;color:#6b7280;font-size:12.5px}
+#hostel .hs-in{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 14px;border-radius:13px;background:#f4f5f7;border:1.5px solid transparent;font:500 16px "Heebo",system-ui,-apple-system,sans-serif;color:#14181f;transition:border-color .2s,background .2s}
+#hostel textarea.hs-in{height:auto;min-height:96px;padding:12px 14px;line-height:1.5;white-space:pre-wrap}
+#hostel .hs-in:focus{background-color:#fff;border-color:#c026d3}
+#hostel .hs-in.bad{border-color:#e11d48;background-color:#fff5f6}
+#hostel .hs-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#hostel .hs-row .hs-lbl{min-width:0}
+#hostel input[type=date].hs-in{min-width:0;max-width:100%}
+#hostel fieldset{border:0;margin:0;padding:0;min-width:0}
+#hostel legend{padding:0;margin-bottom:8px;font-size:13.5px;font-weight:700;color:#374151}
+#hostel .hs-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hostel .hs-tile{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:#f4f5f7;transition:background .2s,box-shadow .2s}
+#hostel .hs-tile input{position:absolute;opacity:0;pointer-events:none}
+#hostel .hs-tile b{font-size:14.5px;line-height:1.3}
+#hostel .hs-tile span{font-size:13px;color:#6b7280}
+#hostel .hs-tile:has(input:checked){background:#fdf4ff;box-shadow:inset 0 0 0 2px #c026d3}
+#hostel .hs-tile:has(input:focus-visible){outline:2px solid #c026d3;outline-offset:2px}
+#hostel .hs-guest{border-radius:18px;background:#f8f8fa;box-shadow:inset 0 0 0 1px #eceef2;padding:14px;display:grid;gap:10px}
+#hostel .hs-guest+.hs-guest{margin-top:10px}
+#hostel .hs-gh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+#hostel .hs-gh b{font-size:14.5px;color:#14181f}
+#hostel .hs-guest .hs-in{background:#fff;border-color:#e5e7eb}
+#hostel .hs-guest .hs-in:focus{border-color:#c026d3}
+#hostel .hs-guest .hs-in.bad{border-color:#e11d48;background:#fff5f6}
+#hostel .hs-tel{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:6px}
+#hostel select.hs-cc{cursor:pointer;padding:0 26px 0 10px;background-image:linear-gradient(45deg,transparent 50%,#6b7280 50%),linear-gradient(135deg,#6b7280 50%,transparent 50%);background-position:calc(100% - 15px) 21px,calc(100% - 10px) 21px;background-size:5px 5px;background-repeat:no-repeat;direction:ltr}
+#hostel .hs-gwa-note{font-size:13px;color:#6b7280;font-weight:500;padding:12px 0 0}
+#hostel .hs-check{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14.5px;font-weight:600;color:#374151;cursor:pointer}
+#hostel .hs-check input{width:20px;height:20px;accent-color:#c026d3;margin:0}
+#hostel .hs-check[hidden]{display:none}
+#hostel .hs-seg{display:inline-flex;gap:4px;padding:4px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #e5e7eb;height:44px;box-sizing:border-box}
+#hostel .hs-mw{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#hostel .hs-mw .hs-mlbl{margin:0}
+#hostel .hs-seg button{all:unset;cursor:pointer;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;color:#6b7280;display:flex;align-items:center;transition:background .2s,color .2s}
+#hostel .hs-seg button[aria-pressed="true"]{background:linear-gradient(135deg,#6d28d9,#c026d3);color:#fff}
+#hostel .hs-seg button:focus-visible{outline:2px solid #c026d3;outline-offset:1px}
+#hostel .hs-mlbl{font-size:12px;font-weight:700;color:#6b7280;margin-bottom:6px;display:block}
+#hostel .hs-x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:transparent;color:#6b7280;box-sizing:border-box}
+#hostel .hs-x:hover{color:#e11d48;background:#fff5f6}
+#hostel .hs-x:focus-visible{outline:2px solid #c026d3;outline-offset:1px}
+#hostel .hs-x svg{width:18px;height:18px}
+#hostel .hs-add{all:unset;cursor:pointer;margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;color:#7c3aed;font-weight:800;font-size:14.5px;box-shadow:inset 0 0 0 1.5px #ddd6fe;transition:background .2s}
+#hostel .hs-add:hover{background:#f5f3ff}
+#hostel .hs-add:focus-visible{outline:2px solid #c026d3;outline-offset:2px}
+#hostel .hs-mhint{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#fff1e8;color:#6b2a0c;font-size:13.5px;line-height:1.45}
+#hostel .hs-mhint img{width:58px;height:auto;border-radius:6px;flex:none;box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
+#hostel .hs-mhint[hidden]{display:none}
+
+/* Ventana de fotos y detalles */
+#hostel .hs-dlg{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:rgba(6,10,9,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#hostel .hs-dlg[hidden]{display:none}
+#hostel .hs-dlg-card{position:relative;width:min(1040px,100%);max-height:calc(100vh - 48px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#18201d;color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:26px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.9)}
+#hostel .hs-gal{position:relative;background:#0b100e;min-height:320px;aspect-ratio:4/3;max-height:calc(100vh - 48px)}
+#hostel .hs-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#hostel .hs-track::-webkit-scrollbar{display:none}
+#hostel .hs-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;min-width:0}
+#hostel .hs-slide img{width:100%;height:100%;object-fit:contain;display:block}
+#hostel .hs-soon{display:grid;place-items:center;gap:10px;height:100%;color:rgba(255,255,255,.55);font-weight:600;text-align:center;padding:24px}
+#hostel .hs-soon svg{width:56px;height:56px;color:rgba(255,255,255,.22)}
+#hostel .hs-nav{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+#hostel .hs-nav svg{width:20px;height:20px}
+#hostel .hs-nav.prev{inset-inline-start:14px}
+#hostel .hs-nav.next{inset-inline-end:14px}
+[dir="rtl"] #hostel .hs-nav svg{transform:scaleX(-1)}
+#hostel .hs-nav[hidden]{display:none}
+#hostel .hs-nav:focus-visible,#hostel .hs-dlg-x:focus-visible{outline:2px solid var(--lava);outline-offset:2px}
+#hostel .hs-pos{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(14,20,18,.72);font-size:13px;font-weight:700}
+#hostel .hs-pos:empty{display:none}
+#hostel .hs-dlg-body{padding:30px 28px 26px;overflow:auto;display:flex;flex-direction:column}
+#hostel .hs-dlg-body h3{font-family:"Secular One";font-weight:400;font-size:32px;line-height:1.1;margin:0 0 6px;padding-inline-end:44px}
+#hostel .hs-dlg-sub{margin:0 0 18px;color:rgba(255,255,255,.68);font-size:15.5px}
+#hostel .hs-dlg-price{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#hostel .hs-dlg-price span{border-radius:14px;padding:9px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.7)}
+#hostel .hs-dlg-price b{display:block;font-family:"Secular One";font-weight:400;font-size:22px;color:#fff;line-height:1.2}
+#hostel .hs-dlg-price span.hot{background:rgba(255,90,31,.15);border-color:rgba(255,138,61,.45)}
+#hostel .hs-feats{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+#hostel .hs-feats li{display:flex;align-items:center;gap:12px;font-size:16px}
+#hostel .hs-feats i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,61,.14);color:#ff8a3d}
+#hostel .hs-feats svg{width:20px;height:20px}
+#hostel .hs-dlg-acts{margin-top:auto;display:grid;gap:10px}
+#hostel .hs-dlg-acts a,#hostel .hs-dlg-acts button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;font-weight:800;font-size:16px;text-align:center}
+#hostel .hs-dlg-acts .lava{background:var(--lava);color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,31,.8)}
+#hostel .hs-dlg-acts .light{background:#fff;color:var(--ink)}
+#hostel .hs-dlg-acts a:focus-visible,#hostel .hs-dlg-acts button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#hostel .hs-dlg-acts svg{width:18px;height:18px}
+#hostel .hs-dlg-x{all:unset;cursor:pointer;position:absolute;z-index:3;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(14,20,18,.75);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#hostel .hs-dlg-x svg{width:18px;height:18px}
+html.hs-lock{overflow:hidden}
+@media (max-width:820px){
+  #hostel .hs-dlg{padding:0;place-items:end center}
+  #hostel .hs-dlg-card{grid-template-columns:minmax(0,1fr);max-height:94vh;border-radius:24px 24px 0 0;overflow:auto}
+  #hostel .hs-gal{aspect-ratio:4/3;min-height:0;max-height:none}
+  #hostel .hs-dlg-body{padding:22px 18px max(20px,env(safe-area-inset-bottom));overflow:visible}
+  #hostel .hs-dlg-body h3{font-size:26px}
+}
+
+@media (max-width:1100px){
+  #hostel .hs-rooms{grid-template-columns:repeat(2,1fr)}
+  #hostel .hs-rooms.hs-locgrid{grid-template-columns:repeat(2,1fr)}
+  #hostel .hs-steps-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  #hostel .hs-where,#hostel .hs-book{grid-template-columns:minmax(0,1fr)}
+  #hostel .hs-sum{order:2}
+  #hostel .hs-sum-in{position:static}
+}
+@media (max-width:640px){
+  #hostel .hs-hero{min-height:560px;margin-bottom:28px}
+  #hostel .hs-hero-bg{background-position:64% center}
+  #hostel .hs-hero-in{padding-top:110px;padding-bottom:44px}
+  #hostel .hs-btn{padding:13px 20px;font-size:15px}
+  #hostel .hs-rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-4vw;padding:4px 4vw 24px;scrollbar-width:none}
+  #hostel .hs-rooms::-webkit-scrollbar{display:none}
+  #hostel .hs-room{flex:0 0 80%;scroll-snap-align:center}
+  #hostel .hs-locs{padding:22px 18px 18px}
+  #hostel .hs-locs h3{font-size:24px}
+  #hostel .hs-steps,#hostel .hs-book{margin-top:48px}
+  #hostel .hs-steps-grid{grid-template-columns:1fr;gap:8px}
+  #hostel .hs-step{padding:14px 16px;padding-inline-start:58px;border-radius:16px}
+  #hostel .hs-step::before{position:absolute;inset-inline-start:18px;top:12px;font-size:32px}
+  #hostel .hs-step h3{margin:0 0 3px;font-size:17px}
+  #hostel .hs-step p{font-size:14px;line-height:1.5}
+  #hostel .hs-f{padding:26px 18px 22px}
+  #hostel .hs-sum{padding:26px 18px 22px}
+  #hostel .hs-tiles{grid-template-columns:1fr}
+  #hostel .hs-guest .hs-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){#hostel *{transition:none!important}}
+
+/*p309 barra hostel en el inicio: mismo estilo que las opciones de arriba*/a.hl-o.hl-hs{display:flex;width:100%;box-sizing:border-box;margin-top:10px;text-decoration:none;color:#fff;border:1px solid rgba(255,179,138,.3)}.hl-o.hl-hs i{background:linear-gradient(135deg,#ff8a3d,#ea580c)!important;box-shadow:0 8px 20px -8px rgba(234,88,12,.8)}.hl-o.hl-hs i svg{width:22px;height:22px;color:#fff}
+</style></head>
 <body>
 
 <!-- NAV -->
@@ -1205,6 +1456,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       <a href="#tours">אטרקציות</a>
       <a href="#schedule">לו״ז</a>
       <a href="#how">איך מזמינים</a>
+      <a href="#hostel">הוסטל</a>
       <a href="#money">כסף ותשלום</a>
     </nav>
     <div class="nav-end"><a class="nav-mc" href="https://www.muchiler.co.il/muchicard-signup.html" target="_blank" rel="noopener" title="מכבדים מוצ׳יקארד: הר הגעש ב-110,000"><img src="data:image/webp;base64,UklGRoQEAABXRUJQVlA4IHgEAACQFACdASpAACcAPm0skUWkIqGWrM7YQAbEtgBdmbHfp9s/Iz2Rbc/gN4VKVVAew77gPUA6RXmL/Wb1iPQBvAHoAeWx+4Hwl/3L/p+mFTAfwmPv/guFeXpwU7ZjjoI1fQM/5PMN9S/9sg2lFk0e3e78gHekO5m1LRwwRWT2qERdJ6F9dl3jAQAVeAe8i/1mH+haLDO/KAlcS3tWxRrqle2ZV1SAoXpora4bqS9WwAD+9reHfrCRu6+dC0MX1dhEeJBsR+9YPf+jjB9gRaIvlMqB3Suz3a3IcXoBKjztOlgUofjV107Tn2krerp+VRI1xwE5IVj894lgl/o0++RkbrWapMwttDf+H95eE6x1wJ2J3PrRLDBH9wW9cIDU9jdrwiSsHLAoUsit8Usj2DLWysetBajb09RcUS+y35PABVFuukY+TpUkFV8aybHfQ3+GRCH6yM9hq2d30Irpwk8JsO/aTuG95Jj9G20CnILeX9CRsdmflfwx5Sn/QPOwh2IjVNJDIZ0rJJ6mp93fe87WHlfUNLWt0OOZ2pXT+s8arv/hjGKX5he+Q0y/dZf4FXz5I/LWZP90wm4hgJEuGD2QA13t3f9A/UVKyg1m0PMdG0slkf1ScuX3QTPwRUuALu15Xj+RwENmCJ61lAWI8s+s1KGXZFJoKjzoVe3tjyS7OnDWFderXXGL9APjVD9d/XmhUDy3mZ5LfqjIPzXZHV3fL1/vcVWDE6Fz7LLjPHXEOECXedy10SZ7KFDQepuC0y5DP1ynDqPpQ/3xfG9q7+P+GPjUn8xGRBDq3dTAjLNIzs5fYEBC4fERDDBYC+LstHwQWY6cxDpo8yruL/b/c8r9EzxcG2F8JyEU3OeGavDxADQ+Z8qXvDUKP5p03mf0HBtkx+ZQj8kSuIazz3g2/4hOq0CCea6iSPxdLA/n2v7dvOzXNDCeWehgshFg72leX1WAJARrJwM2qkNihK7u+mmELhkTCWKCB2P/D/Y4atSW8YbCMA2hXS397Hy5zIFBzQ4ucMHWnCgnI/mnEwWz/UXY+BhI4N4nmZNe3Tfu01m7F5Wp2R29l0cKmnGc9TAzq5HBwjPcykguQYWq9s1bCK3b/rZhkSHuA1lMiHyVOQkuGjgtpVs/cHT8MMyBMW13NtinGUddyOPwuTAXIVrMXzmpQEaRW4ySN94WlrVL+MBr68L35VqjlVCXiE5ozPuFkQ2dimjFZ870Bf5+UENcShWlrY1jNFTweO4/4cQf3/wX1//Sw8mVaRRUCN45ONdvo0bZfX1/lX9C6HfP4/fxY0B5sjCi4lyesvXnSzA5QRHTAqfa5/Wfas5gvIW87wXAHuaoYYo0M8v91VhqM96YeA10SefHVoGXSG2oYRVjspKPNCCCBcrWzOmhN/A25cV0dBUYA3lSLMeIPz5xxecTdcRZwJ9vkI8rpUOa0A05l/TwN0crXfhWUmaRx+fl3aIJduzwEP+REVMdfzs+QSX0/pTY33kofDt+JCGNgMNq8ny76tV0R7v+SLMwAAAA" width="30" height="18" alt="Muchi Card"><small>מכבדים</small></a><a class="nav-me" id="nav-me" href="/viaje" title="מטיילים"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16.5 6.5l3 3M14 9l2.2 2.2"/></svg></i><span><small>איזור אישי</small><b>מטיילים</b></span></a><script>try{if(localStorage.getItem("ep_vt"))document.getElementById("nav-me").lastChild.textContent="הטיול שלי"}catch(e){}</script><div class="lng" data-lng><button class="lng-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="בחירת שפה"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="1.6" width="20" height="2.1" fill="#0038b8"/><rect y="10.3" width="20" height="2.1" fill="#0038b8"/><path d="M10 4.2l2.4 4.1H7.6zM10 9.8L7.6 5.7h4.8z" fill="none" stroke="#0038b8" stroke-width=".75"/></svg><span>עב</span><svg class="lng-ch" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lng-menu" role="menu"><a role="menuitemradio" aria-checked="true" href="/" hreflang="he" lang="he" class="on"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="1.6" width="20" height="2.1" fill="#0038b8"/><rect y="10.3" width="20" height="2.1" fill="#0038b8"/><path d="M10 4.2l2.4 4.1H7.6zM10 9.8L7.6 5.7h4.8z" fill="none" stroke="#0038b8" stroke-width=".75"/></svg><span class="lng-tx"><b>עברית</b><small>Hebrew</small></span><svg class="lng-ck" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a><a role="menuitemradio" aria-checked="false" href="/en.html" hreflang="en" lang="en"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><path d="M0 0h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.16h20v1.08H0zm0 2.15h20v1.08H0zm0 2.15h20v1.08H0zm0 2.16h20V14H0z" fill="#b22234"/><rect width="8.6" height="7.54" fill="#3c3b6e"/></svg><span class="lng-tx"><b>English</b><small>אנגלית</small></span></a><span role="menuitem" aria-disabled="true" class="soon" lang="es"><svg class="flg" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg><span class="lng-tx"><b>Español</b><small>בקרוב</small></span></span></div></div><button class="burger" id="burger" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
@@ -1234,6 +1486,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
     <a href="#santiago"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10"/><path d="M4 17h16v2H4zM8 19v2M16 19v2M5 11h14"/></svg></span><span><b>אוטובוס לסנטיאגו</b><small>לילה או בוקר · בבדיקה מראש</small></span></a>
     <a href="#schedule"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><b>שעות יציאה</b><small>מתי יוצאת כל אטרקציה</small></span></a>
     <a href="#how"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg></span><span><b>איך מזמינים</b><small>טופס, וואטסאפ ותשלום</small></span></a>
+    <a href="#hostel"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg></span><span><b>הוסטל</b><small>חדרים, מחירים והזמנה</small></span></a>
     <a href="#money"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>כסף ותשלום</b><small>איך מושכים בלי להפסיד · חשוב!</small></span></a>
     <a class="d-mc" href="https://www.muchiler.co.il/muchicard-signup.html" target="_blank" rel="noopener"><span class="di"><img src="data:image/webp;base64,UklGRoQEAABXRUJQVlA4IHgEAACQFACdASpAACcAPm0skUWkIqGWrM7YQAbEtgBdmbHfp9s/Iz2Rbc/gN4VKVVAew77gPUA6RXmL/Wb1iPQBvAHoAeWx+4Hwl/3L/p+mFTAfwmPv/guFeXpwU7ZjjoI1fQM/5PMN9S/9sg2lFk0e3e78gHekO5m1LRwwRWT2qERdJ6F9dl3jAQAVeAe8i/1mH+haLDO/KAlcS3tWxRrqle2ZV1SAoXpora4bqS9WwAD+9reHfrCRu6+dC0MX1dhEeJBsR+9YPf+jjB9gRaIvlMqB3Suz3a3IcXoBKjztOlgUofjV107Tn2krerp+VRI1xwE5IVj894lgl/o0++RkbrWapMwttDf+H95eE6x1wJ2J3PrRLDBH9wW9cIDU9jdrwiSsHLAoUsit8Usj2DLWysetBajb09RcUS+y35PABVFuukY+TpUkFV8aybHfQ3+GRCH6yM9hq2d30Irpwk8JsO/aTuG95Jj9G20CnILeX9CRsdmflfwx5Sn/QPOwh2IjVNJDIZ0rJJ6mp93fe87WHlfUNLWt0OOZ2pXT+s8arv/hjGKX5he+Q0y/dZf4FXz5I/LWZP90wm4hgJEuGD2QA13t3f9A/UVKyg1m0PMdG0slkf1ScuX3QTPwRUuALu15Xj+RwENmCJ61lAWI8s+s1KGXZFJoKjzoVe3tjyS7OnDWFderXXGL9APjVD9d/XmhUDy3mZ5LfqjIPzXZHV3fL1/vcVWDE6Fz7LLjPHXEOECXedy10SZ7KFDQepuC0y5DP1ynDqPpQ/3xfG9q7+P+GPjUn8xGRBDq3dTAjLNIzs5fYEBC4fERDDBYC+LstHwQWY6cxDpo8yruL/b/c8r9EzxcG2F8JyEU3OeGavDxADQ+Z8qXvDUKP5p03mf0HBtkx+ZQj8kSuIazz3g2/4hOq0CCea6iSPxdLA/n2v7dvOzXNDCeWehgshFg72leX1WAJARrJwM2qkNihK7u+mmELhkTCWKCB2P/D/Y4atSW8YbCMA2hXS397Hy5zIFBzQ4ucMHWnCgnI/mnEwWz/UXY+BhI4N4nmZNe3Tfu01m7F5Wp2R29l0cKmnGc9TAzq5HBwjPcykguQYWq9s1bCK3b/rZhkSHuA1lMiHyVOQkuGjgtpVs/cHT8MMyBMW13NtinGUddyOPwuTAXIVrMXzmpQEaRW4ySN94WlrVL+MBr68L35VqjlVCXiE5ozPuFkQ2dimjFZ870Bf5+UENcShWlrY1jNFTweO4/4cQf3/wX1//Sw8mVaRRUCN45ONdvo0bZfX1/lX9C6HfP4/fxY0B5sjCi4lyesvXnSzA5QRHTAqfa5/Wfas5gvIW87wXAHuaoYYo0M8v91VhqM96YeA10SefHVoGXSG2oYRVjspKPNCCCBcrWzOmhN/A25cV0dBUYA3lSLMeIPz5xxecTdcRZwJ9vkI8rpUOa0A05l/TwN0crXfhWUmaRx+fl3aIJduzwEP+REVMdfzs+QSX0/pTY33kofDt+JCGNgMNq8ny76tV0R7v+SLMwAAAA" width="34" height="21" alt="Muchi Card"></span><span><b>מכבדים מוצ׳יקארד</b><small>הר הגעש ב-110,000 · להרשמה</small></span></a>
   </nav>
@@ -1691,6 +1944,492 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   </div>
 </section>
 
+<!-- HOSTEL -->
+<section class="hostel" id="hostel">
+<div class="hs-hero">
+  <div class="hs-hero-bg" aria-hidden="true"></div>
+  <div class="wrap hs-hero-in reveal">
+    <span class="kicker">לינה</span>
+    <h2 class="display">ההוסטל של איתן</h2>
+    <p>שני מיקומים במרחק כמה צעדים זה מזה במרכז פוקון. אחרי שנאשר את ההזמנה נשלח לכם את המיקום המדויק.</p>
+    <div class="hs-ctas"><a class="hs-btn lava" href="#hs-book">להזמנה</a><a class="hs-btn ghost" href="#hs-rooms">חדרים ומחירים</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Habitaciones: las fotos van en /hostels/rooms/ con estos nombres -->
+  <div class="hs-rooms reveal" id="hs-rooms">
+    <article class="hs-room"><button class="hs-img" type="button" data-open-room="0" aria-label="תמונות ופרטים: חדר פרטי ל-4"><svg class="hs-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg><span class="tag">שירותים פרטיים</span><span class="price"><small>לחדר ללילה</small><b data-clp="100000"><bdi dir="ltr"><span class="cur">CLP</span> 100,000</bdi></b></span><span class="hs-count" hidden></span></button><div class="hs-body"><h3>חדר פרטי ל-4</h3><p class="sub">מיטת קומתיים + מיטה זוגית · עד 4 אנשים</p><button class="hs-more" type="button" data-open-room="0">תמונות ופרטים</button><button class="hs-pick" type="button" data-pick="0">להזמין את החדר הזה</button></div></article>
+    <article class="hs-room"><button class="hs-img" type="button" data-open-room="1" aria-label="תמונות ופרטים: חדר פרטי ל-2"><svg class="hs-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg><span class="tag">שירותים פרטיים</span><span class="price"><small>לחדר ללילה</small><b data-clp="55000"><bdi dir="ltr"><span class="cur">CLP</span> 55,000</bdi></b></span><span class="hs-count" hidden></span></button><div class="hs-body"><h3>חדר פרטי ל-2</h3><p class="sub">מיטה זוגית · 2 אנשים</p><button class="hs-more" type="button" data-open-room="1">תמונות ופרטים</button><button class="hs-pick" type="button" data-pick="1">להזמין את החדר הזה</button></div></article>
+    <article class="hs-room"><button class="hs-img" type="button" data-open-room="2" aria-label="תמונות ופרטים: חדר פרטי ל-2"><svg class="hs-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg><span class="tag">שירותים משותפים</span><span class="price"><small>לחדר ללילה</small><b data-clp="40000"><bdi dir="ltr"><span class="cur">CLP</span> 40,000</bdi></b></span><span class="hs-count" hidden></span></button><div class="hs-body"><h3>חדר פרטי ל-2</h3><p class="sub">2 מיטות יחיד נפרדות · שירותים משותפים</p><button class="hs-more" type="button" data-open-room="2">תמונות ופרטים</button><button class="hs-pick" type="button" data-pick="2">להזמין את החדר הזה</button></div></article>
+    <article class="hs-room"><button class="hs-img" type="button" data-open-room="3" aria-label="תמונות ופרטים: חדר משותף"><svg class="hs-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg><span class="tag">3–5 מיטות</span><span class="price"><small>לאדם ללילה</small><b data-clp="17000"><bdi dir="ltr"><span class="cur">CLP</span> 17,000</bdi></b></span><span class="hs-count" hidden></span></button><div class="hs-body"><h3>חדר משותף</h3><p class="sub">חדר של 3–5 אנשים · מחיר למיטה</p><span class="hs-muchi">עם מוצ׳יקארד <bdi dir="ltr">CLP 15,000</bdi></span><button class="hs-more" type="button" data-open-room="3">תמונות ופרטים</button><button class="hs-pick" type="button" data-pick="3">להזמין את החדר הזה</button></div></article>
+  </div>
+
+  <!-- Ubicaciones: mapa propio (no necesita permisos) + enlaces a Google Maps -->
+  <div class="hs-where reveal">
+    <div class="hs-map">
+      <svg viewBox="60 110 800 440" role="img" aria-label="מפה של שני המיקומים של ההוסטל בפוקון">
+        <rect x="0" y="0" width="1000" height="800" fill="#efe9df"/>
+        <g>
+          <line class="hs-st0" x1="374" y1="-10" x2="790" y2="720" stroke-width="40"/>
+          <line class="hs-st0" x1="-10" y1="772" x2="970" y2="352" stroke-width="36"/>
+          <line class="hs-st0" x1="-30" y1="250" x2="215" y2="720" stroke-width="36"/>
+          <line class="hs-st0" x1="-10" y1="170" x2="970" y2="-170" stroke-width="32"/>
+          <line class="hs-st1" x1="374" y1="-10" x2="790" y2="720" stroke-width="30"/>
+          <line class="hs-st1" x1="-10" y1="772" x2="970" y2="352" stroke-width="26"/>
+          <line class="hs-st1" x1="-30" y1="250" x2="215" y2="720" stroke-width="26"/>
+          <line class="hs-st1" x1="-10" y1="170" x2="970" y2="-170" stroke-width="22"/>
+        </g>
+        <text class="hs-stl" transform="rotate(62 456 150)" x="456" y="150">ARAUCO</text>
+        <text class="hs-stl" transform="rotate(-23 680 470)" x="680" y="470">GRAL. URRUTIA</text>
+        <text class="hs-stl" transform="rotate(65 92 420)" x="92" y="420">PALGUÍN</text>
+        <g class="hs-dist">
+          <line x1="465" y1="285" x2="165" y2="440"/><text x="300" y="418">~80 m</text>
+        </g>
+        <a class="hs-pin" data-loc="a272" role="button" tabindex="0">
+          <circle class="halo" cx="465" cy="285" r="40"/><circle class="dot" cx="465" cy="285" r="16"/>
+          <text class="lbl" x="433" y="297" text-anchor="end">Arauco 272</text></a>
+        <a class="hs-pin" data-loc="p261" role="button" tabindex="0">
+          <circle class="halo" cx="165" cy="440" r="40"/><circle class="dot" cx="165" cy="440" r="16"/>
+          <text class="lbl" x="197" y="452">Palguin 261</text></a>
+      </svg>
+    </div>
+    <div class="hs-locs">
+      <span class="kicker">איפה אנחנו</span>
+      <h3>שני מיקומים, בלוק אחד</h3>
+      <p>המיקומים במרחק של כ-80 מטר זה מזה. לחצו על מיקום כדי לראות תמונות וכתובת.</p>
+    </div>
+  </div>
+
+  <div class="hs-rooms hs-locgrid reveal">
+    <article class="hs-room hs-lcard" data-loc="a272"><button class="hs-img" type="button" data-open-loc="a272" aria-label="תמונות וכתובת: Arauco 272"><img class="hs-ent" src="/hostels/arauco-272.jpeg" alt="" hidden><svg class="hs-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="tag">Arauco 272</span><span class="hs-count" hidden></span></button><div class="hs-body"><h3>Arauco 272</h3><p class="sub">פוקון, צ׳ילה</p><button class="hs-more" type="button" data-open-loc="a272">תמונות וכתובת</button><a class="hs-pick" data-maps="a272" target="_blank" rel="noopener">Google Maps<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+    <article class="hs-room hs-lcard" data-loc="p261"><button class="hs-img" type="button" data-open-loc="p261" aria-label="תמונות וכתובת: Palguin 261"><img class="hs-ent" src="/hostels/palguin-261.jpeg" alt="" hidden><svg class="hs-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="tag">Palguin 261</span><span class="hs-count" hidden></span></button><div class="hs-body"><h3>Palguin 261</h3><p class="sub">פוקון, צ׳ילה</p><button class="hs-more" type="button" data-open-loc="p261">תמונות וכתובת</button><a class="hs-pick" data-maps="p261" target="_blank" rel="noopener">Google Maps<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article>
+  </div>
+
+  <!-- Cómo se reserva -->
+  <div class="hs-steps">
+    <div class="sec-head reveal" style="margin-bottom:30px">
+      <div><span class="kicker">פשוט</span><h2 class="display" style="font-size:clamp(30px,3.6vw,44px)">איך מזמינים חדר</h2></div>
+    </div>
+    <ol class="hs-steps-grid">
+      <li class="hs-step reveal"><h3>ממלאים את הטופס</h3><p>בוחרים חדר ותאריכים למטה, והטופס פותח וואטסאפ עם כל הפרטים.</p></li>
+      <li class="hs-step reveal"><h3>אנחנו מאשרים</h3><p>בודקים זמינות ושולחים לכם את המיקום המדויק.</p></li>
+      <li class="hs-step reveal"><h3>משלמים בהגעה</h3><p>את הסכום המלא משלמים במזומן כשמגיעים להוסטל. כניסה החל מ-15:00, יציאה עד 11:00.</p></li>
+    </ol>
+    <div class="alert reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+      <p>את הסכום המלא משלמים במזומן, בפסו צ׳ילאני. <a href="#money">ככה מושכים כסף בלי להפסיד ←</a></p>
+    </div>
+  </div>
+
+  <!-- Formulario de solicitud -->
+  <div class="hs-book reveal" id="hs-book">
+    <aside class="hs-sum" aria-live="polite"><div class="hs-sum-in">
+      <span class="kicker" style="color:#ff8a3d">השהייה שלכם</span>
+      <h3>הערכת מחיר</h3>
+      <p>מתעדכנת בזמן שממלאים את הטופס.</p>
+      <dl>
+        <div><dt>חדר</dt><dd id="hs-s-room">—</dd></div>
+        <div><dt>תאריכים</dt><dd id="hs-s-dates">—</dd></div>
+        <div><dt>אורחים</dt><dd id="hs-s-guests">—</dd></div>
+      </dl>
+      <div id="hs-s-price" hidden>
+        <div class="hs-total"><small>סה״כ לשהייה</small><b><bdi dir="ltr"><span class="cur">CLP</span><span id="hs-s-total">0</span></bdi></b><i id="hs-s-fx"></i></div>
+        <div class="hs-split">
+          <div><small>מזומן בהגעה (הסכום המלא)</small><b><bdi dir="ltr">CLP <span id="hs-s-cash">0</span></bdi></b></div>
+        </div>
+      </div>
+      <div class="hs-empty" id="hs-s-empty">בחרו תאריכים כדי לראות את המחיר.</div>
+      <button class="hs-go" type="submit" form="hs-form"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm5.9 15.1c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.8c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.5-.3z"/></svg>להזמנה בוואטסאפ</button>
+      <p class="hs-err" id="hs-err" role="alert"></p>
+      <p class="hs-fine">לא משלמים כלום עכשיו. ההזמנה מאושרת כשנחזור אליכם.</p>
+    </div></aside>
+
+    <form class="hs-f" id="hs-form" novalidate>
+      <h3>הזמנת לינה</h3>
+      <p class="hs-lead">לוקח דקה. נחזור אליכם בוואטסאפ.</p>
+
+      <fieldset>
+        <legend>חדר</legend>
+        <div class="hs-tiles" id="hs-tiles"><label class="hs-tile"><input type="radio" name="hs-room" value="0"><b>חדר פרטי ל-4</b><span><bdi dir="ltr">CLP 100,000</bdi> ללילה</span></label><label class="hs-tile"><input type="radio" name="hs-room" value="1"><b>חדר פרטי ל-2</b><span><bdi dir="ltr">CLP 55,000</bdi> ללילה</span></label><label class="hs-tile"><input type="radio" name="hs-room" value="2"><b>חדר פרטי ל-2</b><span><bdi dir="ltr">CLP 40,000</bdi> ללילה</span></label><label class="hs-tile"><input type="radio" name="hs-room" value="3" checked><b>חדר משותף</b><span><bdi dir="ltr">CLP 17,000</bdi> לאדם ללילה</span></label></div>
+      </fieldset>
+
+      <div class="hs-row">
+        <label class="hs-lbl">כניסה<small>החל מ-15:00</small><input class="hs-in" type="date" id="hs-in" required></label>
+        <label class="hs-lbl">יציאה<small>עד 11:00</small><input class="hs-in" type="date" id="hs-out" required></label>
+      </div>
+
+      <fieldset>
+        <legend>אורחים</legend>
+        <p class="hs-mhint" id="hs-mhint" hidden><img src="/hostels/muchi.jpeg" alt="" loading="lazy">בחדר משותף: עם מוצ׳יקארד משלמים 15,000 במקום 17,000 ללילה. סמנו לכל מי שיש לו.</p>
+        <label class="hs-check" id="hs-samewa-row" hidden><input type="checkbox" id="hs-samewa">אותו וואטסאפ לכל האורחים</label>
+        <div id="hs-guests"></div>
+        <button type="button" class="hs-add" id="hs-add"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>הוסיפו אדם</button>
+      </fieldset>
+
+      <label class="hs-lbl">בקשות מיוחדות<small>שעת הגעה, העדפת מיטה, חברים שרוצים להיות איתם…</small><textarea class="hs-in" id="hs-notes" rows="3"></textarea></label>
+    </form>
+  </div>
+  <!-- Ventana de fotos y detalles (habitaciones y ubicaciones) -->
+  <div class="hs-dlg" id="hs-dlg" hidden role="dialog" aria-modal="true" aria-labelledby="hs-dlg-t">
+    <div class="hs-dlg-card">
+      <button class="hs-dlg-x" type="button" id="hs-dlg-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="hs-gal">
+        <div class="hs-track" id="hs-track"></div>
+        <button class="hs-nav prev" type="button" id="hs-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="hs-nav next" type="button" id="hs-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="hs-pos" id="hs-pos" dir="ltr"></span>
+      </div>
+      <div class="hs-dlg-body">
+        <h3 id="hs-dlg-t"></h3>
+        <p class="hs-dlg-sub" id="hs-dlg-sub"></p>
+        <div class="hs-dlg-price" id="hs-dlg-price"></div>
+        <ul class="hs-feats" id="hs-feats"></ul>
+        <div class="hs-dlg-acts" id="hs-dlg-acts"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ===== AJUSTES =====
+     HOSTEL_WA: número de WhatsApp que recibe las reservas del hostal
+     (solo dígitos, con código de país). Ahora es el de Eitan; cámbialo por el tuyo. */
+  var HOSTEL_WA = "972533839795";
+  var MAX_GUESTS = 12;
+  /* Ubicaciones. q: lo que se busca en Google Maps (si un pin sale mal, pon coordenadas, ej: "-39.2731,-71.9762").
+     photos: fotos extra del lugar, después de la foto de la entrada. */
+  var LOCS = {
+    a272:{name:"Arauco 272",  q:"Arauco 272, Pucón, Chile",  photos:["/hostels/locations/arauco-272-1.jpg", "/hostels/locations/arauco-272-2.jpg", "/hostels/locations/arauco-272-3.jpg", "/hostels/locations/arauco-272-4.jpg"]},
+    p261:{name:"Palguin 261", q:"Palguin 261, Pucón, Chile", photos:["/hostels/locations/palguin-261-1.jpg", "/hostels/locations/palguin-261-2.jpg"]}
+  };
+  /* Habitaciones: precios, descripción y fotos (la primera es la de la tarjeta) */
+  var ROOMS = [{"name": "חדר פרטי ל-4", "en": "Private room for 4, private bathroom", "price": 100000, "unit": "room", "sub": "מיטת קומתיים + מיטה זוגית · עד 4 אנשים", "feats": [["bed", "מיטת קומתיים אחת ומיטה זוגית"], ["bath", "שירותים פרטיים"], ["hot", "מים חמים"], ["noac", "אין מיזוג"], ["ppl", "עד 4 אנשים"]], "photos": ["/hostels/rooms/privada-4-1.jpg", "/hostels/rooms/privada-4-2.jpg", "/hostels/rooms/privada-4-3.jpg", "/hostels/rooms/privada-4-4.jpg"], "cap": 4}, {"name": "חדר פרטי ל-2", "en": "Private room for 2, private bathroom", "price": 55000, "unit": "room", "sub": "מיטה זוגית · 2 אנשים", "feats": [["bed", "מיטה זוגית"], ["bath", "שירותים פרטיים"], ["hot", "מים חמים"], ["noac", "אין מיזוג"], ["ppl", "2 אנשים"]], "photos": ["/hostels/rooms/privada-2-1.jpg", "/hostels/rooms/privada-2-2.jpg", "/hostels/rooms/privada-2-3.jpg", "/hostels/rooms/privada-2-4.jpg", "/hostels/rooms/privada-2-5.jpg"], "cap": 2}, {"name": "חדר פרטי ל-2", "en": "Private room for 2, shared bathroom", "price": 40000, "unit": "room", "sub": "2 מיטות יחיד נפרדות · שירותים משותפים", "feats": [["bed", "שתי מיטות יחיד נפרדות"], ["bath", "שירותים משותפים"], ["hot", "מים חמים"], ["noac", "אין מיזוג"], ["ppl", "2 אנשים"]], "photos": ["/hostels/rooms/privada-2-compartido-1.jpg", "/hostels/rooms/privada-2-compartido-2.jpg", "/hostels/rooms/privada-2-compartido-3.jpg"], "cap": 2}, {"name": "חדר משותף", "en": "Shared room (3-5 people)", "price": 17000, "unit": "person", "sub": "חדר של 3–5 אנשים · מחיר למיטה", "feats": [["bed", "מיטה בחדר של 3–5 אנשים"], ["bath", "שירותים משותפים"], ["hot", "מים חמים"], ["noac", "אין מיזוג"]], "photos": ["/hostels/rooms/compartida-1.jpg", "/hostels/rooms/compartida-2.jpg", "/hostels/rooms/compartida-3.jpg", "/hostels/rooms/compartida-4.jpg", "/hostels/rooms/compartida-5.jpg"], "muchi": 15000}];
+  var T = {"fullName": "שם מלא", "guest": "אורח", "namePh": "כמו בדרכון", "muchi": "מוצ׳יקארד?", "yes": "כן", "no": "לא", "remove": "הסירו אורח", "nights": "{n} לילות", "night1": "לילה אחד", "fx": "₪", "openMap": "פתחו ב-Google Maps", "errDates": "בחרו תאריכי כניסה ויציאה.", "errOrder": "תאריך היציאה צריך להיות אחרי הכניסה.", "errNames": "כתבו שם מלא (פרטי ומשפחה) לכל אורח.", "langTag": "Hebrew", "passport": "מספר דרכון", "whatsapp": "וואטסאפ", "waPh": "מספר טלפון", "ccLabel": "קידומת מדינה", "guestT": "אורח", "errPassport": "כתבו מספר דרכון לכל אורח.", "errWa": "כתבו מספר וואטסאפ.", "close": "סגירה", "prev": "תמונה קודמת", "next": "תמונה הבאה", "soon": "תמונות בקרוב", "book": "להזמין את החדר הזה", "perRoom": "לחדר ללילה", "perPerson": "לאדם ללילה", "withMuchi": "עם מוצ׳יקארד", "openMapBtn": "פתחו ב-Google Maps", "address": "כתובת", "sameWaOn": "אותו וואטסאפ כמו אורח 1"};
+  /* =================== */
+
+  var root = document.getElementById("hostel"); if(!root) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var n0 = function(n){ return Math.round(n).toLocaleString("en-US"); };
+  var gm = function(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
+  var el = function(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; };
+  var ICON = {
+    bed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg>',
+    bath:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 3.5-1.3M7 19l-1 2M17 19l1 2"/></svg>',
+    noac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M3 3l18 18" stroke-width="2.3"/></svg>',
+    ppl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14c2.3.2 4 1.7 4.5 4.5"/></svg>',
+    hot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+  };
+
+  /* ---------- Fotos ----------
+     window.HS_PHOTOS (opcional) reemplaza las fotos: {room0:[urls], a272:[urls], ...}.
+     Al cambiarlo, se avisa con el evento "hs-photos". */
+  var entrance = {};
+  root.querySelectorAll(".hs-img[data-open-loc] img.hs-ent").forEach(function(img){ entrance[img.parentNode.getAttribute("data-open-loc")] = img.getAttribute("src"); });
+  function roomPhotos(i){ var o = window.HS_PHOTOS && window.HS_PHOTOS["room" + i]; return (o && o.length) ? o : ROOMS[i].photos; }
+  function locPhotos(k){ var o = window.HS_PHOTOS && window.HS_PHOTOS[k]; return ((o && o.length) ? o : LOCS[k].photos).concat([entrance[k]]).filter(Boolean); }
+
+  function paintCards(){
+    root.querySelectorAll(".hs-img[data-open-room], .hs-img[data-open-loc]").forEach(function(box){
+      var lk = box.getAttribute("data-open-loc"), ph = lk ? locPhotos(lk) : roomPhotos(+box.getAttribute("data-open-room"));
+      var old = box.querySelector("img.hs-cover"); if(old) old.remove();
+      var cnt = box.querySelector(".hs-count");
+      if(ph.length){
+        var img = el("img", "hs-cover"); img.alt = ""; img.loading = "lazy"; img.src = ph[0];
+        img.addEventListener("error", function(){ img.remove(); });
+        box.insertBefore(img, box.firstChild);
+      }
+      cnt.hidden = ph.length < 2;
+      if(ph.length > 1) cnt.innerHTML = ICON.cam + "<span>" + ph.length + "</span>";
+    });
+  }
+  document.addEventListener("hs-photos", function(){ paintCards(); if(!dlg.hidden && cur) open(cur.kind, cur.key, true); });
+
+  /* ---------- Ventana de fotos y detalles ---------- */
+  var dlg = $("hs-dlg"), track = $("hs-track"), pos = $("hs-pos"), prevB = $("hs-prev"), nextB = $("hs-next"), lastFocus = null, cur = null;
+  $("hs-dlg-x").setAttribute("aria-label", T.close); prevB.setAttribute("aria-label", T.prev); nextB.setAttribute("aria-label", T.next);
+  if(dlg.parentNode !== root) root.appendChild(dlg);
+
+  function slides(list, title){
+    track.innerHTML = ""; var shown = 0;
+    list.forEach(function(src, n){
+      var s = el("div", "hs-slide"), img = el("img"); img.alt = title + " " + (n+1); img.src = src;
+      img.addEventListener("error", function(){ s.remove(); count(); });
+      s.appendChild(img); track.appendChild(s); shown++;
+    });
+    if(!shown) soon();
+    track.scrollTo({left:0, behavior:"instant"}); count();
+  }
+  function soon(){
+    if(track.querySelector(".hs-slide img")) return;
+    track.innerHTML = '<div class="hs-slide"><div class="hs-soon">' + ICON.cam + '<span></span></div></div>';
+    track.querySelector(".hs-soon span").textContent = T.soon;
+  }
+  function count(){
+    var n = track.querySelectorAll(".hs-slide img").length;
+    if(!n) soon();
+    var w = track.clientWidth || 1, i = Math.round(Math.abs(track.scrollLeft) / w);
+    pos.textContent = n > 1 ? (Math.min(i, n-1) + 1) + " / " + n : "";
+    prevB.hidden = n < 2 || i <= 0; nextB.hidden = n < 2 || i >= n - 1;
+  }
+  track.addEventListener("scroll", function(){ window.requestAnimationFrame(count); }, {passive:true});
+  function go(d){
+    var rtl = getComputedStyle(track).direction === "rtl";
+    track.scrollBy({left: (rtl ? -d : d) * track.clientWidth, behavior:"smooth"});
+  }
+  prevB.addEventListener("click", function(){ go(-1); });
+  nextB.addEventListener("click", function(){ go(1); });
+
+  function open(kind, key, refresh){
+    cur = {kind:kind, key:key};
+    var feats = $("hs-feats"), acts = $("hs-dlg-acts"), price = $("hs-dlg-price");
+    feats.innerHTML = ""; acts.innerHTML = ""; price.innerHTML = "";
+    if(kind === "room"){
+      var r = ROOMS[key];
+      $("hs-dlg-t").textContent = r.name; $("hs-dlg-sub").textContent = r.sub;
+      var p1 = el("span"); p1.appendChild(document.createTextNode(r.unit === "person" ? T.perPerson : T.perRoom));
+      var b1 = el("b"); b1.dir = "ltr"; b1.textContent = "CLP " + n0(r.price); p1.appendChild(b1); price.appendChild(p1);
+      if(r.muchi){ var p2 = el("span", "hot"); p2.appendChild(document.createTextNode(T.withMuchi));
+        var b2 = el("b"); b2.dir = "ltr"; b2.textContent = "CLP " + n0(r.muchi); p2.appendChild(b2); price.appendChild(p2); }
+      r.feats.forEach(function(f){ var li = el("li"), ic = el("i"); ic.innerHTML = ICON[f[0]] || ICON.bed; li.appendChild(ic); li.appendChild(el("span", null, f[1])); feats.appendChild(li); });
+      var bk = el("button", "lava", T.book); bk.type = "button";
+      bk.addEventListener("click", function(){ close(); pick(key); });
+      acts.appendChild(bk);
+      if(!refresh) slides(roomPhotos(key), r.name); else slides(roomPhotos(key), r.name);
+    } else {
+      var L = LOCS[key];
+      $("hs-dlg-t").textContent = L.name; $("hs-dlg-sub").textContent = T.address + ": " + L.q;
+      var li2 = el("li"), ic2 = el("i"); ic2.innerHTML = ICON.pin; li2.appendChild(ic2); li2.appendChild(el("span", null, L.q)); feats.appendChild(li2);
+      var a = el("a", "light"); a.href = gm(L.q); a.target = "_blank"; a.rel = "noopener";
+      a.appendChild(document.createTextNode(T.openMapBtn)); a.insertAdjacentHTML("beforeend", ICON.ext);
+      acts.appendChild(a);
+      slides(locPhotos(key), L.name);
+    }
+    if(!refresh){
+      lastFocus = document.activeElement;
+      dlg.hidden = false; document.documentElement.classList.add("hs-lock");
+      track.scrollTo({left:0, behavior:"instant"});
+      setTimeout(function(){ count(); $("hs-dlg-x").focus(); }, 30);
+    }
+  }
+  function close(){
+    dlg.hidden = true; cur = null; document.documentElement.classList.remove("hs-lock");
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  $("hs-dlg-x").addEventListener("click", close);
+  dlg.addEventListener("click", function(e){ if(e.target === dlg) close(); });
+  document.addEventListener("keydown", function(e){
+    if(dlg.hidden) return;
+    if(e.key === "Escape") close();
+    else if(e.key === "ArrowRight") go(getComputedStyle(track).direction === "rtl" ? -1 : 1);
+    else if(e.key === "ArrowLeft") go(getComputedStyle(track).direction === "rtl" ? 1 : -1);
+    else if(e.key === "Tab"){
+      var f = Array.prototype.filter.call(dlg.querySelectorAll("button,a[href]"), function(x){ return !x.hidden && x.offsetParent !== null; });
+      if(!f.length) return;
+      if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  root.querySelectorAll("[data-open-room]").forEach(function(b){
+    b.addEventListener("click", function(){ open("room", +b.getAttribute("data-open-room")); });
+  });
+
+  root.querySelectorAll("[data-open-loc]").forEach(function(b){
+    b.addEventListener("click", function(){ open("loc", b.getAttribute("data-open-loc")); });
+  });
+  root.querySelectorAll("a[data-maps]").forEach(function(a){ a.href = gm(LOCS[a.getAttribute("data-maps")].q); });
+
+  /* Mapa y tarjetas de ubicaciones: se resaltan juntos; el pin abre fotos + dirección */
+  root.querySelectorAll("[data-loc]").forEach(function(x){
+    var k = x.getAttribute("data-loc");
+    if(x.classList.contains("hs-pin")) x.setAttribute("aria-label", LOCS[k].name + ": " + T.openMapBtn);
+    var hl = function(on){ root.querySelectorAll('[data-loc="'+k+'"]').forEach(function(y){ y.classList.toggle("on", on); }); };
+    x.addEventListener("mouseenter", function(){ hl(true); });
+    x.addEventListener("mouseleave", function(){ hl(false); });
+    x.addEventListener("focus", function(){ hl(true); });
+    x.addEventListener("blur", function(){ hl(false); });
+    if(!x.classList.contains("hs-pin")) return;
+    x.addEventListener("click", function(e){ e.preventDefault(); open("loc", k); });
+    x.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open("loc", k); } });
+  });
+
+  /* ---------- Formulario ---------- */
+  var form = $("hs-form"), inEl = $("hs-in"), outEl = $("hs-out"), err = $("hs-err"), same = $("hs-samewa");
+  var CC = [["IL","Israel",972],["CL","Chile",56],["AR","Argentina",54],["US","USA / Canada",1],["GB","UK",44],["DE","Germany",49],["FR","France",33],["ES","Spain",34],["IT","Italy",39],["NL","Netherlands",31],["CH","Switzerland",41],["AT","Austria",43],["BE","Belgium",32],["PT","Portugal",351],["RU","Russia",7],["UA","Ukraine",380],["BR","Brazil",55],["CO","Colombia",57],["MX","Mexico",52],["PE","Peru",51],["UY","Uruguay",598],["BO","Bolivia",591],["EC","Ecuador",593],["AU","Australia",61],["NZ","New Zealand",64],["ZA","South Africa",27]];
+  var flag = function(c){ return String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1)); };
+  var guests = [{name:"", passport:"", wa:"", cc:"972", muchi:false}];
+  var pad = function(n){ return (n<10?"0":"")+n; };
+  var iso = function(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+  var today = new Date(); inEl.min = iso(today);
+  var tmr = new Date(today); tmr.setDate(tmr.getDate()+1); outEl.min = iso(tmr);
+  var dmy = function(s){ var p = s.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; };
+  var room = function(){ var c = form.querySelector('input[name="hs-room"]:checked'); return ROOMS[c ? +c.value : 0]; };
+  var digits = function(s){ return (s || "").replace(/\D/g, ""); };
+  var fullWa = function(g){ var w = g.wa.trim(); return /^\+/.test(w) ? w : "+" + g.cc + " " + w.replace(/^0+/, ""); };
+
+  function field(labelTxt, g, prop, i, opts){
+    var l = el("label", "hs-lbl"); l.appendChild(document.createTextNode(labelTxt));
+    var inp = el("input", "hs-in"); inp.type = opts.type || "text"; inp.id = "hs-" + prop + i; inp.value = g[prop];
+    if(opts.ph) inp.placeholder = opts.ph;
+    if(opts.mode) inp.inputMode = opts.mode;
+    inp.autocomplete = opts.ac || "off";
+    if(opts.dir) inp.dir = opts.dir;
+    inp.addEventListener("input", function(){ g[prop] = inp.value; inp.classList.remove("bad"); });
+    l.appendChild(inp); return l;
+  }
+
+  function renderGuests(){
+    var box = $("hs-guests"), r = room(), shared = !!r.muchi, useSame = guests.length > 1 && same.checked;
+    $("hs-mhint").hidden = !shared;
+    $("hs-samewa-row").hidden = guests.length < 2;
+    box.innerHTML = "";
+    guests.forEach(function(g, i){
+      var card = el("div", "hs-guest");
+      var head = el("div", "hs-gh"); head.appendChild(el("b", null, T.guestT + " " + (i+1)));
+      if(guests.length > 1){
+        var x = el("button", "hs-x"); x.type = "button"; x.setAttribute("aria-label", T.remove + " " + (i+1));
+        x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        x.addEventListener("click", function(){ guests.splice(i,1); renderGuests(); });
+        head.appendChild(x);
+      }
+      card.appendChild(head);
+      card.appendChild(field(T.fullName, g, "name", i, {ph:T.namePh, ac: i === 0 ? "name" : "off", dir:"auto"}));
+      var row = el("div", "hs-row");
+      row.appendChild(field(T.passport, g, "passport", i, {dir:"ltr"}));
+      if(useSame && i > 0){
+        var note = el("div", "hs-lbl"); note.appendChild(document.createTextNode(T.whatsapp));
+        note.appendChild(el("span", "hs-gwa-note", T.sameWaOn)); row.appendChild(note);
+      } else {
+        var wl = field(T.whatsapp, g, "wa", i, {type:"tel", mode:"tel", ph:T.waPh, ac: i === 0 ? "tel-national" : "off", dir:"ltr"});
+        var winp = wl.querySelector("input"), tel = el("div", "hs-tel");
+        var sel = el("select", "hs-in hs-cc"); sel.id = "hs-cc" + i; sel.setAttribute("aria-label", T.ccLabel);
+        CC.forEach(function(c){ var o = el("option", null, flag(c[0]) + " +" + c[2]); o.value = String(c[2]); o.title = c[1]; sel.appendChild(o); });
+        sel.value = g.cc; sel.addEventListener("change", function(){ g.cc = sel.value; });
+        tel.appendChild(sel); tel.appendChild(winp); wl.appendChild(tel);
+        row.appendChild(wl);
+      }
+      card.appendChild(row);
+      if(shared){
+        var mw = el("div", "hs-mw"), ml = el("span", "hs-mlbl", T.muchi); ml.id = "hs-ml" + i; mw.appendChild(ml);
+        var seg = el("div", "hs-seg"); seg.setAttribute("role","group"); seg.setAttribute("aria-labelledby","hs-ml"+i);
+        [[true,T.yes],[false,T.no]].forEach(function(o){
+          var b = el("button", null, o[1]); b.type = "button";
+          b.setAttribute("aria-pressed", g.muchi === o[0] ? "true" : "false");
+          b.addEventListener("click", function(){ g.muchi = o[0];
+            seg.querySelectorAll("button").forEach(function(y){ y.setAttribute("aria-pressed", y === b ? "true" : "false"); }); update(); });
+          seg.appendChild(b);
+        });
+        mw.appendChild(seg); card.appendChild(mw);
+      }
+      box.appendChild(card);
+    });
+    $("hs-add").hidden = guests.length >= MAX_GUESTS;
+    update();
+  }
+  same.addEventListener("change", renderGuests);
+
+  function calc(){
+    var r = room(), a = inEl.value, b = outEl.value;
+    var res = {r:r, nights:0, rooms:null, total:0};
+    if(a && b && b > a){
+      res.nights = Math.round((new Date(b) - new Date(a)) / 864e5);
+      if(r.unit === "person"){
+        res.total = guests.reduce(function(s,g){ return s + (g.muchi ? r.muchi : r.price); }, 0) * res.nights;
+      } else {
+        res.rooms = Math.ceil(guests.length / r.cap);
+        res.total = r.price * res.rooms * res.nights;
+      }
+    }
+    return res;
+  }
+
+  function update(){
+    var c = calc(), r = c.r;
+    $("hs-s-room").textContent = r.name + (c.rooms > 1 ? " ×" + c.rooms : "");
+    $("hs-s-guests").textContent = guests.length;
+    $("hs-s-dates").textContent = c.nights ? dmy(inEl.value).slice(0,5) + " – " + dmy(outEl.value).slice(0,5) + " · " + (c.nights === 1 ? T.night1 : T.nights.replace("{n}", c.nights)) : "—";
+    var has = c.nights > 0;
+    $("hs-s-price").hidden = !has; $("hs-s-empty").hidden = has;
+    if(has){
+      $("hs-s-total").textContent = " " + n0(c.total);
+      $("hs-s-cash").textContent = n0(c.total);
+      var k = window.EP_ILS;
+      $("hs-s-fx").textContent = k ? "≈ " + T.fx + n0(c.total * k) : "";
+    }
+  }
+  document.addEventListener("ep-ils", update);
+
+  form.querySelectorAll('input[name="hs-room"]').forEach(function(x){ x.addEventListener("change", renderGuests); });
+  inEl.addEventListener("change", function(){
+    if(inEl.value){ var d = new Date(inEl.value); d.setDate(d.getDate()+1); outEl.min = iso(d);
+      if(outEl.value && outEl.value <= inEl.value) outEl.value = ""; }
+    inEl.classList.remove("bad"); update();
+  });
+  outEl.addEventListener("change", function(){ outEl.classList.remove("bad"); update(); });
+  $("hs-add").addEventListener("click", function(){
+    if(guests.length >= MAX_GUESTS) return;
+    guests.push({name:"", passport:"", wa:"", cc:"972", muchi:false}); renderGuests();
+    var f = $("hs-name" + (guests.length-1)); if(f) f.focus();
+  });
+
+  function pick(i){
+    var t = form.querySelector('input[name="hs-room"][value="' + i + '"]');
+    if(t){ t.checked = true; renderGuests(); }
+    $("hs-book").scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(function(){ inEl.focus({preventScroll:true}); }, 600);
+  }
+  root.querySelectorAll("[data-pick]").forEach(function(b){
+    b.addEventListener("click", function(){ pick(+b.getAttribute("data-pick")); });
+  });
+
+  function bad(id, msg){ err.textContent = msg; var f = $(id); if(f){ f.classList.add("bad"); f.focus(); } }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault(); err.textContent = "";
+    if(!inEl.value || !outEl.value){ return bad(inEl.value ? "hs-out" : "hs-in", T.errDates); }
+    if(outEl.value <= inEl.value){ return bad("hs-out", T.errOrder); }
+    var useSame = guests.length > 1 && same.checked;
+    for(var i = 0; i < guests.length; i++){
+      var g = guests[i];
+      if(g.name.trim().split(/\s+/).length < 2) return bad("hs-name"+i, T.errNames);
+      if(g.passport.trim().length < 5) return bad("hs-passport"+i, T.errPassport);
+      if(!(useSame && i > 0) && digits(g.wa).length < 6) return bad("hs-wa"+i, T.errWa);
+    }
+    var c = calc(), r = c.r;
+    var list = guests.map(function(g,i){
+      return (i+1) + ". " + g.name.trim() +
+        "\n   Passport: " + g.passport.trim() +
+        (useSame ? "" : "\n   WhatsApp: " + fullWa(g)) +
+        (r.muchi ? "\n   Muchicard: " + (g.muchi ? "yes" : "no") : "");
+    }).join("\n");
+    var notes = $("hs-notes").value.trim();
+    var msg = "Hi! I'd like to book a stay at Eitan Hostel.\n\n" +
+      "Room: " + r.en + "\n" +
+      (c.rooms > 1 ? "Rooms needed: " + c.rooms + "\n" : "") +
+      "Check-in: " + dmy(inEl.value) + "\n" +
+      "Check-out: " + dmy(outEl.value) + " (" + c.nights + (c.nights === 1 ? " night" : " nights") + ")\n\n" +
+      "Guests (" + guests.length + "):\n" + list + "\n" +
+      (useSame ? "WhatsApp for all guests: " + fullWa(guests[0]) + "\n" : "") + "\n" +
+      "Special requests: " + (notes || "none") + "\n\n" +
+      "Estimated total, paid in cash on arrival: CLP " + n0(c.total) + "\n" +
+      "(" + T.langTag + " page)";
+    var url = "https://wa.me/" + HOSTEL_WA + "?text=" + encodeURIComponent(msg);
+    if(typeof window.HS_PREVIEW_SEND === "function"){ window.HS_PREVIEW_SEND(url, msg); return; }
+    var w = window.open(url, "_blank"); if(!w) location.href = url;
+  });
+
+  paintCards();
+  renderGuests();
+})();
+</script>
+</section>
+
 <!-- MONEY -->
 <section id="money">
   <div class="wrap">
@@ -1778,7 +2517,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><b style="color:#fff;font-family:'Secular One';font-size:22px;font-weight:400">איתן פוקון</b><br>Pucón, Chile<details class="hostels"><summary>ההוסטלים שלנו</summary><ul><li>Palguin 261</li><li>Arauco 265</li><li>Arauco 272</li></ul></details></div>
+      <div><b style="color:#fff;font-family:'Secular One';font-size:22px;font-weight:400">איתן פוקון</b><br>Pucón, Chile<details class="hostels"><summary>ההוסטלים שלנו</summary><ul><li>Palguin 261</li><li>Arauco 272</li></ul></details></div>
       <div class="copy" dir="ltr">© 2027 Eitan Pucón</div>
     </div>
     <a class="staff" href="/luz-eitan.html">כניסת צוות · לו״ז ללקוח</a>
@@ -2319,5 +3058,6 @@ function offInfo(i){var s=SEL[i],o=[];dayList(s.id).forEach(function(d){if(!dayO
 function dayOff(i,k){var s=SEL[i];return times(s.id,k).every(function(t){return clash(i,k,t)})}
 function tline(){var by={};SEL.forEach(function(s){if(s.d&&s.t)(by[s.d]=by[s.d]||[]).push(s)});var ks=Object.keys(by).sort();if(!ks.length)return"";var h='<b class="ss-h"><i>3</i>'+TL.h+'</b><div class="ss-tl">';ks.forEach(function(k){var d=new Date(k+"T12:00:00");h+='<div class="tl-r"><span class="tl-d">'+new Intl.DateTimeFormat(L.loc,{weekday:"short"}).format(d)+" "+d.getDate()+"."+(d.getMonth()+1)+'</span><div class="tl-t" dir="ltr">'+[10,14,18].map(function(x){return'<i style="left:'+((x-6)/16*100).toFixed(2)+'%"></i>'}).join("")+by[k].map(function(s){var a=tm(s.t),e=Math.min(a+(DU[s.id]||180),1320),x=ac(s.id);return'<span class="tl-b" style="left:'+((a-360)/960*100).toFixed(2)+'%;width:'+((e-a)/960*100).toFixed(2)+'%;background:'+COL[s.id]+'" title="'+nm(x)+" "+s.t+'"><em>'+x[1]+"</em><small>"+s.t+"</small></span>"}).join("")+"</div></div>"});h+='<div class="tl-r tl-axr"><span class="tl-d"></span><div class="tl-ax" dir="ltr">'+["06","10","14","18","22"].map(function(x,ix){return'<span style="left:'+(ix*25)+'%">'+x+"</span>"}).join("")+'</div></div><p class="tl-ok">✓ '+TL.ok+" · "+TL.gap+"</p></div>";return h}
 function sync(){if(!SP)return;var by={};SEL.forEach(function(s){if(!s.d||!s.t)return;(by[s.d]=by[s.d]||[]).push({id:s.id,n:nm(ac(s.id)),t:s.t})});SP.days=Object.keys(by).sort().map(function(k){var d=new Date(k+"T12:00:00");return{key:k,label:new Intl.DateTimeFormat(L.loc,{weekday:"long"}).format(d)+", "+d.getDate()+"."+(d.getMonth()+1),D:by[k]}})}function draw(){if(!box)return;var h='<b class="ss-h"><i>1</i>'+L.q1+'</b><div class="ss-g">'+A.map(function(x){var on=SEL.some(function(s){return s.id===x[0]});return'<button type="button" class="'+(on?"on":"")+'" data-sa="'+x[0]+'"><span>'+x[1]+"</span><b>"+nm(x)+'</b><small><bdi dir="ltr">CLP '+x[2].toLocaleString("en-US")+"</bdi> "+L.per+"</small>"+(NT[x[0]]||"")+"</button>"}).join("")+"</div>"; h+='<b class="ss-h"><i>2</i>'+L.q2+"</b>";if(!SEL.length)h+='<small class="ss-hint">'+L.pick+"</small>"; SEL.forEach(function(s,i){var x=ac(s.id),T=s.d?times(s.id,s.d):x[3];h+='<div class="ss-c" data-i="'+i+'"><div class="ss-ch"><span>'+x[1]+"</span>"+nm(x)+'<button type="button" data-sr="'+i+'" aria-label="'+L.rm+'">✕</button></div><div class="ss-d">'+dayList(s.id).map(function(d){return'<button type="button" class="'+(s.d===d.k?"on":"")+(dayOff(i,d.k)?" off":"")+'"'+(dayOff(i,d.k)?" disabled":"")+' data-sd="'+i+"|"+d.k+'"><small>'+d.l+"</small><b>"+d.dm+"</b></button>"}).join("")+"</div>"+offInfo(i)+(s.id==="long"?NT.long.replace("ss-nt","ss-nt in"):"")+(T.length>1?'<div class="ss-t">'+T.map(function(t){return'<button type="button" class="'+(s.t===t?"on":"")+(clash(i,s.d,t)?" off":"")+'"'+(clash(i,s.d,t)?" disabled":"")+' data-st="'+i+"|"+t+'">'+t+"</button>"}).join("")+"</div>":"")+"</div>"}); h+=tline(); var sl=[].map.call(box.querySelectorAll(".ss-d"),function(e){return e.scrollLeft});box.innerHTML=h;[].forEach.call(box.querySelectorAll(".ss-d"),function(e,i){if(sl[i]!=null)e.scrollLeft=sl[i]})}function openS(){SEL=[];SP={mode:"dates",days:[{key:key(new Date(Date.now()+864e5)),label:"",D:[{id:"vol",n:"",t:"06:00"}]}],simple:1};window.EP_PLAN=SP;if(!window.EP_BOOK_PLAN||!window.EP_BOOK_PLAN())return;SP.days=[];bk.classList.add("is-simple");box=bk.querySelector(".bk-plan");var kk=document.getElementById("bk-k"),tt=document.getElementById("bk-t");if(kk)kk.textContent=L.k;if(tt)tt.textContent=L.t;draw();var c=bk.querySelector(".bk-card");if(c)c.scrollTop=0}window.EP_SIMPLE=openS;bk.addEventListener("click",function(e){if(!bk.classList.contains("is-simple"))return;var b=e.target.closest&&e.target.closest("[data-sa],[data-sr],[data-sd],[data-st]");if(b&&box&&box.contains(b)){e.preventDefault();e.stopPropagation();var d=b.dataset; if(d.sa){var i=-1;SEL.forEach(function(s,j){if(s.id===d.sa)i=j});if(i>=0)SEL.splice(i,1);else{var x=ac(d.sa);SEL.push({id:d.sa,d:"",t:x[3].length===1?x[3][0]:""})}} else if(d.sr!=null)SEL.splice(+d.sr,1); else if(d.sd){var q=d.sd.split("|"),s=SEL[+q[0]];s.d=q[1];var T=times(s.id,s.d);if(T.indexOf(s.t)<0)s.t=T.length===1?T[0]:"";if(s.t&&clash(+q[0],s.d,s.t))s.t=""} else if(d.st){var r=d.st.split("|");SEL[+r[0]].t=r[1]} sync();draw();return} if(e.target===bk||(e.target.closest&&e.target.closest("[data-bk-x]")))setTimeout(function(){bk.classList.remove("is-simple");SP=null;box=null},0)},true);document.addEventListener("submit",function(e){if(e.target!==f||!bk.classList.contains("is-simple")||!SP)return;var er=bk.querySelector(".bk-err"),bad=!SEL.length?L.need1:SEL.some(function(s){return!s.d||!s.t})?L.need2:SEL.some(function(s,i){return clash(i,s.d,s.t)})?TL.need3:"";if(!bad){sync();return} e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();if(er){er.textContent=bad;er.hidden=false}var c=box;[].forEach.call(box?box.querySelectorAll(".ss-c"):[],function(x,i){var s=SEL[i],bd=!!s&&(!s.d||!s.t);x.classList.toggle("bad",bd);if(bd&&c===box)c=x});if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:"smooth"})},true);/* el menú de arriba: 2 opciones */var hl=document.querySelector(".hl");if(hl){var q=hl.querySelector(".hl-q");if(q)q.textContent=L.hq;var w=hl.querySelector('[data-hl="w"]'),k=hl.querySelector('[data-hl="k"]'),dd=hl.querySelector('[data-hl="d"]');if(w)w.remove(); if(k){k.setAttribute("data-hl","s");k.querySelector("b").textContent=L.sb;k.querySelector("small").textContent=L.ss} if(dd){dd.querySelector("b").textContent=L.db;dd.querySelector("small").textContent=L.ds;if(k&&k.nextSibling!==dd)hl.insertBefore(k,dd)} hl.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-hl="s"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();openS()},true)}/* el clima: "מגיע בקרוב" (no se puede tocar) y los accesos al lo״ז automático abren el lo״ז normal */document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#st-auto,#pl-ai");if(t){e.preventDefault();e.stopImmediatePropagation();return} var m=e.target.closest&&e.target.closest(".bk-multi");if(m){e.preventDefault();e.stopImmediatePropagation();openS();return} },true);[].forEach.call(document.querySelectorAll("[data-auto],[data-auto2]"),function(x){x.removeAttribute("data-auto");x.removeAttribute("data-auto2")});var mu=bk.querySelector(".bk-multi");if(mu){var mb=mu.querySelector("b"),ms=mu.querySelector("span");if(mb)mb.textContent=he?"רוצים כמה אטרקציות?":"Want several activities?";if(ms)ms.innerHTML=he?"בוחרים הכול במסך אחד. <u>להרשמה מהירה ←</u>":"Pick them all on one screen. <u>Quick sign-up →</u>"}})();</script><script>/*p296 icono calendario*/(function(){var i=document.querySelector('.hl [data-hl="d"] i');if(i)i.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2M14 17h2"/></svg>'})();</script><script>/*p306 links de reserva: #reservar (todos los tours, inscripción rápida) y #reservar=<tour>*/(function(){var m=/^#reservar(?:=([a-z0-9]+))?$/i.exec(location.hash);if(!m)return;var a=(m[1]||"").toLowerCase(),A=["volcan","skydive","canyon","cascadas","rafting3","rafting4","hydrospeed","ziplines","termas"];if(a&&A.indexOf(a)<0)a="";var n=0;function go(){if(a?!window.EP_BOOK:!window.EP_SIMPLE){if(++n<40)setTimeout(go,150);return}try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(a)window.EP_BOOK(a);else window.EP_SIMPLE()}if(document.readyState==="complete")setTimeout(go,250);else addEventListener("load",function(){setTimeout(go,250)})})();</script>
+<script>/*p309 barra hostel en el inicio (debajo de los botones de arriba)*/(function(){var n=0;function go(){var sm=document.querySelector(".hl .hl-sm");if(!sm){if(++n<60)setTimeout(go,120);return}if(document.querySelector(".hl-hs")||!document.getElementById("hostel"))return;var a=document.createElement("a");a.className="hl-o hl-hs";a.href="#hostel";a.innerHTML='<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18"/><circle cx="7" cy="10.5" r="2"/></svg></i><span><b>הוסטל איתן פוקון</b><small>חדרים פרטיים ומשותפים · מ-17,000 ללילה</small></span><em aria-hidden="true">←</em>';sm.parentNode.insertBefore(a,sm.nextSibling)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
 </body>
 </html>
