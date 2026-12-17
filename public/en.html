@@ -572,8 +572,22 @@ section.volcano{padding-bottom:28px}
   section.volcano .vol-side{display:block}
   section.volcano .vol-grid .vol-photo{aspect-ratio:auto;height:min(520px,62vh);max-height:none;width:100%}
   section.volcano .vol-photo img{object-position:center 45%}
-  section.volcano .vol-text{columns:2;column-gap:64px}
-  section.volcano .vol-text>*{break-inside:avoid}
+  section.volcano .vol-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:0;grid-template-areas:"intro price" "why facts" "gear gear" "foot foot";align-items:start}
+  section.volcano .vol-text>p:first-child{grid-area:intro;margin:0 0 4px}
+  section.volcano .vol-text>.why-us{grid-area:why;align-self:stretch;margin:18px 0 0!important;display:flex;flex-direction:column;justify-content:center}
+  section.volcano .vol-text>.price-row{grid-area:price;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  section.volcano .vol-text>.price-row .price-chip{min-width:0;padding:14px 16px}
+  section.volcano .vol-text>.price-row .price-chip b{font-size:clamp(21px,2vw,28px);white-space:nowrap}
+  section.volcano .vol-text>p:first-child{align-self:center}
+  section.volcano .vol-text>.facts{grid-area:facts;margin:22px 0 26px!important;align-self:stretch;grid-auto-rows:1fr}
+  section.volcano .vol-text>.gear{grid-area:gear;margin:26px 0 0}
+  section.volcano #gear-get .gear-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  section.volcano #gear-bring .gear-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  section.volcano #gear-bring .gear-grid li.must{grid-column:span 2}
+  section.volcano .gear-panel>.gear-grid{height:100%;grid-auto-rows:1fr}
+  section.volcano .vol-foot{grid-area:foot;display:flex;align-items:center;gap:22px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+  section.volcano .vol-foot p{flex:1;margin:0!important}
+  section.volcano .vol-foot a{margin:0!important;flex:none}
   .money-grid.one{max-width:none}
   .money-card{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
   .money-card>*{grid-column:1}
@@ -1211,9 +1225,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           </ul>
         </div>
       </div>
-      <p style="font-size:15px;margin-top:18px">Important: you can only reach the summit until 13:00, so the cable car is worth the money. You can also take the cable car on the way down. Coming with friends? Write the same group number in the registration form and we’ll put you together.</p>
+      <div class="vol-foot"><p style="font-size:15px;margin-top:18px">Important: you can only reach the summit until 13:00, so the cable car is worth the money. You can also take the cable car on the way down. Coming with friends? Write the same group number in the registration form and we’ll put you together.</p>
       <a class="btn btn-lava" style="margin-top:14px" href="https://wa.me/972533839795?text=Hi!%20I%E2%80%99d%20like%20to%20book%20the%20Villarrica%20Volcano%20climb" target="_blank" rel="noopener">I want to climb →</a>
-      <a class="vlink" style="margin-top:14px;margin-inline-start:10px" href="https://www.youtube.com/watch?v=pm-luSFB_Vw" target="_blank" rel="noopener">▶ Climb video</a>
+      <a class="vlink" style="margin-top:14px;margin-inline-start:10px" href="https://www.youtube.com/watch?v=pm-luSFB_Vw" target="_blank" rel="noopener">▶ Climb video</a></div>
     </div>
   </div>
 </section>
