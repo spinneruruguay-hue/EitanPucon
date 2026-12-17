@@ -2697,5 +2697,15 @@ window.addEventListener("touchend",function(e){if(!on(e))return;e.stopImmediateP
 window.addEventListener("mousedown",function(e){if(on(e))e.stopImmediatePropagation()},true);
 window.addEventListener("click",function(e){if(!on(e))return;e.stopImmediatePropagation();e.preventDefault();if(Date.now()-lastT<800)return;go()},true);
 })();</script>
+<style>/*p325 tarjetas de tours: mismas alturas en todas*/
+.tour .meta.obm-on .obm,.tour .meta.obm-on .pb-grp{height:48px!important;min-height:48px!important;box-sizing:border-box!important;justify-content:center!important;align-items:center!important;margin:0!important}
+.tour .meta.obm-on .pb-grp{gap:2px!important;padding:3px 4px!important}
+.tour .meta.obm-on .pb-grp i{width:15px!important;height:15px!important;flex:none}
+.tour .meta.obm-on .pb-grp b{font-size:10.5px!important;line-height:1.1!important}
+.tour .meta.obm-on{align-items:stretch!important}
+.tour .sky-week .sw-d{align-items:stretch!important}
+.tour .sky-week .sw-c{min-height:64px!important;box-sizing:border-box!important;justify-content:center!important}
+.tour .sky-week .sw-chk{font-size:9px!important;line-height:1.05!important;display:block}
+</style>
 </body>
 </html>
