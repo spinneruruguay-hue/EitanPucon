@@ -194,7 +194,7 @@ function meKey(){return "ep_me_"+String(tok||"").split(".")[0]}
 function meInit(){var P=D.people||[],r="";try{r=localStorage.getItem(meKey())||""}catch(e){}
  /*p264: el código es personal, así que ya sabemos quién es (y si es בן o בת): no se pregunta nada*/ME=D.me?P.filter(function(p){return String(p.r)===String(D.me)})[0]||null:(P.length===1?P[0]:null);
  window.EP_ME=ME?ME.r:"";window.EP_HI=function(){var g=GX(),n=ME?heNm(ME):"";return g==="m"?"היי "+n+"! 😉 אני לא סתם בוט, אני העוזר האישי שלך, עם כל הידע של איתן.\nתשאל אותי כל מה שבא לך.":g==="f"?"היי "+n+"! 😉 אני לא סתם בוט, אני העוזר האישי שלך, עם כל הידע של איתן.\nתשאלי אותי כל מה שבא לך.":""};
- try{if(ME)localStorage.setItem("ep_who",JSON.stringify({he:String(ME.he||"").trim().split(/\s+/)[0]||"",en:first(ME.name),g:ME.g||""}));else localStorage.removeItem("ep_who")}catch(e){}}
+ try{if(ME)localStorage.setItem("ep_who",JSON.stringify({he:String(ME.he||"").trim().split(/\s+/)[0]||"",en:first(ME.name),g:ME.g||""}));else{var jn=function(a,en){a=a.slice(0,3);var l=a.pop();return(a.length?a.join(", ")+(en?" & ":" ו"):"")+l};localStorage.setItem("ep_who",JSON.stringify({grp:1,he:jn(P.map(function(p){return String(p.he||"").trim().split(/\s+/)[0]||first(p.name)})),en:jn(P.map(function(p){return first(p.name)}),1)}))}}catch(e){}}
 function meOpen(){if(!D)return;var P=D.people||[],en=lang==="en",sel=ME?ME.r:(P.length===1?P[0].r:""),g=ME?ME.g:"";
  var m=$("vme");if(!m){m=document.createElement("div");m.id="vme";m.className="vme";document.body.appendChild(m)}
  function draw(){var me=P.filter(function(p){return String(p.r)===String(sel)})[0];
@@ -214,9 +214,10 @@ function render(){
  if(!items.length){msg(t.none,t.noneP,'<button type="button" class="addb" data-add="1"><i>+</i><span><b>'+esc(aT().add)+'</b><small>'+esc(aT().addS)+'</small></span></button><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+esc(t.ftw)+'</a>');return}
  var G=[],ix={};items.forEach(function(x){var k=x.key+"|"+x.date+"|"+x.time+"|"+(x.pend?1:0);if(!(k in ix)){ix[k]=G.length;G.push({key:x.key,date:x.date,time:x.time,lvl:x.lvl,rv:x.rv,pend:x.pend,who:[],wl:[],ho:{},ag:"",agc:"",agw:"",meet:0})}var g=G[ix[k]];var pp=P.filter(function(p){return p.name===x.name})[0]||{name:x.name};g.who.push(heNm(pp));g.wl.push(first(x.name));if(x.hostel)g.ho[x.hostel]=1;if(x.rv)g.rv=1;if(x.lvl)g.lvl=x.lvl;if(x.ag&&!g.ag){g.ag=x.ag;g.agc=x.agc||"";g.agw=x.agw||""}if(x.meet===1)g.meet=1;if(x.rvd)g.rvd=1;if(ME&&x.name===ME.name){g.mine=1;g.rvMe=x.rv;g.rvdMe=x.rvd}});
  $("hero").hidden=false;
- var OP=ME?P.filter(function(p){return p!==ME}):P,full=OP.map(function(p){return heNm(p,1)});
- if(P.length>1&&full.length){$("h1").textContent=t2.ptn;var mx=10,sh=full.slice(0,mx);$("ppl").innerHTML=sh.map(function(n){return"<span>"+esc(n)+"</span>"}).join("")+(full.length>mx?'<span class="more">'+esc(t2.more(full.length-mx))+"</span>":"")}
- else{$("h1").textContent=ME?(lang==="en"?"My Pucón trip":"הטיול שלי בפוקון"):t2.solo(full[0]||"");$("ppl").innerHTML=""}
+ var OP=ME?P.filter(function(p){return p!==ME}):P,full=OP.map(function(p){return heNm(p)});
+ /*p265: título "הלו״ז של שי" y abajo solo los nombres (sin apellido) de sus compañeros*/$("h1").textContent=ME?(lang==="en"?heNm(ME)+"'s schedule":"הלו״ז של "+heNm(ME)):(P.length<=3?(function(a){var l=a.pop();return lang==="en"?"Schedule of "+(a.length?a.join(", ")+" & ":"")+l:"הלו״ז של "+(a.length?a.join(", ")+" ו":"")+l})(P.map(function(p){return heNm(p)})):t2.ptn);
+ if(P.length>1&&full.length){var mx=10,sh=full.slice(0,mx);$("ppl").innerHTML=sh.map(function(n){return"<span>"+esc(n)+"</span>"}).join("")+(full.length>mx?'<span class="more">'+esc(t2.more(full.length-mx))+"</span>":"")}
+ else{$("ppl").innerHTML=""}
  $("sum").innerHTML="";
  var today=D.today,nowT=D.now||"",nx=G.filter(function(g){var tt=g.time||(g.key==="VOLCAN"?"06:00":"");return g.date>today||(g.date===today&&(tt?tt>=nowT:nowT<"12:00"))})[0];
  var C=ck(),h="",OP=window.__aopen||"";
