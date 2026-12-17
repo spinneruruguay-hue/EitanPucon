@@ -570,8 +570,22 @@ section.volcano{padding-bottom:28px}
   section.volcano .vol-side{display:block}
   section.volcano .vol-grid .vol-photo{aspect-ratio:auto;height:min(520px,62vh);max-height:none;width:100%}
   section.volcano .vol-photo img{object-position:center 45%}
-  section.volcano .vol-text{columns:2;column-gap:64px}
-  section.volcano .vol-text>*{break-inside:avoid}
+  section.volcano .vol-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:stretch}
+  section.volcano .vt-a>p:first-child{margin-top:0}
+  section.volcano .vt-a>.facts{margin-bottom:0!important}
+  section.volcano .vt-b{display:flex;flex-direction:column;min-width:0}
+  section.volcano .vt-b .gear{flex:1;margin-top:0;grid-template-rows:auto 1fr}
+  section.volcano .vt-b .gear-panel{height:100%}
+  section.volcano .vt-b .gear-grid{height:100%;grid-auto-rows:1fr;gap:10px}
+  section.volcano .vt-b .gear-grid li{padding:12px 14px}
+  section.volcano .vt-b .gear-grid li:not(.must){flex-direction:column;justify-content:center;text-align:center;gap:10px}
+  section.volcano .vt-b .gear-grid li.must{align-items:center}
+  section.volcano .vt-b li:not(.must) .gi{width:48px;height:48px;border-radius:14px}
+  section.volcano .vt-b li:not(.must) .gi svg{width:27px;height:27px}
+  section.volcano .vt-b .gear-grid li:not(.must) b{font-size:15px}
+  section.volcano .vt-f{margin-top:20px}
+  section.volcano .vt-f p{margin:0 0 16px!important}
+  section.volcano .vt-f a{margin-top:0!important;vertical-align:middle}
   .money-grid.one{max-width:none}
   .money-card{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
   .money-card>*{grid-column:1}
@@ -1037,7 +1051,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .vol-title{margin-top:-262px}
   .vol-title h2{font-size:clamp(36px,10vw,52px)}
   .vol-grid>.vol-text{position:relative;z-index:3;margin-top:-122px}
-  .vol-text>p:first-child{text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);color:#fff}
+  .vol-text>p:first-child,.vt-a>p:first-child{text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);color:#fff}
   .vol-grid .vol-photo{position:relative}
   .vol-photo img{filter:brightness(.86) contrast(1.1) saturate(1.1)}
   .vol-grid .vol-photo::after{display:block;content:"";position:absolute;inset:0;height:auto;border-radius:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(14,20,18,0) 0%,rgba(14,20,18,.08) 30%,rgba(14,20,18,.42) 50%,rgba(14,20,18,.74) 68%,rgba(14,20,18,.92) 85%,#0e1412 100%)}
@@ -1054,7 +1068,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
   .vol-title h2{font-size:clamp(34px,9.6vw,50px);line-height:1.08;text-shadow:0 2px 18px rgba(0,0,0,.45)}
   .vol-badge{top:auto;bottom:10px;inset-inline:5vw;padding:9px 14px}
   .vol-grid>.vol-text{margin-top:14px}
-  .vol-text>p:first-child{text-shadow:none}
+  .vol-text>p:first-child,.vt-a>p:first-child{text-shadow:none}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "איתן פוקון", "alternateName": ["Eitan Pucón", "איתן פוקון", "eitanpucon.com"], "url": "https://www.eitanpucon.com/", "inLanguage": "he"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "איתן פוקון", "alternateName": "Eitan Pucón", "url": "https://www.eitanpucon.com/", "logo": "https://www.eitanpucon.com/icon-192.png", "image": "https://www.eitanpucon.com/og.jpg", "telephone": "+972533839795", "address": {"@type": "PostalAddress", "streetAddress": "Arauco 272", "addressLocality": "Pucón", "addressRegion": "Araucanía", "addressCountry": "CL"}, "geo": {"@type": "GeoCoordinates", "latitude": -39.2825, "longitude": -71.9545}, "areaServed": "Pucón, Chile", "priceRange": "CLP 30,000–270,000"}</script><style>#tours .tour-body>.sub{flex-grow:1}@media(min-width:900px){#tours .tour-body>.meta{min-height:75px;align-content:flex-start}}#termas>.termas{flex:1 1 auto;align-items:stretch}#termas>.termas>.tour-img{aspect-ratio:auto!important;height:auto;min-height:340px!important}#termas>.termas>.tour-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#termas>.termas>.tour-body{justify-content:center}#termas .tour-body>.sub{flex-grow:0}#tours #termas .tour-body>.sky-week.ep-av{margin-top:14px!important}@media(max-width:899px){#termas>.termas>.tour-img{min-height:240px!important}}</style>
@@ -1154,6 +1168,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
       </div>
     </div>
     <div class="vol-text reveal">
+      <div class="vt-a">
       <p>אחד מהרי הגעש הפעילים ביותר בדרום אמריקה והפעיל ביותר בצ'ילה. עולים בזיגזגים, בקצב איטי, עם מדריך על כל 3-4 מטיילים, עד הפסגה ולוע הר הגעש.</p>
       <div class="why-us">
         <h3>למה ישראלים סוגרים איתנו את הר הגעש?</h3>
@@ -1178,6 +1193,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>חזרה לפוקון 15:00-18:00</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>סוגרים לפחות יום לפני</li>
       </ul>
+      </div>
+      <div class="vt-b">
       <div class="gear">
         <div class="gear-tabs" role="tablist" aria-label="ציוד לטיפוס">
           <button type="button" role="tab" aria-selected="true" aria-controls="gear-get" id="gt-get">מה מקבלים מאיתנו</button>
@@ -1209,9 +1226,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:60px 0 30px;font
           </ul>
         </div>
       </div>
-      <p style="font-size:15px;margin-top:18px">חשוב: אפשר לעלות לפסגה רק עד 13:00, ולכן שווה לקחת את הרכבל ולהשקיע בו את הכסף. את הרכבל אפשר לקחת גם בדרך חזרה. באים עם חברים? רשמו בטופס ההרשמה את אותו מספר קבוצה, ונשבץ אתכם יחד.</p>
+      <div class="vt-f"><p style="font-size:15px;margin-top:18px">חשוב: אפשר לעלות לפסגה רק עד 13:00, ולכן שווה לקחת את הרכבל ולהשקיע בו את הכסף. את הרכבל אפשר לקחת גם בדרך חזרה. באים עם חברים? רשמו בטופס ההרשמה את אותו מספר קבוצה, ונשבץ אתכם יחד.</p>
       <a class="btn btn-lava" style="margin-top:14px" href="https://wa.me/972533839795?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%98%D7%99%D7%A4%D7%95%D7%A1%20%D7%A2%D7%9C%20%D7%94%D7%A8%20%D7%94%D7%92%D7%A2%D7%A9%20%D7%95%D7%95%D7%99%D7%90%D7%A8%D7%99%D7%A7%D7%94" target="_blank" rel="noopener">אני רוצה לטפס ←</a>
-      <a class="vlink" style="margin-top:14px;margin-inline-start:10px" href="https://www.youtube.com/watch?v=pm-luSFB_Vw" target="_blank" rel="noopener">▶ סרטון הטיפוס</a>
+      <a class="vlink" style="margin-top:14px;margin-inline-start:10px" href="https://www.youtube.com/watch?v=pm-luSFB_Vw" target="_blank" rel="noopener">▶ סרטון הטיפוס</a></div>
+      </div>
     </div>
   </div>
 </section>
