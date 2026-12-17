@@ -1443,7 +1443,7 @@ html.hs-lock{overflow:hidden}
 
 /*p309b todo centrado en la sección hostel*/#hostel .hs-hero-in,#hostel .hs-hero-in p,#hostel .hs-locs,#hostel .sec-head,#hostel .sec-head>div,#hostel .hs-body,#hostel .hs-step,#hostel .hs-f>h3,#hostel .hs-lead,#hostel legend,#hostel .hs-sum-in>.kicker,#hostel .hs-sum-in>h3,#hostel .hs-sum-in>p,#hostel .hs-empty,#hostel .hs-err,#hostel .hs-fine,#hostel .alert p{text-align:center}#hostel .hs-hero-in p{margin-inline:auto}#hostel .hs-ctas,#hostel .sec-head,#hostel .alert{justify-content:center}#hostel .hs-locs,#hostel .hs-body{align-items:center}#hostel .hs-body .hs-pick,#hostel .hs-body .hs-more{align-self:stretch;justify-content:center;text-align:center}@media (max-width:640px){#hostel .hs-step{padding:16px 18px}#hostel .hs-step::before{position:static;display:block;margin:0 auto 4px}}
 /*p309 barra hostel en el inicio: mismo estilo que las opciones de arriba*/a.hl-o.hl-hs{display:flex;width:100%;box-sizing:border-box;margin-top:10px;text-decoration:none;color:#fff;border:1px solid rgba(255,179,138,.3)}.hl-o.hl-hs i{background:linear-gradient(135deg,#ff8a3d,#ea580c)!important;box-shadow:0 8px 20px -8px rgba(234,88,12,.8)}.hl-o.hl-hs i svg{width:22px;height:22px;color:#fff}
-</style><style>/*p312 página propia del hostel*/body.hs-page #hostel{padding-top:0}body.hs-page #hostel .hs-hero{margin-top:0}</style></head>
+</style><style>/*p312 página propia del hostel*/body.hs-page #hostel{padding-top:0}body.hs-page #hostel .hs-hero{margin-top:0;min-height:clamp(440px,70vh,640px)!important;align-items:center!important;margin-bottom:24px!important}body.hs-page #hostel .hs-hero-in{padding-top:96px!important;padding-bottom:24px!important}body.hs-page #hostel .hs-hero-bg{background-position:center 30%!important}</style></head>
 <body class="hs-page">
 
 <!-- NAV -->
@@ -2001,7 +2001,7 @@ html.hs-lock{overflow:hidden}
         <div class="money-stats">
           <div><small>Fee</small><b data-clp="6500"><bdi dir="ltr"><span class="cur">CLP</span> 6,500</bdi></b></div>
           <div><small>Max withdrawal</small><b data-clp="800000"><bdi dir="ltr"><span class="cur">CLP</span> 800,000</bdi></b></div>
-          <div><small>USD</small><b>No</b></div>
+          <div><small>Can you withdraw dollars?</small><b>No</b></div>
         </div>
         <ul class="atms">
           <li><a href="https://maps.app.goo.gl/xpaKKUmWJ6UZPx9U7" target="_blank" rel="noopener"><b>Eltit supermarket</b><bdi dir="ltr">Av. Bernardo O'Higgins 336</bdi></a><span>Every day <bdi dir="ltr">08:30–21:30</bdi></span></li>
@@ -2675,6 +2675,30 @@ function sync(){if(!SP)return;var by={};SEL.forEach(function(s){if(!s.d||!s.t)re
 #money .sec-head,#money .cambio{grid-column:1/-1}
 #money .cambio{grid-template-columns:1.3fr 1fr!important}
 #money .cambio-main,#money .cambio-tip{display:flex;flex-direction:column;justify-content:center}
+}</style>
+<style>/*p315 plata: alerta naranja arriba y chica, verde al medio*/
+#money .atm-alert{order:1}#money .money-grid{order:2}#money .atm-steps-box{order:3}#money .cambio{order:4}
+#money .atm-alert{position:relative;padding:14px 16px!important;border-radius:20px!important;background:linear-gradient(135deg,#c2410c 0%,#ea580c 55%,#f97316 100%)!important;box-shadow:0 18px 40px -22px rgba(234,88,12,.95),inset 0 0 0 1px rgba(255,255,255,.18)!important;overflow:hidden}
+#money .atm-alert::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(120deg,rgba(255,255,255,.7),rgba(255,255,255,0) 40%,rgba(255,255,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:p315g 3.2s ease-in-out infinite}
+@keyframes p315g{0%,100%{opacity:.35}50%{opacity:1}}
+#money .atm-alert .aa-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px!important;padding:3px 10px!important;margin:0 0 6px!important;letter-spacing:.02em}
+#money .atm-alert .aa-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:p315p 1.6s infinite}
+@keyframes p315p{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+#money .atm-alert h3{font-size:17px!important;margin:0 0 4px!important;line-height:1.4!important}
+#money .atm-alert h3 bdi{font-size:.85em!important;padding:1px 8px!important;border-radius:8px!important}
+#money .atm-alert p:not(.scr-cap){font-size:12.5px!important;line-height:1.5!important;margin:0 0 8px!important;opacity:.95}
+#money .atm-screen{max-width:270px!important;padding:7px 8px!important;border-width:4px!important;border-radius:12px!important}
+#money .scr-title{font-size:9.5px!important;margin-bottom:5px!important}
+#money .scr-b{min-height:26px!important;font-size:9.5px!important;border-radius:7px!important;white-space:nowrap}
+#money .money-stats div:nth-child(3){background:rgba(239,68,68,.16)!important;box-shadow:inset 0 0 0 1px rgba(252,165,165,.35)}
+#money .money-stats div:nth-child(3) b{color:#fecaca}
+@media (min-width:900px){
+#money .wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#money .atm-alert{grid-column:1/-1;display:grid!important;grid-template-columns:auto minmax(0,1fr) 290px;column-gap:22px;align-items:center!important;text-align:start!important;padding:14px 22px!important}
+#money .atm-alert .aa-badge{grid-column:1;grid-row:1/span 2;margin:0!important;align-self:center!important}
+#money .atm-alert h3{grid-column:2;grid-row:1}
+#money .atm-alert p:not(.scr-cap){grid-column:2;grid-row:2;margin:0!important}
+#money .atm-alert .atm-screen{grid-column:3;grid-row:1/span 2}
 }</style>
 </body>
 </html>
