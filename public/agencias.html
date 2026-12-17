@@ -2244,6 +2244,7 @@ function openMenu(){
  const el=openSheet(`<div class="sh-h"><h3>${esc(cleanName(me.name))}</h3><p>${esc(me.email)}</p></div><div class="sh-sc">
  <div class="outrow"><button class="mi mout" data-act="logout">${I.out}<span>Cerrar sesión</span></button>${me.admin?`<button class="mi mout" data-act="logoutall">${I.out}<span>Cerrar en todos los dispositivos</span></button>`:""}</div>
  <div class="h4">Opciones</div>
+ ${me.admin&&!S.as?`<button class="mi" data-act="trips"><span style="width:22px;text-align:center;font-size:19px;line-height:1">🧳</span><span>Links “Mi viaje” para clientes</span><small>mandar a todos por WhatsApp</small></button>`:""}
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
  ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>Contabilidad privada</span><small>solo vos · se abre la planilla</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
  ${!v.admin&&!canOwn()?`<button class="mi" data-act="gman">${I.users}<span>Mis guías</span><small>${(d.guides||[]).length||"agregar"}</small></button>`:""}
@@ -2323,6 +2324,62 @@ function tripLink(id){const p=byIdV(id);if(!p)return;const box=$("#tripbox");if(
   if(b)b.innerHTML=`<div class="tripl"><input readonly value="${esc(r.url)}"><div class="tripb"><button class="btn sm" data-tripcp="${esc(r.url)}">Copiar link</button>${p.phone?`<a class="btn sm wa" href="${waURL(p.phone,msg)}" target="${WT}" rel="noopener">Mandar por WhatsApp</a>`:""}<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">Ver</a></div></div>`;
   copyText(r.url,"✓ Link copiado")}).catch(()=>{toast(ERR.net);const b=$("#tripbox");if(b)b.innerHTML=""})}
 (()=>{const st=document.createElement("style");st.textContent=".btn.trip{display:flex;width:100%;justify-content:center;margin:4px 0 6px;background:linear-gradient(120deg,#6d28d9,#c026d3);color:#fff;border:0}.tripl{margin:4px 0 10px;padding:10px;border-radius:14px;background:rgba(124,58,237,.08);box-shadow:inset 0 0 0 1px rgba(124,58,237,.25)}.tripl input{width:100%;font:600 13px/1.3 system-ui,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#111;direction:ltr}.tripb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tripb .btn{flex:1 1 auto;justify-content:center}";document.head.appendChild(st)})();
+/* p222: links "Mi viaje" para todos los clientes, con mensaje (o IA) y envío uno tras otro */
+const TRIPMSG={he:"היי {nombre}! 👋\nתודה שבחרתם בנו וסמכתם עלינו 🙏\nכאן כל הלו״ז שלכם בפוקון: מה הזמנתם, מתי אוספים אתכם ומה להביא לכל פעילות:\n{link}\n\nאנחנו כאן לכל מה שתצטרכו, פשוט כתבו לי 🙌\nאיתן",en:"Hi {nombre}! 👋\nThanks for booking with us and trusting us 🙏\nHere is your whole Pucón schedule: what you booked, pickup times and what to bring for each activity:\n{link}\n\nWe are here for anything you need, just write me 🙌\nEitan",es:"¡Hola {nombre}! 👋\nGracias por confiar en nosotros 🙏\nAcá tenés todo tu itinerario en Pucón: qué reservaste, a qué hora te buscamos y qué llevar a cada actividad:\n{link}\n\nEstamos para lo que necesites, escribime cuando quieras 🙌\nEitan"};
+const TR={d:null,lang:LS.g("ep_trlang")||"he",tp:{},ai:{},q:null,tom:new Date().getHours()>=15,busy:0,sk:{}};
+function openTrips(){
+ const el=openSheet(`<div class="sh-h"><h3>🧳 Links “Mi viaje”</h3><p>Cada cliente recibe su link con lo que pagó, a qué hora lo buscan y qué traer.</p></div><div class="sh-sc" id="trp"><div class="sk" style="height:70px;margin-top:6px"></div><div class="sk"></div><div class="sk"></div></div>`,{onclose:()=>{TR.q=null}});
+ const box=$("#trp",el);
+ const nm=p=>title(p.name),key=(g,p)=>g.id+"|"+p.phone;
+ const tpl=g=>TR.ai[g.id]||TR.tp[TR.lang]||TRIPMSG[TR.lang];
+ const txt=(g,p)=>tpl(g).split("{nombre}").join(nm(p)).split("{link}").join(g.url);
+ const vis=()=>!TR.d?[]:TR.d.groups.filter(g=>!TR.tom||g.items.some(i=>i.date>TR.d.today));
+ const pend=()=>{const o=[];vis().forEach(g=>g.people.forEach(p=>{if(p.phone&&p.n&&!p.sent&&!TR.sk[g.id+"|"+p.phone])o.push([g,p])}));return o};
+ const tl=g=>{const u=[],seen={};g.items.forEach(i=>{const k=i.key+i.date+i.time;if(seen[k])return;seen[k]=1;u.push(i)});return u};
+ const chip=i=>`<span class="trc${i.date===TR.d.today?" td":""}">${tm(i.key).e} ${esc(tm(i.key).s)} · ${esc(relDm(i.date))}${i.time?" · "+esc(i.time):""}</span>`;
+ function mark(g,p,undo){p.sent=undo?0:Date.now();api({action:"tripmark",token:tok(),id:g.id,ph:p.phone,undo:undo?1:undefined}).catch(()=>{})}
+ function load(){api({action:"triplist",token:tok()}).then(r=>{if(!r.ok){toast(ERR[r.error]||ERR.server);box.innerHTML="";return}TR.d=r;draw()}).catch(()=>{toast(ERR.net);box.innerHTML=""})}
+ function draw(){
+  if(!TR.d)return;const G=vis(),P=pend(),all=G.reduce((s,g)=>s+g.people.filter(p=>p.phone&&p.n).length,0),done=all-P.length;
+  let h=`<div class="seg" data-c="when" style="margin:4px 0 8px"><button class="${TR.tom?"":"on"}" data-k="0">Desde hoy</button><button class="${TR.tom?"on":""}" data-k="1">Desde mañana</button></div>`;
+  h+=`<div class="seg" data-c="lang" style="margin-bottom:10px">${[["he","עברית"],["en","English"],["es","Español"]].map(a=>`<button class="${TR.lang===a[0]?"on":""}" data-k="${a[0]}">${a[1]}</button>`).join("")}</div>`;
+  const nai=Object.keys(TR.ai).length;
+  h+=`<div class="trai"><button class="btn sm trai-b" data-c="ai"${TR.busy?" disabled":""}>${TR.busy?"✨ Escribiendo "+TR.busy+"…":nai?"✨ Volver a escribir con IA":"✨ Mensaje a medida para cada grupo (IA)"}</button>${nai?`<button class="lnk" data-c="noai">Usar el mismo mensaje para todos</button>`:""}</div>`;
+  if(!nai)h+=`<details class="trm"><summary>✏️ Ver o cambiar el mensaje</summary><textarea class="bub bubt" id="trta" dir="auto" spellcheck="false">${esc(tpl({id:""}))}</textarea><p class="trh"><b>{nombre}</b> se cambia por el nombre completo y <b>{link}</b> por el link de su grupo.${TR.tp[TR.lang]?` <button class="lnk" data-c="reset">Volver al original</button>`:""}</p></details>`;
+  else h+=`<p class="trh">✨ Cada grupo tiene su mensaje escrito por la IA según sus tours. Lo ves abajo en cada grupo.</p>`;
+  if(TR.q){const x=P[0];
+   h+=x?`<div class="trq"><small>Enviando uno por uno · faltan ${P.length}</small><b>${esc(nm(x[1]))}</b><span>${esc(phf(x[1].phone))}</span><a class="btn trq-go" href="${waURL(x[1].phone,txt(x[0],x[1]))}" target="${WT}" rel="noopener" data-qgo="1">${waI} Abrir WhatsApp y pasar al siguiente</a><div class="trq-r"><button class="lnk" data-c="skip">Saltear</button><button class="lnk" data-c="stop">Terminar</button></div></div>`:`<div class="trq ok"><b>✓ ¡Listo! Les llegó a todos</b><button class="lnk" data-c="stop">Cerrar</button></div>`}
+  else h+=`<button class="btn trall" data-c="all"${P.length?"":" disabled"}>${waI} ${P.length?"Enviar a todos ("+P.length+")":"Ya les mandaste a todos"}</button>`;
+  h+=`<div class="h4" style="display:flex;justify-content:space-between;gap:10px"><span>${G.length} ${G.length===1?"grupo":"grupos"} · ${all} personas</span><span>${done} de ${all} enviados</span></div>`;
+  if(!G.length)h+=`<p style="color:var(--muted);text-align:center;margin:26px 0">No hay clientes con tours pagos ${TR.tom?"desde mañana":"desde hoy"}.</p>`;
+  h+=G.map(g=>`<div class="trg"><div class="trg-h"><span class="trg-c">${tl(g).map(chip).join("")}</span><span class="trg-a"><small>${g.id.charAt(0)==="g"?"Grupo "+esc(g.id.slice(1)):"Sin código de grupo"}</small><button class="lnk" data-cp="${esc(g.url)}">Copiar link</button><a class="lnk" href="${esc(g.url)}" target="_blank" rel="noopener">Ver</a></span></div>${TR.ai[g.id]?`<details class="trm"><summary>✨ Mensaje de la IA</summary><textarea class="bub bubt" data-ait="${esc(g.id)}" dir="auto" spellcheck="false">${esc(TR.ai[g.id])}</textarea></details>`:""}${g.people.map(p=>{const ok=p.sent;return`<div class="rc${p.n?"":" trno"}"><div><b>${esc(nm(p))}</b><small>${p.phone?esc(phf(p.phone)):"Sin teléfono en la planilla"}${p.n?"":" · sin tours pagos"}${ok?" · enviado "+esc(fmtAgo(ok)):""}</small></div>${p.phone?`<a class="snd${ok?" ok":""}" href="${waURL(p.phone,txt(g,p))}" target="${WT}" rel="noopener" data-g="${esc(g.id)}" data-ph="${esc(p.phone)}">${ok?I.okS+"Enviado":waI+"Enviar"}</a>`:""}</div>`}).join("")}</div>`).join("");
+  const sc=box.scrollTop;box.innerHTML=h;box.scrollTop=sc;
+ }
+ function fmtAgo(t){const m=Math.round((Date.now()-t)/6e4);return m<1?"recién":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" d"}
+ function find(id,ph){const g=TR.d.groups.find(x=>x.id===id);return g&&[g,g.people.find(p=>p.phone===ph)]}
+ function ai(){const G=vis();if(!G.length||TR.busy)return;const L=TR.lang,ch=[];for(let i=0;i<G.length;i+=6)ch.push(G.slice(i,i+6));
+  TR.busy=G.length;draw();let fail=0;
+  Promise.all(ch.map(c=>api({action:"tripai",token:tok(),lang:L,groups:c.map(g=>({id:g.id,people:g.people.filter(p=>p.n).map(nm).join(", "),tours:tl(g).map(i=>tm(i.key).es+" · "+dm(i.date)+(i.time?" · "+i.time:"")).join("; ")}))}).then(r=>{if(r.ok)Object.assign(TR.ai,r.m);else fail++}).catch(()=>fail++))).then(()=>{TR.busy=0;draw();toast(fail?(Object.keys(TR.ai).length?"Algunos grupos quedaron con el mensaje normal":"La IA no respondió, probá de nuevo"):"✨ Listo: cada grupo tiene su mensaje")})}
+ box.addEventListener("click",e=>{
+  const a=e.target.closest("a.snd");if(a){const f=find(a.dataset.g,a.dataset.ph);if(f&&f[1]){mark(f[0],f[1]);setTimeout(draw,400)}return}
+  if(e.target.closest("[data-qgo]")){const x=pend()[0];if(x){mark(x[0],x[1]);setTimeout(draw,350)}return}
+  const cp=e.target.closest("[data-cp]");if(cp){copyText(cp.dataset.cp,"✓ Link copiado");return}
+  const b=e.target.closest("[data-k]"),sg=b&&b.parentElement.dataset.c;
+  if(sg==="when"){TR.tom=b.dataset.k==="1";draw();return}
+  if(sg==="lang"){TR.lang=b.dataset.k;LS.s("ep_trlang",TR.lang);TR.ai={};draw();return}
+  const c=e.target.closest("[data-c]");if(!c)return;const k=c.dataset.c;
+  if(k==="all"){TR.q=1;TR.sk={};draw();box.scrollTop=0}
+  else if(k==="stop"){TR.q=null;draw()}
+  else if(k==="skip"){const x=pend()[0];if(x)TR.sk[x[0].id+"|"+x[1].phone]=1;draw()}
+  else if(k==="ai")ai();
+  else if(k==="noai"){TR.ai={};draw()}
+  else if(k==="reset"){delete TR.tp[TR.lang];draw()}
+ });
+ box.addEventListener("input",e=>{const t=e.target;if(t.id==="trta"){TR.tp[TR.lang]=t.value;$$("a.snd",box).forEach(a=>{const f=find(a.dataset.g,a.dataset.ph);if(f)a.href=waURL(f[1].phone,txt(f[0],f[1]))})}else if(t.dataset.ait){TR.ai[t.dataset.ait]=t.value;$$("a.snd",box).forEach(a=>{if(a.dataset.g!==t.dataset.ait)return;const f=find(a.dataset.g,a.dataset.ph);if(f)a.href=waURL(f[1].phone,txt(f[0],f[1]))})}});
+ if(TR.d)draw();load();
+}
+(()=>{const st=document.createElement("style");st.textContent=".trai{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0 0 10px}.trai-b{justify-content:center;white-space:normal;text-align:center;line-height:1.25;min-height:42px;background:linear-gradient(120deg,#6d28d9,#c026d3 55%,#f97316);color:#fff;border:0;font-weight:800}.trai-b[disabled]{opacity:.75}.trm{margin:0 0 10px}.trm summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:6px 0;color:var(--muted)}.trm textarea{width:100%;box-sizing:border-box;min-height:190px;border:0;resize:vertical;font:inherit;font-size:14px}.trh{font-size:12.5px;color:var(--muted);margin:4px 0 10px;line-height:1.45}.trall{display:flex;width:100%;justify-content:center;gap:8px;height:50px;font-size:16px;font-weight:800;background:var(--wa);color:#fff;border:0;border-radius:14px;margin:2px 0 6px}.trall[disabled]{opacity:.5;background:var(--fill);color:var(--muted)}.trall svg,.trq-go svg{width:20px;height:20px;flex:none;min-width:20px}.trq{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:14px;margin:2px 0 8px;border-radius:16px;background:#ecfdf3;box-shadow:inset 0 0 0 1.5px #25d366,0 10px 24px -14px rgba(0,0,0,.35);color:#0b3b22}.trq small{font-size:12px;font-weight:700;opacity:.75}.trq b{font-size:19px}.trq span{font-size:13px;opacity:.8;direction:ltr}.trq-go{display:flex;width:100%;justify-content:center;gap:8px;height:50px;margin-top:6px;font-weight:800;font-size:15.5px;background:var(--wa);color:#fff;border:0;border-radius:13px;text-decoration:none;align-items:center}.trq-r{display:flex;gap:22px;margin-top:4px}.trq.ok{flex-direction:row;justify-content:space-between}.trg{margin:10px 0;padding:10px 12px 4px;border-radius:16px;background:var(--card,#fff);box-shadow:inset 0 0 0 1px var(--line2)}.trg-h{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}.trg-c{display:flex;flex-wrap:wrap;gap:5px}.trc{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--fill)}.trc.td{opacity:.6}.trg-a{display:flex;align-items:center;gap:14px;font-size:12.5px}.trg-a small{flex:1;color:var(--muted);font-weight:600}.trg .rc{box-shadow:inset 0 1px 0 var(--line2)}.rc.trno{opacity:.55}";document.head.appendChild(st)})();
+
 function setAs(row){S.novSeen=null;S.as=row||"";LS.s(K.as,S.as||null);const c=!S.past&&S.vc&&S.vc[S.as];S.d=c||null;S.ov={};S.tf="";closeSheet(true);hideSnack();if(c){S.gnc={};safeRender()}else $("#main").innerHTML='<div class="sk" style="height:70px;width:60%"></div><div class="sk"></div><div class="sk"></div>';load(true)}
 
 /* ================= clics ================= */
@@ -2348,6 +2405,7 @@ document.addEventListener("click",e=>{
   case "print":closeSheet();setTimeout(()=>print(),450);break;
   case "hint":LS.s(K.hint,"1");renderMain();break;
   case "as":openAs();break;
+  case "trips":openTrips();break;
   case "undo":if(SH)closeSheet(true);undoLast();break;
   case "hist":openHist();break;
   case "bell":openBell();break;
