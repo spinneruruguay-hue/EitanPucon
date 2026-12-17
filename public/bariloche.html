@@ -99,7 +99,11 @@ form{display:flex;flex-direction:column;gap:14px}
 .err{margin:0;color:#e11d48;font-size:13.5px;font-weight:700;text-align:center}
 .go{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#6d28d9,#c026d3 50%,#f97316);color:#fff;font:800 17.5px Heebo,system-ui,sans-serif;box-shadow:0 14px 28px -12px rgba(192,38,211,.8)}
 .go[disabled]{opacity:.6;cursor:default}
-.fine{margin:2px 0 0;text-align:center;font-size:12px;color:#6b7280;line-height:1.5}
+.fine{margin:2px 0 0;text-align:center;font-size:13.5px;color:#dc2626;font-weight:800;line-height:1.5}
+.none{text-align:center;padding:8px 4px 4px}.none b{display:block;font-size:19px;font-weight:900;margin-bottom:6px}.none p{margin:0 0 14px;color:#4b5563;font-size:14.5px;line-height:1.5}
+.px-i{font-size:12px;color:#374151;font-weight:600;line-height:1.55;direction:ltr;text-align:left;background:#fff;border-radius:10px;padding:7px 10px;box-shadow:inset 0 0 0 1px #e5e7eb}
+.px-i:empty{display:none}
+.px-b{align-items:stretch!important}.pb.pb1{height:100%!important;min-height:68px}
 .ok{text-align:center}
 .tick{width:72px;height:72px;margin:4px auto 12px;border-radius:50%;background:#e8f8ee;color:#16a34a;display:grid;place-items:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
@@ -141,9 +145,10 @@ form{display:flex;flex-direction:column;gap:14px}
   <div class="alert"><span>🛂</span><div><b id="t-al1">חובה: דרכון + הפתק של ה-PDI</b><p id="t-al2">את הפתק קיבלתם בכניסה לצ׳ילה. בלי הפתק לא נותנים לעלות לוואן, אז שמרו עליו.</p></div></div>
 
   <section class="card">
+    <div class="none" id="none" hidden><b id="t-none1">כרגע אין יציאה פתוחה לברילוצ׳ה</b><p id="t-none2">כתבו לאיתן ונעדכן אתכם ברגע שנפתחת יציאה.</p><a class="wa" href="https://wa.me/972533839795" target="_blank" rel="noopener"><span id="t-none3">וואטסאפ לאיתן</span></a></div>
     <form id="f" novalidate>
       <h2 id="t-h2">הרשמה לוואן</h2>
-      <p class="sub" id="t-sub">לא בכל יום יש יציאה. בוחרים תאריך, ואיתן בודק ומאשר לכם בוואטסאפ.</p>
+      <p class="sub" id="t-sub">בוחרים אחת מהיציאות הפתוחות, ואיתן מאשר לכם את המקום בוואטסאפ.</p>
 
       <div class="l"><span id="t-date">באיזה תאריך?</span>
         <div class="days" id="days" role="radiogroup"></div>
@@ -189,27 +194,27 @@ form{display:flex;flex-direction:column;gap:14px}
 (function(){
 var PRICE=39000, WA="972533839795", F="https://docs.google.com/forms/d/e/1FAIpQLScVoM_RZK4Lc21cnNsSa37ocps3Zl5FaTxWm-cS0ld3inWUEw/formResponse";
 /* salidas ya confirmadas (yyyy-mm-dd): se marcan en verde y, si vienen, aparece el aviso arriba */
-var CONF=["2026-12-17"];
+var CONF=["2026-12-17"],DATES=CONF.slice();
 var TX={
  he:{dir:"rtl",lng:"English",brand:"איתן פוקון",kick:"פוקון ← ברילוצ׳ה",h1:"ואן לברילוצ׳ה",lead:"ממשיכים לארגנטינה? עולים על הוואן שלנו מפוקון ישר לברילוצ׳ה. נרשמים כאן, ואיתן מאשר לכם את המקום בוואטסאפ.",f1:"פסו לאדם",f2:"יציאה מפוקון",f3:"ישר לברילוצ׳ה",
   next:function(d,w){return "היציאה הבאה: "+w+" "+d+", ב-15:00"},next2:"יש מקומות · נרשמים כאן למטה",
   al1:"חובה: דרכון + הפתק של ה-PDI",al2:"את הפתק קיבלתם בכניסה לצ׳ילה. בלי הפתק לא נותנים לעלות לוואן, אז שמרו עליו.",
-  h2:"הרשמה לוואן",sub:"לא בכל יום יש יציאה. בוחרים תאריך, ואיתן בודק ומאשר לכם בוואטסאפ.",date:"באיזה תאריך?",leg:"יציאה מאושרת",ppl:"כמה מקומות?",ppl2:"מקומות",pp:"דרכונים",pp2:"לכל נוסע: מצלמים את עמוד התמונה בדרכון והמערכת קוראת את הפרטים לבד. בודקים שהשם נכון וזהו.",priv:"הצילום נשמר רק אצל איתן ומשמש רק לרישום הנסיעה במעבר הגבול.",
-  px:function(i){return "נוסע/ת "+i},scan:"סריקת דרכון",up:"העלאת תמונה",again:"לצלם שוב",reading:"קוראים את הדרכון…",read:"✓ הדרכון נקרא",typeit:"לא הצלחנו לקרוא. צלמו שוב או הקלידו",need:"חסר צילום",pnm:"שם מלא (באנגלית)",pno:"מספר דרכון",chk:"בדקו שהשם כמו בדרכון",expd:function(d){return "⚠️ הדרכון פג תוקף ב-"+d},ph:"וואטסאפ",host:"באיזה הוסטל אתם בפוקון?",tot:"סה״כ",go:"שליחת ההרשמה",sending:"שולחים…",fine:"ההרשמה לא מחייבת עד שאיתן מאשר את המקום. משלמים רק אחרי האישור.",
+  h2:"הרשמה לוואן",sub:"בוחרים אחת מהיציאות הפתוחות, ואיתן מאשר לכם את המקום בוואטסאפ.",none1:"כרגע אין יציאה פתוחה לברילוצ׳ה",none2:"כתבו לאיתן ונעדכן אתכם ברגע שנפתחת יציאה.",none3:"וואטסאפ לאיתן",born:"DOB",iss:"Issued",until:"Exp",date:"באיזה תאריך?",leg:"יציאה מאושרת",ppl:"כמה מקומות?",ppl2:"מקומות",pp:"דרכונים",pp2:"לכל נוסע: מצלמים את עמוד התמונה בדרכון והמערכת קוראת את הפרטים לבד. בודקים שהשם נכון וזהו.",priv:"הצילום נשמר רק אצל איתן ומשמש רק לרישום הנסיעה במעבר הגבול.",
+  px:function(i){return "נוסע/ת "+i},scan:"צילום או העלאה של הדרכון",up:"",again:"להחליף תמונה",reading:"קוראים את הדרכון…",read:"✓ הדרכון נקרא",typeit:"לא הצלחנו לקרוא. צלמו שוב או הקלידו",need:"חסר צילום",pnm:"שם מלא (באנגלית)",pno:"מספר דרכון",chk:"בדקו שהשם כמו בדרכון",expd:function(d){return "⚠️ הדרכון פג תוקף ב-"+d},ph:"וואטסאפ",host:"באיזה הוסטל אתם בפוקון?",tot:"סה״כ",go:"שליחת ההרשמה",sending:"שולחים…",fine:"ההרשמה לא מחייבת עד שאיתן מאשר את המקום. משלמים רק אחרי האישור.",
   ok:"נרשמתם!",s1:"שולחים לאיתן וואטסאפ",s1p:"ההודעה כבר מוכנה עם כל הפרטים. רק לוחצים ושולחים.",wa:"שליחה בוואטסאפ",s2:"איתן מאשר את המקום",s2p:"הוא בודק שיש יציאה בתאריך שלכם ושולח לכם את שעת ונקודת האיסוף ואיך משלמים.",s3:"ביום הנסיעה",s3p:"מגיעים בזמן עם הדרכון והפתק של ה-PDI.",back:"חזרה לאתר",foot:'שאלות? <a href="https://wa.me/972533839795" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>',
   days:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"],wd:["יום ראשון","יום שני","יום שלישי","יום רביעי","יום חמישי","יום שישי","שבת"],tom:"מחר",today:"היום",
   missDate:"בחרו תאריך",miss:"חסרים פרטים, סמנו באדום למעלה",missPax:"לכל נוסע צריך צילום דרכון ושם",err:"משהו לא עבד. נסו שוב או כתבו לאיתן בוואטסאפ.",
-  msg:function(o){return "היי איתן! נרשמתי באתר לוואן לברילוצ׳ה 🚐\nתאריך: "+o.d+"\nמקומות: "+o.n+"\nנוסעים: "+o.name+(o.pf?"\nשולח/ת כאן צילומי דרכון 📷":"\nהדרכונים הועלו באתר ✓")+"\nהוסטל: "+o.hostel+"\nסה״כ: "+o.sum+" פסו"},
+  msg:function(o){return "היי איתן! נרשמתי באתר לוואן לברילוצ׳ה 🚐\nתאריך: "+o.d+"\nמקומות: "+o.n+"\nנוסעים:\n"+o.det+(o.pf?"\nשולח/ת כאן צילומי דרכון 📷":"\nהדרכונים הועלו באתר ✓")+"\nהוסטל: "+o.hostel+"\nסה״כ: "+o.sum+" פסו"},
   okSum:function(o){return o.d+" · "+(o.n===1?"מקום אחד":o.n+" מקומות")+" · "+o.sum+" פסו"}},
  en:{dir:"ltr",lng:"עברית",brand:"Eitan Pucón",kick:"Pucón → Bariloche",h1:"Van to Bariloche",lead:"Heading on to Argentina? Ride our van from Pucón straight to Bariloche. Sign up here and Eitan confirms your seat on WhatsApp.",f1:"pesos per person",f2:"leaves Pucón",f3:"straight to Bariloche",
   next:function(d,w){return "Next departure: "+w+" "+d+", 15:00"},next2:"Seats available · sign up below",
   al1:"Required: passport + your PDI slip",al2:"You got the slip when you entered Chile. Without it you can’t board the van, so keep it safe.",
-  h2:"Sign up for the van",sub:"The van doesn’t leave every day. Pick a date and Eitan checks and confirms it on WhatsApp.",date:"Which date?",leg:"Confirmed departure",ppl:"How many seats?",ppl2:"Seats",pp:"Passports",pp2:"For each passenger, take a photo of the passport’s photo page and we read the details for you. Just check the name.",priv:"The photo stays only with Eitan and is used only to register the trip for the border crossing.",
-  px:function(i){return "Passenger "+i},scan:"Scan passport",up:"Upload a photo",again:"Retake",reading:"Reading the passport…",read:"✓ Passport read",typeit:"Couldn’t read it. Retake or type it in",need:"Photo missing",pnm:"Full name (English)",pno:"Passport number",chk:"Check the name matches the passport",expd:function(d){return "⚠️ Passport expired on "+d},ph:"WhatsApp",host:"Which hostel are you staying at in Pucón?",tot:"Total",go:"Send my sign-up",sending:"Sending…",fine:"Signing up is free and not binding until Eitan confirms your seat. You pay only after it’s confirmed.",
+  h2:"Sign up for the van",sub:"Pick one of the open departures and Eitan confirms your seat on WhatsApp.",none1:"No open departure to Bariloche right now",none2:"Message Eitan and we’ll let you know as soon as one opens.",none3:"WhatsApp Eitan",born:"DOB",iss:"Issued",until:"Exp",date:"Which date?",leg:"Confirmed departure",ppl:"How many seats?",ppl2:"Seats",pp:"Passports",pp2:"For each passenger, take a photo of the passport’s photo page and we read the details for you. Just check the name.",priv:"The photo stays only with Eitan and is used only to register the trip for the border crossing.",
+  px:function(i){return "Passenger "+i},scan:"Take or upload a passport photo",up:"",again:"Change photo",reading:"Reading the passport…",read:"✓ Passport read",typeit:"Couldn’t read it. Retake or type it in",need:"Photo missing",pnm:"Full name (English)",pno:"Passport number",chk:"Check the name matches the passport",expd:function(d){return "⚠️ Passport expired on "+d},ph:"WhatsApp",host:"Which hostel are you staying at in Pucón?",tot:"Total",go:"Send my sign-up",sending:"Sending…",fine:"Signing up is free and not binding until Eitan confirms your seat. You pay only after it’s confirmed.",
   ok:"You’re signed up!",s1:"Send Eitan a WhatsApp",s1p:"The message is ready with all your details. Just tap and send.",wa:"Send on WhatsApp",s2:"Eitan confirms your seat",s2p:"He checks the departure on your date and sends you the pickup time, the meeting point and how to pay.",s3:"On travel day",s3p:"Be on time with your passport and the PDI slip.",back:"Back to the site",foot:'Questions? <a href="https://wa.me/972533839795" target="_blank" rel="noopener">Message Eitan on WhatsApp</a>',
   days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],tom:"Tmrw",today:"Today",
   missDate:"Pick a date",miss:"Some details are missing, marked in red above",missPax:"Each passenger needs a passport photo and a name",err:"Something went wrong. Try again or message Eitan on WhatsApp.",
-  msg:function(o){return "Hi Eitan! I signed up on the site for the van to Bariloche 🚐\nDate: "+o.d+"\nSeats: "+o.n+"\nPassengers: "+o.name+(o.pf?"\nSending the passport photos here 📷":"\nPassports uploaded on the site ✓")+"\nHostel: "+o.hostel+"\nTotal: "+o.sum+" pesos"},
+  msg:function(o){return "Hi Eitan! I signed up on the site for the van to Bariloche 🚐\nDate: "+o.d+"\nSeats: "+o.n+"\nPassengers:\n"+o.det+(o.pf?"\nSending the passport photos here 📷":"\nPassports uploaded on the site ✓")+"\nHostel: "+o.hostel+"\nTotal: "+o.sum+" pesos"},
   okSum:function(o){return o.d+" · "+o.n+(o.n===1?" seat":" seats")+" · "+o.sum+" pesos"}}
 };
 var lang=/[?&]lang=en\b/.test(location.search)?"en":"he";
@@ -219,15 +224,15 @@ function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"
 function dm(d){return d.getDate()+"."+(d.getMonth()+1)}
 function fm(x){return x.toLocaleString("en-US")}
 function T(){return TX[lang]}
-function draw(){var t=T(),base=nowCL();days.innerHTML="";var any=false;
- for(var i=1;i<=30;i++){var d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i),k=key(d),b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.dataset.k=k;b.dataset.d=dm(d);
-  b.innerHTML="<span>"+(i===0?t.today:i===1?t.tom:t.days[d.getDay()])+"</span><b>"+dm(d)+"</b>";if(CONF.indexOf(k)>-1){b.classList.add("ok");any=true}if(sel===k)b.classList.add("on");days.appendChild(b)}
- $("dleg").hidden=!any;
- var nx=CONF.filter(function(k){return k>=key(base)}).sort()[0];
- if(nx){var p=nx.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);$("next").hidden=false;$("t-next").textContent=t.next(dm(d),i18day(d));$("t-next2").textContent=t.next2}else $("next").hidden=true}
+function avail(){var b=key(nowCL()),h=+new Intl.DateTimeFormat("en-GB",{timeZone:"America/Santiago",hour:"2-digit",hour12:false}).format(new Date());return DATES.filter(function(k){return k>b||(k===b&&h<13)}).sort()}
+function draw(){var t=T(),base=nowCL(),A=avail();days.innerHTML="";
+ A.forEach(function(k){var p=k.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]),df=Math.round((d-base)/864e5),b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.dataset.k=k;b.dataset.d=dm(d);b.innerHTML="<span>"+(df===0?t.today:df===1?t.tom:t.days[d.getDay()])+"</span><b>"+dm(d)+"</b>";days.appendChild(b)});
+ if(sel&&A.indexOf(sel)<0)sel=null;if(!sel&&A.length===1)sel=A[0];[].forEach.call(days.children,function(x){x.classList.toggle("on",x.dataset.k===sel)});
+ $("dleg").hidden=true;var done=!$("ok").hidden;$("none").hidden=done||!!A.length;f.hidden=done||!A.length;
+ if(A[0]){var p=A[0].split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);$("next").hidden=false;$("t-next").textContent=t.next(dm(d),i18day(d));$("t-next2").textContent=t.next2}else $("next").hidden=true}
 function i18day(d){var t=T(),diff=Math.round((d-nowCL())/864e5),en=lang==="en";return diff===0?(en?"today,":"היום,"):diff===1?(en?"tomorrow,":"מחר,"):t.wd[d.getDay()]}
 function apply(){var t=T();document.documentElement.lang=lang;document.documentElement.dir=t.dir;
- ["brand","kick","h1","lead","f1","f2","f3","al1","al2","h2","sub","date","leg","ppl","ppl2","pp","pp2","priv","ph","host","tot","fine","ok","s1","s1p","wa","s2","s2p","s3","s3p","back"].forEach(function(k){var e=$("t-"+k);if(e)e.textContent=t[k]});
+ ["brand","kick","h1","lead","f1","f2","f3","al1","al2","h2","sub","date","leg","ppl","ppl2","pp","pp2","priv","ph","host","tot","fine","ok","s1","s1p","wa","s2","s2p","s3","s3p","back","none1","none2","none3"].forEach(function(k){var e=$("t-"+k);if(e)e.textContent=t[k]});
  $("t-foot").innerHTML=t.foot;$("go").textContent=t.go;$("lng").textContent=t.lng;$("home").href=$("back").href=lang==="en"?"/en.html":"/";
  document.title=lang==="en"?"Van to Bariloche · Eitan Pucón":"ואן לברילוצ׳ה · איתן פוקון";draw();sum();[].forEach.call(paxEl.children,pxText)}
 var API="https://script.google.com/macros/s/AKfycbyhOygdosTCG_wkGsjuXeep7zT9XR4-B5TqfDG6n8coXWBx_tPnEfPrI6rt6VGYsZU-/exec",paxEl=$("pax"),P=[];
@@ -235,19 +240,20 @@ function api(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/pl
 function shrink(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight,f=Math.min(1,1400/Math.max(w,h),Math.sqrt(990000/(w*h))),c=document.createElement("canvas");c.width=Math.round(w*f);c.height=Math.round(h*f);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.84))};im.onerror=function(){URL.revokeObjectURL(u);no()};im.src=u})}
 function fdate(x){var p=String(x||"").split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:""}
 function pxText(el){var t=T(),i=+el.dataset.i,p=P[i]||{},st=el.querySelector(".px-s");el.querySelector(".px-h b").textContent=t.px(i+1);
- el.querySelector(".pb1 span").textContent=p.img?t.again:t.scan;el.querySelector(".pb2 span").textContent=t.up;
+ el.querySelector(".pb1 span").textContent=p.img?t.again:t.scan;
  el.querySelector(".px-n").placeholder=t.pnm;el.querySelector(".px-no").placeholder=t.pno;el.querySelector(".px-f small").textContent=p.exp&&sel&&p.exp<sel?t.expd(fdate(p.exp)):t.chk;
+ var inf=[];if(p.num)inf.push("Passport "+p.num);if(p.nat)inf.push(p.nat);if(p.sex)inf.push(p.sex);if(p.dob)inf.push(t.born+" "+fdate(p.dob));if(p.iss)inf.push(t.iss+" "+fdate(p.iss));if(p.exp)inf.push(t.until+" "+fdate(p.exp));el.querySelector(".px-i").textContent=p.st==="ok"?inf.join(" · "):"";
  st.className="px-s"+(p.st==="ld"?" ld":p.st==="ok"?" ok":p.st==="wr"?" wr":p.st==="no"?" no":"");st.textContent=p.st==="ld"?t.reading:p.st==="ok"?t.read:p.st==="wr"?t.typeit:p.st==="no"?t.need:""}
 function pxMake(i){var el=document.createElement("div");el.className="px";el.dataset.i=i;
- el.innerHTML='<div class="px-h"><b></b><span class="px-s"></span></div><div class="px-b"><div class="px-img"><span>🛂</span><img alt="" hidden></div><div class="px-btns"><label class="pb pb1">📷 <span></span><input type="file" accept="image/*" capture="environment"></label><label class="pb pb2">⬆️ <span></span><input type="file" accept="image/*"></label></div></div><div class="px-f" hidden><input class="px-n" autocomplete="off" autocapitalize="characters" spellcheck="false"><input class="px-no" autocomplete="off" autocapitalize="characters" spellcheck="false"><small></small></div>';
+ el.innerHTML='<div class="px-h"><b></b><span class="px-s"></span></div><div class="px-b"><div class="px-img"><span>🛂</span><img alt="" hidden></div><div class="px-btns"><label class="pb pb1">📷 <span></span><input type="file" accept="image/*"></label></div></div><div class="px-f" hidden><input class="px-n" autocomplete="off" autocapitalize="characters" spellcheck="false"><input class="px-no" autocomplete="off" autocapitalize="characters" spellcheck="false"><small></small><div class="px-i"></div></div>';
  [].forEach.call(el.querySelectorAll("input[type=file]"),function(inp){inp.addEventListener("change",function(){var fl=inp.files&&inp.files[0];inp.value="";if(fl)pxFile(el,fl)})});
  el.querySelector(".px-n").addEventListener("input",function(e){P[i].name=e.target.value;el.classList.remove("bad")});
- el.querySelector(".px-no").addEventListener("input",function(e){P[i].num=e.target.value});
+ el.querySelector(".px-no").addEventListener("input",function(e){P[i].num=e.target.value;pxText(el)});
  pxText(el);return el}
 function pxFile(el,fl){var i=+el.dataset.i,p=P[i],tok={};p.tok=tok;p.st="ld";el.classList.remove("bad");pxText(el);
  shrink(fl).then(function(du){if(p.tok!==tok)return;p.img=du.split(",")[1];var im=el.querySelector(".px-img img");im.src=du;im.hidden=false;el.querySelector(".px-img span").hidden=true;el.querySelector(".px-f").hidden=false;pxText(el);
   return api({action:"barscan",img:p.img}).then(function(r){if(p.tok!==tok)return;
-   if(r&&r.ok){p.st="ok";if(r.name){p.name=r.name;el.querySelector(".px-n").value=r.name}if(r.number){p.num=r.number;el.querySelector(".px-no").value=r.number}p.nat=r.nat||"";p.dob=r.dob||"";p.exp=r.exp||""}else p.st="wr";pxText(el)})})
+   if(r&&r.ok){p.st="ok";if(r.name){p.name=r.name;el.querySelector(".px-n").value=r.name}if(r.number){p.num=r.number;el.querySelector(".px-no").value=r.number}p.nat=r.nat||"";p.dob=r.dob||"";p.exp=r.exp||"";p.iss=r.iss||"";p.sex=r.sex||""}else p.st="wr";pxText(el)})})
  .catch(function(){if(p.tok!==tok)return;p.st=p.img?"wr":"no";if(p.img)el.querySelector(".px-f").hidden=false;pxText(el)})}
 function sum(){$("n").textContent=n;$("sum").textContent="CLP "+fm(PRICE*n);while(P.length<n)P.push({});while(paxEl.children.length<n)paxEl.appendChild(pxMake(paxEl.children.length));while(paxEl.children.length>n)paxEl.removeChild(paxEl.lastChild)}
 $("plus").onclick=function(){if(n<15){n++;sum()}};$("minus").onclick=function(){if(n>1){n--;sum()}};
@@ -260,12 +266,13 @@ f.addEventListener("submit",function(e){e.preventDefault();var t=T(),bad=false,e
  if(!sel){days.classList.add("bad");bad=true}
  var pbad=false;for(var j=0;j<n;j++){var pj=P[j]||{},ok=pj.img&&cl(pj.name)&&pj.st!=="ld";paxEl.children[j].classList.toggle("bad",!ok);if(!ok){pbad=true;if(!pj.img){pj.st="no";pxText(paxEl.children[j])}}}if(pbad)bad=true
  if(bad){err.textContent=!sel?t.missDate:pbad?t.missPax:t.miss;err.hidden=false;var fb=document.querySelector(".bad");if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:"center",behavior:"smooth"});return}
- var bt=days.querySelector('[data-k="'+sel+'"]'),d=bt?bt.dataset.d:sel,names=P.slice(0,n).map(function(p){return cl(p.name).toUpperCase()}),nm=names.join(", "),ph=f.phone.value.replace(/\D/g,"").replace(/^0+/,""),cc=f.cc.value.replace(/\D/g,"")||"972",ho=f.hostel.value.trim(),o={d:d,n:n,name:nm,hostel:ho,sum:fm(PRICE*n)},code=String(Math.floor(10000+Math.random()*90000));
+ var bt=days.querySelector('[data-k="'+sel+'"]'),d=bt?bt.dataset.d:sel,names=P.slice(0,n).map(function(p){return cl(p.name).toUpperCase()}),nm=names.join(", "),ph=f.phone.value.replace(/\D/g,"").replace(/^0+/,""),cc=f.cc.value.replace(/\D/g,"")||"972",ho=f.hostel.value.trim(),o={d:d,n:n,name:nm,hostel:ho,sum:fm(PRICE*n),det:P.slice(0,n).map(function(p,j){return (j+1)+". "+cl(p.name).toUpperCase()+[cl(p.num).toUpperCase(),p.nat,p.dob?"DOB "+fdate(p.dob):"",p.iss?"ISS "+fdate(p.iss):"",p.exp?"EXP "+fdate(p.exp):""].filter(Boolean).map(function(x){return " · "+x}).join("")}).join("\n")},code=String(Math.floor(10000+Math.random()*90000));
  var q=new URLSearchParams();q.append("entry.1316156342",names.join(" + "));q.append("entry.1677487569","VAN x"+n);q.append("entry.480112494",ho+" | VAN BARILOCHE "+d+" x"+n+" | WEB");q.append("entry.916015309","wa.me/"+cc+ph);q.append("entry.1261761913",code);
  var go=$("go");go.disabled=true;go.textContent=t.sending;
- api({action:"barbook",date:sel,code:code,wa:"+"+cc+" "+ph,hostel:ho,pax:P.slice(0,n).map(function(p){return {name:cl(p.name).toUpperCase(),num:cl(p.num).toUpperCase(),nat:p.nat||"",dob:p.dob||"",exp:p.exp||"",img:p.img}})}).then(function(r){if(!r||!r.ok)o.pf=1},function(){o.pf=1}).then(function(){return fetch(F,{method:"POST",mode:"no-cors",body:q}).then(function(x){[7000,25000].forEach(function(t){setTimeout(function(){try{fetch("https://script.google.com/macros/s/AKfycbyhOygdosTCG_wkGsjuXeep7zT9XR4-B5TqfDG6n8coXWBx_tPnEfPrI6rt6VGYsZU-/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"action":"dd"}'}).catch(function(){})}catch(e){}},t)});return x}).catch(function(){})}).then(function(){f.hidden=true;$("ok").hidden=false;$("okSum").textContent=t.okSum(o);$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t.msg(o));document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"start"})})
+ api({action:"barbook",date:sel,code:code,wa:"+"+cc+" "+ph,hostel:ho,pax:P.slice(0,n).map(function(p){return {name:cl(p.name).toUpperCase(),num:cl(p.num).toUpperCase(),nat:p.nat||"",dob:p.dob||"",sex:p.sex||"",iss:p.iss||"",exp:p.exp||"",img:p.img}})}).then(function(r){if(!r||!r.ok)o.pf=1},function(){o.pf=1}).then(function(){return fetch(F,{method:"POST",mode:"no-cors",body:q}).then(function(x){[7000,25000].forEach(function(t){setTimeout(function(){try{fetch("https://script.google.com/macros/s/AKfycbyhOygdosTCG_wkGsjuXeep7zT9XR4-B5TqfDG6n8coXWBx_tPnEfPrI6rt6VGYsZU-/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"action":"dd"}'}).catch(function(){})}catch(e){}},t)});return x}).catch(function(){})}).then(function(){f.hidden=true;$("ok").hidden=false;$("okSum").textContent=t.okSum(o);$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t.msg(o));document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"start"})})
  .catch(function(){err.textContent=t.err;err.hidden=false}).then(function(){go.disabled=false;go.textContent=t.go})});
 apply();
+api({action:"bardates"}).then(function(r){if(r&&r.ok&&Array.isArray(r.dates)){DATES=r.dates.map(function(x){return x.d});draw()}}).catch(function(){});
 })();
 </script>
 </body>
