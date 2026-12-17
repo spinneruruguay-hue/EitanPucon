@@ -2802,5 +2802,21 @@ else if(d>6)hide()},{passive:true});
 H.classList.remove("p319k");
 ["touchstart","mousedown","click"].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest("#ep-top"))setTimeout(hide,150)},{capture:true,passive:true})});
 })();</script>
+<style>/*p324 למעלה más transparente*/
+html.p323 #ep-top{background:rgba(16,20,24,.2)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html.p323 #ep-top svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+html.p323 #ep-top.p323on:active{background:rgba(16,20,24,.35)!important}
+</style>
+<script>/*p324 למעלה: un solo toque (frena el scroll con inercia de iPhone y sube)*/(function(){var H=document.documentElement,raf=0,lastT=0;
+function go(){var y0=window.scrollY||H.scrollTop;cancelAnimationFrame(raf);var sb=H.style.scrollBehavior,ov=H.style.overflow;H.style.scrollBehavior="auto";H.style.overflow="hidden";
+requestAnimationFrame(function(){H.style.overflow=ov;y0=window.scrollY||y0;if(y0<2){H.style.scrollBehavior=sb;return}var t0=performance.now(),D=Math.min(700,280+y0/25);
+function f(n){var p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);window.scrollTo(0,Math.round(y0*(1-e)));if(p<1)raf=requestAnimationFrame(f);else H.style.scrollBehavior=sb}raf=requestAnimationFrame(f)});
+var b=document.getElementById("ep-top");if(b){setTimeout(function(){b.classList.remove("p323on","on")},120)}}
+function on(e){return e.target&&e.target.closest&&e.target.closest("#ep-top")}
+var sx=0,sy=0;window.addEventListener("touchstart",function(e){if(!on(e))return;e.stopImmediatePropagation();var t=e.touches[0];sx=t.clientX;sy=t.clientY},{capture:true,passive:true});
+window.addEventListener("touchend",function(e){if(!on(e))return;e.stopImmediatePropagation();if(e.cancelable)e.preventDefault();lastT=Date.now();var t=e.changedTouches[0];if(Math.abs(t.clientX-sx)>14||Math.abs(t.clientY-sy)>14)return;go()},{capture:true,passive:false});
+window.addEventListener("mousedown",function(e){if(on(e))e.stopImmediatePropagation()},true);
+window.addEventListener("click",function(e){if(!on(e))return;e.stopImmediatePropagation();e.preventDefault();if(Date.now()-lastT<800)return;go()},true);
+})();</script>
 </body>
 </html>
