@@ -196,10 +196,11 @@ function render(){
  var kk=document.querySelector(".kick");if(kk)kk.setAttribute("data-s",lang==="en"?"Paid":"שולם");
  h+='<a class="grp" href="'+GRP+'" target="_blank" rel="noopener"><i>💚</i><span><b>'+esc(t2.grpH)+'</b><small>'+esc(t2.grpP)+'</small></span><em>'+esc(t2.grpB)+(lang==="en"?" →":" ←")+"</em></a>";
  h+='<div class="alist">';
- G.forEach(function(g,gi){
+ var hP="";G.forEach(function(g,gi){var h0=h;h="";
   var z=Z[g.key]||{e:"📍",d:180,he:{t:g.key,i:[],b:[],x:""},en:{t:g.key,i:[],b:[],x:""}},zl=z[lang]||z.he,past=g.date<today,hw=(HOW[g.key]||{})[lang]||(HOW[g.key]||{}).he;
   var tm=g.time||(g.key==="VOLCAN"?"06:00":""),bk=tm&&z.d?addMin(tm,z.d):"",ho=Object.keys(g.ho),gid="g"+gi,aid=g.key+"|"+g.date+"|"+g.time,op=OP===aid,ph=phoOf(g);
-  h+='<article class="act'+(past?" past":"")+(op?" open":"")+'" data-aid="'+esc(aid)+'"><button type="button" class="ah" data-acc="1" aria-expanded="'+(op?"true":"false")+'">'+(ph?'<img class="ap" src="'+ph+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;ae&quot;>'+z.e+'</span>\'">':'<span class="ae">'+z.e+"</span>")+'<span class="ahx"><b class="an">'+esc(zl.t)+(g.lvl?" · "+esc(t.lvl(g.lvl)):"")+'</b><small>'+esc(dayLab(g.date))+" "+dm(g.date)+(tm?' · <bdi dir="ltr">'+(g.key==="VOLCAN"&&!g.time?"06:00":tm)+"</bdi>":"")+'</small></span><span class="ast">'+(past?'<em class="dn">'+esc(t.done)+"</em>":g.pend?'<em class="pd">⏳ '+esc(aT().pend)+"</em>":'<em class="cdx" data-cd="'+esc(g.date+"|"+g.time+"|"+g.key)+'">'+esc(cdTxt(g))+'</em><i class="pdk">✓ '+esc(t.paid)+"</i>")+'</span><i class="chev" aria-hidden="true"></i></button><div class="ab"'+(op?"":" hidden")+">";
+  h+='<article class="act'+(past?" past":"")+(op?" open":"")+'" data-aid="'+esc(aid)+'"><button type="button" class="ah" data-acc="1" aria-expanded="'+(op?"true":"false")+'">'+(ph?'<img class="ap" src="'+ph+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;ae&quot;>'+z.e+'</span>\'">':'<span class="ae">'+z.e+"</span>")+'<span class="ahx"><b class="an">'+esc(zl.t)+(g.lvl?" · "+esc(t.lvl(g.lvl)):"")+'</b><small>'+esc(dayLab(g.date))+" "+dm(g.date)+(tm?' · <bdi dir="ltr">'+(g.key==="VOLCAN"&&!g.time?"06:00":tm)+"</bdi>":"")+'</small></span><span class="ast">'+(past?(revGet()[aid]?'<em class="dn rvs">'+"★★★★★".slice(0,revGet()[aid].s)+"</em>":'<em class="rvq">⭐ '+(lang==="en"?"Rate it":"דרגו")+"</em>"):g.pend?'<em class="pd">⏳ '+esc(aT().pend)+"</em>":'<em class="cdx" data-cd="'+esc(g.date+"|"+g.time+"|"+g.key)+'">'+esc(cdTxt(g))+'</em><i class="pdk">✓ '+esc(t.paid)+"</i>")+'</span><i class="chev" aria-hidden="true"></i></button><div class="ab"'+(op?"":" hidden")+">";
+  if(past){h+=revBlk(g,aid)+"</div></article>";hP+=h;h=h0;return}
   var w=wxTxt(g.date);h+='<div class="row">'+(tm?'<span class="chip t">🚐 '+t.pick+' <bdi dir="ltr">'+(g.key==="VOLCAN"&&!g.time?"06:00–06:30":tm)+"</bdi></span>":"")+(bk?'<span class="chip">↩ '+t.back+' <bdi dir="ltr">'+bk+"</bdi></span>":"")+(g.meet?'<span class="chip o">📍 '+esc(t2.meet)+"</span>":ho.length===1?'<span class="chip">📍 '+esc(ho[0])+"</span>":"")+'<span class="chip w" data-wx="'+g.date+'">'+w+"</span>"+(g.who.length&&P.length>1&&g.who.length<P.length?'<span class="chip">👥 '+esc(names(g.who))+"</span>":"")+"</div>";
   if(g.key==="VOLCAN")h+=g.rv?'<div class="rvb y"><i>✓</i><b>🚡 '+esc(t2.rvY)+"</b></div>":'<div class="rvb"><i>🚡</i><b>'+esc(t2.rvN)+'</b><a href="'+waL(EW,t2.rvMsg(dm(g.date)))+'" target="_blank" rel="noopener">'+esc(t2.rvAsk)+(lang==="en"?" →":" ←")+"</a></div>";
   if(g.meet)h+='<div class="warn">📍 '+esc(t2.meetP)+"</div>";else if(zl.x)h+='<div class="warn">'+esc(zl.x)+"</div>";
@@ -209,10 +210,11 @@ function render(){
   if(g.key==="VOLCAN"&&!past){var dr=DRESS[lang]||DRESS.he;h+='<div class="blk"><h3>🧥 '+esc(t2.dress)+'</h3><div class="ill">'+dr.map(function(x){return'<div class="il"><span class="ic">'+ICO[x[0]]+"</span><b>"+esc(x[1])+"</b><small>"+esc(x[2])+"</small></div>"}).join("")+'</div><p class="sunt">'+esc(SUNT[lang]||SUNT.he)+'</p><a class="chino" href="'+CHINO+'" target="_blank" rel="noopener">🕶️ '+esc(t2.chino)+(lang==="en"?" →":" ←")+"</a></div>"}
   if(zl.b&&zl.b.length){var nb=zl.b.length,nc=zl.b.filter(function(x,bi){return C[g.key+"|"+g.date+"|"+bi]}).length;h+='<div class="blk"><h3>🎒 '+esc(t2.bring)+' <small>'+(nc?esc(t2.packed(nc,nb)):esc(t2.tap))+'</small></h3><div class="br2">'+zl.b.map(function(x,bi){var id=g.key+"|"+g.date+"|"+bi;return'<label class="bi'+(C[id]?" on":"")+'"><input type="checkbox" data-ck="'+esc(id)+'"'+(C[id]?" checked":"")+'><span class="ic">'+ICO[icoFor(x)]+"</span><span class=\"bt\">"+esc(x)+'</span><i class="tk"></i></label>'}).join("")+"</div></div>"}
   if(!past){var gw=g.agw&&g.agw.length>=8,gn=g.agc||"";h+='<div class="late"><b>⏱️ '+esc(t2.late)+'</b><p>'+esc(g.key==="VOLCAN"?t2.lateV:t2.lateO)+"</p>"+(gw&&gn?'<div class="gd"><span class="gn"><small>'+esc(t2.guide)+'</small><b>'+esc(gn)+'</b><bdi dir="ltr">+'+esc(g.agw)+'</bdi></span><a class="gw" href="'+waL(g.agw,"Hola "+gn+"! Somos "+g.wl.join(", ")+" y estamos esperando el pick up"+(ho[0]&&!g.meet?" en "+ho[0]:"")+" para "+(SPN[g.key]||g.key)+" 🙏")+'" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gc" href="tel:+'+esc(g.agw)+'">📞 '+esc(t2.call)+"</a></div>":"")+'<div class="gd e"><span class="gn"><small>'+esc(t2.nores)+'</small><b>'+(lang==="en"?"Eitan":"איתן")+'</b><bdi dir="ltr">+'+EW+'</bdi></span><a class="gw" href="'+waL(EW)+'" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gc" href="tel:+'+EW+'">📞 '+esc(t2.call)+'</a></div><p class="rt">🕐 '+esc(t2.ret)+"</p></div>"}
-  h+="</div></article>";
+  h+="</div></article>";h=h0+h;
  });
  h+="</div>";
  h+='<button type="button" class="addb" data-add="1"><i>+</i><span><b>'+esc(aT().add)+'</b><small>'+esc(aT().addS)+"</small></span></button>";
+ if(hP)h+='<div class="pasth"><b>✅ '+(lang==="en"?"Tours you already did":"פעילויות שכבר עשיתם")+'</b><small>'+(lang==="en"?"Tell Eitan how it was":"ספרו לאיתן איך היה")+'</small></div><div class="alist pastl">'+hP+"</div>";
  h+='<div class="askc"><b>'+esc(t2.q)+"</b><p>"+esc(t2.qP)+'</p><div><button type="button" class="askb" data-ask="1">'+esc(t2.qB)+'</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent(t.waT)+'">💬 '+esc(t2.qW)+"</a></div></div>";
  $("main").innerHTML=h;
 }
@@ -220,6 +222,17 @@ document.addEventListener("click",function(e){var ac=e.target.closest&&e.target.
 document.addEventListener("change",function(e){var x=e.target;if(!x.dataset||!x.dataset.ck)return;var l=x.closest(".bi");if(l)l.classList.toggle("on",x.checked);var blk=x.closest(".blk");if(blk){var a=blk.querySelectorAll("input[data-ck]"),n=blk.querySelectorAll("input[data-ck]:checked").length,s=blk.querySelector("h3 small");if(s)s.textContent=n?T2().packed(n,a.length):T2().tap}});
 setInterval(function(){if(!D)return;[].forEach.call(document.querySelectorAll("[data-cd]"),function(c){var q=c.dataset.cd.split("|");c.textContent=cdTxt({date:q[0],time:q[1],key:q[2]})})},30000);
 
+/*p261 opiniones de los tours que ya hicieron*/
+function revGet(){try{return JSON.parse(localStorage.getItem("ep_rev")||"{}")}catch(e){return{}}}
+function revSet(a,o){var m=revGet();m[a]=o;try{localStorage.setItem("ep_rev",JSON.stringify(m))}catch(e){}}
+function revBlk(g,aid){var R=revGet()[aid],L=lang==="en",P=D&&D.people||[];
+ if(R)return'<div class="rvw done"><div class="rst">'+[1,2,3,4,5].map(function(n){return'<span class="'+(n<=R.s?"on":"")+'">★</span>'}).join("")+"</div><p>"+(L?"Thank you! It went straight to Eitan 🙏":"תודה! זה הגיע ישר לאיתן 🙏")+"</p></div>";
+ return'<div class="rvw" data-raid="'+esc(aid)+'" data-rk="'+esc(g.key)+'" data-rd="'+g.date+'"><b class="rh">'+(L?"How was it?":"איך היה?")+'</b><div class="rst">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-rs="'+n+'" aria-label="'+n+'">★</button>'}).join("")+'</div><p class="rq">'+(L?"Any suggestion or complaint? Eitan reads every word, really. Not like other sites: I care what you think. Each one of you matters to me, and every opinion of yours can move mountains.":"יש לכם הצעה או תלונה? איתן קורא כל מילה, באמת. לא כמו באתרים אחרים: לי אכפת ממה שאתם חושבים. כל אחד ואחת מכם חשובים לי, וכל דעה שלכם יכולה להזיז הרים.")+"</p>"+(P.length>1?'<div class="rwho">'+P.map(function(p){var n=heNm(p,1);return'<button type="button" data-rw="'+esc(n)+'">'+esc(n)+"</button>"}).join("")+"</div>":"")+'<textarea rows="3" dir="auto" placeholder="'+(L?"Write to Eitan (optional)":"כתבו לאיתן (לא חובה)")+'"></textarea><button type="button" class="rsend" data-rsend="1" disabled>'+(L?"Send to Eitan":"לשלוח לאיתן")+"</button></div>"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rs],[data-rw],[data-rsend]");if(!b)return;var w=b.closest(".rvw");if(!w)return;
+ if(b.dataset.rs){var n=+b.dataset.rs;w.dataset.s=n;[].forEach.call(w.querySelectorAll("[data-rs]"),function(x){x.classList.toggle("on",+x.dataset.rs<=n)});w.querySelector(".rsend").disabled=false;return}
+ if(b.dataset.rw!=null){var on=!b.classList.contains("on");[].forEach.call(w.querySelectorAll("[data-rw]"),function(x){x.classList.remove("on")});if(on)b.classList.add("on");return}
+ var s=+w.dataset.s;if(!s)return;b.disabled=true;b.textContent="…";var wh=w.querySelector("[data-rw].on");
+ api({action:"review",t:tok,key:w.dataset.rk,date:w.dataset.rd,stars:s,text:w.querySelector("textarea").value,who:wh?wh.dataset.rw:""}).then(function(r){if(r&&r.ok){revSet(w.dataset.raid,{s:s});var g={key:w.dataset.rk,date:w.dataset.rd};w.outerHTML=revBlk(g,w.dataset.raid);var em=document.querySelector('.act[data-aid="'+w.dataset.raid.replace(/"/g,'\\"')+'"] .rvq');if(em){em.className="dn rvs";em.textContent="★★★★★".slice(0,s)}}else{b.disabled=false;b.textContent=lang==="en"?"Try again":"לנסות שוב"}}).catch(function(){b.disabled=false;b.textContent=lang==="en"?"Try again":"לנסות שוב"})});
 function dayLab(k){var t=T(),d=pd(k),df=Math.round((d-pd(D.today))/864e5);return df===0?t.today:df===1?t.tom:t.wd[d.getDay()]}
 document.addEventListener("change",function(e){var x=e.target;if(!x.dataset||!x.dataset.ck)return;var C=ck();if(x.checked)C[x.dataset.ck]=1;else delete C[x.dataset.ck];setCk(C)});
 $("lng").onclick=function(){lang=lang==="en"?"he":"en";try{history.replaceState(null,"",(lang==="en"?"?lang=en":location.pathname)+location.hash)}catch(e){}render();if(!D)load();else vSync();try{EP_CHAT.relang()}catch(e){}};
@@ -440,6 +453,27 @@ load();
 .alist~.addb{display:flex;width:100%;margin:4px 0 12px!important}
 #epc .eq{display:none!important}
 @media(min-width:601px){#epc{width:min(360px,calc(100vw - 28px))!important}}
+</style>
+<style>/*p261 opiniones*/
+.pasth{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:22px 2px 0}.pasth b{font-size:15px;color:#fff}.pasth small{font-size:12.5px;color:#9fb0aa}
+.pastl{margin-top:8px!important}
+.ast .rvq{color:#fde68a;background:rgba(245,158,11,.16)}.ast .rvs{color:#fbbf24!important;background:rgba(245,158,11,.12)!important;letter-spacing:1px}
+.act.past>.ah{opacity:.85!important}
+.rvw{margin:0 14px 14px;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(160deg,rgba(245,158,11,.12),rgba(124,58,237,.1));box-shadow:inset 0 0 0 1px rgba(245,158,11,.3)}
+.rvw .rh{display:block;font-size:17px;color:#fff}
+.rst{display:flex;justify-content:center;gap:6px;margin:8px 0 6px}
+.alist .act.past{opacity:1!important}
+.rst button,.rst span{all:unset;cursor:pointer;font-size:34px;line-height:1;color:#3b4542;transition:transform .12s,color .12s}
+.rst button:hover{transform:scale(1.12)}.rst .on{color:#fbbf24}
+.rvw.done .rst span{cursor:default;font-size:26px}
+.rq{margin:6px auto 10px;max-width:460px;font-size:13.5px;line-height:1.55;color:#dce5e1}
+.rvw.done p{margin:4px 0 0;font-size:14px;color:#dce5e1;font-weight:700}
+.rwho{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 8px}
+.rwho button{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#242d2a;color:#dce5e1}.rwho button.on{background:#e8eeeb;color:#111816}
+.rvw textarea{display:block;box-sizing:border-box;width:100%;max-width:520px;margin:0 auto 10px;padding:10px 12px;border:0;outline:0;border-radius:12px;background:#111816;color:#e8eeeb;font:15px/1.45 inherit;resize:vertical;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.rvw textarea:focus{box-shadow:inset 0 0 0 1.5px #a855f7}
+.rsend{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:12px;background:linear-gradient(120deg,#f59e0b,#ea580c);color:#1c1003;font-weight:900;font-size:15px}
+.rsend:disabled{opacity:.4;cursor:default}
 </style>
 <style>/*p188 chat pro*/#epc-b{left:50%!important;right:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 4px)!important;height:42px!important;padding:0 16px 0 6px!important;gap:9px!important;font:700 13.5px/1 Heebo,system-ui,-apple-system,sans-serif!important;white-space:nowrap;background:rgba(14,18,17,.74)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 14px 32px -14px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.15)!important;transform:translateX(-50%)!important;transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .25s!important}#epc-b:active{transform:translateX(-50%) scale(.95)!important}#epc-b::after{display:none!important}#epc-b i{width:30px!important;height:30px!important;background:linear-gradient(135deg,#7c3aed,#c026d3 55%,#f97316)!important;animation:epcG 2.6s ease-in-out infinite}#epc-b i svg{width:16px!important;height:16px!important}@keyframes epcG{0%,100%{box-shadow:0 0 0 0 rgba(192,38,211,.55)}50%{box-shadow:0 0 0 6px rgba(192,38,211,0)}}html.epc-open #epc-b,html.epc-hid #epc-b,body.nudge-on #epc-b,html.plan-open #epc-b,html.menu-open #epc-b,body.ep-lock #epc-b,html.sheet-open #epc-b{opacity:0!important;pointer-events:none!important;transform:translateX(-50%) translateY(26px)!important}
 #epc-bg{position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}html.epc-open #epc-bg{opacity:1;pointer-events:auto}@media(min-width:601px){#epc-bg{background:rgba(0,0,0,.18);-webkit-backdrop-filter:none;backdrop-filter:none}}
