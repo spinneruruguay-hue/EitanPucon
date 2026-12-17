@@ -1133,13 +1133,13 @@ function load(first){
   r.att=Object.assign({},r.att||{});Object.keys(S.pend).forEach(k=>{if(S.pend[k])r.att[k]=S.pend[k];else delete r.att[k]});
   const sig=x=>x.r+"|"+x.key+"|"+x.date+"|"+(x.time||""),old=S.d&&!first&&(S.d._as||"")===(S.as||"")&&S.d.rows?new Set(S.d.rows.map(sig)):null;
   if(S.capPend&&S.d&&S.d.caps){r.caps=S.d.caps}
-  S.off=false;S.d=r;S.last=Date.now();saveCache();if(!S.past){S.vc=S.vc||{};r._t=Date.now();S.vc[asAt]=r}if(r.me&&r.me.admin&&!asAt&&!S.prefT){S.prefT=1;setTimeout(prefetch,2500)}if(!S.bgT||Date.now()-S.bgT>60000){S.bgT=Date.now();api({action:"bg",token:tok()}).catch(()=>{})}if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}safeRender();
+  S.off=false;S.d=r;S.last=Date.now();saveCache();/*p254 Ventas es la pantalla principal del admin*/if(r.me&&!asAt){LS.s("ep_isadm",r.me.admin?"1":null);if(r.me.admin&&!S.pvAuto){S.pvAuto=1;if(!PV.open)setTimeout(()=>{if(!PV.open)openPV()},0)}}if(!S.past){S.vc=S.vc||{};r._t=Date.now();S.vc[asAt]=r}if(r.me&&r.me.admin&&!asAt&&!S.prefT){S.prefT=1;setTimeout(prefetch,2500)}if(!S.bgT||Date.now()-S.bgT>60000){S.bgT=Date.now();api({action:"bg",token:tok()}).catch(()=>{})}if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}safeRender();
   if(old){const nw=new Set(r.rows.map(sig));const add=r.rows.filter(x=>!old.has(sig(x))),gone=[...old].filter(k=>!nw.has(k)).length;
    if(add.length||gone){toast("🔄 La planilla cambió"+(add.length?" · "+pl(add.length,"reserva nueva o cambiada","reservas nuevas o cambiadas"):"")+(gone&&!add.length?" · "+pl(gone,"reserva quitada","reservas quitadas"):""));const ids=add.filter(x=>x.date===S.day).map(x=>x.id);if(ids.length)setTimeout(()=>flash(ids),30)}}
  }).catch(()=>{S.loading=false;if(S.d){S.off=true;syncUI()}else{const m=$("#main");if(m)m.innerHTML=errBox(ERR.net)}});
 }
 const errBox=m=>`<div class="empty"><div class="em">📡</div><b>No pudimos cargar tus pasajeros</b><p>${esc(m)}</p><button class="btn sm" data-act="refresh">Reintentar</button></div>`;
-function logout(){LS.s(K.tok,null);LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.name,null);S.as="";S.d=null;S.day=null;S.ov={};S.jobs=[];clearInterval(S.timer);closeSheet(true);hideSnack();loginView(1)}
+function logout(){LS.s(K.tok,null);LS.s("ep_isadm",null);try{closePV()}catch(e){}LS.s(K.cache,null);LS.s(K.as,null);LS.s(K.name,null);S.as="";S.d=null;S.day=null;S.ov={};S.jobs=[];clearInterval(S.timer);closeSheet(true);hideSnack();loginView(1)}
 const canMove=()=>!!(S.d&&S.d.view&&S.d.view.move)&&!(S.d.me&&S.d.me.admin&&S.as&&!S.asEd);
 const att=p=>S.d&&S.d.att?S.d.att[p.id+"@"+p.date]||"":"";
 /* filas con los cambios que todavía se están guardando */
@@ -2721,6 +2721,7 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
 })();
 })();
 ;(()=>{let be=null;const ro=new ResizeObserver(()=>sb());function sb(){const b=document.getElementById("bar");if(b!==be){if(be)ro.unobserve(be);be=b;if(b)ro.observe(b)}document.documentElement.style.setProperty("--barh",(b?b.offsetHeight:0)+"px")}const ap=document.getElementById("app");if(ap)new MutationObserver(sb).observe(ap,{childList:true});sb()})();
+;(()=>{try{if(tok()&&LS.g("ep_isadm")==="1"&&!S.as){S.pvAuto=1;setTimeout(()=>{if(!PV.open)openPV()},30)}}catch(e){}})();
 </script>
 </body>
 </html>
