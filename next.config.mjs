@@ -8,7 +8,7 @@ const nextConfig = {
   },
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/nuevo.html" }, { source: "/partners", destination: "/agencias.html" }, { source: "/luz", destination: "/luz.html" }, { source: "/bariloche", destination: "/bariloche.html" }, { source: "/viaje", destination: "/viaje.html" }],
+      beforeFiles: [{ source: "/", destination: "/nuevo.html" }, { source: "/partners", destination: "/agencias.html" }, { source: "/luz", destination: "/luz.html" }, { source: "/bariloche", destination: "/bariloche.html" }, { source: "/viaje", destination: "/viaje.html" }, { source: "/ventas", destination: "/agencias.html" }],
     };
   },
 };
