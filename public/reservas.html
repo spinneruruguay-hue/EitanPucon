@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Reservas Eitan</title>
+<meta name="theme-color" content="#0e1412">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reservas Eitan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/reservas-icon-180.png">
+<link rel="icon" type="image/png" href="/reservas-icon-192.png">
+<link rel="manifest" href="/reservas.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#0f1729}
+  body{padding-top:env(safe-area-inset-top,0px)}
+  iframe{display:block;border:0;width:100%;height:100%}
+  p{color:#c4cad4;font:16px system-ui,sans-serif;text-align:center;padding:40px 20px}
+</style>
+</head>
+<body>
+<!-- Pega aquí la dirección /exec de la app "Reservas Eitan Hostel" de Google Apps Script -->
+<iframe id="app" title="Reservas Eitan Hostel" allow="clipboard-write"></iframe>
+<p id="msg" hidden>Falta la dirección de la app de reservas.</p>
+<script>
+  var RESERVAS_URL = "https://script.google.com/macros/s/AKfycbxLo0ovSwGCaRAS0BdLdXUzpl2Sntps_yjKKG6neiuEmLUkfooBd6QfWoX6LMGHnEDn/exec";
+  if (RESERVAS_URL) document.getElementById("app").src = RESERVAS_URL;
+  else { document.getElementById("app").hidden = true; document.getElementById("msg").hidden = false; }
+</script>
+</body>
+</html>
