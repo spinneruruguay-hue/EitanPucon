@@ -2690,6 +2690,7 @@ function boot(){
  if(!S.day||!S.dayUser)S.day=autoDay();
  if(S.d)render();
  load(true);
+ if(LS.g("ep_isadm")==="1"&&!S.as&&!S.pvAuto){S.pvAuto=1;try{openPV()}catch(e){}}
  clearInterval(S.timer);S.timer=setInterval(()=>{if(document.hidden||DR.st||S.jobs.some(j=>j.st==="saving"||j.st==="undoing"))return;if(SH||Date.now()-S.last<15000)return;load()},10000);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.d&&tok()&&!DR.st&&Date.now()-S.last>8000)load()});
@@ -2721,7 +2722,6 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
 })();
 })();
 ;(()=>{let be=null;const ro=new ResizeObserver(()=>sb());function sb(){const b=document.getElementById("bar");if(b!==be){if(be)ro.unobserve(be);be=b;if(b)ro.observe(b)}document.documentElement.style.setProperty("--barh",(b?b.offsetHeight:0)+"px")}const ap=document.getElementById("app");if(ap)new MutationObserver(sb).observe(ap,{childList:true});sb()})();
-;(()=>{try{if(tok()&&LS.g("ep_isadm")==="1"&&!S.as){S.pvAuto=1;setTimeout(()=>{if(!PV.open)openPV()},30)}}catch(e){}})();
 </script>
 </body>
 </html>
