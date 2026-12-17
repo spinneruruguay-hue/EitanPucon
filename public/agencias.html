@@ -1123,8 +1123,9 @@ const LERR={email:"That email doesn't look right.",wait:"Too many attempts. Plea
 function handleErr(r){if(r.error==="auth"){logout();toast("Tu sesión venció. Entra de nuevo.");return}toast(ERR[r.error]||ERR.server);if(r.error==="changed")load()}
 function saveCache(){try{LS.s(K.cache,JSON.stringify(Object.assign({},S.d,{_as:S.as||""})))}catch(e){}}
 function load(first){
- if(S.loading)return;S.loading=true;const g=S.gen;syncUI();
+ if(S.loading)return;S.loading=true;const g=S.gen,asAt=S.as||"";syncUI();
  api({action:"data",token:tok(),as:S.as||undefined,past:S.past||undefined}).then(r=>{S.loading=false;
+  if(asAt!==(S.as||"")){load(true);return}
   if(!r.ok){if(r.error==="auth"){logout();toast("Tu sesión venció. Entra de nuevo.");return}if(!S.d){const m=$("#main");if(m)m.innerHTML=errBox(ERR[r.error]||ERR.server)}else{toast(ERR[r.error]||ERR.server);syncUI()}return}
   if(r.tok)LS.s(K.tok,r.tok);
   if(S.as&&r.view&&r.view.admin&&r.me.admin){S.as="";LS.s(K.as,null)}
@@ -1132,7 +1133,7 @@ function load(first){
   r.att=Object.assign({},r.att||{});Object.keys(S.pend).forEach(k=>{if(S.pend[k])r.att[k]=S.pend[k];else delete r.att[k]});
   const sig=x=>x.r+"|"+x.key+"|"+x.date+"|"+(x.time||""),old=S.d&&!first&&(S.d._as||"")===(S.as||"")&&S.d.rows?new Set(S.d.rows.map(sig)):null;
   if(S.capPend&&S.d&&S.d.caps){r.caps=S.d.caps}
-  S.off=false;S.d=r;S.last=Date.now();saveCache();if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}safeRender();
+  S.off=false;S.d=r;S.last=Date.now();saveCache();if(!S.past){S.vc=S.vc||{};r._t=Date.now();S.vc[asAt]=r}if(r.me&&r.me.admin&&!asAt&&!S.prefT){S.prefT=1;setTimeout(prefetch,2500)}if(!S.bgT||Date.now()-S.bgT>60000){S.bgT=Date.now();api({action:"bg",token:tok()}).catch(()=>{})}if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}safeRender();
   if(old){const nw=new Set(r.rows.map(sig));const add=r.rows.filter(x=>!old.has(sig(x))),gone=[...old].filter(k=>!nw.has(k)).length;
    if(add.length||gone){toast("🔄 La planilla cambió"+(add.length?" · "+pl(add.length,"reserva nueva o cambiada","reservas nuevas o cambiadas"):"")+(gone&&!add.length?" · "+pl(gone,"reserva quitada","reservas quitadas"):""));const ids=add.filter(x=>x.date===S.day).map(x=>x.id);if(ids.length)setTimeout(()=>flash(ids),30)}}
  }).catch(()=>{S.loading=false;if(S.d){S.off=true;syncUI()}else{const m=$("#main");if(m)m.innerHTML=errBox(ERR.net)}});
@@ -2312,7 +2313,9 @@ function openHist(){
  $("#hcp",el).onclick=()=>{if(H.items)copyText(txt(),"Historial copiado")};
  $("#hpr",el).onclick=()=>{if(!H.items)return;let pr=$("#prt");if(!pr){pr=document.createElement("div");pr.id="prt";document.body.appendChild(pr)}pr.innerHTML=`<h2>Historial de cambios · ${esc(who)}</h2>`+box.innerHTML;document.body.classList.add("ph");const done=()=>{document.body.classList.remove("ph");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)};
 }
-function setAs(row){S.novSeen=null;S.as=row||"";LS.s(K.as,S.as||null);S.d=null;S.ov={};S.tf="";closeSheet(true);hideSnack();$("#main").innerHTML='<div class="sk" style="height:70px;width:60%"></div><div class="sk"></div><div class="sk"></div>';load(true)}
+/* el admin tiene listas de antemano las vistas de cada agencia: al cambiar se ve al instante y después se actualiza */
+function prefetch(){const L=((S.vc&&S.vc[""]&&S.vc[""].agencies)||[]).filter(a=>!a.admin&&a.active).map(a=>String(a.row));let i=0;const nx=()=>{if(i>=L.length)return;const row=L[i++];if(S.vc&&S.vc[row]&&Date.now()-(S.vc[row]._t||0)<60000){nx();return}api({action:"data",token:tok(),as:row}).then(r=>{if(r&&r.ok&&(S.as||"")!==row){r._t=Date.now();S.vc=S.vc||{};S.vc[row]=r}}).catch(()=>{}).then(()=>setTimeout(nx,400))};nx()}
+function setAs(row){S.novSeen=null;S.as=row||"";LS.s(K.as,S.as||null);const c=!S.past&&S.vc&&S.vc[S.as];S.d=c||null;S.ov={};S.tf="";closeSheet(true);hideSnack();if(c){S.gnc={};safeRender()}else $("#main").innerHTML='<div class="sk" style="height:70px;width:60%"></div><div class="sk"></div><div class="sk"></div>';load(true)}
 
 /* ================= clics ================= */
 document.addEventListener("click",e=>{if(DR.done&&Date.now()-DR.done<400){e.preventDefault();e.stopPropagation()}},true);
