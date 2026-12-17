@@ -2444,7 +2444,7 @@ function closePV(){const el=$("#pv");if(el)el.hidden=true;PV.open=false;document
 function pvTours(p){const o=[];Object.keys(p.t).forEach(k=>{const c=p.t[k];c.e.forEach(e=>o.push(Object.assign({k,h:c.h,nw:c.nw},e)))});o.sort((a,b)=>a.d.localeCompare(b.d)||(a.t||"99").localeCompare(b.t||"99"));return o}
 function pvChip(p,e){const T=PV.d.today,past=e.d<T,st=crSt(e);
  const ic={x:"✕",w:"⏳",ok:"✓",dir:"↗",al:"💵",np:"💰"}[st],nm=tm(e.k==="RAFTING ALTO"&&e.l?"RAFTING ALTO":e.k);
- return`<button type="button" class="pvc s-${st}${past?" past":""}${e.nw?" nw":""}" style="--c:${PVC[e.k]||"#64748b"}" data-pc="${p.r}|${esc(e.k)}|${e.i}"><i>${nm.e}</i><span><b>${esc(nm.s)}${e.l?" "+e.l:""}</b><small>${esc(dm(e.d))}${e.t?" · "+e.t:""}</small></span><u>${ic}</u>${e.k==="VOLCAN"&&e.rv===1?'<em title="rachval">🚡</em>':""}</button>`}
+ return`<button type="button" class="pvc s-${st}${past?" past":""}${e.nw?" nw":""}" style="--c:${PVC[e.k]||"#64748b"}" data-pc="${p.r}|${esc(e.k)}|${e.i}"><i>${nm.e}</i><span><b>${esc(nm.s)}${e.l?" "+e.l:""}</b><small>${esc(dm(e.d))}${e.t?" · "+e.t:""}${crAg(e)?" · "+esc(crAg(e)):""}${e.k==="VOLCAN"?" · "+rvTxt(e):""}</small></span><u>${ic}</u></button>`}
 /* ===== p235 Ventas: planilla viva + cobros + para hacer ===== */
 const CRP={"VOLCAN":120000,"SKYDIVE":270000,"CLARO 82":45000,"SNAPLING M. 3":35000,"OMEGOT":40000,"HYDROSPEED":35000,"GEOMETRICAS":68000,"PAINTBALL":25000};
 function crPrice(e){if(e.k==="RAFTING ALTO")return e.l===4?35000:30000;let v=CRP[e.k]||0;if(e.k==="VOLCAN"&&e.rv===1)v+=20000;return v}
