@@ -2048,6 +2048,7 @@ function openPax(id){
  ${p.dup||p.dupN?`<div class="dupb">⚠ <b>${p.dup?"Está repetido":"Aparece "+(p.dupN+1)+" veces"}</b> en la planilla para este tour y día.${canMove()&&p.dup?` <button class="lnk" data-del="${esc(p.id)}">Eliminar este duplicado</button>`:""}</div>`:""}
  ${p.date<=TD()?`<div class="atr"><button class="${att(p)==="in"?"on":""}" data-ck="${esc(p.id)}">✓ Retirado del hostel</button><button class="no${att(p)==="no"?" on":""}" data-ns="${esc(p.id)}">✗ No se presentó</button></div>`:""}
  ${p.phone?`<a class="btn wa" href="${waURL(p.phone)}" target="${WT}" rel="noopener" style="margin:4px 0 6px">${waI.replace("<svg",'<svg width="20" height="20"')}WhatsApp · ${esc(phf(p.phone))}</a>`:""}
+ ${adm?`<button class="btn trip" data-trip="${esc(p.id)}">🧳 Link “Mi viaje” para el cliente</button><div id="tripbox"></div>`:""}
  <ul class="inf">
   ${payLi(p)}
   <li>${I.phone}<div><small>Teléfono</small><b class="num">${esc(phf(p.phone)||"—")}</b></div>${p.phone?`<a class="act" href="tel:+${p.phone}">Llamar</a>`:""}</li>
@@ -2315,6 +2316,13 @@ function openHist(){
 }
 /* el admin tiene listas de antemano las vistas de cada agencia: al cambiar se ve al instante y después se actualiza */
 function prefetch(){const L=((S.vc&&S.vc[""]&&S.vc[""].agencies)||[]).filter(a=>!a.admin&&a.active).map(a=>String(a.row));let i=0;const nx=()=>{if(i>=L.length)return;const row=L[i++];if(S.vc&&S.vc[row]&&Date.now()-(S.vc[row]._t||0)<60000){nx();return}api({action:"data",token:tok(),as:row}).then(r=>{if(r&&r.ok&&(S.as||"")!==row){r._t=Date.now();S.vc=S.vc||{};S.vc[row]=r}}).catch(()=>{}).then(()=>setTimeout(nx,400))};nx()}
+/* link "Mi viaje": página para el cliente con sus tours pagos y qué traer */
+function tripLink(id){const p=byIdV(id);if(!p)return;const box=$("#tripbox");if(box)box.innerHTML='<div class="sk" style="height:46px;margin:6px 0"></div>';
+ api({action:"triplink",token:tok(),r:p.r}).then(r=>{const b=$("#tripbox");if(!r.ok){toast(ERR[r.error]||ERR.server);if(b)b.innerHTML="";return}
+  const msg="היי "+firstName(p.name)+"! 👋\nכאן כל הלו״ז שלכם בפוקון, מה כולל ומה להביא לכל פעילות:\n"+r.url+"\n\nכל שאלה אני כאן 🙌";
+  if(b)b.innerHTML=`<div class="tripl"><input readonly value="${esc(r.url)}"><div class="tripb"><button class="btn sm" data-tripcp="${esc(r.url)}">Copiar link</button>${p.phone?`<a class="btn sm wa" href="${waURL(p.phone,msg)}" target="${WT}" rel="noopener">Mandar por WhatsApp</a>`:""}<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">Ver</a></div></div>`;
+  copyText(r.url,"✓ Link copiado")}).catch(()=>{toast(ERR.net);const b=$("#tripbox");if(b)b.innerHTML=""})}
+(()=>{const st=document.createElement("style");st.textContent=".btn.trip{display:flex;width:100%;justify-content:center;margin:4px 0 6px;background:linear-gradient(120deg,#6d28d9,#c026d3);color:#fff;border:0}.tripl{margin:4px 0 10px;padding:10px;border-radius:14px;background:rgba(124,58,237,.08);box-shadow:inset 0 0 0 1px rgba(124,58,237,.25)}.tripl input{width:100%;font:600 13px/1.3 system-ui,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:#fff;color:#111;direction:ltr}.tripb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tripb .btn{flex:1 1 auto;justify-content:center}";document.head.appendChild(st)})();
 function setAs(row){S.novSeen=null;S.as=row||"";LS.s(K.as,S.as||null);const c=!S.past&&S.vc&&S.vc[S.as];S.d=c||null;S.ov={};S.tf="";closeSheet(true);hideSnack();if(c){S.gnc={};safeRender()}else $("#main").innerHTML='<div class="sk" style="height:70px;width:60%"></div><div class="sk"></div><div class="sk"></div>';load(true)}
 
 /* ================= clics ================= */
@@ -2361,6 +2369,8 @@ document.addEventListener("click",e=>{
  const apa=t.closest("[data-apall]");if(apa){approve(String(apa.dataset.apall).split(","));return}
  const md=t.closest("[data-mode]");if(md){S.mode=md.dataset.mode==="pick"?"pick":"grp";LS.s(K.mode,S.mode);S.scrollBoard=true;renderMain();return}
  const px=t.closest("[data-pax]");if(px){openPax(px.dataset.pax);return}
+ const tpb=t.closest("[data-trip]");if(tpb){tripLink(tpb.dataset.trip);return}
+ const tpc=t.closest("[data-tripcp]");if(tpc){copyText(tpc.dataset.tripcp,"✓ Link copiado");return}
  const ck=t.closest("[data-ck]");if(ck){const p=byIdV(ck.dataset.ck);if(p){setAtt(p,att(p)==="in"?"":"in");if(SH&&ck.closest(".atr"))closeSheet()}return}
  const dlb=t.closest("[data-del]");if(dlb){confirmDel([dlb.dataset.del]);return}
  const nsb=t.closest("[data-ns]");if(nsb){const p=byIdV(nsb.dataset.ns);if(p){const on=att(p)!=="no";setAtt(p,on?"no":"");if(on)toast("Marcado: "+firstName(p.name)+" no se presentó");if(SH&&nsb.closest(".atr"))closeSheet()}return}
