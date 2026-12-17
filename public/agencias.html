@@ -2251,7 +2251,7 @@ function openMenu(){
  <div class="h4">Opciones</div>
  ${me.admin&&!S.as?`<button class="mi" data-act="trips"><span style="width:22px;text-align:center;font-size:19px;line-height:1">🧳</span><span>Links “Mi viaje” para clientes</span><small>mandar a todos por WhatsApp</small></button><button class="mi" data-act="pv"><span style="width:22px;text-align:center;font-size:19px;line-height:1">💼</span><span>Ventas (la planilla)</span><small>cobros, pendientes y pasajeros</small></button><button class="mi" data-act="addt"><span style="width:22px;text-align:center;font-size:19px;line-height:1">➕</span><span>Agregar tours a un pasajero</span><small>buscar por nombre</small></button>`:""}
  ${mv?`<button class="mi" data-act="undo">${I.undo}<span>Deshacer el último cambio</span><small>${MOB?"":"Ctrl+Z"}</small></button>`:""}
- ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>📊 Contabilidad</span><small>solo vos · cuentas, agencias y preguntas</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
+ ${me.owner&&!S.as?`<button class="mi" data-act="acct">${I.cash}<span>📊 Contabilidad</span><small>solo vos · cuentas, agencias y preguntas</small></button><button class="mi" data-act="volc">${I.cash}<span>🌋 Volcanes</span><small>solo vos · repartir entre agencias y dar OK</small></button><button class="mi" data-act="acc">${I.cash}<span>Cuentas con agencias</span><small>cuánto le debes a cada una</small></button>`:""}
  ${!v.admin&&!canOwn()?`<button class="mi" data-act="gman">${I.users}<span>Mis guías</span><small>${(d.guides||[]).length||"agregar"}</small></button>`:""}
  <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>${skyOnly()?"tándems":"pasajeros"} por día, mes y más</small></button>
  <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
@@ -2532,7 +2532,7 @@ function pvDraw(listOnly){const el=$("#pv");if(!el||el.hidden&&!PV.open)return;c
  el.innerHTML=`<div class="pvh"><div class="pvt"><button type="button" class="pvx" data-pv="x" aria-label="Cerrar">${I.x}</button><div><h2>Ventas</h2><small>${d?cap(wd(T))+" "+dm(T)+" · "+P.length+" personas en la planilla":"Cargando la planilla…"}</small></div><span class="pvsp"></span><button type="button" class="pvr${PV.busy?" spin":""}" data-pv="r" aria-label="Actualizar">${I.ref}</button></div>
  ${d?`<div class="crk4"><button type="button" class="crkp r${PV.f==="debe"?" on":""}" data-pf="debe"><small>💰 Por cobrar</small><b>${$$m(debt)}</b><span>${owP.length} personas${lateN?` · <em>${lateN} ya fueron</em>`:""}</span></button><button type="button" class="crkp a${PV.f==="web"?" on":""}" data-pf="web"><small>⏳ Pedidos web</small><b>${web}</b><span>esperando pago</span></button><button type="button" class="crkp b${PV.f==="man"?" on":""}" data-pf="man"><small>🚐 Salen</small><b>${hoy} · ${man}</b><span>hoy · mañana</span></button><button type="button" class="crkp v${PV.f==="lead"?" on":""}" data-pf="lead"><small>🆕 Sin tours</small><b>${lead}</b><span>registrados para vender</span></button></div>`:""}
  ${todo.length?`<div class="crtodo"><div class="crth"><b>✅ Para hacer</b><small>${todo.length}</small><span class="pvsp"></span>${todo.length>3?`<button type="button" class="crtm" data-tall="1">${PV.tAll?"Ver menos":"Ver todo"}</button>`:""}</div>${todo.slice(0,PV.tAll?99:3).map(t=>`<div class="crti"><span class="crtic">${t.ic}</span><span class="crtx"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></span>${t.b}</div>`).join("")}</div>`:d?'<div class="crtodo none">✅ Todo en orden: nadie debe nada atrasado y no hay pedidos pendientes.</div>':""}
- <div class="pvact"><label class="srch pvs">${I.search}<input id="pvq" type="search" placeholder="Buscar nombre, teléfono, grupo u hostel" autocomplete="off" spellcheck="false" value="${esc(PV.q)}"></label><button type="button" class="pvnew" data-pv="new">＋ Persona</button><button type="button" class="pvnew t" data-pa="">＋ Tours</button><button type="button" class="pvnew z" data-pv="trips">🧳 Códigos</button><button type="button" class="pvnew lk" data-pv="links">🔗 Links</button>${S.d&&S.d.me&&S.d.me.owner?'<button type="button" class="pvnew ac" data-pv="acc2">📊 Contabilidad</button>':""}<button type="button" class="pvnew hz" data-pv="hist">🕘 Historial${vhNew()?`<em>${vhNew()}</em>`:""}</button></div>
+ <div class="pvact"><label class="srch pvs">${I.search}<input id="pvq" type="search" placeholder="Buscar nombre, teléfono, grupo u hostel" autocomplete="off" spellcheck="false" value="${esc(PV.q)}"></label><button type="button" class="pvnew" data-pv="new">＋ Persona</button><button type="button" class="pvnew t" data-pa="">＋ Tours</button><button type="button" class="pvnew z" data-pv="trips">🧳 Códigos</button><button type="button" class="pvnew lk" data-pv="links">🔗 Links</button>${S.d&&S.d.me&&S.d.me.owner?'<button type="button" class="pvnew ac" data-pv="acc2">📊 Contabilidad</button><button type="button" class="pvnew vo" data-pv="volc">🌋 Volcanes</button>':""}<button type="button" class="pvnew hz" data-pv="hist">🕘 Historial${vhNew()?`<em>${vhNew()}</em>`:""}</button></div>
  <div class="pvf">${F.map(f=>`<button type="button" class="${PV.f===f[0]?"on":""}" data-pf="${f[0]}">${f[1]}<u>${f[2]}</u></button>`).join("")}</div>
  ${KK.length?`<div class="pvf pvk">${KK.map(k=>`<button type="button" class="${PV.k===k?"on":""}" data-pk="${esc(k)}" style="--c:${PVC[k]||"#64748b"}">${tm(k).e} ${esc(tm(k).s)}</button>`).join("")}</div>`:""}
  <div class="crleg"><span class="s-ok">pagó</span><span class="s-np">debe</span><span class="s-w">pedido web</span><span class="s-al">a otro / allá</span><span class="s-x">cancelado</span></div></div>
@@ -2838,6 +2838,7 @@ function pvClick(e){const t=e.target;const b=t.closest("button,a");if(!b)return;
  if(d.pv==="trips"){openTrips();return}
  if(d.pv==="links"){openLinks();return}
  if(d.pv==="acc2"){openAX();return}
+ if(d.pv==="volc"){openVO();return}
  if(d.pv==="hist"){openVH();return}
  if(d.qa){const q=d.qa.split("|");XS.ppl=null;openAddT([+q[0]],QAK(q[1]));return}
  if(d.pf){PV.f=b.classList.contains("crkp")&&PV.f===d.pf?"next":d.pf;pvDraw();const l=$("#pvl");if(l&&b.classList.contains("crkp"))l.scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -2887,6 +2888,7 @@ document.addEventListener("click",e=>{
   case "gman":if((S.d.guides||[]).length)openGuides();else openGuideAdd();break;
   case "mv":openMove(String(a.dataset.ids).split(","));break;
   case "acct":openAX();break;
+  case "volc":openVO();break;
  case "logoutall":if(a.dataset.sure){a.disabled=true;api({action:"logoutAll",token:LS.g(K.tok)}).then(r=>{logout();toast(r.ok?"Listo: tu cuenta quedó cerrada en todos los dispositivos.":"Sesión cerrada en este dispositivo.")}).catch(()=>{logout()})}else{a.dataset.sure="1";a.querySelector("span").textContent="Toca de nuevo para confirmar";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.querySelector("span").textContent="Cerrar en todos los dispositivos"}},3500)}break;
  case "logout":if(a.dataset.sure){logout()}else{a.dataset.sure="1";a.querySelector("span").textContent="Toca de nuevo para salir";setTimeout(()=>{if(a.isConnected){delete a.dataset.sure;a.querySelector("span").textContent="Cerrar sesión"}},3500)}break;
  }return}
@@ -3025,5 +3027,85 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
 .lkw{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff}.lkw svg{width:20px;height:20px;fill:currentColor}
 .pvdl{text-align:center}.pvdd{justify-content:flex-start}.pvhh button.on.no{opacity:1;background:#fff1f2;color:#be123c;box-shadow:inset 0 0 0 2px #fda4af}
 #pgx .srch.xs{flex-direction:row;align-items:center;gap:8px}#pgx>label>span,.pgt{text-align:center}#pgx #pg_n{text-align:center;font-size:18px;font-weight:800;letter-spacing:.04em}
-</style></body>
+</style><script>/*p310 VOLCANES: reparto entre agencias + OK (solo Eitan)*/
+const VO={d:null,day:"",sel:new Set(),busy:0,open:false};
+function openVO(){let el=document.getElementById("vo");if(!el){el=document.createElement("div");el.id="vo";el.className="pv vo";document.body.appendChild(el);el.addEventListener("click",voClick);
+ el.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".vop");if(!c)return;if(!VO.sel.has(c.dataset.id)){VO.sel.clear();VO.sel.add(c.dataset.id)}e.dataTransfer.setData("text/plain","vo");e.dataTransfer.effectAllowed="move"});
+ el.addEventListener("dragover",e=>{const c=e.target.closest&&e.target.closest(".vocol[data-row]");if(c&&VO.sel.size){e.preventDefault();el.querySelectorAll(".vocol.ov").forEach(x=>x!==c&&x.classList.remove("ov"));c.classList.add("ov")}});
+ el.addEventListener("dragleave",e=>{const c=e.target.closest&&e.target.closest(".vocol");if(c&&!c.contains(e.relatedTarget))c.classList.remove("ov")});
+ el.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest(".vocol[data-row]");el.querySelectorAll(".vocol.ov").forEach(x=>x.classList.remove("ov"));if(!c||!VO.sel.size)return;e.preventDefault();voMove(+c.dataset.row)})}
+ el.hidden=false;VO.open=true;document.documentElement.classList.add("pv-on");voDraw();voLoad()}
+function closeVO(){const el=document.getElementById("vo");if(el)el.hidden=true;VO.open=false;VO.sel.clear();if(!(window.PV&&PV.open))document.documentElement.classList.remove("pv-on")}
+function voLoad(){VO.busy=1;voDraw();return api({action:"volc",token:tok()}).then(r=>{VO.busy=0;if(!r.ok){toast((window.ERR&&ERR[r.error])||"No se pudo cargar");voDraw();return}VO.d=r;const ds=voDays();if(!VO.day||!ds.includes(VO.day))VO.day=ds.find(x=>x>=r.today&&r.items.some(y=>y.d===x&&!y.x))||r.today;const ids=new Set(r.items.map(voId));[...VO.sel].forEach(x=>{if(!ids.has(x))VO.sel.delete(x)});voDraw()}).catch(()=>{VO.busy=0;toast("Sin conexión");voDraw()})}
+const voId=x=>x.r+"."+x.e+"."+x.d;
+function voDays(){const d=VO.d;if(!d)return[];const s=new Set(d.items.map(x=>x.d));s.add(d.today);const t=new Date(d.today+"T12:00:00");t.setDate(t.getDate()+1);s.add(t.toISOString().slice(0,10));return[...s].filter(x=>x>=d.today||d.items.some(y=>y.d===x)).sort()}
+const VOWD=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+function voLab(k){const d=VO.d,t=new Date(k+"T12:00:00"),dd=t.getDate()+"/"+(t.getMonth()+1);if(d&&k===d.today)return"Hoy "+dd;const m=new Date(d.today+"T12:00:00");m.setDate(m.getDate()+1);if(k===m.toISOString().slice(0,10))return"Mañana "+dd;return VOWD[t.getDay()]+" "+dd}
+const voE=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function voCard(x,col){const id=voId(x),sel=VO.sel.has(id),pay=x.p==="si"?'<i class="vpg">pagó</i>':x.p==="dir"?'<i class="vpd">pagó a la agencia</i>':x.p==="no"?'<i class="vpn">sin pago</i>':"";
+ return `<button type="button" class="vop${sel?" on":""}${!x.ok?" pend":""}${x.x?" cx":""}" draggable="true" data-id="${id}"><span class="vck">${sel?"✓":""}</span><span class="vnm"><b>${voE(x.n)}</b><small>${[x.t,x.z].filter(Boolean).map(voE).join(" · ")}</small></span><span class="vtg">${x.x?'<i class="vpn">cancelado</i>':""}${!x.ok&&!x.x?'<i class="vnw">nuevo</i>':""}${pay}${x.rv?'<i class="vrv">R</i>':""}${x.multi?'<i class="vpn">2 agencias</i>':""}</span></button>`}
+function voDraw(){const el=document.getElementById("vo");if(!el||el.hidden)return;const d=VO.d;
+ const head=`<div class="pvh"><div class="pvt"><button type="button" class="pvx" data-vo="x" aria-label="Cerrar">${I.x}</button><div><h2>🌋 Volcanes</h2><small>Solo vos · cada agencia los ve recién cuando ponés OK</small></div><span class="pvsp"></span><button type="button" class="pvr${VO.busy?" spin":""}" data-vo="r" aria-label="Actualizar">${I.ref}</button></div>
+ ${d?`<div class="axper vodays">${voDays().map(k=>{const n=d.items.filter(x=>x.d===k&&!x.x).length,p=d.items.filter(x=>x.d===k&&!x.x&&!x.ok).length;return`<button type="button" class="${VO.day===k?"on":""}" data-voday="${k}">${voLab(k)}${n?` <b>${n}</b>`:""}${p?'<em></em>':""}</button>`}).join("")}</div>`:""}</div>`;
+ if(!d){el.innerHTML=head+'<div class="vow"><div class="sk" style="height:120px"></div><div class="sk" style="height:220px"></div></div>';return}
+ const its=d.items.filter(x=>x.d===VO.day),live=its.filter(x=>!x.x),pend=live.filter(x=>!x.ok&&x.ag).length;
+ const by={};its.forEach(x=>{(by[x.ag]=by[x.ag]||[]).push(x)});
+ const cols=[];if(by[0])cols.push({row:0,name:"Sin agencia",contact:"poné a quién va"});d.ags.forEach(a=>cols.push(a));
+ const sorted=cols.filter(a=>a.row===0||by[a.row]).concat(cols.filter(a=>a.row&&!by[a.row]));
+ const colH=a=>{const L=(by[a.row]||[]).slice().sort((p,q)=>(p.x-q.x)||String(p.g).localeCompare(String(q.g))||(p.r-q.r)),n=L.filter(x=>!x.x).length,pn=L.filter(x=>!x.x&&!x.ok).length;
+  let g="",body="";L.forEach(x=>{if(String(x.g)!==g){g=String(x.g);const gi=L.filter(y=>String(y.g)===g).map(voId);body+=`<button type="button" class="vog" data-vog="${gi.join(",")}">${g?"Grupo "+voE(g):"Sin grupo"} · ${gi.length}</button>`}body+=voCard(x,a)});
+  const okb=!a.row?"":pn?`<button type="button" class="vook" data-vook="${a.row}">✓ OK · mostrar a ${voE(a.contact||a.name)} (${pn})</button>`:n?`<span class="vodone">✓ Aprobado · ya los ve <button type="button" data-vounok="${a.row}">quitar OK</button></span>`:"";
+  return `<section class="vocol${!n&&a.row?" empty":""}${!a.row?" none":""}" data-row="${a.row}"><header><div><b>${voE(a.name)}</b><small>${voE(a.row?(a.contact||""):a.contact)}</small></div><span class="vocnt">${n}<small>${n===1?"volcán":"volcanes"}</small></span></header>${pn&&a.row?`<p class="vopn">${pn} ${pn===1?"nuevo que todavía no ve":"nuevos que todavía no ve"}</p>`:""}<div class="vol">${body||'<p class="voe">Soltá acá para darle volcanes</p>'}</div>${okb}</section>`};
+ const sum=`<div class="vosum"><div><b>${live.length}</b><small>${live.length===1?"volcán":"volcanes"}</small></div><div><b>${d.ags.filter(a=>by[a.row]&&by[a.row].some(x=>!x.x)).length}</b><small>agencias</small></div><div class="${pend?"w":""}"><b>${pend}</b><small>sin OK</small></div></div>`;
+ const bar=VO.sel.size?`<div class="vobar"><p><b>${VO.sel.size}</b> ${VO.sel.size===1?"elegido":"elegidos"} · mover a:</p><div>${d.ags.map(a=>`<button type="button" data-vto="${a.row}">${voE(a.contact||a.name)}</button>`).join("")}</div><button type="button" class="voc" data-vo="clr">Cancelar</button></div>`:"";
+ const st=el.querySelector(".vow")?el.querySelector(".vow").scrollTop:0,sy=el.scrollTop;
+ el.innerHTML=head+`<div class="vow">${sum}<p class="voh">Tocá personas (o el grupo) y elegí a qué agencia van, o arrastralas en la compu. Mientras no pongas OK, la agencia no ve nada. Si ya puso OK y movés a alguien, al otro le aparece como nuevo.</p><div class="vogrid">${sorted.map(colH).join("")}</div></div>${bar}`;el.scrollTop=sy}
+function voClick(e){const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+ if(D.vo==="x"){closeVO();return}if(D.vo==="r"){voLoad();return}if(D.vo==="clr"){VO.sel.clear();voDraw();return}
+ if(D.voday){VO.day=D.voday;VO.sel.clear();voDraw();return}
+ if(D.id){VO.sel.has(D.id)?VO.sel.delete(D.id):VO.sel.add(D.id);voDraw();return}
+ if(D.vog){const ids=D.vog.split(","),all=ids.every(x=>VO.sel.has(x));ids.forEach(x=>all?VO.sel.delete(x):VO.sel.add(x));voDraw();return}
+ if(D.vto){voMove(+D.vto);return}
+ if(D.vook||D.vounok){const row=D.vook||D.vounok,on=D.vook?1:0;if(!on&&!b.dataset.sure){b.dataset.sure="1";b.textContent="tocá de nuevo";return}b.disabled=true;VO.busy=1;voDraw();
+  api({action:"volcok",token:tok(),date:VO.day,row,on}).then(r=>{VO.busy=0;if(!r.ok){toast("No se pudo");voDraw();return}VO.d=r;const a=r.ags.find(x=>String(x.row)===String(row));toast(on?"✓ Listo: "+(a?(a.contact||a.name):"la agencia")+" ya ve sus volcanes de "+voLab(VO.day):"Escondidos otra vez");voDraw()}).catch(()=>{VO.busy=0;toast("Sin conexión");voDraw()})}}
+async function voMove(to){const d=VO.d;if(!d||VO.busy)return;const L=d.items.filter(x=>VO.sel.has(voId(x))&&x.ag!==to);const a=d.ags.find(x=>x.row===to);if(!L.length){VO.sel.clear();voDraw();return}
+ VO.busy=1;voDraw();let ok=0,bad=0;const H={};
+ for(const x of L){try{const r=await api({action:"cellop",token:tok(),r:x.r,key:"VOLCAN",e:x.e,op:"ag",ag:to,h:H[x.r]||x.h});if(r&&r.ok){ok++;if(r.h)H[x.r]=r.h}else bad++}catch(e){bad++}}
+ VO.sel.clear();VO.busy=0;toast(ok?`✓ ${ok} ${ok===1?"pasó":"pasaron"} a ${a?(a.contact||a.name):"la agencia"}${bad?` · ${bad} no se pudieron (actualizá)`:""}`:"No se pudo mover. Actualizá y probá de nuevo.");voLoad()}
+window.EP_VO=openVO;
+(()=>{const st=document.createElement("style");st.textContent=`
+.vow{max-width:1180px;margin:0 auto;padding:14px 12px 120px;display:flex;flex-direction:column;gap:14px}
+.vodays button b{font-weight:900;margin-inline-start:3px}.vodays button em{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-inline-start:5px;vertical-align:middle}
+.vosum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vosum>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 6px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.vosum b{font-size:24px;font-weight:900;line-height:1.1}.vosum small{font-size:12px;color:var(--muted)}.vosum .w b{color:#d97706}
+.voh{margin:0 auto;max-width:640px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.5}
+.vogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;align-items:start}
+.vocol{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);transition:box-shadow .15s,transform .15s}
+.vocol.ov{box-shadow:inset 0 0 0 2.5px #ea580c;transform:scale(1.01)}.vocol.empty{opacity:.75}.vocol.none{box-shadow:inset 0 0 0 1.5px #fca5a5;background:#fff7f7}
+.vocol>header{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.vocol>header>div{display:flex;flex-direction:column;align-items:center;min-width:0}.vocol>header b{font-size:15px;font-weight:900}.vocol>header small{font-size:12px;color:var(--muted)}
+.vocnt{flex:none;display:inline-flex;align-items:baseline;justify-content:center;gap:5px;padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#ff8a3d,#ea580c);color:#fff;font-size:20px;font-weight:900;line-height:1}
+.vocnt small{font-size:11.5px;font-weight:800;opacity:.95}.vocol>header .vocnt small{color:#fff}
+.vopn{margin:0;text-align:center;font-size:12px;font-weight:800;color:#b45309;background:#fffbeb;border-radius:10px;padding:6px}
+.vol{display:flex;flex-direction:column;gap:5px}
+.voe{margin:0;padding:16px 8px;text-align:center;font-size:12.5px;color:var(--muted);border:1.5px dashed var(--line2);border-radius:14px}
+.vog{all:unset;cursor:pointer;display:block;margin:4px auto 0;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--muted);background:var(--fill);text-align:center}
+.vop{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.vop.pend{box-shadow:inset 0 0 0 1.5px #fbbf24;background:#fffdf5}.vop.on{box-shadow:inset 0 0 0 2px #ea580c;background:#fff4ec}.vop.cx{opacity:.5}.vop.cx b{text-decoration:line-through}
+.vck{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}.vop.on .vck{background:#ea580c;box-shadow:none}
+.vnm{display:flex;flex-direction:column;min-width:0;text-align:start}.vnm b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vnm small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vtg{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:120px}.vtg i{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.vpg{background:#dcfce7;color:#166534}.vpd{background:#e0f2fe;color:#075985}.vpn{background:#fee2e2;color:#991b1b}.vnw{background:#fef3c7;color:#92400e}.vrv{background:#ede9fe;color:#5b21b6}
+.vook{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:4px;padding:11px;border-radius:14px;text-align:center;font-weight:900;font-size:13.5px;color:#fff;background:linear-gradient(120deg,#15803d,#22c55e);box-shadow:0 10px 22px -14px rgba(22,163,74,.9)}
+.vook:disabled{opacity:.6}
+.vodone{display:block;text-align:center;font-size:12.5px;font-weight:800;color:#15803d;padding:6px}.vodone button{all:unset;cursor:pointer;margin-inline-start:6px;font-weight:700;color:var(--muted);text-decoration:underline}
+.vobar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 20px));box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:20px;background:#111827;color:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);text-align:center}
+.vobar p{margin:0;font-size:13px}.vobar>div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.vobar>div button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:#ea580c;color:#fff;font-weight:800;font-size:13px}
+.vobar .voc{all:unset;cursor:pointer;font-size:12px;color:#cbd5e1;text-decoration:underline}
+.pvnew.vo{background:linear-gradient(120deg,#9a3412,#ea580c);box-shadow:0 10px 24px -14px rgba(234,88,12,.8)}
+@media (max-width:640px){.vogrid{grid-template-columns:minmax(0,1fr)}}`;document.head.appendChild(st)})();
+</script>
+</body>
 </html>
