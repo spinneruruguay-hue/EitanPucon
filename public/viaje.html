@@ -192,10 +192,9 @@ function waL(n,t){return "https://wa.me/"+String(n).replace(/\D/g,"")+(t?"?text=
 function cdTxt(g){var t=T2(),tm=g.time||(g.key==="VOLCAN"?"06:00":"08:00"),p=g.date.split("-"),q=tm.split(":"),d=new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]),x=D.today.split("-"),n=(D.now||"00:00").split(":"),now=new Date(+x[0],+x[1]-1,+x[2],+n[0],+n[1]),ms=d-now-(Date.now()-(window.__t0||Date.now()));if(ms<=0)return t.now;var hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);if(hh>=24){var dd=Math.round(hh/24);return lang==="en"?"in "+dd+(dd>1?" days":" day"):dd>1?"בעוד "+dd+" ימים":"בעוד יום"}return t.inH+" "+(hh?hh+" "+t.h+" ":"")+mm+" "+t.m}
 function meKey(){return "ep_me_"+String(tok||"").split(".")[0]}
 function meInit(){var P=D.people||[],r="";try{r=localStorage.getItem(meKey())||""}catch(e){}
- ME=P.length===1?P[0]:P.filter(function(p){return String(p.r)===String(r)})[0]||null;
+ /*p264: el código es personal, así que ya sabemos quién es (y si es בן o בת): no se pregunta nada*/ME=D.me?P.filter(function(p){return String(p.r)===String(D.me)})[0]||null:(P.length===1?P[0]:null);
  window.EP_ME=ME?ME.r:"";window.EP_HI=function(){var g=GX(),n=ME?heNm(ME):"";return g==="m"?"היי "+n+"! 😉 אני לא סתם בוט, אני העוזר האישי שלך, עם כל הידע של איתן.\nתשאל אותי כל מה שבא לך.":g==="f"?"היי "+n+"! 😉 אני לא סתם בוט, אני העוזר האישי שלך, עם כל הידע של איתן.\nתשאלי אותי כל מה שבא לך.":""};
- try{if(ME)localStorage.setItem("ep_who",JSON.stringify({he:String(ME.he||"").trim().split(/\s+/)[0]||"",en:first(ME.name),g:ME.g||""}))}catch(e){}
- if((!ME||!ME.g)&&!window.__meAsked){window.__meAsked=1;setTimeout(meOpen,350)}}
+ try{if(ME)localStorage.setItem("ep_who",JSON.stringify({he:String(ME.he||"").trim().split(/\s+/)[0]||"",en:first(ME.name),g:ME.g||""}));else localStorage.removeItem("ep_who")}catch(e){}}
 function meOpen(){if(!D)return;var P=D.people||[],en=lang==="en",sel=ME?ME.r:(P.length===1?P[0].r:""),g=ME?ME.g:"";
  var m=$("vme");if(!m){m=document.createElement("div");m.id="vme";m.className="vme";document.body.appendChild(m)}
  function draw(){var me=P.filter(function(p){return String(p.r)===String(sel)})[0];
@@ -208,8 +207,8 @@ function meOpen(){if(!D)return;var P=D.people||[],en=lang==="en",sel=ME?ME.r:(P.
  draw()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-me]");if(b)meOpen()});
 function render(){
- var t=T(),t2=T2();document.documentElement.lang=lang;document.documentElement.dir=t.dir;$("lng").textContent=t.lng;$("t-brand").textContent=t.brand;$("t-kick").textContent=t.kick;$("home").href=lang==="en"?"/en.html":"/";
- if(!D)return;window.__t0=window.__t0||Date.now();wxLoad();meInit();
+ if(D)meInit();var t=T(),t2=T2();document.documentElement.lang=lang;document.documentElement.dir=t.dir;$("lng").textContent=t.lng;$("t-brand").textContent=t.brand;$("t-kick").textContent=t.kick;$("home").href=lang==="en"?"/en.html":"/";
+ if(!D)return;window.__t0=window.__t0||Date.now();wxLoad();
  var P=D.people,items=D.items;
  document.title=(lang==="en"?"Your trip · Eitan Pucón":"הטיול שלכם · איתן פוקון");
  if(!items.length){msg(t.none,t.noneP,'<button type="button" class="addb" data-add="1"><i>+</i><span><b>'+esc(aT().add)+'</b><small>'+esc(aT().addS)+'</small></span></button><a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+esc(t.ftw)+'</a>');return}
@@ -218,7 +217,6 @@ function render(){
  var OP=ME?P.filter(function(p){return p!==ME}):P,full=OP.map(function(p){return heNm(p,1)});
  if(P.length>1&&full.length){$("h1").textContent=t2.ptn;var mx=10,sh=full.slice(0,mx);$("ppl").innerHTML=sh.map(function(n){return"<span>"+esc(n)+"</span>"}).join("")+(full.length>mx?'<span class="more">'+esc(t2.more(full.length-mx))+"</span>":"")}
  else{$("h1").textContent=ME?(lang==="en"?"My Pucón trip":"הטיול שלי בפוקון"):t2.solo(full[0]||"");$("ppl").innerHTML=""}
- if(ME&&lang==="he"||ME)$("ppl").insertAdjacentHTML("beforeend",'<button type="button" class="mech" data-me="1">👤 '+(lang==="en"?"Me":"אני")+(ME.g?' <i class="gx '+ME.g+'">'+(ME.g==="f"?(lang==="en"?"F":"בת"):(lang==="en"?"M":"בן"))+"</i>":"")+" ✎</button>");
  $("sum").innerHTML="";
  var today=D.today,nowT=D.now||"",nx=G.filter(function(g){var tt=g.time||(g.key==="VOLCAN"?"06:00":"");return g.date>today||(g.date===today&&(tt?tt>=nowT:nowT<"12:00"))})[0];
  var C=ck(),h="",OP=window.__aopen||"";
