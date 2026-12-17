@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הטיול שלכם · איתן פוקון</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0e1412;color:#fff;font-family:Heebo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+[hidden]{display:none!important}
+bdi{unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));background:rgba(14,20,18,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px}
+.brand img{width:30px;height:30px}
+.lng{all:unset;cursor:pointer;font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.hero{position:relative;padding:34px 20px 30px;background:#16201c url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Volcan_Villarrica_desde_el_lago_2025_Chile.jpg/1920px-Volcan_Villarrica_desde_el_lago_2025_Chile.jpg") center 40%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,18,.25),rgba(14,20,18,.6) 55%,#0e1412)}
+.hero-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(34,197,94,.18);box-shadow:inset 0 0 0 1px rgba(34,197,94,.5);color:#86efac}
+h1{margin:12px 0 8px;font-size:clamp(30px,7vw,46px);line-height:1.08;font-weight:900}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ppl span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.sum div{padding:12px 8px;border-radius:16px;text-align:center;background:rgba(14,20,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sum b{display:block;font-size:22px;font-weight:900}
+.sum small{font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:6px 16px 60px}
+.next{margin:6px 0 18px;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(109,40,217,.35),rgba(192,38,211,.22));box-shadow:inset 0 0 0 1px rgba(192,38,211,.5)}
+.next small{display:block;font-size:12.5px;font-weight:800;color:#f5d0fe;letter-spacing:.02em}
+.next b{display:block;font-size:20px;font-weight:900;margin-top:2px}
+.next p{margin:4px 0 0;font-size:14px;color:rgba(255,255,255,.85)}
+.day{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.day b{font-size:19px;font-weight:900}
+.day span{font-size:13px;color:rgba(255,255,255,.6);font-weight:700}
+.day i{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#22c55e;color:#052e16}
+.act{background:#fff;color:#14181f;border-radius:22px;overflow:hidden;margin-bottom:12px;box-shadow:0 24px 50px -30px rgba(0,0,0,.9)}
+.act.past{opacity:.55}
+.ah{display:flex;gap:12px;align-items:center;padding:16px 16px 12px}
+.ae{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#f3f4f6}
+.ah h2{margin:0;font-size:18px;font-weight:900;line-height:1.2}
+.ah p{margin:3px 0 0;font-size:13.5px;color:#4b5563;font-weight:600}
+.badge{display:inline-block;margin-inline-start:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:12px;background:#f3f4f6;color:#1f2937}
+.chip.t{background:#14181f;color:#fff}
+.chip.g{background:#ecfdf3;color:#166534}
+.blk{padding:12px 16px;border-top:1px solid #f0f1f3}
+.blk h3{margin:0 0 8px;font-size:13.5px;font-weight:900;color:#374151}
+.inc{display:flex;flex-wrap:wrap;gap:6px}
+.inc span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:10px;background:#f6f7f9;color:#374151}
+.br{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.br label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer;padding:8px 10px;border-radius:12px;background:#f6f7f9}
+.br input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border-radius:6px;border:2px solid #c4c8cf;background:#fff;display:grid;place-items:center;cursor:pointer}
+.br input:checked{background:#16a34a;border-color:#16a34a}
+.br input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.br label:has(input:checked){background:#ecfdf3;color:#166534}
+.br label:has(input:checked) span{text-decoration:line-through;text-decoration-color:rgba(22,101,52,.5)}
+.warn{margin:0 16px 14px;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#7a3e06;font-size:13.5px;font-weight:700;line-height:1.45}
+.who{font-size:12.5px;color:#6b7280;font-weight:600;padding:0 16px 12px}
+.ft{margin-top:26px;padding:18px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-align:center}
+.ft b{display:block;font-size:17px;margin-bottom:4px}
+.ft p{margin:0 0 12px;font-size:14px;color:rgba(255,255,255,.75);line-height:1.5}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:14px;background:#25d366;color:#06331a;font-weight:900;font-size:16px;text-decoration:none}
+.tips{display:grid;gap:10px;margin-top:14px}
+.tip{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+.tip b{color:#fff}
+.msg{text-align:center;padding:70px 20px}
+.msg b{display:block;font-size:22px;margin-bottom:8px}
+.msg p{color:rgba(255,255,255,.7);margin:0 0 18px}
+.sk{height:120px;border-radius:22px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.1),rgba(255,255,255,.05));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
+@keyframes sk{to{background-position:-200% 0}}
+@media(min-width:760px){.hero{padding:56px 24px 40px}.ah{padding:20px 20px 12px}.row,.who{padding-inline:20px}.blk{padding:14px 20px}.warn{margin-inline:20px}.blks{display:grid;grid-template-columns:1fr 1fr}.blks .blk+.blk{border-inline-start:1px solid #f0f1f3}}
+@media print{.top,.ft,.lng{display:none}body,html{background:#fff;color:#000}.act{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="home" href="/"><img src="/favicon.svg" alt=""><span id="t-brand">איתן פוקון</span></a>
+  <button class="lng" id="lng" type="button">English</button>
+</header>
+<section class="hero" id="hero" hidden><div class="hero-in">
+  <span class="kick">✅ <span id="t-kick">הכול סגור ושולם</span></span>
+  <h1 id="h1"></h1>
+  <div class="ppl" id="ppl"></div>
+  <div class="sum" id="sum"></div>
+</div></section>
+<main class="wrap" id="main"><div style="height:24px"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbyhOygdosTCG_wkGsjuXeep7zT9XR4-B5TqfDG6n8coXWBx_tPnEfPrI6rt6VGYsZU-/exec",WA="972533839795";
+var lang=/[?&]lang=en\b/.test(location.search)?"en":"he";
+var tok=(location.hash.match(/t=([\w.-]+)/)||[])[1]||"";
+/* cada tour: emoji, nombre, qué incluye, qué traer, aviso, duración aprox. (min) */
+var Z={
+VOLCAN:{e:"🌋",d:600,he:{t:"הר הגעש וויאריקה",i:["תיק גב","גרזן","חותלות","חליפה נגד מים ורוח","כפפות","מסכת גז","סקי טוסיק","דוקרנים","נעלי הרים לשלג","מקלות הליכה (לפי בקשה)"],b:["משקפי שמש – חובה! בלי משקפי שמש לא עולים","מים – מינימום 2 ליטר","2-3 סנדוויצ׳ים","קרם הגנה","מכנסי טיולים או טייץ","לבוש חם בשכבות","חם צוואר"],x:"🕕 האיסוף מההוסטל בין 06:00 ל-06:30. המדריכים מחליטים בבוקר לפי מזג האוויר."},en:{t:"Villarrica Volcano",i:["Backpack","Ice axe","Gaiters","Wind & waterproof suit","Gloves","Gas mask","Sliding pad","Crampons","Snow boots","Trekking poles (on request)"],b:["Sunglasses – mandatory! No sunglasses, no climb","Water – at least 2 liters","2-3 sandwiches","Sunscreen","Hiking pants or leggings","Warm layers","Neck warmer"],x:"🕕 Hostel pickup between 06:00 and 06:30. The guides decide in the morning based on the weather."}},
+SKYDIVE:{e:"🪂",d:210,he:{t:"צניחה חופשית",i:["הסעה הלוך וחזור לשדה התעופה (15 דק׳ מהמרכז)","תדרוך מלא וכל הציוד","מקום לשמור את הדברים","תמונות וסרטון"],b:["מכנס ארוך ונוח ומיקרופליז","נעליים סגורות (סניקרס, לא נעלי הרים)","כרטיס זיכרון או דיסק און קי (באייפון: איירדרופ)"],x:"☁️ הצניחה תלויה במזג האוויר ומאשרים אותה באותו בוקר."},en:{t:"Skydiving",i:["Round-trip transfer to the airfield (15 min from town)","Full briefing and all the gear","A place to keep your stuff","Photos and video"],b:["Long comfy pants and a fleece","Closed shoes (sneakers, not hiking boots)","Memory card or USB stick (iPhone: AirDrop)"],x:"☁️ Skydiving depends on the weather and is confirmed that morning."}},
+"SNAPLING M. 3":{e:"💦",d:225,he:{t:"סנפלינג 3 מפלים קטנים",i:["הסעה הלוך וחזור","חליפה מלאה ונעלי גומי","כל ציוד הסנפלינג"],b:["בגד ים, מגבת ובקבוק מים","סנדוויץ׳","נעליים טובות: יש הליכה של כשעה בתוך הנהר","בגדים חמים ליציאה","GoPro לקסדה (לא חובה)"],x:"⚠️ כרגע המפל השלישי סגור. התיקים נשארים בוואן והנהג נשאר עם הרכב."},en:{t:"Rappel – 3 small waterfalls",i:["Round-trip transfer","Full wetsuit and rubber shoes","All the rappel gear"],b:["Swimsuit, towel and a water bottle","A sandwich","Good shoes: about an hour of walking in the river","Warm clothes for after","GoPro for the helmet (optional)"],x:"⚠️ The third waterfall is closed for now. Bags stay in the van and the driver stays with it."}},
+"CLARO 82":{e:"🧗",d:180,he:{t:"סנפלינג מפל גדול – Salto El Claro",i:["הסעה הלוך וחזור","חליפה מלאה ונעלי גומי","כל ציוד הסנפלינג","תמונות"],b:["בגד ים ומגבת","סנדוויץ׳","בגדים חמים ליציאה","שורש (מומלץ מאוד)","GoPro לקסדה (לא חובה)"],x:"🚐 התיקים, הבגדים והטלפונים נשארים בוואן, והנהג נשאר עם הרכב."},en:{t:"Big waterfall rappel – Salto El Claro",i:["Round-trip transfer","Full wetsuit and rubber shoes","All the rappel gear","Photos"],b:["Swimsuit and towel","A sandwich","Warm clothes for after","Sport sandals (highly recommended)","GoPro for the helmet (optional)"],x:"🚐 Bags, clothes and phones stay in the van, and the driver stays with it."}},
+"PATIPERROS CANN 3":{e:"💦",d:240,he:{t:"סנפלינג",i:["הסעה הלוך וחזור","חליפה וכל הציוד"],b:["בגד ים ומגבת","סנדוויץ׳","בגדים חמים ליציאה"],x:""},en:{t:"Canyoning",i:["Round-trip transfer","Wetsuit and all the gear"],b:["Swimsuit and towel","A sandwich","Warm clothes for after"],x:""}},
+"RAFTING ALTO":{e:"🚣",d:180,he:{t:"רפטינג",i:["הסעה הלוך וחזור מההוסטל","מדריך ותדריך בטיחות","כל הציוד: קסדה, אפוד הצלה, חליפת ניאופרן, נעליים ומשוט"],b:["בגד ים (לובשים אותו מתחת לחליפה)","מגבת","בגדים יבשים להחלפה"],x:"🚐 התיקים, הבגדים והטלפונים נשארים בוואן, והנהג נשאר עם הרכב."},en:{t:"Rafting",i:["Round-trip transfer from your hostel","Guide and safety briefing","All the gear: helmet, life vest, wetsuit, shoes and paddle"],b:["Swimsuit (worn under the wetsuit)","Towel","Dry clothes to change into"],x:"🚐 Bags, clothes and phones stay in the van, and the driver stays with it."}},
+HYDROSPEED:{e:"🌊",d:180,he:{t:"באדי רפטינג",i:["הסעה מההוסטל","כל הציוד"],b:["בגד ים ומגבת","בגדים חמים ליציאה","GoPro לקסדה (לא חובה)"],x:"🚐 התיקים, הבגדים והטלפונים נשארים בוואן, והנהג נשאר עם הרכב."},en:{t:"Hydrospeed",i:["Hostel pickup","All the gear"],b:["Swimsuit and towel","Warm clothes for after","GoPro for the helmet (optional)"],x:"🚐 Bags, clothes and phones stay in the van, and the driver stays with it."}},
+GEOMETRICAS:{e:"♨️",d:390,he:{t:"מעיינות חמים Geométricas",i:["הסעה וכניסה","לוקר"],b:["בגד ים ומגבת","בגדים חמים ליציאה","כסף לבית הקפה במקום"],x:"🚫 אסור להכניס אוכל ואלכוהול ואסור לעשן בתוך המתחם."},en:{t:"Geométricas hot springs",i:["Transfer and entrance","Locker"],b:["Swimsuit and towel","Warm clothes for after","Cash for the café on site"],x:"🚫 No food, no alcohol and no smoking inside the park."}},
+OMEGOT:{e:"🌲",d:210,he:{t:"אומגות",i:["הסעה","כל ציוד הבטיחות"],b:["בגדים נוחים","נעליים סגורות או שורש, לא סנדלים"],x:""},en:{t:"Ziplines",i:["Transfer","All the safety gear"],b:["Comfortable clothes","Closed shoes or sport sandals, no flip-flops"],x:""}},
+POZONES:{e:"♨️",d:300,he:{t:"מעיינות Los Pozones",i:["הסעה וכניסה"],b:["בגד ים ומגבת","בגדים חמים ליציאה"],x:""},en:{t:"Los Pozones hot springs",i:["Transfer and entrance"],b:["Swimsuit and towel","Warm clothes for after"],x:""}},
+CABALLOS:{e:"🐎",d:180,he:{t:"רכיבה על סוסים",i:["סוס ומדריך"],b:["מכנס ארוך","נעליים סגורות","קרם הגנה"],x:""},en:{t:"Horseback ride",i:["Horse and guide"],b:["Long pants","Closed shoes","Sunscreen"],x:""}},
+PAINTBALL:{e:"🎯",d:120,he:{t:"פיינטבול ביער",i:["הסעה הלוך וחזור מההוסטל","מדריך שמסביר את החוקים","מסכה, רובה וכדורי צבע"],b:["בגדים נוחים שלא אכפת לכם שיתלכלכו","נעליים סגורות","בקבוק מים"],x:"את המסכה לא מורידים אף פעם בזמן המשחק."},en:{t:"Paintball in the forest",i:["Round-trip transfer from your hostel","A guide who explains the rules","Mask, marker and paintballs"],b:["Comfortable clothes you don’t mind getting dirty","Closed shoes","A water bottle"],x:"The mask stays on the whole game."}}
+};
+var L={he:{dir:"rtl",lng:"English",brand:"איתן פוקון",kick:"הכול סגור ושולם",h1:function(n){return n?"הטיול של "+n+" בפוקון 🌋":"הטיול שלכם בפוקון 🌋"},and:" ו-",acts:"פעילויות",days:"ימים",ppl:"אנשים",next:"הבא בתור",nextP:function(t,h){return "איסוף"+(h?" מ-"+h:" מההוסטל")+(t?" · "+t:"")},wd:["יום ראשון","יום שני","יום שלישי","יום רביעי","יום חמישי","יום שישי","שבת"],today:"היום",tom:"מחר",done:"עבר",paid:"שולם",pick:"איסוף",back:"חזרה בערך",inc:"מה כולל",bring:"מה להביא",bringN:"סמנו מה כבר ארזתם",who:"מגיעים: ",lvl:function(n){return "רמה "+n},rv:"כולל רכבל",at:"ב-",ft1:"שאלות? משהו השתנה?",ft2:"כתבו לאיתן בוואטסאפ, הוא עונה מהר.",ftw:"וואטסאפ לאיתן",tip1:"<b>💵 מזומן:</b> הכי משתלם למשוך בכספומט הכתום של Banco Estado בתוך ה-Eltit, ולוחצים תמיד DECLINE CONVERSION.",tip2:"<b>🕐 שעות:</b> שעת החזרה היא הערכה. לפעמים יש עיכובים קטנים בדרך חזרה.",none:"עוד לא סגרתם פעילויות ששולמו",noneP:"ברגע שתשלמו אצל איתן, הפעילויות יופיעו כאן עם כל מה שצריך להביא.",bad:"הלינק לא תקין",badP:"בקשו מאיתן לינק חדש בוואטסאפ.",err:"לא הצלחנו לטעון",errP:"בדקו את האינטרנט ונסו שוב.",retry:"לנסות שוב",waT:"היי איתן! שאלה על הטיול שלי: "},
+en:{dir:"ltr",lng:"עברית",brand:"Eitan Pucón",kick:"All booked and paid",h1:function(n){return n?n+"’s trip in Pucón 🌋":"Your trip in Pucón 🌋"},and:" & ",acts:"activities",days:"days",ppl:"people",next:"Up next",nextP:function(t,h){return "Pickup"+(h?" at "+h:" at your hostel")+(t?" · "+t:"")},wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],today:"Today",tom:"Tomorrow",done:"done",paid:"paid",pick:"Pickup",back:"Back around",inc:"What’s included",bring:"What to bring",bringN:"tick what you already packed",who:"Going: ",lvl:function(n){return "Level "+n},rv:"Cable car included",at:"at ",ft1:"Questions? Something changed?",ft2:"Message Eitan on WhatsApp, he answers fast.",ftw:"WhatsApp Eitan",tip1:"<b>💵 Cash:</b> best to withdraw at the orange Banco Estado ATM inside Eltit, and always press DECLINE CONVERSION.",tip2:"<b>🕐 Times:</b> return times are estimates. Sometimes there are small delays on the way back.",none:"No paid activities yet",noneP:"As soon as you pay Eitan, your activities show up here with everything you need to bring.",bad:"This link isn’t valid",badP:"Ask Eitan for a new link on WhatsApp.",err:"Couldn’t load",errP:"Check your connection and try again.",retry:"Try again",waT:"Hi Eitan! A question about my trip: "}};
+var $=function(id){return document.getElementById(id)},D=null;
+function T(){return L[lang]}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pd(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function dm(k){var p=k.split("-");return (+p[2])+"."+(+p[1])}
+function first(n){n=String(n||"").trim().split(/\s+/)[0]||"";return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
+function addMin(t,m){var p=String(t).split(":");if(p.length<2)return"";var x=(+p[0])*60+(+p[1])+m;return ("0"+Math.floor(x/60)%24).slice(-2)+":"+("0"+x%60).slice(-2)}
+function key(){return "ep_trip_"+tok}
+function ck(){try{return JSON.parse(localStorage.getItem(key())||"{}")}catch(e){return{}}}
+function setCk(o){try{localStorage.setItem(key(),JSON.stringify(o))}catch(e){}}
+function api(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function msg(b,p,btn){$("hero").hidden=true;$("main").innerHTML='<div class="msg"><b>'+esc(b)+'</b><p>'+esc(p)+'</p>'+(btn||'<a class="wa" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+esc(T().ftw)+'</a>')+'</div>'}
+function names(list){var t=T();if(list.length<2)return list.join("");return list.slice(0,-1).join(", ")+t.and+list[list.length-1]}
+function render(){
+ var t=T();document.documentElement.lang=lang;document.documentElement.dir=t.dir;$("lng").textContent=t.lng;$("t-brand").textContent=t.brand;$("t-kick").textContent=t.kick;$("home").href=lang==="en"?"/en.html":"/";
+ if(!D)return;
+ var ppl=D.people.map(function(p){return first(p.name)}),items=D.items;
+ document.title=(lang==="en"?"Your trip · Eitan Pucón":"הטיול שלכם · איתן פוקון");
+ if(!items.length){msg(t.none,t.noneP);return}
+ /* juntar por tour + día + hora: un bloque por actividad, con quiénes van */
+ var G=[],ix={};items.forEach(function(x){var k=x.key+"|"+x.date+"|"+x.time;if(!(k in ix)){ix[k]=G.length;G.push({key:x.key,date:x.date,time:x.time,lvl:x.lvl,rv:x.rv,who:[],ho:{}})}var g=G[ix[k]];g.who.push(first(x.name));if(x.hostel)g.ho[x.hostel]=1;if(x.rv)g.rv=1;if(x.lvl)g.lvl=x.lvl});
+ var days={};G.forEach(function(g){days[g.date]=1});
+ $("hero").hidden=false;$("h1").textContent=t.h1(ppl.length<=4?names(ppl):"");
+ $("ppl").innerHTML=ppl.length>1?ppl.map(function(n){return"<span>"+esc(n)+"</span>"}).join(""):"";
+ $("sum").innerHTML="<div><b>"+G.length+"</b><small>"+t.acts+"</small></div><div><b>"+Object.keys(days).length+"</b><small>"+t.days+"</small></div><div><b>"+ppl.length+"</b><small>"+t.ppl+"</small></div>";
+ var today=D.today,nowT=D.now||"",nx=G.filter(function(g){var tt=g.time||(g.key==="VOLCAN"?"06:00":"");return g.date>today||(g.date===today&&(tt?tt>=nowT:nowT<"12:00"))})[0];
+ var C=ck(),h="";
+ if(nx){var z=Z[nx.key]||{e:"📍",he:{t:nx.key},en:{t:nx.key}},zl=z[lang]||z.he,ho=Object.keys(nx.ho);h+='<div class="next"><small>'+t.next+'</small><b>'+z.e+" "+esc(zl.t)+" · "+esc(dayLab(nx.date))+(nx.time?" "+t.at+'<bdi dir="ltr">'+nx.time+"</bdi>":"")+'</b><p>'+esc(t.nextP(nx.key==="VOLCAN"&&!nx.time?"06:00–06:30":"",ho.length===1?ho[0]:""))+"</p></div>"}
+ var last="";
+ G.forEach(function(g,gi){
+  var z=Z[g.key]||{e:"📍",d:180,he:{t:g.key,i:[],b:[],x:""},en:{t:g.key,i:[],b:[],x:""}},zl=z[lang]||z.he,past=g.date<today;
+  if(g.date!==last){last=g.date;h+='<div class="day"><b>'+esc(dayLab(g.date))+'</b><span>'+dm(g.date)+'</span>'+(g.date===today?"<i>"+t.today+"</i>":"")+"</div>"}
+  var tm=g.time||(g.key==="VOLCAN"?"06:00":""),bk=tm&&z.d?addMin(tm,z.d):"",ho=Object.keys(g.ho);
+  h+='<article class="act'+(past?" past":"")+'"><div class="ah"><div class="ae">'+z.e+'</div><div><h2>'+esc(zl.t)+(g.lvl?" · "+esc(t.lvl(g.lvl)):"")+'<span class="badge">✓ '+(past?t.done:t.paid)+'</span></h2><p>'+esc(dayLab(g.date))+" "+dm(g.date)+"</p></div></div>";
+  h+='<div class="row">'+(tm?'<span class="chip t">🚐 '+t.pick+' <bdi dir="ltr">'+(g.key==="VOLCAN"&&!g.time?"06:00–06:30":tm)+"</bdi></span>":"")+(bk?'<span class="chip">↩ '+t.back+' <bdi dir="ltr">'+bk+"</bdi></span>":"")+(g.rv?'<span class="chip g">🚡 '+t.rv+"</span>":"")+(ho.length===1?'<span class="chip">📍 '+esc(ho[0])+"</span>":"")+"</div>";
+  if(ppl.length>1)h+='<div class="who">'+t.who+esc(g.who.length===ppl.length&&ppl.length>2?(lang==="en"?"everyone":"כולם"):names(g.who))+"</div>";
+  if(zl.x)h+='<div class="warn">'+esc(zl.x)+"</div>";
+  h+='<div class="blks">';
+  if(zl.i&&zl.i.length)h+='<div class="blk"><h3>🎁 '+t.inc+'</h3><div class="inc">'+zl.i.map(function(x){return"<span>"+esc(x)+"</span>"}).join("")+"</div></div>";
+  if(zl.b&&zl.b.length)h+='<div class="blk"><h3>🎒 '+t.bring+' <small style="font-weight:600;color:#9ca3af">· '+t.bringN+'</small></h3><ul class="br">'+zl.b.map(function(x,bi){var id=g.key+"|"+g.date+"|"+bi;return'<li><label><input type="checkbox" data-ck="'+esc(id)+'"'+(C[id]?" checked":"")+"><span>"+esc(x)+"</span></label></li>"}).join("")+"</ul></div>";
+  h+="</div></article>";
+ });
+ h+='<div class="tips"><div class="tip">'+t.tip1+'</div><div class="tip">'+t.tip2+"</div></div>";
+ h+='<div class="ft"><b>'+t.ft1+"</b><p>"+t.ft2+'</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+"?text="+encodeURIComponent(t.waT)+'">💬 '+t.ftw+"</a></div>";
+ $("main").innerHTML=h;
+}
+function dayLab(k){var t=T(),d=pd(k),df=Math.round((d-pd(D.today))/864e5);return df===0?t.today:df===1?t.tom:t.wd[d.getDay()]}
+document.addEventListener("change",function(e){var x=e.target;if(!x.dataset||!x.dataset.ck)return;var C=ck();if(x.checked)C[x.dataset.ck]=1;else delete C[x.dataset.ck];setCk(C)});
+$("lng").onclick=function(){lang=lang==="en"?"he":"en";try{history.replaceState(null,"",(lang==="en"?"?lang=en":location.pathname)+location.hash)}catch(e){}render();if(!D)load()};
+function load(){
+ render();
+ if(!tok){msg(T().bad,T().badP);return}
+ api({action:"trip",t:tok}).then(function(r){if(r&&r.ok){D=r;render();return}msg(r&&r.error==="link"?T().bad:T().err,r&&r.error==="link"?T().badP:T().errP,r&&r.error==="link"?null:'<a class="wa" href="#" id="rt">'+esc(T().retry)+"</a>");var b=$("rt");if(b)b.onclick=function(e){e.preventDefault();location.reload()}})
+ .catch(function(){msg(T().err,T().errP,'<a class="wa" href="#" id="rt">'+esc(T().retry)+"</a>");var b=$("rt");if(b)b.onclick=function(e){e.preventDefault();location.reload()}});
+}
+load();
+})();
+</script>
+</body>
+</html>
