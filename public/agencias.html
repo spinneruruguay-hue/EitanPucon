@@ -2443,7 +2443,72 @@ function openAddT(pre,only){
 const PVC={"VOLCAN":"#D9480F","SKYDIVE":"#3B5BDB","SNAPLING M. 3":"#5C940D","CLARO 82":"#2B8A3E","RAFTING ALTO":"#1864AB","HYDROSPEED":"#087F5B","GEOMETRICAS":"#C2255C","PATIPERROS CANN 3":"#74B816","OMEGOT":"#B35C00","POZONES":"#E64980","CABALLOS":"#8D6E63","PAINTBALL":"#862E9C"};
 const PV={d:null,f:"next",k:"",q:"",open:false,busy:0};
 function pvRows(){return PV.d?PV.d.rows:[]}
-function pvLoad(quiet){if(!quiet)PV.busy=1;pvDraw();return api({action:"sheet",token:tok()}).then(r=>{PV.busy=0;if(!r.ok){toast(ERR[r.error]||ERR.server);pvDraw();return}PV.d=r;pvDraw();vhLoad()}).catch(()=>{PV.busy=0;toast(ERR.net);pvDraw()})}
+/*p414 Ventas al instante: el cambio se ve ya y se guarda de fondo; la planilla se vuelve a bajar una sola vez, al terminar*/const PQ={n:0,v:0,q:0,t:0,w:0,H:{},st:{},ch:{},eq:{},wt:[]};
+function pqBU(e){e.preventDefault();e.returnValue=""}
+function pqPill(){let el=$("#pqi");if(!el){el=document.createElement("div");el.id="pqi";el.setAttribute("role","status");document.body.appendChild(el)}const on=PQ.n||PQ.w;if(on)el.textContent=PQ.n?"Guardando…":"Actualizando…";el.classList.toggle("on",!!on);if(PQ.n)window.addEventListener("beforeunload",pqBU);else window.removeEventListener("beforeunload",pqBU)}
+function pqRefresh(ms){clearTimeout(PQ.t);PQ.t=setTimeout(()=>{if(PQ.n)return;pvLoad(true);load()},ms||500)}
+function pqEnd(late){PQ.n=Math.max(0,PQ.n-1);PQ.v++;pqPill();if(!PQ.n)pqRefresh(late?3400:0)}
+function pqApi(o){return Promise.race([api(o),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),window.EP_PQ_MS||60000))])}
+/* dos versiones de una celda son "parientes" si entre una y otra solo hubo cambios míos que no mueven el orden de las fechas */
+function pqRoot(ck,h){return PQ.eq[ck+"#"+h]||h}
+function pqLink(ck,a,b){if(a&&b&&a!==b)PQ.eq[ck+"#"+b]=pqRoot(ck,a)}
+/* las mismas reglas con que el backend lee una nota (copiadas de Codigo.gs). Solo sirven para mostrar el cambio al instante: lo que vale es lo que contesta el servidor */
+const PQR={NOPAY:/sin\s*pago|\bnp\b|no\s+pag[oó]|todav[ií]a\s+no\s+pag/i,YESPAY:/\bpag(o|ó|ado|aron)\b/i,NORV:/\bsin\s*(r\b|ra[cjh]|רחבל|רכבל)|\bno\s+(tiene\s+)?(r\b|ra[cjh])|בלי\s*(רחבל|רכבל)/i,RDEBE:/\bR\s*DEBE\b/i,RV:/\bcon\s*r\b|\bpago\s*r\b|ra[cjh]{1,2}[vb]|rach|rajb|rahb|רחבל|רכבל/i,BANK:/pag(?:o|ó|aron|an)?\s+(?:a|al|en|por|con)\s+(?:el\s+|la\s+|mi\s+)?(?:banco|bank|cuenta|hapoalim|leumi|discount|mizrahi|bit\b|paybox|transfer)|banco\s+israel|hapoalim|leumi|\bbit\b|paybox|transferencia/i,DIRECT:/pagan?\s+(?:a|al)\s+(?!eitan)[a-záéíóúñ]+\s+direct|pagan?\s+direct[oa]\s+a\s+(?!eitan)|pagan?\s+all[aá]|le\s+pagan?\s+a\s+(?!eitan)[a-záéíóúñ]|pag[oó]\s+a\s+(?!eitan|las?\s+\d|la\s+llegada|medias)[a-záéíóúñ]|me\s+lo\s+tiene\s+que\s+pasar/i};
+function pqPay(n){n=String(n||"");if(PQR.NOPAY.test(n))return"no";if(/pag\w*\s+(?:a\s+)?megan\b|secretari/i.test(n))return"si";if(PQR.BANK.test(n))return"si";if(/pagar(?:le|les)?\s+a\s+(?!eitan|megan|las?\s|los?\s|el\s|mi\s)[a-záéíóúñ]{3,}/i.test(n))return"dir";if(/pagan?\s+all[aá]|le\s+pagaron(?!\s+a\s+eitan)/i.test(n)||PQR.DIRECT.test(n))return"dir";if(PQR.YESPAY.test(n))return"si";return""}
+function pqFlags(s,k){const n=String(s.n||""),nr=PQR.NORV.test(n),rv=k==="VOLCAN"&&!nr&&PQR.RV.test(n);s.p=pqPay(n);s.rv=rv?1:nr?-1:0;s.rd=rv&&PQR.RDEBE.test(n)?1:0;s.x=/cancel/i.test(n)?1:0;s.w=/pedido web/i.test(n)?1:0;s.al=/pagan?\s+all[aá]/i.test(n)?1:0}
+function pqNote(op,n,x){const cl=s=>s.replace(/\s+/g," ").trim(),NP=/sin\s*pago\s*(\/\s*np)?|\bnp\b|no\s+pag[oó]|todav[ií]a\s+no\s+pag\w*|pedido web/ig,RD=/\(?\bR\s*DEBE\)?/ig;let r=String(n||"");
+ if(op==="paid"){r=cl(r.replace(NP," "));if(!PQR.YESPAY.test(r))r="pago "+r}
+ else if(op==="unpaid"){r=cl(r.replace(/\bpag(o|ó|ado)\b/ig," "));if(!PQR.NOPAY.test(r))r=cl(r+" SIN PAGO / NP")}
+ else if(op==="rv"){r=cl(r.replace(PQR.NORV," ").replace(/\bsin\s*rachval\b/ig," ").replace(RD," "));if(!PQR.RV.test(r))r=cl(r+" con R");if(x&&x.rp==="no")r=cl(r+" (R DEBE)")}
+ else if(op==="rvpaid"){r=cl(r.replace(RD," "))}
+ else if(op==="norv"){r=cl(r.replace(RD," ").replace(/\bcon\s*(r\b|ra[cjh]\w*)|\bpago\s*r\b|ra[cjh]{1,2}[vb]\w*|rach\w*/ig," "));r=cl(r+" sin rachval")}
+ else if(op==="alla"){const wh=String(x&&x.who||"").replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,"").replace(/\s+/g," ").trim().slice(0,24);r=cl(r.replace(NP," "));if(pqPay(r)!=="dir")r=cl(r+(wh?" le pagan a "+wh+" directo":" pagan allá"))}
+ else if(op==="unalla"){r=cl(r.replace(/le\s+pagan?\s+a\s+[A-Za-zÁÉÍÓÚÑáéíóúñ ]+?\s+directo|pagan?\s+all[aá]/ig," "));if(!PQR.NOPAY.test(r))r=cl(r+" SIN PAGO / NP")}
+ else if(op==="conf"){if(!/confirmad/i.test(r))r=cl(r+" CONFIRMADO")}
+ else if(op==="unconf"){r=cl(r.replace(/confirmad[oa]/ig," "))}
+ else if(op==="cancel"){if(!/cancel/i.test(r))r=cl(r+" CANCELADO")}
+ else if(op==="uncancel"){r=cl(r.replace(/cancelad[oa]|cancel\w*/ig," "))}
+ else return null;
+ return r.trim()}
+/* imita en pantalla lo que la planilla va a guardar; devuelve cómo volver atrás si falla (null = no lo sé imitar: se espera al servidor) */
+function pqSim(P,k,c,s,op,x){
+ if(op==="del"){const E0=c.e;c.e=E0.filter(z=>z!==s);if(!c.e.length)delete P.t[k];return()=>{c.e=E0;P.t[k]=c}}
+ if(op==="seen"){const n0=c.nw;c.nw=0;return()=>{c.nw=n0}}
+ const n2=pqNote(op,s.n,x);if(n2==null)return null;
+ const b={p:s.p,w:s.w,al:s.al,rv:s.rv,rd:s.rd,x:s.x,n:s.n},t={n:s.n};pqFlags(t,k);
+ const same=t.p===(s.p||"")&&t.rv===(s.rv||0)&&t.rd===(s.rd||0)&&t.x===(s.x||0)&&t.w===(s.w||0)&&t.al===(s.al||0);
+ s.n=n2;
+ if(same)pqFlags(s,k);/* si mi copia de las reglas no da lo mismo que mandó el servidor para esta nota, toco solo lo que el botón cambia */
+ else if(op==="paid"){s.p="si";s.w=0}else if(op==="unpaid"){s.p="no"}else if(op==="alla"){s.p="dir";s.w=0}else if(op==="unalla"){s.p="no";s.al=0}else if(op==="rv"){s.rv=1;s.rd=x&&x.rp==="no"?1:0}else if(op==="rvpaid"){s.rd=0}else if(op==="norv"){s.rv=-1;s.rd=0}else if(op==="cancel"){s.x=1}else if(op==="uncancel"){s.x=0}
+ return()=>{Object.assign(s,b)}}
+const PQM={paid:"✓ Marcado como pagado",unpaid:"Marcado: no pagó",rv:"🚡 Con rachval",rvpaid:"✓ Pagó el rachval",norv:"Sin rachval",cancel:"Tour cancelado",uncancel:"Tour reactivado",del:"Tour borrado",set:"✓ Guardado",seen:"Listo",ag:"✓ Cambiado con quién lo hacen",alla:"🤝 Anotado: le paga a la agencia",unalla:"Marcado: todavía debe",conf:"✓✓ Confirmado con el cliente",unconf:"Confirmación quitada"};
+const PQE={changed:"⚠ No se guardó: cambió recién en la planilla. Actualizo…",net:"⚠ No se guardó: sin conexión. Probá de nuevo.",busy:"⚠ No se guardó: hay otro cambio guardándose. Probá en unos segundos.",timeout:"⚠ El servidor no contestó. Actualizo para ver cómo quedó.",perm:"⚠ No se guardó: la sesión venció o no tiene permiso. Entrá de nuevo."};
+/* manda uno o varios cambios [{p,k,e}]: se ven al instante, van de a 3 a la vez (cada celda en su orden) y al final la planilla se actualiza una sola vez.
+   No manda nada si la ficha quedó vieja: la fila ya es de otra persona, o la celda cambió por algo que no fue un cambio mío (e.h es la versión con que se abrió la ficha) */
+function pqRun(items,op,x){const J=[];let skip=0;
+ items.forEach(it=>{const P=pvFind(it.p.r)||it.p,k=it.k,e=it.e,c=P.t&&P.t[k],ck=P.r+"|"+k;
+  if(!c||P.name!==it.p.name||PQ.st[ck]||(e.h&&e.h!==c.h&&pqRoot(ck,e.h)!==pqRoot(ck,c.h))){skip++;return}
+  const s=c.e.find(z=>z.i===e.i);if(!s){skip++;return}
+  let back=null;try{back=pqSim(P,k,c,s,op,x)}catch(_){back=null}
+  if(!back||op==="del")PQ.st[ck]=1;
+  J.push({P,c,ck,k,i:e.i,back})});
+ if(!J.length)return{n:0,skip,sim:false,p:Promise.resolve({ok:0,bad:skip,J})};
+ PQ.n++;PQ.v++;pqPill();let ok=0,bad=skip,ix=0;
+ const one=()=>{const j=J[ix++];if(!j)return Promise.resolve();
+  const no=er=>{bad++;j.err=er;try{if(j.back)j.back()}catch(_){}delete PQ.st[j.ck]};
+  const send=again=>{const h0=PQ.H[j.ck]||j.c.h;return pqApi(Object.assign({action:"cellop",token:tok(),r:j.P.r,key:j.k,e:j.i,op,h:h0},x||{})).then(r=>{
+    if(r&&r.error==="busy"&&!again)return new Promise(f=>setTimeout(f,1500)).then(()=>send(1));/* el servidor estaba ocupado: no escribió nada, pruebo una vez más */
+    if(!r||!r.ok){no((r&&r.error)||"server");return}
+    ok++;if(r.h){if(j.back&&op!=="del")pqLink(j.ck,h0,r.h);PQ.H[j.ck]=r.h}if(!j.back)PQ.w=1}).catch(er=>{if(!j.err)no(er&&er.message==="timeout"?"timeout":"net")})};
+  return(PQ.ch[j.ck]=(PQ.ch[j.ck]||Promise.resolve()).then(()=>send())).then(one)};
+ const fin=()=>{pvDraw();pqEnd(J.some(j=>j.err==="net"));/* sin conexión: deja leer el aviso antes de volver a pedir la planilla */return{ok,bad,J}};
+ return{n:J.length,skip,sim:J.every(j=>!!j.back),p:Promise.all([one(),one(),one()]).then(fin,fin)}}
+function pvLoad(quiet){if(!quiet)PV.busy=1;pvDraw();const v=PQ.v,q=++PQ.q;return api({action:"sheet",token:tok()}).then(r=>{if(q===PQ.q)PV.busy=0;
+ if(!r.ok){toast(ERR[r.error]||ERR.server);if(q===PQ.q){PQ.w=0;pqPill()}pvDraw();return}
+ /* se pidió antes de que terminara un guardado, o ya hay un pedido más nuevo: no pisa lo que se ve y espera al que sigue */
+ if(PV.d&&(PQ.n||v!==PQ.v)){pvDraw();pqRefresh();return new Promise(f=>PQ.wt.push(f))}
+ if(PV.d&&q!==PQ.q){pvDraw();return new Promise(f=>PQ.wt.push(f))}
+ PV.d=r;PQ.H={};PQ.st={};PQ.ch={};PQ.w=0;pqPill();pvDraw();vhLoad();PQ.wt.splice(0).forEach(f=>f())}).catch(()=>{if(q===PQ.q){PV.busy=0;PQ.w=0;pqPill()}toast(ERR.net);pvDraw()})}
 function openPV(){let el=$("#pv");if(!el){el=document.createElement("div");el.id="pv";el.className="pv";document.body.appendChild(el);el.addEventListener("click",pvClick);el.addEventListener("input",e=>{if(e.target.id==="pvq"){PV.q=e.target.value;clearTimeout(pvLoad.t);pvLoad.t=setTimeout(()=>pvDraw(true),120)}})}
  PV.open=true;el.hidden=false;document.documentElement.classList.add("pv-on");pvDraw();pvLoad(!!PV.d)}
 function closePV(){const el=$("#pv");if(el)el.hidden=true;PV.open=false;document.documentElement.classList.remove("pv-on")}
@@ -2558,9 +2623,10 @@ function crCob(rs){const P=crPeople(),T=PV.d.today,xs=rs.map(r=>P.find(x=>x.p.r=
    const lines=sel.map(i=>"• "+(xs.length>1?title(i.x.p.name).split(" ")[0]+" – ":"")+(HE[i.e.k]||tm(i.e.k).s)+" "+dm(i.e.d)+(i.e.k==="VOLCAN"&&i.e.rv===1?" + רכבל":"")+(crPrice(i.e)?" – CLP "+crPrice(i.e).toLocaleString("es-CL"):"")).join("\n");
    const msg=`היי ${firstName(tgt.x.p.name)}! 😊\nתזכורת קטנה לגבי התשלום:\n${lines}${tot?`\n\nסה״כ: CLP ${tot.toLocaleString("es-CL")} (מחיר במזומן)`:""}\n\nמשלמים במזומן במשרד שלנו, Arauco 272.\nתודה! איתן פוקון 🙏`;
    window.open(waURL(tgt.x.p.ph,msg),WT);return}
-  b.disabled=true;b.textContent="Guardando…";const H={};
-  (async()=>{let ok=0;for(const i of sel){const c=i.x.p.t[i.e.k],ck=i.x.p.r+"|"+i.e.k;try{const r=await api({action:"cellop",token:tok(),r:i.x.p.r,key:i.e.k,e:i.e.i,op:"paid",h:H[ck]||c.h});if(r.ok){ok++;H[ck]=r.h}else if(r.error==="changed"){toast("Cambió recién en la planilla, actualizo…");break}}catch(e){toast(ERR.net);break}}
-   toast(ok?"✓ "+ok+" marcado"+(ok>1?"s":"")+" como pagado":"No se pudo guardar");closeSheet();pvLoad(true);setTimeout(()=>load(),400)})()});
+  /*p414 cobrar: se marca al instante y se guarda de fondo, de a 3 a la vez*/b.disabled=true;const R=pqRun(sel.map(i=>({p:i.x.p,k:i.e.k,e:i.e})),"paid");
+  if(!R.n){toast("Se está guardando un cambio anterior. Probá en un segundo.");b.disabled=false;return}
+  closeSheet();pvDraw();toast(R.n>1?"Guardando "+R.n+" pagos…":"✓ Marcado como pagado");
+  R.p.then(o=>{if(o.bad)toast("⚠ "+o.bad+" no se "+(o.bad>1?"pudieron":"pudo")+" guardar. Revisalos");else if(R.n>1)toast("✓ "+o.ok+" marcados como pagado")})});
  draw()}
 /* ficha de la persona: todo en un lugar */
 function crPerson(r){const P=crPeople(),x=P.find(y=>y.p.r===+r);if(!x)return;const p=x.p,T=PV.d.today,gc=crGc(p.gc),mates=P.filter(y=>p.group&&p.group.length>=3&&y.p.group===p.group&&y.p.r!==p.r);
@@ -2628,11 +2694,16 @@ function crAct(d){if(d.cob){crCob(d.cob.split(","));return true}if(d.pp){crPerso
 `;document.head.appendChild(st)})();
 addEventListener("resize",()=>{const w=innerWidth>=900;if(PV.open&&w!==PV.wd){PV.wd=w;pvDraw()}});
 function pvFind(r){return pvRows().find(p=>p.r===+r)}
-function pvOp(p,k,e,op,btn,x){const c=p.t[k];if(btn){btn.disabled=true;btn.classList.add("busy")}
- return api(Object.assign({action:"cellop",token:tok(),r:p.r,key:k,e:e.i,op,h:c.h},x||{})).then(r=>{if(!r.ok){toast(r.error==="changed"?"Cambió recién en la planilla, actualizo…":ERR[r.error]||ERR.server);closeSheet();pvLoad(true);return}
-  toast({paid:"✓ Marcado como pagado",unpaid:"Marcado: no pagó",rv:"🚡 Con rachval",norv:"Sin rachval",cancel:"Tour cancelado",uncancel:"Tour reactivado",del:"Tour borrado",set:"✓ Guardado",seen:"Listo",ag:"✓ Cambiado con quién lo hacen",alla:"🤝 Anotado: le paga a la agencia",unalla:"Marcado: todavía debe",conf:"✓✓ Confirmado con el cliente",unconf:"Confirmación quitada"}[op]||"Listo");closeSheet();pvLoad(true);if(op!=="seen")setTimeout(()=>load(),400)}).catch(()=>{toast(ERR.net);if(btn){btn.disabled=false;btn.classList.remove("busy")}})}
+function pvOp(p,k,e,op,btn,x){if(PQ.st[p.r+"|"+k]){toast("Se está guardando el cambio anterior. Probá en un segundo.");if(!PQ.n)pqRefresh();return Promise.resolve()}
+ if(btn)btn.disabled=true;const R=pqRun([{p,k,e}],op,x);
+ if(!R.n){toast("Esa reserva cambió recién. Abrí la ficha de nuevo.");closeSheet();pqRefresh();return Promise.resolve()}
+ closeSheet();pvDraw();if(R.sim)toast(PQM[op]||"Listo");
+ return R.p.then(o=>{const er=o.J[0].err;if(er)toast(PQE[er]||"⚠ No se guardó. Probá de nuevo.");else if(!R.sim)toast(PQM[op]||"Listo")})}
 /*p350+p351: si el grupo tiene el mismo tour ese día, arriba de la ficha se elige "Solo X" o "Todo el grupo" (viene marcado todo el grupo)*/function pvMates(p,k,e,op){const okg=g=>g&&g!=="0"&&String(g).length>=3;return op==="seen"||!okg(p.group)?[]:pvRows().filter(q=>q.r!==p.r&&q.group===p.group&&q.t&&q.t[k]).map(q=>{const y=pvTours(q).find(z=>z.k===k&&z.d===e.d&&(z.t||"")===(e.t||"")&&(op==="uncancel"?z.x:!z.x));return y?{q,y}:null}).filter(Boolean)}
-function pvRunAll(L,k,op,x,btn){if(btn){btn.disabled=true;btn.classList.add("busy")}let bad=0;return L.reduce((pr,m)=>pr.then(()=>api(Object.assign({action:"cellop",token:tok(),r:m.q.r,key:k,e:m.y.i,op,h:m.q.t[k].h},x||{})).then(r=>{if(!r||!r.ok)bad++}).catch(()=>{bad++})),Promise.resolve()).then(()=>{toast(bad?"⚠ "+bad+" no se pudieron guardar. Revisalos":"✓ Listo para las "+L.length+" personas del grupo");closeSheet();pvLoad(true);setTimeout(()=>load(),400)})}
+function pvRunAll(L,k,op,x,btn){if(btn)btn.disabled=true;const R=pqRun(L.map(m=>({p:m.q,k,e:m.y})),op,x);
+ if(!R.n){toast("Se está guardando el cambio anterior. Probá en un segundo.");if(btn)btn.disabled=false;return Promise.resolve()}
+ closeSheet();pvDraw();toast("Guardando para "+(R.n>1?"las "+R.n+" personas":"1 persona")+" del grupo…");
+ return R.p.then(o=>{toast(o.bad?"⚠ "+o.bad+" no se "+(o.bad>1?"pudieron":"pudo")+" guardar. Revisalos":"✓ Listo para las "+o.ok+" personas del grupo")})}
 function pvOpG(el,p,k,e,op,btn,x){const M=pvMates(p,k,e,op);/*p413 nada elegido de entrada: primero hay que elegir a quién se aplica*/if(M.length&&!el._g&&el.querySelector(".pvgt")){const g=el.querySelector(".pvgt");g.classList.remove("ask");void g.offsetWidth;g.classList.add("ask");g.scrollIntoView({block:"nearest",behavior:"smooth"});toast("Elegí primero: solo "+firstName(p.name)+" o todo el grupo");return}if(!M.length||el._g==="1")return pvOp(p,k,e,op,btn,x);return pvRunAll([{q:p,y:e}].concat(M),k,op,x,btn)}
 function pvGBar(el,p,k,e){const M=pvMates(p,k,e,e.x?"uncancel":"paid");if(!M.length)return;el._g="";const sc=el.querySelector(".sh-sc");if(!sc)return;const w=document.createElement("div");w.className="pvgt";
  const draw=()=>{w.innerHTML=`<small>👥 ¿A quién se aplica lo que toques?</small><div><button type="button" data-gt="1" class="${el._g==="1"?"on":""}">Solo ${esc(firstName(p.name))}</button><button type="button" data-gt="all" class="${el._g==="all"?"on":""}">Todo el grupo (${M.length+1})</button></div><p>${el._g==="all"?"✓ "+esc([p].concat(M.map(m=>m.q)).map(q=>firstName(q.name)).join(", "))+" · mismo "+esc(tm(k).s)+" "+esc(dm(e.d))+(e.t?" "+esc(e.t):""):el._g==="1"?"Solo "+esc(title(p.name)):"Elegí una opción antes de tocar un botón"}</p>`;el.classList.toggle("pvg-all",el._g==="all")};
@@ -3067,6 +3138,22 @@ function keyIn(k,done){api({action:"key",key:k}).then(r=>{if(!r.ok){done&&done(r
  document.addEventListener("touchmove",e=>{const M=m();if(y0==null||busy||!M)return;if(M.scrollTop>0){y0=null;ui().style.opacity=0;return}pull=Math.max(pull,-M.scrollTop);if(pull>0){show(pull);if(pull>72)armed=true}},{passive:true});
  document.addEventListener("touchend",()=>{if(y0==null&&!armed)return;y0=null;if(armed&&!busy){armed=false;go()}else if(!busy)ui().style.opacity=0;armed=false},{passive:true});
 })();
+/*p415 el botón atrás (del celu o del navegador) cierra la ficha o la pestaña que abriste, en vez de sacarte del panel. Lo que se abre solo al entrar no cuenta: desde ahí, atrás sale como siempre*/
+(function(){let depth=(history.state&&history.state.epd)||0,base=0,t=0,nav=0,tap=0;
+ const vis=id=>{const el=document.getElementById(id);return el&&!el.hidden},cur=()=>(history.state&&history.state.epd)||0;
+ const L=()=>[SH?"sh":"",vis("vo")?"vo":"",vis("ax")?"ax":"",vis("pv")?"pv":""].filter(Boolean);
+ /* solo anota en el historial lo que se abrió con un toque de verdad (si no, el navegador igual lo saltea) */
+ ["pointerup","touchend","mouseup","click","keydown"].forEach(ev=>window.addEventListener(ev,e=>{if(e.isTrusted)tap=Date.now()},true));
+ const act=()=>Date.now()-tap<8000||!!(navigator.userActivation&&navigator.userActivation.isActive);
+ /* una entrada del historial por cada cosa abierta; nunca navega si la entrada actual no es la que anotó */
+ function rec(){if(nav)return;const n=L().length;if(cur()!==depth){depth=cur();base=Math.max(0,n-depth);return}
+  if(n>base+depth){if(act()){while(base+depth<n){try{history.pushState({epd:depth+1},"")}catch(e){base=n-depth;break}depth++}}else{base=n-depth}}
+  else if(n<base+depth){const d=Math.min(depth,base+depth-n);if(d){depth-=d;nav=1;setTimeout(()=>{if(nav){nav=0;sched()}},3000);try{history.go(-d)}catch(e){nav=0;depth=cur()}}base=Math.max(0,n-depth)}}
+ const sched=()=>{clearTimeout(t);t=setTimeout(rec,90)};
+ window.addEventListener("popstate",e=>{const mine=nav;nav=0;depth=(e.state&&e.state.epd)||0;if(!mine){let g=0;while(L().length>base+depth&&g++<6){const top=L()[0];if(top==="sh")closeSheet();else if(top==="vo"){if(window.closeVO)window.closeVO();else break}else if(top==="ax")closeAX();else closePV()}}sched()});
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+ base=Math.max(0,L().length-depth);sched();
+})();
 })();
 ;(()=>{let be=null;const ro=new ResizeObserver(()=>sb());function sb(){const b=document.getElementById("bar");if(b!==be){if(be)ro.unobserve(be);be=b;if(b)ro.observe(b)}document.documentElement.style.setProperty("--barh",(b?b.offsetHeight:0)+"px")}const ap=document.getElementById("app");if(ap)new MutationObserver(sb).observe(ap,{childList:true});sb()})();
 </script>
@@ -3271,5 +3358,6 @@ html.epdk #pv .crr>.crx .crc{min-height:34px}
 <script>/*p362+p366 el panel de Eitan siempre oscuro, como la página; lo blanco que quedó suelto se oscurece solo*/(function(){var n0=-1;function FIX(){var P=function(s){s=String(s||"").trim();var m;if(m=s.match(/^#([0-9a-f]{3,8})$/i)){var h=m[1];if(h.length<5)h=h.split("").map(function(c){return c+c}).join("");return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16),a:h.length>6?parseInt(h.slice(6,8),16)/255:1}}if(m=s.match(/^rgba?\(([^)]+)\)$/)){var p=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}if(s==="white")return{r:255,g:255,b:255,a:1};return null};var L=function(c){var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};var out=[],n=0;function walk(rules,wrap){for(var i=0;i<rules.length;i++){var r=rules[i];if(r.cssRules&&r.media){if(/prefers-color-scheme/.test(r.media.mediaText))continue;walk(r.cssRules,"@media "+r.media.mediaText);continue}if(!r.selectorText||!r.style)continue;if(/epdk|dg-on/.test(r.selectorText))continue; var st=r.style,bgs=st.getPropertyValue("background-color"),bi=st.getPropertyValue("background-image"),cs=st.getPropertyValue("color"),bg=P(bgs),co=P(cs),dec=""; if(bg&&bg.a>.5&&L(bg)>.62){var I1=st.getPropertyPriority("background-color")?"!important":"",I2=st.getPropertyPriority("color")?"!important":"";dec+="background-color:color-mix(in srgb,"+bgs+" 8%,#1b2029)"+I1+";";if(co&&L(co)<.3)dec+="color:color-mix(in srgb,"+cs+" 40%,#f1f5f9)"+I2+";";if(!cs)dec+="color:var(--ink);"} else if(!bgs&&(!bi||bi==="none"||bi==="initial")&&co&&co.a>.5&&L(co)<.12)dec+="color:"+(L(co)<.03?"#e2e8f0":"color-mix(in srgb,"+cs+" 45%,#f1f5f9)")+(st.getPropertyPriority("color")?"!important":"")+";"; if(dec){n++;var sel=r.selectorText.split(",").map(function(x){x=x.trim();return /^(html|:root)/.test(x)?null:":where(html.epdk) "+x}).filter(Boolean).join(",");if(sel)out.push((wrap?wrap+"{":"")+sel+"{"+dec+"}"+(wrap?"}":""))}}}for(var i=0;i<document.styleSheets.length;i++){var s=document.styleSheets[i];if(s.ownerNode&&/^(epdk|p362css|epfix)$/.test(s.ownerNode.id))continue;try{walk(s.cssRules,"")}catch(e){}}var el=document.getElementById("epfix")||Object.assign(document.createElement("style"),{id:"epfix"});var dk=document.getElementById("epdk");if(dk)document.body.insertBefore(el,dk);else document.body.appendChild(el);el.textContent=out.join("\n");return n}function go(){var adm=false;try{adm=localStorage.getItem("ep_isadm")==="1"}catch(e){}if(!adm)return;if(document.styleSheets.length===n0)return;document.documentElement.classList.add("epdk");var out=[];for(var i=0;i<document.styleSheets.length;i++){var s=document.styleSheets[i];if(s.ownerNode&&/^(epdk|epfix|p362css)$/.test(s.ownerNode.id))continue;var r;try{r=s.cssRules}catch(e){continue}for(var j=0;j<r.length;j++){var m=r[j];if(m.media&&/prefers-color-scheme:\s*dark/.test(m.media.mediaText)){for(var k=0;k<m.cssRules.length;k++)out.push(m.cssRules[k].cssText)}}}var st=document.getElementById("epdk");if(!st){st=document.createElement("style");st.id="epdk";document.body.appendChild(st)}st.textContent=out.join("\n");try{FIX()}catch(e){}var p=document.getElementById("p362css");if(p)document.body.appendChild(p);n0=document.styleSheets.length;var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content","#0b0d12")}go();setInterval(go,1000)})();</script>
 <style>/*p399 cobros: texto sin caja (monto + estado) con una rayita roja al costado; entra siempre en su columna y no parece un tour*/html #pv .crd:not(.ok):not(.na):not(.ld):not(.late),html.epdk #pv .crd:not(.ok):not(.na):not(.ld):not(.late){background:none!important;box-shadow:none!important;border:0!important;border-inline-end:3px solid #f43f5e!important;border-radius:0!important;padding:1px 8px 1px 2px!important;max-width:100%;box-sizing:border-box;align-items:flex-end}html #pv .crd.late{max-width:100%;box-sizing:border-box}html #pv .crd.ok,html.epdk #pv .crd.ok{background:none!important;box-shadow:none!important;padding-inline:2px!important}/*p399 pestañas de agencias centradas*/#pv .pvh>.agtabs,#main>.agtabs,html.epdk #pv .agtabs,html.epdk #main>.agtabs{justify-content:safe center}/*p400 en compu las agencias van en renglones centrados, todas a la vista*/@media(min-width:900px){#pv .pvh>.agtabs,#main>.agtabs,html.epdk #pv .agtabs,html.epdk #main>.agtabs{justify-content:center!important;flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}}</style>
 <style>/*p398 direcciones: sin fila separadora; la dirección va chiquita arriba del primer nombre de cada dirección, así el grupo queda parejo y más compacto*/html #pv .crg>.crsub,html.epdk #pv .crg>.crsub,html.epdk #pv .crg>.crsub.alt,html #pv .pvg>.crsub,html.epdk #pv .pvg>.crsub,html.epdk #pv .pvg>.crsub.alt{height:0!important;max-height:0!important;margin:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;border:0!important;background:none!important;overflow:visible!important;position:relative!important;top:5px;z-index:2;line-height:1.1!important;white-space:nowrap;pointer-events:none;font-size:10.5px!important;opacity:.95}</style>
+<style>/*p414 cartelito "Guardando…" mientras un cambio de Ventas se guarda de fondo*/#pqi{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-24px);opacity:0;z-index:99999;padding:7px 14px;border-radius:999px;background:#0e1412;color:#fff;font:700 12.5px/1 system-ui,-apple-system,sans-serif;border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}#pqi.on{opacity:1;transform:translate(-50%,0)}</style>
 </body>
 </html>
