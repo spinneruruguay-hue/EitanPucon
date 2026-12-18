@@ -2688,7 +2688,7 @@ function pvDraw(listOnly){const el=$("#pv");if(!el||el.hidden&&!PV.open)return;c
  if(listOnly&&$("#pvl")){$("#pvl").innerHTML=L;$("#pvl").className="pvl"+(wide&&K.length&&G.length?" wide":"");return}
  const owP=P.filter(x=>x.ow.length),debt=P.reduce((n,x)=>n+x.debt,0),lateN=P.filter(x=>x.late.length).length,web=P.filter(x=>x.web.length).length,lead=P.filter(x=>x.lead).length,man=P.filter(x=>x.up.some(e=>e.d===addD(T,1))).length,hoy=P.filter(x=>x.up.some(e=>e.d===T)).length,act=P.filter(x=>x.up.length||x.ow.length).length;
  const todo=d?crTodo(P,T):[];PV.tAll=PV.tAll||false;
- const F=[["next","Activos",act],["debe","💰 Deben",owP.length],["web","⏳ Pedidos web",web],["hoy","📅 Hoy",hoy],["mna","🌅 Mañana",man],["ok","✓ Al día",P.filter(x=>x.up.length&&!x.ow.length).length],["lead","🆕 Sin tours",lead],["all","Todos",P.length]];
+ /*p423 Hoy y Mañana primero, sin emoji*/const F=[["hoy","Hoy",hoy],["mna","Mañana",man],["next","Activos",act],["debe","💰 Deben",owP.length],["web","⏳ Pedidos web",web],["ok","✓ Al día",P.filter(x=>x.up.length&&!x.ow.length).length],["lead","🆕 Sin tours",lead],["all","Todos",P.length]];
  const DAY=d?crDay():"",DC={};if(DAY)P.forEach(x=>x.ts.forEach(e=>{if(e.d===DAY&&!e.x)DC[e.k]=(DC[e.k]||0)+1}));
  const KK=d?d.keys.filter(k=>DAY?DC[k]:P.some(x=>x.ts.some(e=>e.k===k&&e.d>=T&&!e.x))):[];
  el.innerHTML=`<div class="pvh"><div class="pvt"><button type="button" class="pvx" data-pv="x" aria-label="Cerrar">${I.x}</button><div><h2>Ventas</h2><small>${d?(PV.stale?pvStT():cap(wd(T))+" "+dm(T)+" · "+P.length+" personas en la planilla"):"Cargando la planilla…"}</small></div><span class="pvsp"></span><button type="button" class="pvr${PV.busy||PV.stale&&!PV.err?" spin":""}" data-pv="r" aria-label="Actualizar">${I.ref}</button></div>
