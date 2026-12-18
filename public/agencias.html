@@ -2232,6 +2232,37 @@ function openSearch(){
 }
 
 /* lista para copiar / imprimir */
+/*p437 lista para el guía: arma una imagen prolija del día (tour, horario y parada por dirección) para mandar por WhatsApp o descargar*/
+function guiaData(){const gA=s=>{s=String(s||"").split("|")[0].trim();return s&&(s===s.toUpperCase()||s===s.toLowerCase())?s.replace(/\S+/g,w=>/\d/.test(w)?w:title(w)):s};
+ const k=S.day,rows=S.rv.filter(r=>r.date===k&&(!S.tf||r.key===S.tf)),keys=[...new Set(rows.map(r=>r.key))],out=[];
+ keys.forEach(key=>{const by={};rows.filter(r=>r.key===key).forEach(r=>{(by[r.time||""]=by[r.time||""]||[]).push(r)});
+  Object.keys(by).sort().forEach(t=>{const ps=by[t],hs={},lab={};ps.forEach(p=>{const h=fold(p.hostel)||"~";lab[h]=lab[h]||p.hostel||"";(hs[h]=hs[h]||[]).push(p)});
+   let ks=Object.keys(hs).sort((a,b)=>a==="~"?1:b==="~"?-1:lab[a].localeCompare(lab[b]));try{const o=routeOrder(hostMap(ps)).map(x=>x.h).filter(h=>hs[h]);if(o.length===ks.length)ks=o}catch(e){}
+   out.push({key,t:tLab(t,ps),n:ps.length,stops:ks.map(h=>({lab:h==="~"?"Sin dirección":gA(lab[h]),ps:sortPs(hs[h])}))})})});
+ return{k,keys,n:rows.length,blocks:out,tt:keys.map(x=>tm(x).es).join(" + ")}}
+function guiaPNG(D){const W=1080,P=44,F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',ops=[];let y=0;
+ const add=(h,fn)=>{const y0=y;ops.push(c=>fn(c,y0));y+=h},pl=(n,a,b)=>n+" "+(n===1?a:b);
+ const fit=(c,t,w)=>{t=String(t);if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+"…").width>w)t=t.slice(0,-1);return t.trim()+"…"};
+ const rr=(c,x,y,w,h,r,col)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=col;c.fill()};
+ add(176,(c,y)=>{c.fillStyle="#ea580c";c.fillRect(0,y,W,176);c.fillStyle="#fff";c.font="800 52px "+F;c.fillText(fit(c,D.tt,W-2*P),P,y+78);c.font="500 30px "+F;c.fillText(fit(c,longD(D.k)+" · "+pl(D.n,"persona","personas")+" · lista para el guía",W-2*P),P,y+130)});
+ add(18,()=>{});
+ D.blocks.forEach(b=>{let n=0;
+  add(92,(c,y)=>{c.fillStyle="#0f172a";c.font="800 42px "+F;c.fillText(fit(c,(D.keys.length>1?tm(b.key).es+" · ":"")+b.t,W-2*P-420),P,y+62);c.textAlign="right";c.fillStyle="#64748b";c.font="600 27px "+F;c.fillText(pl(b.n,"persona","personas")+" · "+pl(b.stops.length,"parada","paradas"),W-P,y+60);c.textAlign="left"});
+  b.stops.forEach((s,i)=>{
+   add(72,(c,y)=>{rr(c,P,y+4,W-2*P,60,14,"#ffedd5");const a="PARADA "+(i+1);c.fillStyle="#c2410c";c.font="800 23px "+F;c.fillText(a,P+20,y+43);const aw=c.measureText(a).width;c.textAlign="right";c.fillStyle="#9a3412";c.font="700 26px "+F;const r=s.ps.length+" pers.";c.fillText(r,W-P-20,y+44);const rw=c.measureText(r).width;c.textAlign="left";c.fillStyle="#0f172a";const mw=W-2*P-aw-rw-90;let fz=30;c.font="800 30px "+F;while(fz>21&&c.measureText(s.lab).width>mw){fz-=3;c.font="800 "+fz+"px "+F}c.fillText(fit(c,s.lab,mw),P+40+aw,y+45)});
+   s.ps.forEach((p,j)=>{const m=++n,T=tm(p.key),ex=[p.phone?phf(p.phone):"",T.sz&&p.shoe?"zapato "+p.shoe:"",T.sz&&p.shirt?"ropa "+p.shirt:""].filter(Boolean).join("  ·  ");
+    add(60,(c,y)=>{if(j){c.fillStyle="#e2e8f0";c.fillRect(P+70,y,W-2*P-70,1)}c.fillStyle="#94a3b8";c.font="700 26px "+F;c.textAlign="right";c.fillText(String(m),P+46,y+40);c.fillStyle="#475569";c.font="500 25px "+F;c.fillText(ex,W-P-8,y+40);let xw=c.measureText(ex).width+(ex?26:0);if(p.alla){c.fillStyle="#dc2626";c.font="800 22px "+F;c.fillText("PAGA ALLÁ",W-P-8-xw,y+39);xw+=c.measureText("PAGA ALLÁ").width+24}c.textAlign="left";c.fillStyle="#0f172a";c.font="700 31px "+F;c.fillText(fit(c,title(p.name),W-2*P-78-xw),P+70,y+41)})});
+   add(20,()=>{})});
+  add(10,()=>{})});
+ add(64,(c,y)=>{c.fillStyle="#94a3b8";c.font="500 22px "+F;c.textAlign="center";const d=new Date(),z=x=>String(x).padStart(2,"0");c.fillText("Eitan Pucón · armado el "+z(d.getDate())+"."+z(d.getMonth()+1)+" a las "+z(d.getHours())+":"+z(d.getMinutes()),W/2,y+36);c.textAlign="left"});
+ const cv=document.createElement("canvas");cv.width=W;cv.height=y;const c=cv.getContext("2d");c.direction="ltr";c.textBaseline="alphabetic";c.fillStyle="#fff";c.fillRect(0,0,W,y);ops.forEach(f=>f(c));return cv}
+function guiaFile(){let D;try{D=guiaData()}catch(e){toast("No se pudo armar la lista");return}if(!D.n){toast("Ese día no hay nadie anotado");return}
+ const nm=("lista-"+D.tt+"-"+D.k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
+ let cv;try{cv=guiaPNG(D)}catch(e){toast("No se pudo armar la lista");return}
+ cv.toBlob(b=>{if(!b){toast("No se pudo armar la lista");return}
+  const dl=()=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast("Lista descargada: "+nm)};
+  let f=null;try{f=new File([b],nm,{type:"image/png"})}catch(e){}
+  if(f&&window.matchMedia&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:D.tt+" · "+longD(D.k)}).catch(e=>{if(!e||e.name!=="AbortError")dl()});else dl()},"image/png")}
 function dayText(){
  const k=S.day,rows=S.rv.filter(r=>r.date===k&&(!S.tf||r.key===S.tf)),by={},pick=S.mode==="pick";
  rows.forEach(r=>{(by[r.time||""]=by[r.time||""]||[]).push(r)});
@@ -2258,6 +2289,7 @@ function openMenu(){
  <button class="mi" data-act="stats">${I.cal}<span>Estadísticas</span><small>${skyOnly()?"tándems":"pasajeros"} por día, mes y más</small></button>
  <button class="mi" data-act="hist">${I.hist}<span>Historial de cambios</span><small>qué, cuándo y quién</small></button>
  <button class="mi" data-act="copy">${I.copy}<span>Copiar la lista del día</span><small>para WhatsApp</small></button>
+ <button class="mi" data-act="guia">${I.users}<span>Lista para el guía</span><small>por dirección</small></button>
  <button class="mi" data-act="print">${I.print}<span>Imprimir el día</span></button>
  <button class="mi" data-act="refresh">${I.ref}<span>Actualizar ahora</span><small>${esc(d.at)}</small></button>
  ${me.admin?`<button class="mi" data-act="as">${I.eye}<span>Ver como una agencia</span></button><a class="mi" href="${SHEET}" target="_blank" rel="noopener">${I.sheet}<span>Abrir la planilla</span></a>`:""}
@@ -3136,6 +3168,7 @@ document.addEventListener("click",e=>{
   case "stats":closeSheet(true);openStats();break;
   case "refresh":closeSheet();S.loading=false;load();break;
   case "copy":copyText(dayText(),"Lista copiada. Pégala en WhatsApp.");closeSheet();break;
+  case "guia":closeSheet();guiaFile();break;/*p437*/
   case "gcopy":copyText(guideText(S.day,S.rv.filter(r=>r.date===S.day&&r.key!=="SKYDIVE"&&(!S.tf||r.key===S.tf))),"Copiado. Pégalo en el WhatsApp de tus guías.");break;
   case "print":closeSheet();setTimeout(()=>print(),450);break;
   case "hint":LS.s(K.hint,"1");renderMain();break;
