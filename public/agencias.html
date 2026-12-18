@@ -2719,7 +2719,7 @@ function grStart(sec,ev){const pv=$("#pv"),key=sec&&sec.dataset.gk;if(!pv||!key)
  const mv=e=>{px=e.clientX;py=e.clientY;calc()};
  const up=()=>{done=1;cancelAnimationFrame(raf);document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);document.documentElement.classList.remove("dg-on");DG.on=0;DG.t=Date.now();line.remove();sec.classList.remove("dgsrc");dgEnd(gh,cx,cy,.9);
   if(!tgt)return;const vis=$$("#pv [data-gk]").map(e=>e.dataset.gk),from=vis.indexOf(key);let to=vis.indexOf(tgt)+(after?1:0);if(to>from)to--;if(to===from)return;
-  const m=flipSnap();goMove(key,tgt,after);pvDraw(true);flipPlay(m);dgFlash($$("#pv [data-gk]").find(e=>e.dataset.gk===key));toast("✓ Listo, el grupo quedó ahí")};
+  const m=flipSnap();goMove(key,tgt,after);pvDraw();flipPlay(m);dgFlash($$("#pv [data-gk]").find(e=>e.dataset.gk===key));toast("✓ Listo, el grupo quedó ahí")};
  calc();raf=requestAnimationFrame(tick);document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}
 document.addEventListener("pointerdown",ev=>{if(ev.button>0||DG.on)return;const t=ev.target;if(!t||!t.closest||t.closest("input,textarea,select"))return;let mode=0,row=null,sec=null;
  const hd=t.closest("#pv .crg>.crgh, #pv .pvg>header");
