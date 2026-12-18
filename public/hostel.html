@@ -2867,5 +2867,71 @@ window.addEventListener("click",function(e){if(!on(e))return;e.stopImmediateProp
 #volcan .vd-tips{max-width:600px;margin:0 auto!important;gap:6px!important}
 #volcan .vd-tips li{text-align:center;font-size:13.5px!important;padding:9px 12px!important;border-radius:12px!important}
 @media (max-width:640px){#vol-week .sw-d{gap:5px!important}#vol-week .sw-c{min-height:78px;padding:8px 2px!important;border-radius:13px!important}#vol-week .sw-c small{font-size:11.5px!important}#vol-week .sw-c .sw-dt{font-size:10.5px!important}#vol-week .sw-c b{font-size:18px!important}#vol-week .sw-c b .sw-chk{font-size:10px!important}#volcan .vd{padding:16px 12px 12px!important}#volcan .vd-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}#volcan .vd-tt{font-size:34px!important}#volcan .vd-h{gap:3px!important}#volcan .vd-h svg{width:24px!important;height:24px!important}#volcan .vd-h b{font-size:14px!important}#volcan .vd-h small{font-size:10.5px!important}}</style>
+<style>/*p373 celu: todo centrado*/@media(max-width:700px){
+.sec-head{flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important}
+.sec-head>*{text-align:center!important}
+.vol-title{text-align:center!important}
+#volcan .vol-text p{text-align:center}
+#volcan .why-us{text-align:center}
+#volcan .why-us li{display:block!important;text-align:center;padding-inline:0!important}
+#volcan .why-us li::before{display:none!important}
+#volcan .why-us li b,#volcan .why-us li span{display:block!important;text-align:center}
+#volcan .ils{text-align:center!important}
+#volcan .vx-row{justify-content:center!important;flex-wrap:wrap}
+.tour-body>h3,.tour-body>.sub,.tour-body>.cz-note,.tour-body>p{text-align:center}
+.tour .meta:not(.obm-on){justify-content:center!important;flex-wrap:wrap}
+.tour .sky-week .sw-h{flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;gap:2px!important}
+.tour-foot{justify-content:center!important}
+#how .step{text-align:center!important;padding-inline:44px!important}
+#how .last-min{text-align:center!important}
+#schedule .ob-note{text-align:center!important}
+footer .foot{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:10px}
+footer .foot>*{width:100%;text-align:center!important}
+footer .wrap{text-align:center!important}
+footer .credits{text-align:center!important}
+#volcan .wx-legend{justify-content:center!important;flex-wrap:wrap}
+#volcan .wx-foot{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:6px}
+#volcan .wx-note{text-align:center!important}
+.route .rt>b{justify-content:center!important}
+.tour .alert{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:8px}
+}
+/*p373 IA botón fijo → flotante (el botón va primero para que se vea al entrar)*/#top .hl-sm a.hl-ai{order:-1}#top .hl-q{margin-top:calc(0px - var(--epc-up,0px))!important}html.epc-dock #epc-b{opacity:0!important;pointer-events:none!important}html.epc-nt #epc-b,html.epc-nt #top .hl-ai{transition:none!important}#top .hl-ai{transition:opacity .2s}html.epc-flt #top .hl-ai{opacity:0!important;pointer-events:none!important}html.epc-nochip #top .hl-ai{display:none!important}
+#epc-m{position:fixed;z-index:151;left:0;top:0;border-radius:999px;overflow:hidden;pointer-events:none;color:#fff;background:rgba(14,18,17,.74);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 16px 36px -14px rgba(124,58,237,.55),0 14px 32px -14px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.16);will-change:transform,width,height}
+#epc-m u{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(124,58,237,.95),rgba(192,38,211,.95));text-decoration:none}
+#epc-m .ga,#epc-m .gb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-sizing:border-box}
+#epc-m .ga{gap:6px}#epc-m .ga svg{width:17px;height:17px;flex:none}
+#epc-m .gb{opacity:0}#epc-m .gb i{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,#7c3aed,#c026d3 55%,#f97316)}#epc-m .gb i svg{width:16px;height:16px}</style>
+<script>/*p373 IA: en la portada es un botón fijo; apenas bajás se transforma en el flotante que acompaña, y vuelve a su lugar al subir. Nunca se ven los dos juntos*/(function(){var R=document.documentElement,B=document.body,b,c,st=null,busy=0,n=0,ct0=0,up=0,T0=Date.now(),moved=0,W0=innerWidth;
+function ok(){b=b||document.getElementById("epc-b");c=c||document.querySelector("#top .hl-ai");return!!(b&&c)}
+function blocked(){return/(?:^|\s)(epc-open|plan-open|menu-open|sheet-open|epc-hid)(?:\s|$)/.test(R.className)||B.classList.contains("nudge-on")||B.classList.contains("ep-lock")}
+function cr(){var r=c.getBoundingClientRect();return{l:r.left,t:r.top,w:r.width,h:r.height}}
+function pr(){var w=b.offsetWidth,h=b.offsetHeight,r=b.getBoundingClientRect(),ty=0;try{ty=new DOMMatrixReadOnly(getComputedStyle(b).transform).f}catch(e){}return{l:(R.clientWidth-w)/2,t:r.top-ty,w:w,h:h}}
+function cfull(r){r=r||c.getBoundingClientRect();return r.width>0&&r.top>=56&&r.bottom<=innerHeight-4}
+function apply(d){st=d;R.classList.toggle("epc-dock",d);R.classList.toggle("epc-flt",!d)}
+/*al entrar: si el botón se ve entero queda fijo; si le faltan pocos px se sube un toque; si no entra, solo el flotante*/
+function setUp(u){if(u===up)return;up=u;if(u)R.style.setProperty("--epc-up",u+"px");else R.style.removeProperty("--epc-up")}
+function init(){if(!ok()||busy)return;var hs=c.parentNode.getBoundingClientRect(),h=c.offsetHeight||42,t=hs.top+up,d=Math.ceil(t+h-(innerHeight-8)),u=d>0&&d<=20?d:0,fit=hs.width>0&&t-u>=56&&t-u+h<=innerHeight-4;
+ if(!fit&&!moved&&Date.now()-T0<900){setUp(0);R.classList.remove("epc-nochip");apply(true);st=null;return}
+ if(!fit)u=0;setUp(u);R.classList.toggle("epc-nochip",!fit);if(fit)ct0=t-u;apply(fit)}
+function morph(toF){busy=1;var from=toF?cr():pr(),to=toF?pr():cr(),g=document.createElement("div"),cs=getComputedStyle(b);g.id="epc-m";g.innerHTML='<u></u><span class="ga">'+c.innerHTML+'</span><span class="gb">'+b.innerHTML+"</span>";
+ if(!toF){g.style.position="absolute";from.l+=scrollX;to.l+=scrollX;from.t+=scrollY;to.t+=scrollY}
+ var ga=g.querySelector(".ga"),gb=g.querySelector(".gb"),gu=g.querySelector("u");ga.style.font=getComputedStyle(c).font;gb.style.font=cs.font;gb.style.padding=cs.paddingTop+" "+cs.paddingRight+" "+cs.paddingBottom+" "+cs.paddingLeft;gb.style.gap=cs.columnGap;
+ B.appendChild(g);R.classList.add("epc-nt","epc-dock","epc-flt");
+ var D=520,E="cubic-bezier(.22,.9,.24,1)",K=function(x){return{transform:"translate3d("+x.l+"px,"+x.t+"px,0)",width:x.w+"px",height:x.h+"px"}};
+ var a=g.animate([K(from),K(to)],{duration:D,easing:E,fill:"forwards"});
+ gu.animate([{opacity:toF?1:0},{opacity:toF?0:1}],{duration:D*.7,delay:toF?0:D*.3,easing:"ease",fill:"both"});
+ ga.animate([{opacity:toF?1:0},{opacity:toF?0:1}],{duration:D*.38,delay:toF?0:D*.62,fill:"both"});
+ gb.animate([{opacity:toF?0:1},{opacity:toF?1:0}],{duration:D*.38,delay:toF?D*.5:0,fill:"both"});
+ var fin=0,done=function(){if(fin)return;fin=1;apply(!toF);requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.transition="opacity .16s";g.style.opacity="0";setTimeout(function(){g.remove();R.classList.remove("epc-nt");busy=0;check()},180)})})};
+ a.onfinish=done;a.oncancel=done;setTimeout(done,D+300)}
+function check(){if(!ok()||busy)return;if(st===null){init();return}if(R.classList.contains("epc-nochip"))return;
+ var r=c.getBoundingClientRect(),want=cfull(r)&&r.top>=ct0-(st?32:6);if(want===st)return;
+ var see=r.bottom>0&&r.top<innerHeight,rm=false;try{rm=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
+ if(!see||blocked()||rm||!B.animate){apply(want);return}morph(!want)}
+["touchstart","wheel","keydown","mousedown"].forEach(function(e){addEventListener(e,function(){moved=1},{passive:true,capture:true})});
+addEventListener("scroll",function(){if(!moved&&!busy)st=null;check()},{passive:true});
+addEventListener("resize",function(){if(innerWidth!==W0){W0=innerWidth;st=null;check()}});
+function re(){if(!moved&&!busy){st=null;check()}}addEventListener("load",function(){re();[600,1500,3000].forEach(function(t){setTimeout(re,t)})});
+(function w(){check();if(st===null&&++n<40)setTimeout(w,250)})()})();</script>
 </body>
 </html>
