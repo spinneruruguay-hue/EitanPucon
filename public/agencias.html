@@ -1090,7 +1090,7 @@ const I={
  trash:ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
  back:ic('<path d="M15 5l-7 7 7 7"/>'),
  help:ic('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/>')
-};
+};window.I=I;/*p362: el tablero de Volcanes usa los íconos*/
 const MARK='<svg viewBox="9.4 -0.6 27.2 36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 34 L10.9 13 L35.1 13 Z" stroke="#4d8dff" stroke-width="2.4"/><path d="M10.9 27 L21.4 8.8 L24.6 8.8 L35.1 27 Z" stroke="#fff" stroke-width="2.4"/><path d="M20.6 5.4c-1.4-2 .2-4 2.2-3.7.6-2.2 3.9-2.4 4.6 0 2-.3 3.1 2.4 1.3 3.5" stroke="#ff8a3d" stroke-width="2.1"/></svg>';
 const MOUNT=cls=>`<svg class="${cls}" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="mg${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-10 150 L95 70 L128 90 L186 30 L214 30 L286 100 L318 80 L410 150 Z" fill="url(#mg${cls})"/><path d="M186 30 L198 42 L206 35 L214 30" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.6" stroke-linejoin="round"/><path d="M196 22c-6-7 1-15 9-12 3-8 15-8 18 0 7-1 10 7 5 11" fill="none" stroke="#fdba74" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
@@ -2460,7 +2460,7 @@ const CRALLA={"SKYDIVE":1};
 function crSt(e){return e.x?"x":e.p==="si"?"ok":e.p==="dir"||e.al?"al":e.w?"w":e.p===""&&CRALLA[e.k]?"al":"np"}
 function crOwes(e,T){const s=crSt(e);return(s==="np"||s==="w")&&e.d>=addD(T,-14)}
 function crPeople(){const d=PV.d;if(!d)return[];const T=d.today;
- return pvRows().map(p=>{const ts=pvTours(p),ow=ts.filter(e=>crOwes(e,T)),up=ts.filter(e=>!e.x&&e.d>=T);
+ return pvRows().map(p=>{const ts=pvTours(p),ow=ts.filter(e=>crOwes(e,T)),up=ts.filter(e=>!e.x&&e.d>=T&&!crDone(e,T));/*p361: lo que ya terminó hoy no cuenta como activo*/
   return{p,ts,ow,up,debt:ow.reduce((n,e)=>n+crPrice(e),0),unk:ow.some(e=>!crPrice(e)),late:ow.filter(e=>e.d<T),web:ts.filter(e=>e.w&&!e.x&&e.d>=T&&e.p!=="si"),lead:!ts.length,nx:(up[0]||{}).d||""}})}
 function crGroups(list){const G=[],gi={};list.forEach(x=>{const g=x.p.group&&x.p.group!=="0"&&x.p.group.length>=3?x.p.group:"r"+x.p.r;if(!(g in gi)){gi[g]=G.length;G.push({g,gc:x.p.gc,ps:[],debt:0,unk:0,nx:"9999",mr:0,late:0,web:0})}const o=G[gi[g]];o.ps.push(x);o.debt+=x.debt;o.unk=o.unk||x.unk;o.late+=x.late.length;o.web+=x.web.length;if(x.nx&&x.nx<o.nx)o.nx=x.nx;o.mr=Math.max(o.mr,x.p.r)});
  G.forEach(o=>o.ps.sort((a,b)=>hnX(a.p.hostel).localeCompare(hnX(b.p.hostel))||a.p.name.localeCompare(b.p.name)));return G}
@@ -2684,13 +2684,22 @@ function dgConfirm(p,from,to,go){const el=openSheet(`<div class="sh-h"><h3>✋ �
 function dgDrop(r,sec){const p=pvFind(r),to=dgGroupOf(sec);if(!p||!to)return;if(to.rs.indexOf(+r)>=0)return;const fromSec=$$("#pv .pvg, #pv .crg").find(s=>{const x=dgGroupOf(s);return x&&x.rs.indexOf(+r)>=0}),from=dgGroupOf(fromSec)||{lab:"Sin grupo",ps:[p],g:p.group};
  dgConfirm(p,from,to,b=>{const g=to.g||String(10000+Math.floor(Math.random()*89999));const rows=(to.g?[p]:[p].concat(to.ps)).map(q=>({r:q.r,h:q.h}));
   api({action:"pgroup",token:tok(),group:g,rows}).then(x=>{if(!x.ok){toast(x.error==="changed"?"Cambió recién en la planilla, actualizo…":ERR[x.error]||ERR.server);closeSheet();pvLoad(true);return}toast("✓ "+firstName(p.name)+" pasó al Grupo "+g);closeSheet();pvLoad(true);setTimeout(()=>load(),400)}).catch(()=>{toast(ERR.net);b.disabled=false;b.textContent="Sí, pasar"})})}
-document.addEventListener("pointerdown",ev=>{const h=ev.target.closest&&ev.target.closest(".dgh");if(!h)return;ev.preventDefault();const row=h.closest(".pvp,.crr"),r=h.dataset.dgr,pv=$("#pv");if(!row||!pv)return;
+/*p362 arrastrar sin manito: con mouse agarrás el nombre y lo movés; con el dedo lo mantenés apretado medio segundo*/
+function dgStart(row,r,ev){const pv=$("#pv");if(!pv)return;DG.on=1;try{getSelection().removeAllRanges()}catch(_){}document.documentElement.classList.add("dg-on");
  const rc=row.getBoundingClientRect(),gh=row.cloneNode(true);gh.classList.add("dgghost");gh.style.width=rc.width+"px";document.body.appendChild(gh);row.classList.add("dgsrc");let over=null,sy=0,raf=0;const ox=ev.clientX-rc.left,oy=ev.clientY-rc.top;
  const mv=e=>{gh.style.transform=`translate(${e.clientX-ox}px,${e.clientY-oy}px) rotate(-1.5deg)`;gh.style.visibility="hidden";const t=document.elementFromPoint(e.clientX,e.clientY);gh.style.visibility="";const s=t&&t.closest&&t.closest("#pv .pvg, #pv .crg");if(s!==over){if(over)over.classList.remove("dgover");over=s&&!s.contains(row)?s:null;if(over)over.classList.add("dgover")}sy=e.clientY<90?-14:e.clientY>innerHeight-90?14:0};
  const loop=()=>{if(sy)pv.scrollTop+=sy;raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
- const up=()=>{cancelAnimationFrame(raf);document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);gh.remove();row.classList.remove("dgsrc");if(over){over.classList.remove("dgover");dgDrop(r,over)}};
- mv(ev);document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)});
-setInterval(dgInject,700);
+ const up=()=>{cancelAnimationFrame(raf);document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);gh.remove();row.classList.remove("dgsrc");document.documentElement.classList.remove("dg-on");DG.on=0;DG.t=Date.now();if(over){over.classList.remove("dgover");dgDrop(r,over)}};
+ mv(ev);document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}
+document.addEventListener("pointerdown",ev=>{if(ev.button>0||DG.on)return;const a=ev.target.closest&&ev.target.closest("#pv .crg .crr .crn0, #pv .pvg .pvp");if(!a||ev.target.closest("input,textarea,select"))return;const row=a.closest(".pvp,.crr"),pp=row&&row.querySelector("[data-pp]");if(!pp)return;
+ const r=pp.dataset.pp,x0=ev.clientX,y0=ev.clientY,touch=ev.pointerType!=="mouse";let lp=0,last=ev;
+ const end=()=>{clearTimeout(lp);document.removeEventListener("pointermove",pm);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end)};
+ const pm=e=>{last=e;const d=Math.hypot(e.clientX-x0,e.clientY-y0);if(touch){if(d>10)end();return}if(d>6){end();dgStart(row,r,e)}};
+ if(touch)lp=setTimeout(()=>{end();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}dgStart(row,r,last)},450);
+ document.addEventListener("pointermove",pm);document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)});
+document.addEventListener("click",e=>{if(DG.t&&Date.now()-DG.t<400&&e.target.closest&&e.target.closest("#pv")){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener("touchmove",e=>{if(DG.on)e.preventDefault()},{passive:false});
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#pv .crn0, #pv .pvp")&&e.pointerType!=="mouse"&&matchMedia("(pointer:coarse)").matches)e.preventDefault()});
 /*p306 links de reserva para mandar: uno para todos los tours y uno por cada tour*/
 function openLinks(){const LK=[["","⚡","Todos los tours","כל האטרקציות","All activities"],["volcan","🌋","Volcán","הר הגעש וויאריקה","Villarrica Volcano"],["skydive","🪂","Paracaidismo","צניחה חופשית","Skydiving"],["canyon","🧗","Rappel cascada grande","סנפלינג מפלים גדול","Big waterfall rappel"],["cascadas","💦","Canyoning 3 cascadas","סנפלינג 3 מפלים קטנים","Canyoning: 3 small waterfalls"],["rafting3","🚣","Rafting nivel 3","רפטינג רמה 3","Rafting level 3"],["rafting4","🚣","Rafting nivel 4","רפטינג רמה 4","Rafting level 4"],["hydrospeed","🌊","Hidrospeed","באדי רפטינג","Hydrospeed"],["ziplines","🌲","Canopy","אומגות","Ziplines"],["termas","♨️","Termas Geométricas","מעיינות חמים Geométricas","Geométricas hot springs"]];
  let lg="he";const url=a=>"https://www.eitanpucon.com/"+(lg==="en"?"en.html":"")+"#reservar"+(a?"="+a:"");
@@ -3164,5 +3173,57 @@ fi.addEventListener("keydown",function(e){if(e.key==="Enter")fi.blur()});})();</
 <style>/*p355 pestañas prolijas: alineadas con el contenido, discretas, con borde que se esfuma*/#pv .pvh>.agtabs,#main>.agtabs{max-width:1100px;margin:14px auto 4px!important;padding:3px 24px!important;gap:6px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);scroll-padding-inline:24px}#pv .pvh>.agtabs button,#main>.agtabs button{height:34px!important;padding:0 13px!important;font-size:13px!important;font-weight:700!important;letter-spacing:-.005em;background:var(--card,#fff)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 1px 2px rgba(15,23,42,.06);color:color-mix(in srgb,var(--ink) 78%,transparent)}#pv .pvh>.agtabs button.on,#main>.agtabs button.on{background:var(--ink)!important;color:var(--bg)!important;box-shadow:0 4px 12px -4px rgba(15,23,42,.35)}#pv .pvh>.agtabs button:hover:not(.on),#main>.agtabs button:hover:not(.on){color:var(--ink)}</style>
 <style>/*p353*/.agtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 4px;margin:0 0 6px;-webkit-overflow-scrolling:touch}.agtabs::-webkit-scrollbar{display:none}.agtabs button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:38px;padding:0 14px;border-radius:999px;background:var(--fill);font-weight:800;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:background .15s,color .15s}.agtabs button{background:color-mix(in srgb,var(--ink) 7%,transparent)!important}.agtabs button.on{background:var(--ink)!important;color:var(--bg)}.agtabs button:active{transform:scale(.96)}#main>.agtabs{margin-top:-4px}</style>
 <style>/*p356*/.aacm{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 12px;padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent);font-size:12.5px;color:var(--muted)}.aacm b{font-size:12.5px;font-weight:800;color:var(--ink)}.aacm.d b{color:#be123c}.aacm.g b,.aacm.ok b{color:#15803d}.aacm.w b{color:#b45309}.aacm i{font-style:normal;font-weight:800;opacity:.5}</style>
+<style id="p362css">/*p362 panel oscuro, compacto y ordenado (sin manito)*/
+.dgh{display:none!important}
+html.dg-on,html.dg-on *{user-select:none!important;-webkit-user-select:none!important;cursor:grabbing!important}
+@media (pointer:coarse){#pv .crn0,#pv .pvp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+html.epdk body{background:#0b0d12}
+html.epdk #pv{background:radial-gradient(1200px 500px at 50% -200px,rgba(109,40,217,.16),transparent 70%),#0b0d12}
+html.epdk #pv .agtabs,html.epdk #main>.agtabs{gap:4px!important;margin:8px auto 0!important;padding:2px 24px!important}
+html.epdk #pv .agtabs button,html.epdk #main>.agtabs button{height:24px!important;padding:0 9px!important;font-size:11px!important;font-weight:650!important;letter-spacing:0;border-radius:7px!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;color:#94a3b8!important;gap:3px!important}
+html.epdk #pv .agtabs button:hover:not(.on),html.epdk #main>.agtabs button:hover:not(.on){color:#f1f5f9!important;background:rgba(255,255,255,.05)!important}
+html.epdk #pv .agtabs button.on,html.epdk #main>.agtabs button.on{background:#f1f5f9!important;color:#0b0d12!important;box-shadow:none!important}
+html.epdk #pv .crk4>*{background:rgba(255,255,255,.035)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important;border:0!important}
+html.epdk #pv .crtodo{background:rgba(255,255,255,.035)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important;border:0!important}
+html.epdk #pv .crtb{height:26px;padding:0 10px;font-size:11.5px;font-weight:750;border-radius:8px;gap:4px}
+html.epdk #pv .crtb.o{background:rgba(234,88,12,.16);color:#fdba74;box-shadow:inset 0 0 0 1px rgba(234,88,12,.35)}
+html.epdk #pv .crtb.r{background:rgba(225,29,72,.16);color:#fda4af;box-shadow:inset 0 0 0 1px rgba(225,29,72,.35)}
+html.epdk #pv .pvact{gap:6px!important;flex-wrap:nowrap!important;margin-top:12px}
+html.epdk #pv .pvact .srch.pvs{flex:1 1 auto!important;min-width:180px;height:38px!important;border-radius:11px!important;background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+html.epdk #pv #pvq{height:38px!important;font-size:14px!important}
+html.epdk #pv .pvact .pvnew{flex:none!important;height:38px!important;padding:0 12px!important;font-size:12.5px!important;font-weight:700!important;border-radius:11px!important;background:rgba(255,255,255,.05)!important;background-image:none!important;color:#e2e8f0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+html.epdk #pv .pvact .pvnew:hover{background:rgba(255,255,255,.09)!important}
+html.epdk #pv .pvact .pvnew:first-of-type{background-image:linear-gradient(120deg,#6d28d9,#c026d3)!important;color:#fff!important;box-shadow:0 6px 18px -8px rgba(192,38,211,.7)!important}
+html.epdk #pv .pvf{gap:5px!important;margin-top:10px}
+html.epdk #pv .pvf button{padding:0 10px;height:28px;box-sizing:border-box;font-size:12px;font-weight:650;border-radius:8px;background:rgba(255,255,255,.04);color:#cbd5e1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);gap:5px}
+html.epdk #pv .pvf button u{font-size:10.5px;padding:0 6px;background:rgba(255,255,255,.08);color:#94a3b8}
+html.epdk #pv .pvf button.on{background:#f1f5f9;color:#0b0d12;box-shadow:none}
+html.epdk #pv .pvf button.on u{background:rgba(11,13,18,.1);color:#334155}
+html.epdk #pv .pvf.pvk button{height:26px;font-size:11.5px;background:transparent;color:#94a3b8}
+html.epdk #pv .pvf.pvk button.on{background:#f1f5f9;color:#0b0d12}
+html.epdk #pv .crleg{font-size:10.5px;font-weight:650;opacity:.75;padding:8px 0 4px}
+html.epdk #pv .crleg .s-ok{background:rgba(34,197,94,.12);color:#86efac}
+html.epdk #pv .crleg .s-np{background:rgba(244,63,94,.13);color:#fda4af}
+html.epdk #pv .crleg .s-w{background:rgba(245,158,11,.12);color:#fcd34d}
+html.epdk #pv .crleg .s-al{background:rgba(99,102,241,.14);color:#c7d2fe}
+html.epdk #pv .crleg .s-x{background:rgba(255,255,255,.05);color:#94a3b8}
+html.epdk #pv .crt{background:#12151c!important}
+html.epdk #pv .crhd{background:#161a22!important}
+html.epdk #pv .crr{grid-template-columns:244px 56px repeat(var(--nk),var(--cw)) 140px}
+html.epdk #pv .crgh{background:color-mix(in srgb,var(--g) 9%,#12151c)!important;box-shadow:inset 3px 0 0 var(--g),inset 0 -1px 0 rgba(255,255,255,.05)!important}
+html.epdk #pv .crgb{height:26px!important;font-size:11.5px!important;border-radius:8px!important;background:rgba(255,255,255,.05)!important;color:#cbd5e1!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important}
+html.epdk #pv .crgb.okk{background:rgba(34,197,94,.1)!important;color:#86efac!important;box-shadow:inset 0 0 0 1px rgba(34,197,94,.25)!important}
+html.epdk #pv .crd{align-self:center;height:auto!important;min-height:0!important;padding:4px 9px!important;font-size:11.5px!important;border-radius:8px!important}
+html.epdk #pv .crd.ok{background:rgba(34,197,94,.1)!important;color:#86efac!important;box-shadow:inset 0 0 0 1px rgba(34,197,94,.22)!important}
+html.epdk #pv .crc{background:rgba(244,63,94,.13);color:#fda4af;box-shadow:inset 0 0 0 1px rgba(244,63,94,.35)}
+html.epdk #pv .crc.s-ok{background:rgba(34,197,94,.11);color:#86efac;box-shadow:inset 0 0 0 1px rgba(34,197,94,.28)}
+html.epdk #pv .crc.s-w{background:rgba(245,158,11,.12);color:#fcd34d;box-shadow:inset 0 0 0 1px rgba(245,158,11,.32)}
+html.epdk #pv .crc.s-al{background:rgba(99,102,241,.14);color:#c7d2fe;box-shadow:inset 0 0 0 1px rgba(129,140,248,.35)}
+html.epdk #pv .crc.s-x{background:rgba(255,255,255,.04);color:#64748b;box-shadow:none}
+html.epdk #pv .crc.past.s-np{box-shadow:inset 0 0 0 1.5px #f43f5e}
+html.epdk #pv .crr>.crx .crc{min-height:34px}
+@media (max-width:899px){html.epdk #pv .pvact{flex-wrap:wrap!important}html.epdk #pv .pvact .srch.pvs{flex:1 1 100%!important}html.epdk #pv .pvact .pvnew{flex:1 1 auto!important;height:34px!important;padding:0 10px!important;font-size:12px!important}html.epdk #pv .pvp .crn0{flex-wrap:wrap;row-gap:0;align-content:center}html.epdk #pv .pvp .crn0>.pvn{flex:1 1 100%;min-width:0}html.epdk #pv .pvp .crn0>.crsd{margin-left:46px}html.epdk #pv .pvp .crn0>.crsz{transform:scale(.9);transform-origin:left center}html.epdk #pv .pvp .pvi .gx{margin-left:6px!important}}
+</style>
+<script>/*p362 el panel de Eitan siempre oscuro, como la página*/(function(){var done=0;function go(){if(done)return;var adm=false;try{adm=localStorage.getItem("ep_isadm")==="1"}catch(e){}if(!adm)return;done=1;document.documentElement.classList.add("epdk");var out=[];for(var i=0;i<document.styleSheets.length;i++){var r;try{r=document.styleSheets[i].cssRules}catch(e){continue}for(var j=0;j<r.length;j++){var m=r[j];if(m.media&&/prefers-color-scheme:\s*dark/.test(m.media.mediaText)){for(var k=0;k<m.cssRules.length;k++)out.push(m.cssRules[k].cssText)}}}var st=document.createElement("style");st.id="epdk";st.textContent=out.join("\n");document.body.appendChild(st);var p=document.getElementById("p362css");if(p)document.body.appendChild(p);var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content","#0b0d12")}go();setInterval(go,1000)})();</script>
 </body>
 </html>
