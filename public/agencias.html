@@ -1052,7 +1052,9 @@ const dm=k=>{const d=dt(k);return d.getDate()+"."+(d.getMonth()+1)};
 function nowCL(){const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:p.year+"-"+p.month+"-"+p.day,m:(+p.hour)*60+(+p.minute),hm:p.hour+":"+p.minute}}
 const TD=()=>nowCL().d;
 /* agenda: después de la última salida del día (y no antes de las 12:00) se muestra el día siguiente */
-function autoDay(){const td=TD(),n=nowCL().m;let last=17*60;
+/* p456 planilla de Skydive: siempre abre en el día de hoy */
+const skyV=()=>{const v=S.d&&S.d.view,k=v&&!v.admin&&v.keys||[];return k.length>0&&k.every(x=>/SKYDIVE/i.test(x))};
+function autoDay(){const td=TD(),n=nowCL().m;let last=17*60;if(skyV())return td;
  if(S.d){last=12*60;const ks=S.d.view&&S.d.view.admin?Object.keys(S.d.times||{}):(S.d.view&&S.d.view.keys||[]);
   ks.forEach(k=>(S.d.times&&S.d.times[k]||[]).forEach(t=>{t=String(t).trim();if(/^\d\d:\d\d$/.test(t))last=Math.max(last,tmin(t))}));
   (S.d.rows||[]).forEach(r=>{if(r.date===td&&/^\d\d:\d\d$/.test(r.time||""))last=Math.max(last,tmin(r.time))});
@@ -1166,7 +1168,7 @@ function load(first){
   r.att=Object.assign({},r.att||{});Object.keys(S.pend).forEach(k=>{if(S.pend[k])r.att[k]=S.pend[k];else delete r.att[k]});
   const sig=x=>x.r+"|"+x.key+"|"+x.date+"|"+(x.time||""),old=S.d&&!first&&(S.d._as||"")===(S.as||"")&&S.d.rows?new Set(S.d.rows.map(sig)):null;
   if(S.capPend&&S.d&&S.d.caps){r.caps=S.d.caps}
-  S.off=false;S.d=r;S.last=Date.now();saveCache();/*p254 Ventas es la pantalla principal del admin*/if(r.me&&!asAt){LS.s("ep_isadm",r.me.admin?"1":null);if(r.me.admin&&!S.pvAuto){S.pvAuto=1;if(!PV.open)setTimeout(()=>{if(!PV.open)openPV()},0)}}if(!S.past){S.vc=S.vc||{};r._t=Date.now();S.vc[asAt]=r}if(r.me&&r.me.admin&&!asAt&&!S.prefT){S.prefT=1;setTimeout(prefetch,2500)}if(!S.bgT||Date.now()-S.bgT>60000){S.bgT=Date.now();api({action:"bg",token:tok()}).catch(()=>{})}if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}safeRender();
+  S.off=false;S.d=r;S.last=Date.now();saveCache();/*p254 Ventas es la pantalla principal del admin*/if(r.me&&!asAt){LS.s("ep_isadm",r.me.admin?"1":null);if(r.me.admin&&!S.pvAuto){S.pvAuto=1;if(!PV.open)setTimeout(()=>{if(!PV.open)openPV()},0)}}if(!S.past){S.vc=S.vc||{};r._t=Date.now();S.vc[asAt]=r}if(r.me&&r.me.admin&&!asAt&&!S.prefT){S.prefT=1;setTimeout(prefetch,2500)}if(!S.bgT||Date.now()-S.bgT>60000){S.bgT=Date.now();api({action:"bg",token:tok()}).catch(()=>{})}if(skyV()){if(S.skyFor!==(S.as||"me")){S.skyFor=S.as||"me";S.dayUser=false}}else S.skyFor=null;if(!S.dayUser){const ad=autoDay();if(ad!==S.day){S.day=ad;S.scrollDays=true}}safeRender();
   if(old){const nw=new Set(r.rows.map(sig));const add=r.rows.filter(x=>!old.has(sig(x))),gone=[...old].filter(k=>!nw.has(k)).length;
    if(add.length||gone){toast("🔄 La planilla cambió"+(add.length?" · "+pl(add.length,"reserva nueva o cambiada","reservas nuevas o cambiadas"):"")+(gone&&!add.length?" · "+pl(gone,"reserva quitada","reservas quitadas"):""));const ids=add.filter(x=>x.date===S.day).map(x=>x.id);if(ids.length)setTimeout(()=>flash(ids),30)}}
  }).catch(()=>{S.loading=false;if(S.d){S.off=true;syncUI()}else{const m=$("#main");if(m)m.innerHTML=errBox(ERR.net)}});
