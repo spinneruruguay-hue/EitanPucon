@@ -108,7 +108,7 @@ export async function POST(req) {
     const c = rows[0] || {}, g = +c.mg || 1;
     if (!fresh && c.body && +c.gen === g && now - +c.at < MAXAGE) {
       const age = now - +c.at;
-      if (age > REVAL && now - +c.rv > 8000) {
+      if (age > REVAL && now - +c.rv > 9000) {
         later(sql("update crm_cache set rv = $2 where k = $1", [k, now]).then(() => refresh(o, k, g)));
       }
       return new Response(c.body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Ep-Cache": "hit", "X-Ep-Age": String(Math.round(age / 1000)) } });
