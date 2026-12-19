@@ -777,6 +777,7 @@ body:has(#snack.on) #chg.closed{bottom:calc(96px + var(--sb,0px))}
 .lkl-r.unlock span{color:var(--ink2)}
 /* v25 tarjetas compactas */
 .pc-l{margin-top:3px!important;gap:3px 8px!important;align-items:center}
+.hoed{all:unset;cursor:pointer;color:inherit;font:inherit;border-bottom:1px dashed currentColor}.hoed i{font-style:normal;opacity:.55;margin-left:4px;font-size:.9em}.hoed:hover,.hoed:focus-visible{color:var(--text,inherit)}.hoed:hover i{opacity:1}
 .pc-s.in{margin:0!important;font-size:11.5px!important;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pc-ok{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;font-size:11px!important;margin-top:3px!important}
 .pc-ok .lnk{margin:0!important;padding:0!important;font-size:11px!important;display:inline!important}
@@ -1781,6 +1782,8 @@ function card(p,o){
  const pend=!!(p.apn&&!p.ap&&p.date>=TD()),recent=p.ap&&!isRej(p)&&p.ap!=="(ya estaba)"&&String(p.apAt||"").slice(0,10)>=addD(TD(),-1);
  const tags=(p.bp?'<span class="tag bpt">⛔ Baja pedida</span>':"")+(p.own?`<span class="tag own">${S.d.me.admin&&!S.as?"Cliente de "+esc(cleanName(p.ag||""))+" · sin comisión":"Cliente propio · sin comisión"}</span>`:"")+(pend||isNew(p)?'<span class="tag nw">Nuevo</span>':"")+(o.multi?`<span class="tag tour">${T.e} ${esc(T.s)}</span>`:"")+(cobP(p)?`${cobT(p)?`<span class="tag ${cobd(p)?"ps":"np"}">${esc(cobTx(p,cobd(p)))}</span>`:""}<button type="button" class="cobk${cobd(p)?" on":""}" data-cobk="${esc(p.id)}">${cobd(p)?"✓ Pagó":"☐ Marcar que pagó"}</button>`:p.pay==="no"?'<span class="tag np">💰 No pagó</span>':p.alla?'<span class="tag al">Paga allá</span>':p.pay==="dir"?(/SKYDIVE/i.test(p.key||"")?"":'<span class="tag al">Pagó a la agencia</span>')/*p457 en Skydive siempre se paga a la agencia: no se dice*/:p.pay==="si"?'<span class="tag ps">✓ Pagó</span>':"")+(p.lvl?`<span class="tag lv">Nivel ${p.lvl}</span>`:"")+(a==="in"?'<span class="tag rt">✓ Retirado</span>':a==="no"?'<span class="tag nsh">✗ No se presentó</span>':"")+(p.dup?'<span class="tag dup">⚠ Duplicado</span>':p.dupN?'<span class="tag dup">⚠ Repetido '+(p.dupN+1)+'×</span>':"")+(S.d.view.admin&&!S.as?(p.na?'<span class="tag na">Sin agencia</span>':p.ow?`<span class="tag ag">${esc(p.ow)}</span>`:""):"");
  const sub=[o.showGroup?gl(p):"",p.hostel].filter(Boolean).map(esc).join(" · ");
+ /* p458 el dueño toca la dirección en la tarjeta y la cambia (pregunta antes de guardar) */
+ const subH=S.d.me&&S.d.me.admin&&!p.own?[o.showGroup&&gl(p)?esc(gl(p)):"",`<button type="button" class="hoed" data-hoed="${esc(p.id)}" title="Cambiar la dirección">${esc(p.hostel||"＋ dirección")}<i>✎</i></button>`].filter(Boolean).join(" · "):sub;
  let sz="";
  if(T.sz){const z=[];if(p.shoe)z.push(`<span><small>Zapato</small>${esc(p.shoe)}</span>`);if(p.shirt)z.push(`<span><small>Ropa</small>${esc(p.shirt)}</span>`);if(!z.length&&p.sizes&&/[0-9a-z]/i.test(p.sizes))z.push(`<span><small>Tallas</small>${esc(p.sizes)}</span>`);if(z.length)sz=`<div class="pc-z">${z.join("")}</div>`}
  let ex="";const fn=esc(firstName(p.name)),lang=curLang();
@@ -1793,7 +1796,7 @@ function card(p,o){
  else if(recent)ex+=`<div class="pc-ok">✓ Aprobado por ${esc(p.ap)}${adm&&!S.as?"":` <button class="lnk" data-unap="${esc(p.id)}">Deshacer</button>`}</div>`;
  return`<div class="pc${cobX(p)?" cobc":""}${p.own?" ownc":""}${mv?" mv":""}${p.pend?" pend":""}${a==="in"?" in":""}${a==="no"?" nos":""}${red.length||isRej(p)?" cf2":amb.length?" cf1":""}${pend?" new":""}${p.dup?" dupc":""}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(title(p.name))}">${mv?`<span class="grip" title="Arrastrar">${GRIP}</span>`:""}
  <div class="pc-m"><div class="pc-n"><span>${esc(title(p.name))}</span>${tags}</div>
- <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}${sub?`<span class="pc-s in">${sub}</span>`:""}</div>
+ <div class="pc-l">${p.phone?`<a class="wnum" href="${waURL(p.phone)}" target="${WT}" rel="noopener" title="Abrir WhatsApp">${waI}${esc(phf(p.phone))}</a>`:`<span class="wnum no">Sin WhatsApp</span>`}${subH?`<span class="pc-s in">${subH}</span>`:""}</div>
  ${sz}${cobX(p)?(cobd(p)?`<div class="pc-cob ok">✓ ${S.d.me.admin&&!S.as?`<b>Ya le pagó a ${esc(p.ow||"la agencia")}</b><small>La agencia marcó que cobró</small>`:`<b>Ya te pagó</b><small>Marcaste que cobraste</small>`}</div>`:`<div class="pc-cob">💵 ${S.d.me.admin&&!S.as?`<b>Le tiene que pagar a ${esc(p.ow||"la agencia")}</b><small>Todavía no le pagó · la agencia marca ✓ cuando cobra</small>`:`<b>${cobWho()?esc(cobWho())+", tienes":"Tienes"} que cobrarle a este cliente</b><small>Te paga a ti, no a Eitan · tocá ☐ cuando te pague</small>`}</div>`):""}${p.note?`<div class="pc-nt">${esc(p.note)}</div>`:""}</div>
  ${!p.own&&(o.isT||p.date<TD())?`<div class="cks">${o.isT||p.date<TD()?`<button class="ck${a==="in"?" in":""}" data-ck="${esc(p.id)}" aria-label="${a==="in"?"Retirado del hostel (toca para desmarcar)":"Marcar: retirado del hostel"}" title="${a==="in"?"Retirado del hostel":"Marcar: retirado del hostel"}">${CKI}</button>`:""}<button class="ck ns${a==="no"?" on":""}" data-ns="${esc(p.id)}" aria-label="${a==="no"?"No se presentó (toca para desmarcar)":"Marcar: no se presentó"}" title="No se presentó"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`:""}${ex?`<div class="pc-x">${ex}</div>`:""}</div>`;
 }
@@ -1972,6 +1975,24 @@ function chgUI(){
 }
 window.addEventListener("resize",()=>{clearTimeout(S.chgT);S.chgT=setTimeout(()=>{if(S.d)chgUI()},150)});
 /* ---------- eliminar pasajeros (solo esa fecha del tour; queda en CAMBIOS y se puede deshacer) ---------- */
+/* p458 cambiar la dirección de una persona desde su tarjeta: escribe, pregunta "¿Seguro?" y recién ahí guarda (solo la columna de hostel de esa persona) */
+function hoEdit(id){const p=byIdV(id);if(!p||!S.d.me.admin)return;const old=String(p.hostel||"").trim();
+ const el=openSheet(`<div class="sh-h"><h3>📍 Dirección de ${esc(firstName(p.name))}</h3><p>${esc(title(p.name))}</p></div>
+ <div class="sh-sc pvfm" id="hos1"><label><span>Hostel / dirección</span><input id="hoi" value="${esc(old)}" maxlength="100" autocomplete="off" enterkeyhint="done"></label></div>
+ <div class="sh-sc" id="hos2" hidden><p class="fh" style="text-align:center">Antes: <b id="hoa"></b></p><p class="fh" style="text-align:center">Ahora: <b id="hob"></b></p></div>
+ <div class="sh-f"><div class="row"><button class="btn soft" id="hono">Cancelar</button><button class="btn" id="hook">Guardar</button></div></div>`);
+ const inp=$("#hoi",el),ok=$("#hook",el),no=$("#hono",el);let step=1,nh="";setTimeout(()=>{try{inp.focus();inp.select()}catch(e){}},250);
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ok.click()}});
+ no.onclick=()=>{if(step===2){step=1;$("#hos1",el).hidden=false;$("#hos2",el).hidden=true;$("h3",el).textContent="📍 Dirección de "+firstName(p.name);ok.textContent="Guardar";no.textContent="Cancelar";return}closeSheet()};
+ ok.onclick=()=>{
+  if(step===1){nh=inp.value.replace(/[\r\n|]+/g," ").replace(/\s+/g," ").trim().slice(0,100);if(nh===old){closeSheet();return}
+   step=2;$("#hos1",el).hidden=true;$("#hos2",el).hidden=false;$("#hoa",el).textContent=old||"(vacío)";$("#hob",el).textContent=nh||"(vacío)";$("h3",el).textContent="¿Seguro que cambiás la dirección de "+firstName(p.name)+"?";ok.textContent="Sí, estoy seguro";no.textContent="No, volver";return}
+  ok.disabled=no.disabled=true;ok.textContent="Guardando…";const bad=m=>{toast(m||ERR.server);ok.disabled=no.disabled=false;ok.textContent="Sí, estoy seguro"};
+  /* se lee la fila fresca de la planilla para no pisar nombre, talla, teléfono ni grupo */
+  apiD({action:"sheet",token:tok()}).then(r=>{const q=r&&r.ok&&(r.rows||[]).find(x=>x.r===p.r);if(!q){bad(r&&!r.ok?ERR[r.error]:"No encontré a esa persona en la planilla. Actualizá y probá de nuevo.");return}
+   return api({action:"pedit",token:tok(),r:q.r,h:q.h,name:q.name,phone:q.ph?"+"+q.ph:"",hostel:nh,size:q.size==="---"?"":q.size,group:q.group,g:""}).then(x=>{if(!x||!x.ok){bad(x&&x.error==="changed"?"Alguien cambió esa fila recién. Probá de nuevo.":ERR[x&&x.error]);return}
+    (S.d.rows||[]).forEach(z=>{if(z.r===p.r)z.hostel=nh});S.gen++;closeSheet();toast("✓ Dirección cambiada");safeRender();setTimeout(()=>load(),600)})}).catch(()=>bad())}
+}
 function confirmDel(ids){
  const rows=ids.map(byIdV).filter(Boolean);if(!rows.length)return;const p0=rows[0],one=rows.length===1;
  const AG=!S.d.me.admin;
@@ -3252,6 +3273,7 @@ document.addEventListener("click",e=>{
  const tgb=t.closest("[data-tg]");if(tgb){S.op=S.op||{};const fk=tgb.dataset.tg,op=S.op[fk]=!S.op[fk];const fsl=x=>{const b=[...document.querySelectorAll("[data-tg]")].find(e=>e.dataset.tg===x);return b&&b.closest(".slot")},s0=fsl(fk),y0=s0?s0.getBoundingClientRect().top:null,M=SC(),PB=1500;render();if(!op){clearTimeout(S.pbT);const sp=document.createElement("div");sp.className="pbsp";sp.style.height=PB+"px";M.append(sp);if(y0!=null){const s1=fsl(fk);if(s1){const d=s1.getBoundingClientRect().top-y0;if(Math.abs(d)>1)M.scrollTop+=d}}const mx=Math.max(0,M.scrollHeight-PB-M.clientHeight);if(M.scrollTop>mx){M.scrollTo({top:mx,behavior:"smooth"});S.pbT=setTimeout(()=>{sp.remove()},520)}else sp.remove()}if(op){const al=(sm)=>{const b=[...document.querySelectorAll("[data-tg]")].find(x=>x.dataset.tg===fk),sl=b&&b.closest(".slot");if(!sl)return;const M=SC(),bar=$("#bar"),sg=$(".seg.md"),sgb=sg?sg.getBoundingClientRect().bottom:0,h=Math.max(bar?bar.getBoundingClientRect().bottom+12:0,sgb?sgb+12:0),r=(sl.querySelector(".tm b")||sl).getBoundingClientRect(),y=Math.min(M.scrollHeight-M.clientHeight,Math.max(0,M.scrollTop+r.top-h));if(Math.abs(y-M.scrollTop)>1)M.scrollTo({top:y,behavior:sm?"smooth":"auto"})};setTimeout(()=>al(1),40);setTimeout(()=>al(1),520)}return}
  const tlb=t.closest("[data-tlk]");if(tlb){slotLock(tlb.dataset.tlk);return}
  const oab=t.closest("[data-ownadd]");if(oab){const [key,d,tt]=oab.dataset.ownadd.split("|");openOwn(null,{key,date:d,time:/^\d\d:\d\d$/.test(tt)?tt:""});return}
+ const hoe=t.closest("[data-hoed]");if(hoe){e.preventDefault();e.stopPropagation();hoEdit(hoe.dataset.hoed);return}
  const mlb=t.closest("[data-mailag]");if(mlb){const p=byIdV(mlb.dataset.mailag);if(!p)return;if(!mlb.dataset.sure){mlb.dataset.sure="1";mlb.classList.add("sure");mlb.textContent="Toca de nuevo para mandar el mail a "+p.ow;setTimeout(()=>{if(mlb.isConnected&&mlb.dataset.sure){delete mlb.dataset.sure;mlb.classList.remove("sure");mlb.textContent="✉ Avisar a "+p.ow+" por mail"}},3500);return}mlb.disabled=true;mlb.textContent="Enviando…";api({action:"mailag",token:tok(),ag:p.ow,key:p.key,date:p.date,time:p.time||"",name:title(p.name),hostel:p.hostel||"",sizes:p.sizes||"",cob:cobP(p)?1:0}).then(r=>{if(r.ok){S.mailed=S.mailed||{};S.mailed[p.id]=1;toast("✓ Mail enviado a "+r.sent.join(", "));render()}else{mlb.disabled=false;mlb.textContent="✉ Avisar a "+p.ow+" por mail";toast(r.error==="noag"?"Esa agencia no tiene mail cargado":ERR[r.error]||ERR.server)}}).catch(()=>{mlb.disabled=false;toast(ERR.net)});return}
  const lkb=t.closest("[data-lk]");if(lkb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capLine(lkb.dataset.id,+lkb.dataset.ln,lkb.dataset.lk==="1");return}
  const cnb=t.closest("[data-cn]");if(cnb){if(noCap()){toast("Los cupos los manejan solo las agencias");return}capBump(cnb.dataset.id,+cnb.dataset.cn,cnb.dataset.ln);return}
