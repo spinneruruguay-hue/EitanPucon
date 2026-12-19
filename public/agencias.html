@@ -1139,14 +1139,25 @@ const S={asEd:LS.g("ep_ag_ased")==="1",mode:LS.g(K.mode)==="pick"?"pick":"grp",t
 let SENT={};try{SENT=JSON.parse(LS.g(K.sent)||"{}")}catch(e){}
 function markSent(k){SENT[k]=Date.now();const cut=Date.now()-6*864e5;Object.keys(SENT).forEach(x=>{if(SENT[x]<cut)delete SENT[x]});LS.s(K.sent,JSON.stringify(SENT))}
 const tok=()=>LS.g(K.tok);
-function api(o){if(o&&o.as&&S.as&&S.asEd)o.edit=1;return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json())}
+/*p455 lectura rápida: las consultas que solo leen pasan por /api/crm, que devuelve al instante la última copia guardada en la base y pide la nueva a la planilla de fondo. Guardar sigue yendo directo a la planilla, como siempre. Si /api/crm falla, se lee directo de la planilla (como antes). Apagar: localStorage ep_fast="0"*/const FASTR={data:1,sheet:1,volc:1,triplist:1,vhist:1,stats:1,ppl:1,acc:1},FASTN={bg:1,key:1,login:1,code:1,tripai:1,acctai:1,acct:1,history:1,logoutAll:1},FAST={w:0,bad:0,n:{}};
+const fastOn=()=>LS.g("ep_fast")!=="0"&&LS.g("ep_isadm")==="1"&&Date.now()>FAST.bad;
+function apiD(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json())}
+function api(o,onFresh){if(o&&o.as&&S.as&&S.asEd)o.edit=1;const a=o&&o.action;
+ if(FASTR[a]&&o.token&&fastOn()){const go=x=>fetch("/api/crm",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(x)}).then(r=>{if(!r.ok)throw 0;const age=r.headers.get("x-ep-cache")==="hit"?+r.headers.get("x-ep-age")||0:-1;return r.json().then(j=>[j,age])});
+  return go(Date.now()<FAST.w?Object.assign({fresh:1},o):o).then(z=>{const j=z[0],age=z[1];
+   /* copia vieja: si quien pidió sabe refrescarse sola, se muestra ya y se vuelve a pedir en unos segundos; si no, se pide la nueva ahora */
+   if(age>1800||(age>25&&!onFresh))return go(Object.assign({fresh:1},o)).then(y=>y[0]);
+   if(age>25){FAST.n[a]=(FAST.n[a]||0)+1;if(FAST.n[a]<=6)setTimeout(()=>{try{onFresh()}catch(_){}},6000)}else FAST.n[a]=0;
+   return j}).catch(()=>{FAST.bad=Date.now()+12e4;return apiD(o)})}
+ if(a&&!FASTR[a]&&!FASTN[a]){/* es un cambio: durante 15 s todo se lee fresco, y se avisa que las copias anteriores ya no valen */FAST.w=Date.now()+15000;const p=apiD(o);p.then(()=>{FAST.w=Date.now()+15000;if(LS.g("ep_fast")!=="0")fetch("/api/crm",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:'{"action":"_bump"}',keepalive:true}).catch(()=>{})},()=>{});return p}
+ return apiD(o)}
 const ERR={perm:"No tienes permiso para mover esta reserva.",changed:"Esta reserva cambió recién en la planilla. Ya cargamos los datos nuevos: inténtalo otra vez.",busy:"Hay otro cambio guardándose. Prueba en unos segundos.",bad:"Revisa el día y la hora elegidos.",expired:"Ya no se puede deshacer este cambio.",server:"Algo falló en el servidor. Prueba de nuevo.",net:"Sin conexión. Revisa internet y prueba de nuevo."};
 const LERR={email:"That email doesn't look right.",wait:"Too many attempts. Please try again in an hour.",expired:"The code expired. Request a new one.",code:"Wrong code. Please check it and try again.",denied:"This email isn't registered as a partner. Ask Eitan to add you.",server:"Something went wrong. Please try again.",net:"No connection. Please try again."};
 function handleErr(r){if(r.error==="auth"){logout();toast("Tu sesión venció. Entra de nuevo.");return}toast(ERR[r.error]||ERR.server);if(r.error==="changed")load()}
 function saveCache(){try{LS.s(K.cache,JSON.stringify(Object.assign({},S.d,{_as:S.as||""})))}catch(e){}}
 function load(first){
  if(S.loading)return;S.loading=true;const g=S.gen,asAt=S.as||"";syncUI();
- api({action:"data",token:tok(),as:S.as||undefined,past:S.past||undefined}).then(r=>{S.loading=false;
+ api({action:"data",token:tok(),as:S.as||undefined,past:S.past||undefined},()=>{if(!S.loading&&!document.hidden&&tok())load()}).then(r=>{S.loading=false;
   if(asAt!==(S.as||"")){load(true);return}
   if(!r.ok){if(r.error==="auth"){if(S.k0){const k0=S.k0;S.k0=null;keyIn(k0,()=>{logout();toast("Tu sesión venció. Entra de nuevo.")});return}logout();toast("Tu sesión venció. Entra de nuevo.");return}if(!S.d){const m=$("#main");if(m)m.innerHTML=errBox(ERR[r.error]||ERR.server)}else{toast(ERR[r.error]||ERR.server);syncUI()}return}
   if(r.tok)LS.s(K.tok,r.tok);
@@ -2406,7 +2417,7 @@ function openTrips(){
  const tl=g=>{const u=[],seen={};g.items.forEach(i=>{const k=i.key+i.date+i.time;if(seen[k])return;seen[k]=1;u.push(i)});return u};
  const chip=i=>`<span class="trc${i.date===TR.d.today?" td":""}">${tm(i.key).e} ${esc(tm(i.key).s)} · ${esc(relDm(i.date))}${i.time?" · "+esc(i.time):""}</span>`;
  function mark(g,p,undo){p.sent=undo?0:Date.now();api({action:"tripmark",token:tok(),id:g.id,ph:p.phone,undo:undo?1:undefined}).catch(()=>{})}
- function load(){api({action:"triplist",token:tok()}).then(r=>{if(!r.ok){toast(ERR[r.error]||ERR.server);box.innerHTML="";return}TR.d=r;draw()}).catch(()=>{toast(ERR.net);box.innerHTML=""})}
+ function load(){api({action:"triplist",token:tok()},()=>{if(document.body.contains(box))load()}).then(r=>{if(!r.ok){toast(ERR[r.error]||ERR.server);box.innerHTML="";return}TR.d=r;draw()}).catch(()=>{toast(ERR.net);box.innerHTML=""})}
  function draw(){
   if(!TR.d)return;const G=vis(),P=pend(),all=G.reduce((s,g)=>s+g.people.filter(p=>p.phone&&p.n&&pok(g,p)).length,0),done=all-P.length;
   let h=`<div class="seg" data-c="when" style="margin:4px 0 8px"><button class="${W()===0?"on":""}" data-k="0">Todo</button><button class="${W()===2?"on":""}" data-k="2">Hoy</button><button class="${W()===3?"on":""}" data-k="3">Mañana</button><button class="${W()===1?"on":""}" data-k="1">Desde mañana</button></div>`;{const ks=[];TR.d.groups.forEach(g=>g.items.forEach(i=>{if(i.date>=TR.d.today&&ks.indexOf(i.key)<0)ks.push(i.key)}));if(TR.k&&ks.indexOf(TR.k)<0)ks.push(TR.k);h+=`<div class="trk">${[""].concat(ks).map(k=>`<button type="button" class="${(TR.k||"")===k?"on":""}" data-trk="${esc(k)}">${k?tm(k).e+" "+esc(tm(k).s):"Todos los tours"}</button>`).join("")}</div>`}
@@ -2503,7 +2514,7 @@ function pqBU(e){e.preventDefault();e.returnValue=""}
 function pqPill(){let el=$("#pqi");if(!el){el=document.createElement("div");el.id="pqi";el.setAttribute("role","status");document.body.appendChild(el)}const on=PQ.n||PQ.w;if(on)el.textContent=PQ.n?(PQ.ud?"Deshaciendo…":"Guardando…"):"Actualizando…";el.classList.toggle("on",!!on);if(PQ.n)window.addEventListener("beforeunload",pqBU);else window.removeEventListener("beforeunload",pqBU)}
 function pqRefresh(ms){clearTimeout(PQ.t);PQ.t=setTimeout(()=>{if(PQ.n)return;pvLoad(true);load()},ms||500)}
 function pqEnd(late){PQ.n=Math.max(0,PQ.n-1);PQ.v++;pqPill();if(!PQ.n)pqRefresh(late?3400:0)}
-function pqApi(o){return Promise.race([api(o),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),window.EP_PQ_MS||60000))])}
+function pqApi(o,f){return Promise.race([api(o,f),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),window.EP_PQ_MS||60000))])}
 /* dos versiones de una celda son "parientes" si entre una y otra solo hubo cambios míos que no mueven el orden de las fechas */
 function pqRoot(ck,h){return PQ.eq[ck+"#"+h]||h}
 function pqLink(ck,a,b){if(a&&b&&a!==b)PQ.eq[ck+"#"+b]=pqRoot(ck,a)}
@@ -2644,7 +2655,7 @@ window.addEventListener("click",e=>{if(!PV.stale||!PV.open)return;const pv=$("#p
 window.addEventListener("pointerdown",e=>{if(!PV.stale||!PV.open)return;const pv=$("#pv"),t=e.target;if(pv&&!pv.hidden&&t&&t.closest&&pv.contains(t))e.stopImmediatePropagation()},true);
 function pvLoad(quiet){const st=!!PV.stale;if(!quiet)PV.busy=1;if(!(quiet&&st))pvRe();const v=PQ.v,q=++PQ.q;let fin=0;const done=()=>{if(!fin){fin=1;PV.ld=Math.max(0,(PV.ld||0)-1)}};PV.ld=(PV.ld||0)+1;
  /* con lo guardado a la vista el pedido tiene tope de tiempo, para poder reintentar */
- return(st?pqApi:api)({action:"sheet",token:tok()}).then(r=>{done();if(q===PQ.q)PV.busy=0;
+ return(st?pqApi:api)({action:"sheet",token:tok()},()=>{if(PV.open&&!PQ.n&&!PV.busy)pvLoad(true)}).then(r=>{done();if(q===PQ.q)PV.busy=0;
  if(!r.ok){if(PV.stale&&(r.error==="perm"||r.error==="auth"))pvDrop();/* ya no tiene permiso: no queda a la vista nada de lo guardado */
   if(PV.stale){PV.err=1;if(!PV.et){PV.et=1;toast(ERR[r.error]||ERR.server)}if(q===PQ.q){PQ.w=0;pqPill()}pvHead();return}
   toast(ERR[r.error]||ERR.server);if(q===PQ.q){PQ.w=0;pqPill()}pvRe();return}
@@ -3376,7 +3387,7 @@ function openVO(){let el=document.getElementById("vo");if(!el){el=document.creat
  el.addEventListener("drop",e=>{const c=e.target.closest&&e.target.closest(".vocol[data-row]");el.querySelectorAll(".vocol.ov").forEach(x=>x.classList.remove("ov"));el.classList.remove("vodrag");VO.drag=0;el.querySelectorAll(".ovs").forEach(x=>x.classList.remove("ovs"));if(!c||!VO.sel.size){voDraw();return}e.preventDefault();const sl=e.target.closest&&e.target.closest("[data-slot]");voMove(+c.dataset.row,sl&&c.contains(sl)&&+c.dataset.row?+sl.dataset.slot:null)})}
  el.hidden=false;VO.open=true;document.documentElement.classList.add("pv-on");voDraw();voLoad()}
 function closeVO(){const el=document.getElementById("vo");if(el)el.hidden=true;if(voQS())try{history.replaceState(null,"",location.pathname)}catch(_){}VO.open=false;VO.sel.clear();if(!(window.PV&&PV.open))document.documentElement.classList.remove("pv-on")}
-function voLoad(){VO.busy=1;voDraw();return api({action:"volc",token:tok()}).then(r=>{if(VO.qn)return;VO.busy=0;if(!r.ok){toast((window.ERR&&ERR[r.error])||"No se pudo cargar");voDraw();return}VO.d=r;const ds=voDays();if(!VO.day||!ds.includes(VO.day))VO.day=ds.find(x=>x>=r.today&&r.items.some(y=>y.d===x&&!y.x))||r.today;const ids=new Set(r.items.map(voId));[...VO.sel].forEach(x=>{if(!ids.has(x))VO.sel.delete(x)});voDraw()}).catch(()=>{VO.busy=0;toast("Sin conexión");voDraw()})}
+function voLoad(){VO.busy=1;voDraw();return api({action:"volc",token:tok()},()=>{if(VO.open&&!VO.qn&&!VO.drag&&!VO.busy)voLoad()}).then(r=>{if(VO.qn)return;VO.busy=0;if(!r.ok){toast((window.ERR&&ERR[r.error])||"No se pudo cargar");voDraw();return}VO.d=r;const ds=voDays();if(!VO.day||!ds.includes(VO.day))VO.day=ds.find(x=>x>=r.today&&r.items.some(y=>y.d===x&&!y.x))||r.today;const ids=new Set(r.items.map(voId));[...VO.sel].forEach(x=>{if(!ids.has(x))VO.sel.delete(x)});voDraw()}).catch(()=>{VO.busy=0;toast("Sin conexión");voDraw()})}
 const voId=x=>x.r+"."+x.e+"."+x.d;
 function voDays(){const d=VO.d;if(!d)return[];const s=new Set(d.items.map(x=>x.d));s.add(d.today);const t=new Date(d.today+"T12:00:00");t.setDate(t.getDate()+1);s.add(t.toISOString().slice(0,10));return[...s].filter(x=>x>=d.today||d.items.some(y=>y.d===x)).sort()}
 const VOWD=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
